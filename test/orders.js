@@ -229,6 +229,16 @@ const hook = async (type, cs, extra) => {
     const cod = await Z("/api/checkout" + Q, "POST", { ...dest, gateway: "cod" });
     ok(cod.status === 200 && cod.body.order.payment_status === "pending", "cash on delivery still does, and waits to be recorded", [cod.status, cod.body.error || cod.body.order.payment_status]);
     delete process.env.NODE_ENV;
+
+    console.log("a guest's bag joins the account on sign-in, each line as it was");
+    const vp = db.get("SELECT p.id, (SELECT MIN(k.id) FROM skus k WHERE k.tenant_id=1 AND k.product_id=p.id AND k.active=1) sku FROM products p WHERE p.tenant_id=1 AND p.lifecycle='published' AND p.deleted_at IS NULL AND p.stock > 5 AND (SELECT COUNT(*) FROM skus k WHERE k.tenant_id=1 AND k.product_id=p.id AND k.active=1) >= 1 ORDER BY p.id LIMIT 1");
+    const email = "m" + crypto.randomBytes(4).toString("hex") + "@example.com";
+    const M1 = mk(); await M1("/api/session" + Q); await M1("/api/auth/register" + Q, "POST", { name: "Mia Merge", email, password: "Long-Enough-Pass-9" }); await M1("/api/auth/logout" + Q, "POST", {});
+    const G = mk(); await G("/api/session" + Q);
+    ok((await G("/api/cart" + Q, "POST", { id: vp.id, qty: 2, sku_id: vp.sku })).status === 200, "a guest bags a variant");
+    ok((await G("/api/auth/login" + Q, "POST", { email, password: "Long-Enough-Pass-9" })).status === 200, "the guest signs in");
+    const merged = db.all("SELECT qty, sku_id FROM cart_items WHERE owner LIKE '%:u:%' AND product_id=? AND sku_id IS NOT NULL", vp.id);
+    ok(merged.some(r => r.sku_id === vp.sku && r.qty === 2), "the account's bag has the line with its variant", merged);
   } catch (e) { failed++; console.error("  ✗ harness error:", e && e.stack || e); }
   console.log(`\n${passed} passed, ${failed} failed`);
   for (const s of ["", "-wal", "-shm"]) { try { fs.rmSync(DB + s, { force: true }); } catch (e) { } }
