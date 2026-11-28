@@ -238,6 +238,22 @@ console.log("\n▸ FINTECH — one ledger, escrow, KYC-gated credit");
   ok(twice, "a released hold cannot release again");
   const d = fin.disputeEscrow(T, fin.hold(T, 556, "u:b2", "u:s2", 50).id, true);
   ok(d.status === "disputed" && d.dispute_opened === 1, "a dispute freezes the hold");
+  let frozen = false; try { fin.releaseEscrow(T, d.id); } catch (e2) { frozen = /dispute/.test(e2.message); }
+  ok(frozen && one("SELECT held FROM escrow_holds WHERE id=?", d.id).held === 1 && !one("SELECT balance FROM wallets WHERE owner='u:s2'"), "a hold in dispute is not released while the dispute is open");
+  fin.disputeEscrow(T, d.id, false);
+  ok(fin.releaseEscrow(T, d.id).status === "released", "…and is released once the dispute is closed");
+  const twiceC = fin.collectUpi(T, "u:7", "p@ok", 4); fin.settleCollect(T, twiceC.id, true);
+  let again2 = false; try { fin.settleCollect(T, twiceC.id, true); } catch (e2) { again2 = /already/.test(e2.message); }
+  ok(again2 && one("SELECT balance FROM wallets WHERE tenant_id=? AND owner='u:7'", T).balance === 4, "a collect settled twice credits the wallet once");
+  const old = fin.createLink(T, { title: "Old", amount: 3, owner: "u:7" });
+  require(path.join(__dirname, "..", "lib", "db.js")).run("UPDATE payment_links SET expires_at=datetime('now','-1 minute') WHERE id=?", old.id);
+  let expired = false; try { fin.payLink(T, old.token); } catch (e2) { expired = /expired/.test(e2.message); }
+  ok(expired, "an expired payment link cannot be paid");
+  const wasOn = caps.on(T, "qr_pay");
+  caps.disable(T, "qr_pay");
+  const offQr = call("POST", "/api/fintech/qr", { kind: "upi", payload: "x" }, PLAT);
+  ok(/not switched on/.test(offQr.error || ""), "a rail whose capability is off for the store does not answer", offQr);
+  if (wasOn) caps.enable(T, "qr_pay");
   /* splits must sum */
   let badSplit = false;
   try { fin.splitPayment(T, 1, 7, 100, [{ party: "u:a", amount: 60 }, { party: "u:b", amount: 50 }]); } catch (e) { badSplit = /sum/.test(e.message); }

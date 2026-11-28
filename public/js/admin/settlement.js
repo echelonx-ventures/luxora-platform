@@ -25,7 +25,8 @@ async function vFinance() {
 async function vFinOps() {
   const gate = await coGate("finops");
   if (!gate.any) return coOff("fintech", "💸 Fintech Ops", gate.off);
-  const upi = (await api("/fintech/upi", {})).upi || [];
+  /* the UPI rail answers only where it is switched on; it returns the signed-in owner's handles */
+  const upi = hasCap(gate, "upi_collect") ? ((await api("/fintech/upi", {}).catch(() => ({}))).handles || []) : [];
   const billers = (await api("/fintech/billers", {})).billers || [];
   const plans = (await api("/fintech/plans", {})).plans || [];
   const [escrowR, kycR, payoutR, loanR, polR] = await Promise.all([

@@ -50,6 +50,14 @@ const hook = async (type, cs, extra) => {
     const A = mk(); await A("/api/session" + Q);
     ok((await A("/api/auth/login" + Q, "POST", { email: "admin@luxora.shop", password: "admin123" })).status === 200, "the store admin signs in");
     await A("/api/admin/gateways" + Q, "PUT", { gateways: [{ id: "stripe", enabled: true, primary: true, mode: "live", config: { publishableKey: "pk", secretKey: "sk_live_x", webhookSecret: WHSEC } }, { id: "cod", enabled: true, mode: "live", config: {} }] });
+    /* the setup wizard's save: every gateway as it stands, only what is ticked changed */
+    const listed = (await A("/api/admin/gateways" + Q)).body.gateways;
+    const sealed = () => (db.get("SELECT config FROM tenant_gateways WHERE tenant_id=1 AND provider_id='stripe'") || {}).config;
+    const sealedBefore = sealed();
+    const wiz = await A("/api/admin/gateways" + Q, "PUT", { gateways: listed.map(x => ({ id: x.id, enabled: x.id === "stripe" || x.id === "cod", primary: x.id === "stripe", mode: x.mode, config: {} })) });
+    ok(wiz.status === 200 && sealed() === sealedBefore && (await A("/api/admin/gateways" + Q)).body.gateways.find(g => g.id === "stripe").mode === "live", "saving the gateways without retyping them keeps each one's credentials and mode");
+    const stray = await A("/api/admin/gateways" + Q, "PUT", { gateways: [{ provider_id: "stripe", enabled: true }] });
+    ok(stray.status === 400 && sealed() === sealedBefore, "a gateway the platform does not declare is refused, and nothing stored is lost", stray.body);
     const P = db.all("SELECT p.id FROM products p WHERE p.tenant_id=1 AND p.type='physical' AND p.lifecycle='published' AND p.deleted_at IS NULL AND p.price BETWEEN 20 AND 300 AND (SELECT COUNT(*) FROM skus k WHERE k.tenant_id=1 AND k.product_id=p.id AND k.active=1)=1 ORDER BY p.id LIMIT 2").map(x => x.id);
     const set = (id, q) => { db.run("UPDATE products SET stock=? WHERE tenant_id=1 AND id=?", q, id); db.run("UPDATE skus SET stock=? WHERE tenant_id=1 AND product_id=?", q, id); db.run("UPDATE inventory SET qty=? WHERE tenant_id=1 AND sku_id IN (SELECT id FROM skus WHERE tenant_id=1 AND product_id=?)", q, id); };
     const counts = id => [db.get("SELECT stock s FROM products WHERE tenant_id=1 AND id=?", id).s, db.get("SELECT stock s FROM skus WHERE tenant_id=1 AND product_id=?", id).s, db.get("SELECT SUM(qty) s FROM inventory WHERE tenant_id=1 AND sku_id IN (SELECT id FROM skus WHERE tenant_id=1 AND product_id=?)", id).s];

@@ -206,9 +206,12 @@ async function launchPaymentsStep() {
   `;
   await modal(html);
   $("#gwSave").onclick = async () => {
-    const enabled = $$("#modal input[name=gateway]:checked").map(cb => cb.value);
-    const cfg = g.gateways.filter(x => enabled.includes(x.id)).map(x => ({ provider_id: x.id, enabled: true }));
-    await api("/admin/gateways", "PUT", { gateways: cfg });
+    /* the save replaces the store's whole list, so every gateway is sent as it stands — only
+       what is ticked changes; an omitted one would be deleted with its credentials */
+    const on = new Set($$("#modal input[name=gateway]:checked").map(cb => cb.value));
+    const pri = g.gateways.find(x => on.has(x.id) && x.primary) || g.gateways.find(x => on.has(x.id));
+    const gateways = g.gateways.map(x => ({ id: x.id, enabled: on.has(x.id), primary: !!pri && pri.id === x.id, mode: x.mode, config: {} }));
+    await api("/admin/gateways", "PUT", { gateways });
     closeModal();
   };
 }
