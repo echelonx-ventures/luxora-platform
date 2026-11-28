@@ -124,7 +124,15 @@ More: [Gift cards](../domains/giftcard.md)
 
 Taking money: the gateways a store accepts and their methods, payment attempts and captures, gateway callbacks, payment links, QR and instant-bank collection, mandates, escrow and split payments.
 
-_Not yet written._
+- **🔌 Provider Registry** in the platform console lists the payment providers every store can enable,
+  each with the countries it serves, its methods and its fee. **Countries** changes where a provider is
+  offered. **Register a new provider** adds one from its integration spec (endpoint, authentication,
+  request and response mapping, webhook events) and the credential fields stores fill in; it appears in
+  every store's gateway list at once. Removing it removes it from every store.
+- **🛡️ Provisioning** → *Check pending gateway payments every (minutes, 0 = never)* sets how often live
+  payments still pending are looked up, in case a webhook never arrived.
+- **⚙️ Capabilities**: the platform's defaults for each rail's settings; a preset or a store can
+  change them.
 
 More: [Payment gateways](../domains/payments.md)
 

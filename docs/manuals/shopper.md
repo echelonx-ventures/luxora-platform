@@ -125,7 +125,17 @@ More: [Returns and refunds](../domains/returns.md)
 
 Taking money: the gateways a store accepts and their methods, payment attempts and captures, gateway callbacks, payment links, QR and instant-bank collection, mandates, escrow and split payments.
 
-_Not yet written._
+At checkout, under **Payment**:
+1. Choose how to pay from the options the store offers where you are.
+2. Where offered, choose to **pay in instalments, no interest**, or see the money off for paying a
+   certain way.
+3. **Place your order**. If your payment provider needs you on its own page, you are taken there; once
+   you have paid, you come back to **Your orders**.
+
+If the payment is declined, nothing is ordered and you can try another way. An order paid on the
+provider's page shows as awaiting payment until the provider confirms it. If you leave without paying,
+the order is cancelled once the provider reports it. Cash on delivery and bank transfer orders are confirmed by the store once the
+money arrives. A refund goes back the way you paid.
 
 More: [Payment gateways](../domains/payments.md)
 

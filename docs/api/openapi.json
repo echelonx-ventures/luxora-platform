@@ -8470,7 +8470,7 @@
   "/api/admin/gateway/preview/{id}": {
    "post": {
     "operationId": "apiGatewayPreview",
-    "summary": "apiGatewayPreview",
+    "summary": "Shows the call this store would make to a gateway from its integration spec — method, endpoint and body, with credentials as placeholders",
     "tags": [
      "Integration"
     ],
@@ -8525,7 +8525,7 @@
   "/api/admin/gateways": {
    "get": {
     "operationId": "apiAdminGateways",
-    "summary": "apiAdminGateways",
+    "summary": "Lists the payment gateways the store can use in its country: the ones it holds, with credentials masked, then the rest it could enable",
     "tags": [
      "Integration"
     ],
@@ -8558,7 +8558,7 @@
    },
    "put": {
     "operationId": "apiAdminGatewaysPut",
-    "summary": "apiAdminGatewaysPut",
+    "summary": "Replaces the store's gateway list: enabled, primary, mode and credentials (encrypted);",
     "tags": [
      "Integration"
     ],
@@ -8603,7 +8603,7 @@
   "/api/admin/gateways/{id}/test": {
    "post": {
     "operationId": "apiAdminGatewayTest",
-    "summary": "apiAdminGatewayTest",
+    "summary": "Checks a gateway's credentials are complete and, for a live gateway, asks the provider",
     "tags": [
      "Integration"
     ],
@@ -12989,7 +12989,7 @@
   "/api/admin/payments": {
    "get": {
     "operationId": "apiAdminPayments",
-    "summary": "apiAdminPayments",
+    "summary": "The latest 200 payments with what can be done with each, and the refunds owed to customers",
     "tags": [
      "Commerce"
     ],
@@ -13024,7 +13024,7 @@
   "/api/admin/payments/{id}/received": {
    "post": {
     "operationId": "apiAdminPaymentReceived",
-    "summary": "apiAdminPaymentReceived",
+    "summary": "Records a payment settled offline (cash, a transfer) as received, releasing its order",
     "tags": [
      "Commerce"
     ],
@@ -13134,7 +13134,7 @@
   "/api/admin/payments/{id}/refund": {
    "post": {
     "operationId": "apiAdminPaymentRefund",
-    "summary": "apiAdminPaymentRefund",
+    "summary": "Refunds all or part of a payment through its gateway, or records one made in the gateway's dashboard",
     "tags": [
      "Commerce"
     ],
@@ -26460,7 +26460,7 @@
   "/api/fintech/escrow": {
    "post": {
     "operationId": "apiFinEscrowHold",
-    "summary": "apiFinEscrowHold",
+    "summary": "Holds an amount in escrow for a seller",
     "tags": [
      "Commerce"
     ],
@@ -26503,7 +26503,7 @@
   "/api/fintech/escrow/{id}/dispute": {
    "post": {
     "operationId": "apiFinEscrowDispute",
-    "summary": "apiFinEscrowDispute",
+    "summary": "Opens or closes a dispute on an escrow hold",
     "tags": [
      "Commerce"
     ],
@@ -26556,7 +26556,7 @@
   "/api/fintech/escrow/{id}/release": {
    "post": {
     "operationId": "apiFinEscrowRelease",
-    "summary": "apiFinEscrowRelease",
+    "summary": "Pays an escrow hold to its seller, unless it is in dispute",
     "tags": [
      "Commerce"
     ],
@@ -26801,7 +26801,7 @@
   "/api/fintech/links": {
    "post": {
     "operationId": "apiFinLinkCreate",
-    "summary": "apiFinLinkCreate",
+    "summary": "Issues a payment link payable until it expires",
     "tags": [
      "Commerce"
     ],
@@ -26844,7 +26844,7 @@
   "/api/fintech/links/{token}/pay": {
    "post": {
     "operationId": "apiFinLinkPay",
-    "summary": "apiFinLinkPay",
+    "summary": "Pays a payment link by its token, crediting its owner",
     "tags": [
      "Commerce"
     ],
@@ -26993,7 +26993,7 @@
   "/api/fintech/mandates": {
    "post": {
     "operationId": "apiFinMandateRegister",
-    "summary": "apiFinMandateRegister",
+    "summary": "Registers an auto-debit mandate with a cap for the signed-in owner",
     "tags": [
      "Commerce"
     ],
@@ -27036,7 +27036,7 @@
   "/api/fintech/mandates/{id}/charge": {
    "post": {
     "operationId": "apiFinMandateCharge",
-    "summary": "apiFinMandateCharge",
+    "summary": "Charges a mandate from its owner's wallet, within its cap",
     "tags": [
      "Commerce"
     ],
@@ -27218,7 +27218,7 @@
   "/api/fintech/qr": {
    "post": {
     "operationId": "apiFinQrCreate",
-    "summary": "apiFinQrCreate",
+    "summary": "Issues a QR record of a registry kind",
     "tags": [
      "Commerce"
     ],
@@ -27261,7 +27261,7 @@
   "/api/fintech/qr/{id}/scan": {
    "post": {
     "operationId": "apiFinQrScan",
-    "summary": "apiFinQrScan",
+    "summary": "Counts a scan of a QR record",
     "tags": [
      "Commerce"
     ],
@@ -27357,7 +27357,7 @@
   "/api/fintech/splits": {
    "post": {
     "operationId": "apiFinSplit",
-    "summary": "apiFinSplit",
+    "summary": "Divides a payment between parties and pays each;",
     "tags": [
      "Commerce"
     ],
@@ -27443,7 +27443,7 @@
   "/api/fintech/upi": {
    "get": {
     "operationId": "apiFinUpi",
-    "summary": "---------- Fintech ----------",
+    "summary": "The signed-in owner's UPI addresses and their default",
     "tags": [
      "Commerce"
     ],
@@ -27474,7 +27474,7 @@
    },
    "post": {
     "operationId": "apiFinUpiAdd",
-    "summary": "apiFinUpiAdd",
+    "summary": "Adds a UPI address for the signed-in owner",
     "tags": [
      "Commerce"
     ],
@@ -27517,7 +27517,7 @@
   "/api/fintech/upi/collect": {
    "post": {
     "operationId": "apiFinUpiCollect",
-    "summary": "apiFinUpiCollect",
+    "summary": "Asks a payer's UPI address for an amount, credited to the signed-in owner when settled",
     "tags": [
      "Commerce"
     ],
@@ -27560,7 +27560,7 @@
   "/api/fintech/upi/collect/{id}": {
    "post": {
     "operationId": "apiFinUpiSettle",
-    "summary": "apiFinUpiSettle",
+    "summary": "Settles a UPI collect request as paid or failed, once",
     "tags": [
      "Commerce"
     ],

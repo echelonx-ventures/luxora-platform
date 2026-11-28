@@ -209,7 +209,27 @@ More: [Returns and refunds](../domains/returns.md)
 
 Taking money: the gateways a store accepts and their methods, payment attempts and captures, gateway callbacks, payment links, QR and instant-bank collection, mandates, escrow and split payments.
 
-_Not yet written._
+Open **💳 Payment Gateways** in the store console. You can change it if your role has the payments
+section.
+
+- **Payment gateways** lists the gateways available in your country, with their methods and fees.
+  1. Choose **Configure** on a gateway and enter its credentials. They are staged, not saved yet.
+  2. Tick **Enabled**, set the mode to **sandbox** while testing or **live** to take real money, and
+     pick the **Primary** gateway.
+  3. Choose **Save gateway config**. **Test** checks the credentials are complete, and for a live
+     gateway asks the provider.
+- **Payments ledger** shows the latest 200 payments: when, order, gateway, method, amount, refunds,
+  status and reference.
+  - **Check with gateway** on a live payment still pending asks the provider where it stands.
+  - **Record received** on a cash or transfer payment once the money has arrived. That releases the
+    order.
+  - **Refund** on a captured payment: enter how much (up to what is left).
+- **Refunds owed to customers** (shown above the ledger when there are any): refunds the gateway
+  refused. Deal with the reason, then **Refund** the payment again.
+- **Email & SMS senders** on the same screen: see the communication manual.
+
+The other rails (UPI collect, QR, links, mandates, escrow, split payments) are switched on, and their
+settings changed, under **⚙️ Capabilities**. Escrow holds are made on **💸 Fintech Ops**.
 
 More: [Payment gateways](../domains/payments.md)
 

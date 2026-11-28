@@ -14,7 +14,20 @@ More: [Identity](../domains/identity.md)
 
 Taking money: the gateways a store accepts and their methods, payment attempts and captures, gateway callbacks, payment links, QR and instant-bank collection, mandates, escrow and split payments.
 
-_Not yet written._
+- **Gateways**: `GET /api/admin/gateways` lists them with masked credentials. `PUT /api/admin/gateways`
+  takes `{ gateways: [{ id, enabled, primary, mode, config }] }`. The list replaces the store's
+  whole list: send every gateway, or the ones left out are deleted with their credentials. A masked or
+  empty value keeps the stored one. An `id` the platform does not declare is refused (400).
+- **Payments**: `GET /api/admin/payments` returns `{ payments, owed }`.
+  - `POST /api/admin/payments/:id/refund` takes `{ amount?, reason?, manual? }`; leave out `amount`
+    for all that is left.
+  - `POST /api/admin/payments/:id/reconcile` asks the gateway (live payments only; 409 otherwise, 502
+    when the gateway cannot be reached).
+  - `POST /api/admin/payments/:id/received` records an offline payment (409 for a gateway payment).
+- **Webhooks**: providers post to `POST /api/webhooks/inbound/:provider?store=…`, checked against the
+  webhook secret in the gateway's credentials where the provider signs its events.
+- **Rails** under `/api/fintech/…` answer 404 where the store has not switched the capability on.
+  Errors come back as `{ error }` with status 400.
 
 More: [Payment gateways](../domains/payments.md)
 
