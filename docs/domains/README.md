@@ -25,7 +25,7 @@ Every artifact the platform is built from — a code file, a table, an API route
 | [Advertising](advertising.md) | Commerce | Seller, Store administrator | 3 sections to write |
 | [Cart and checkout](cart.md) | Commerce | Guest, Shopper | complete |
 | [Orders](order.md) | Commerce | Shopper, Store staff, Store administrator | complete |
-| [Returns and refunds](returns.md) | Commerce | Shopper, Store staff, Store administrator | 4 sections to write |
+| [Returns and refunds](returns.md) | Commerce | Shopper, Store staff, Store administrator | complete |
 | [Payment gateways](payments.md) | Integration | Shopper, Store administrator, Platform administrator, Developer | 5 sections to write |
 | [Wallets](wallet.md) | Value | Shopper, Seller, Store administrator, Platform administrator | complete |
 | [Books](books.md) | Value | Store administrator | complete |

@@ -15561,7 +15561,7 @@
   "/api/admin/returns": {
    "get": {
     "operationId": "apiAdminReturns",
-    "summary": "apiAdminReturns",
+    "summary": "Every return in the store with its order number, for staff",
     "tags": [
      "Commerce"
     ],
@@ -15596,7 +15596,7 @@
   "/api/admin/returns/{id}": {
    "put": {
     "operationId": "apiAdminReturnUpdate",
-    "summary": "apiAdminReturnUpdate",
+    "summary": "Staff move a return on;",
     "tags": [
      "Commerce"
     ],
@@ -15651,7 +15651,7 @@
   "/api/admin/returns/{id}/disposition": {
    "put": {
     "operationId": "apiReturnDisposition",
-    "summary": "apiReturnDisposition",
+    "summary": "Records what was decided about a returned item (refund, replace, restock, credit, reject) and moves the return where it says",
     "tags": [
      "Commerce"
     ],
@@ -41491,7 +41491,7 @@
   "/api/returns": {
    "post": {
     "operationId": "apiReturnCreate",
-    "summary": "apiReturnCreate",
+    "summary": "The shopper asks to return one item of an order, or everything left on it",
     "tags": [
      "Commerce"
     ],

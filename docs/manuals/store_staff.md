@@ -63,7 +63,14 @@ More: [Orders](../domains/order.md)
 
 Sending something back: return requests, their inspection and refund, and payment disputes.
 
-_Not yet written._
+Open **Returns** in the store console. What you can change depends on your staff role.
+
+- Each return shows its reference, order, item, quantity, reason and state. Type in **Filter** to find
+  one.
+- **Edit** a return to move it on: **Approved** when you accept it, **Received** when it arrives,
+  **Refunded** to send the money back, or **Rejected**.
+- Moving it to **Refunded** sends the item's share of what was paid. If the payment provider refuses, the
+  return stays where it was and you see why; try again once it is fixed.
 
 More: [Returns and refunds](../domains/returns.md)
 

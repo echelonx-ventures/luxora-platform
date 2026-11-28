@@ -111,7 +111,13 @@ More: [Orders](../domains/order.md)
 
 Sending something back: return requests, their inspection and refund, and payment disputes.
 
-_Not yet written._
+1. Open **Your orders** and find an order that has arrived.
+2. Choose **Return** on an item, or on the whole order.
+3. Say how many (when you bought more than one) and why.
+
+You get a return reference straight away. You are told when the store approves, receives and refunds it.
+The refund goes back the way you paid; gift balance goes back to your wallet. Delivery fees are not
+refunded. After the store's return period ends, the order can no longer be returned.
 
 More: [Returns and refunds](../domains/returns.md)
 
