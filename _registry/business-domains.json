@@ -222,7 +222,8 @@
      "^/api/platform/(tenants|setup|branding|tenant-entities|tenant-fields|regions|fanout)(/|$)",
      "^/api/admin/setup(/|$)",
      "^/api/admin/departments(/|$)",
-     "^/api/admin/addresses(/|$)"
+     "^/api/admin/addresses(/|$)",
+     "^/api/admin/places(/|$)"
     ],
     "machines": [
      "tenant",
@@ -628,14 +629,15 @@
    ],
    "owns": {
     "files": [
-     "lib/value-units.js"
+     "lib/value-units.js",
+     "lib/local-currency.js"
     ],
     "tables": [
      "currencies",
      "fx_rates"
     ],
     "routes": [
-     "^/api/(fx|platform/fx)(/|$)"
+     "^/api/(fx|currency|platform/fx|platform/currency)(/|$)"
     ],
     "machines": [],
     "capabilities": [],

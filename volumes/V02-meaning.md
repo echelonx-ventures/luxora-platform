@@ -2493,7 +2493,7 @@ stateDiagram-v2
 | **Code** | `lib/stores.js`, `lib/tenancy.js`, `lib/routes/customers.js`, `lib/routes/stores.js`, `lib/seed/stores.json`, `lib/parties.js`, `lib/crm.js`, `lib/seed/crm.json`, `lib/routes/crm.js`, `public/js/admin/crm.js`, `lib/seed/parties.json` |
 | **Managed in** | `_registry/domains.json` → `D-PTY` |
 
-**Live routes (77)** — what the platform serves today for this domain:
+**Live routes (80)** — what the platform serves today for this domain:
 
 - `GET /api/admin/staff`
 - `POST /api/admin/staff`
@@ -2553,6 +2553,9 @@ stateDiagram-v2
 - `PUT /api/tenant/records/:kind/:id`
 - `GET /api/platform/global/tenant`
 - `PUT /api/admin/mode`
+- `GET /api/admin/places`
+- `POST /api/admin/places`
+- `DELETE /api/admin/places/:code`
 - `GET /api/tenancy/tree`
 - `GET /api/tenancy/nodes`
 - `POST /api/tenancy/node`

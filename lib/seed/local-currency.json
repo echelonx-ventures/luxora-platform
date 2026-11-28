@@ -1,0 +1,21 @@
+{
+  "$comment": "Value's declarations for the currency a visit is sold in (lib/local-currency.js). Nothing here is a store's saved setting: each fact is a setting on the kernel, declared below, assigned with a time window and answered by the resolver up the store's relationships — the store's own node first, then the places it serves (and the places above them), then the whole namespace, which is the platform's default set from the Master Platform. `platformDefault` is assigned once to the whole namespace on a new install; the platform owner changes it from the Platform console, a store overrides it at its own node and clears its override to inherit again. Currencies are Value's master registry; places and the currency in use at each are Geo's places on the kernel; the places a store serves are the serves relationship (lib/stores.js). `legacy` names the saved setting an older store's value is imported from once. `reasons` are the words a shopper is told for why a currency applies.",
+  "actor": "value",
+  "chooseGate": "storefront.currency_switch",
+  "settings": {
+    "own": { "name": "value.store_currency", "owner": "Value", "type": "text", "label": "The store's own currency (blank: its jurisdiction's)", "legacy": { "key": "commerce", "field": "currency" } },
+    "local": { "name": "value.sell_local", "owner": "Value", "type": "boolean", "label": "Sell in each served place's own currency", "platformDefault": true },
+    "extra": { "name": "value.sell_currencies", "owner": "Value", "type": "list", "label": "Extra currencies shoppers may choose", "platformDefault": [] }
+  },
+  "reasons": {
+    "chosen": "You chose this currency",
+    "place": "The currency where you are",
+    "store": "The store's currency"
+  },
+  "origins": {
+    "store": "set for this store",
+    "place": "set for a place it serves",
+    "platform": "the platform's default",
+    "none": "not set"
+  }
+}

@@ -17,24 +17,26 @@ function T(key, vars) {
    backend sent (CFG.copy) */
 function keepTranslated() { lxWords(CFG.copy || {}, { lang: CFG.lang, dir: CFG.dir, languages: CFG.languages }); }
 function money(n) {
-  if (S.disp) return S.disp.symbol + (+n * S.disp.fx).toLocaleString(CFG.commerce.locale, { minimumFractionDigits: S.disp.decimals, maximumFractionDigits: S.disp.decimals });
   try { return new Intl.NumberFormat(CFG.commerce.locale, { style: "currency", currency: CFG.commerce.currency, maximumFractionDigits: CFG.commerce.decimals == null ? 2 : CFG.commerce.decimals, minimumFractionDigits: CFG.commerce.decimals == null ? 2 : CFG.commerce.decimals }).format(+n); }
   catch (e) { return CFG.commerce.symbol + (+n).toFixed(2); }
 }
 function priceHtml(n) {
-  const d = S.disp ? S.disp.decimals : (CFG.commerce.decimals == null ? 2 : CFG.commerce.decimals);
-  const [w, c] = Math.abs(+n * (S.disp ? S.disp.fx : 1)).toFixed(d).split(".");
-  const sym = S.disp ? S.disp.symbol : CFG.commerce.symbol;
-  return `<span class="p-sup">${esc(sym)}</span><span class="p-int">${Number(w).toLocaleString(CFG.commerce.locale)}</span>${c ? `<span class="p-sup">${c}</span>` : ""}`;
+  const d = CFG.commerce.decimals == null ? 2 : CFG.commerce.decimals;
+  const [w, c] = Math.abs(+n).toFixed(d).split(".");
+  return `<span class="p-sup">${esc(CFG.commerce.symbol)}</span><span class="p-int">${Number(w).toLocaleString(CFG.commerce.locale)}</span>${c ? `<span class="p-sup">${c}</span>` : ""}`;
 }
-function computeDisp() {
-  S.disp = null;
-  if (!(CFG.gates || {})["storefront.currency_switch"]) return;
-  const want = localStorage.getItem("azcur"); if (!want) return;
-  const cs = (CFG.geo && CFG.geo.currencies) || [];
-  const store = cs.find(c => c.code === CFG.commerce.currency), disp = cs.find(c => c.code === want);
-  if (!store || !disp || disp.code === store.code) return;
-  S.disp = { code: disp.code, symbol: disp.symbol, decimals: disp.decimals, fx: (store.usd || 1) / (disp.usd || 1) };
+/* the currency switch: the backend prices and charges in the currency the visit is sold in
+   (CFG.selling); a shopper may choose among the store's currencies where the store lets them */
+function currencySwitch() {
+  const sv = CFG.selling || {};
+  if (!sv.choose || !(sv.currencies || []).length || sv.currencies.length < 2) return "";
+  return `<select id="curSwitch" class="cur-switch" title="${esc(sv.reason || "")}">${sv.currencies.map(c => `<option value="${esc(c.code)}"${c.code === sv.current ? " selected" : ""}>${esc(c.code)}</option>`).join("")}</select>`;
+}
+/* the country the shopper is in, for the "deliver to" box: it chooses the currency they are sold in */
+function placeSelect() {
+  const cs = (CFG.geo && CFG.geo.countries) || []; if (!cs.length) return "";
+  const at = (CFG.selling && CFG.selling.place) || "";
+  return `<select id="placeInput" class="w100"><option value="">${esc(T("deliverTo"))}…</option>${cs.map(c => `<option value="${esc(c.code)}"${c.code === at ? " selected" : ""}>${esc(c.name)}</option>`).join("")}</select>`;
 }
 /* a product nobody has rated yet shows that plainly — no empty stars, no "null / 5", no "0 ratings" */
 const rated = p => p && p.r != null && Number(p.c) > 0;
@@ -179,7 +181,7 @@ function renderHeader() {
       ${CFG.features.giftCards ? `<a href="gift-cards.html">Gift Cards</a>` : ""}
       <a href="results.html?sort=new">New Season</a><a href="results.html?sort=best">Favourites</a>
       <span class="sub-spacer"></span>
-      ${(CFG.gates || {})["storefront.currency_switch"] ? `<select id="curSwitch" class="cur-switch" title="View prices in your currency">${[CFG.commerce.currency, ...((CFG.geo.currencies || []).map(c => c.code).filter(x => x !== CFG.commerce.currency))].map(c => `<option value="${c}" ${c === (S.disp ? S.disp.code : CFG.commerce.currency)}>${c}</option>`).join("")}</select>` : ""}
+      ${currencySwitch()}
       <span class="sub-mode">${esc(CFG.tenant ? CFG.tenant.mode : "")}</span>
     </nav>
   </header>`;
@@ -249,7 +251,7 @@ function renderSidebar() {
 function renderModals() {
   $("#modals").innerHTML = `
   <div class="overlay hidden" id="zipModal"><div class="modal"><div class="m-head"><h3>${esc(T("deliverTo"))}</h3><button data-close>✕</button></div>
-    <div class="m-body"><p class="m-help">Enter a location for delivery estimates.</p><input id="zipInput" placeholder="ZIP / Postal code" maxlength="12" value="${esc(S.zip)}"><button class="btn-yellow w100" id="zipApply">Apply</button></div></div></div>
+    <div class="m-body"><p class="m-help">Enter a location for delivery estimates.</p>${placeSelect()}<input id="zipInput" placeholder="ZIP / Postal code" maxlength="12" value="${esc(S.zip)}"><button class="btn-yellow w100" id="zipApply">Apply</button></div></div></div>
   <div class="overlay hidden" id="authModal"><div class="modal modal-wide"><div class="m-head"><div class="m-logo">${wordmark()}</div><button data-close>✕</button></div>
     <div class="m-body auth-body"><h2 id="authTitle">${S.user ? "You're signed in" : T("signIn")}</h2>
       ${S.user ? `<p class="m-help">Signed in as <b>${esc(S.user.name)}</b> (${esc(S.user.email)}).</p><button class="btn-white w100" data-act="logout">Sign out</button>` : `
@@ -1366,7 +1368,7 @@ function wireChrome() {
   };
   if (!window.__chromeOnce) {
     document.addEventListener("click", e => { if (e.target.closest(".back-top")) scrollTo({ top: 0, behavior: "smooth" }); });
-    document.addEventListener("change", e => { if (e.target.id === "curSwitch") { localStorage.setItem("azcur", e.target.value); computeDisp(); initPage(); } });
+    document.addEventListener("change", async e => { if (e.target.id === "curSwitch") { try { await api("/currency", "POST", { currency: e.target.value }); location.reload(); } catch (x) { toast(x.message || "That currency is not available"); } } });
     document.addEventListener("click", e => { if (!e.target.closest(".h-search-wrap")) $("#suggest").classList.add("hidden"); });
     document.addEventListener("click", e => { if (!e.target.closest("#acctWrap")) $("#acctMenu").classList.add("hidden"); });
     window.__chromeOnce = true;
@@ -1381,7 +1383,11 @@ function wireChrome() {
   document.addEventListener("click", e => { if (e.target.dataset.close !== undefined) closeModal(); if (e.target.classList.contains("overlay")) closeModal(); });
   $("#zipApply").onclick = async () => {
     const z = $("#zipInput").value.trim(); if (!z) return;
-    await api("/zip", "POST", { zip: z }); S.zip = z; renderHeader(); wireChrome(); closeModal();
+    const pl = $("#placeInput"), body = { zip: z }; if (pl && pl.value) body.country = pl.value;
+    const r = await api("/zip", "POST", body); S.zip = z;
+    /* a new place can mean a new currency: the page is priced again from the start */
+    if (r.currency && r.currency.current !== CFG.commerce.currency) return location.reload();
+    renderHeader(); wireChrome(); closeModal();
     toast("◈ Location updated"); await initPage();
   };
   const aF = $("#authForm");
@@ -1730,7 +1736,6 @@ async function initPage() {
     if (CFG.lang) document.documentElement.lang = CFG.lang;
     keepTranslated();
     if (CFG.dir) document.documentElement.dir = CFG.dir;
-    computeDisp();
     applyTheme();
     await refreshSession();
   } catch (e) { console.error("boot failed", e); return; }

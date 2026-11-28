@@ -145,7 +145,7 @@ CREATE TABLE tenants (
 , mode TEXT NOT NULL DEFAULT 'marketplace', industries TEXT DEFAULT '[]', profile TEXT DEFAULT '{}', region TEXT DEFAULT 'global', sso_provider TEXT DEFAULT '', cdn TEXT DEFAULT '', uid TEXT);
 CREATE TABLE tenant_state (
   sid TEXT NOT NULL, tenant_id INTEGER NOT NULL, zip TEXT NOT NULL DEFAULT '98109',
-  gift_balance REAL NOT NULL DEFAULT 0, coupon TEXT DEFAULT '', uid TEXT,
+  gift_balance REAL NOT NULL DEFAULT 0, coupon TEXT DEFAULT '', place TEXT DEFAULT '', currency TEXT DEFAULT '', uid TEXT,
   PRIMARY KEY (sid, tenant_id)
 );
 CREATE TABLE departments (

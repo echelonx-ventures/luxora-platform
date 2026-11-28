@@ -13446,6 +13446,129 @@
     "x-audience": "store-staff"
    }
   },
+  "/api/admin/places": {
+   "get": {
+    "operationId": "apiAdminPlaces",
+    "summary": "The places the store serves, each with its currency, and which is its jurisdiction",
+    "tags": [
+     "Party"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "storeKey": []
+     },
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "store-staff"
+   },
+   "post": {
+    "operationId": "apiAdminPlaceAdd",
+    "summary": "The store starts serving a place (a country or region);",
+    "tags": [
+     "Party"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "storeKey": []
+     },
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "store-staff"
+   }
+  },
+  "/api/admin/places/{code}": {
+   "delete": {
+    "operationId": "apiAdminPlaceRemove",
+    "summary": "The store stops serving a place;",
+    "tags": [
+     "Party"
+    ],
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "storeKey": []
+     },
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "store-staff"
+   }
+  },
   "/api/admin/planning": {
    "get": {
     "operationId": "apiAdminPlanList",
@@ -24787,6 +24910,154 @@
     "x-audience": "shopper"
    }
   },
+  "/api/currency": {
+   "get": {
+    "operationId": "apiCurrency",
+    "summary": "The currency this visit is sold in, why, and the currencies the shopper may choose from",
+    "tags": [
+     "Value"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   },
+   "post": {
+    "operationId": "apiCurrencyChoose",
+    "summary": "The shopper chooses a currency the store sells in;",
+    "tags": [
+     "Value"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   }
+  },
+  "/api/currency/store": {
+   "get": {
+    "operationId": "apiStoreSelling",
+    "summary": "What the store sells in: each value, where it comes from (the store, a place it serves, the platform), and what is set at the store with its window",
+    "tags": [
+     "Value"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   },
+   "put": {
+    "operationId": "apiStoreSellingSet",
+    "summary": "The store sets, schedules (from, to) or clears (null) its own values;",
+    "tags": [
+     "Value"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   }
+  },
   "/api/dashboards": {
    "get": {
     "operationId": "apiDashboards",
@@ -32771,6 +33042,78 @@
     "summary": "apiPlatformConfigPut",
     "tags": [
      "Operations"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/currency": {
+   "get": {
+    "operationId": "apiPlatformSelling",
+    "summary": "The platform's defaults every store inherits unless it sets its own (Master Platform)",
+    "tags": [
+     "Value"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   },
+   "put": {
+    "operationId": "apiPlatformSellingSet",
+    "summary": "The platform owner sets or schedules (from, to) the defaults every store inherits",
+    "tags": [
+     "Value"
     ],
     "requestBody": {
      "required": false,

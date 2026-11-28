@@ -4,9 +4,10 @@
 "use strict";
 
 async function vSettings() {
-  const { settings: st, countries, taxModes, currencies, legalFields, legalGaps } = await api("/admin/settings");
+  const { settings: st, countries, taxModes, currencies, legalFields, legalGaps, selling } = await api("/admin/settings");
   const geo = { countries, taxModes, currencies };
   const reg = await api("/meta");
+  const served = await api("/admin/places").catch(() => ({ places: [] }));
   /* the feature flags ARE capability atoms — read the catalog so the settings view
      labels each with its real name and points to where it is tuned */
   const cat = await api("/capabilities").catch(() => ({}));
@@ -37,6 +38,8 @@ async function vSettings() {
   ${sec("commerce", "Commerce & Localization", `<div class="p-form"><div class="row3">
     <label><span>Country <em class="p-tag">(drives currency, symbol, locale, default tax — managed in Platform → Geo)</em></span><select data-set="commerce.country">${geo.countries.map(c => `<option ${st.commerce.country === c.code ? "selected" : ""} value="${c.code}">${esc(c.name)} (${esc(c.currency)} ${esc(c.symbol)})</option>`).join("")}</select></label>
     <label><span>Currency <em class="p-tag">(default: jurisdiction currency — pick another to sell in a different settlement currency at live FX)</em></span><select data-set="commerce.currency"><option value="">— from country (${esc(geo.countries.find(c => c.code === st.commerce.country) ? geo.countries.find(c => c.code === st.commerce.country).currency : "")}) —</option>${geo.currencies.map(x => `<option value="${x.code}" ${st.commerce.currency === x.code ? "selected" : ""}>${esc(x.name)} (${x.code} ${esc(x.symbol)}) · 1=${x.usd} USD</option>`).join("")}</select></label>
+    <label><span>Sell in each place's own currency <em class="p-tag">(a shopper in a place this store serves is shown and charged in that place's currency)</em></span><select data-set="commerce.localCurrency"><option value="">— the platform's (${(selling.platform || {}).local === false ? "No" : "Yes"}) —</option><option value="true" ${st.commerce.localCurrency === true ? "selected" : ""}>Yes</option><option value="false" ${st.commerce.localCurrency === false ? "selected" : ""}>No — one currency everywhere</option></select></label>
+    <label><span>Extra currencies shoppers may choose <em class="p-tag">(none picked: the platform's${((selling.platform || {}).extra || []).length ? " — " + esc(selling.platform.extra.join(", ")) : ""}; hold Ctrl or ⌘ to pick several)</em></span><select data-set="commerce.currencies" data-many="1" multiple size="4">${geo.currencies.map(x => `<option value="${x.code}" ${(st.commerce.currencies || []).includes(x.code) ? "selected" : ""}>${esc(x.name)} (${x.code})</option>`).join("")}</select></label>
     ${inp("commerce.symbol", "Symbol (blank = from country)", st.commerce.symbol || "")}
     <label><span>Locale <em class="p-tag">(blank = from country)</em></span><input data-set="commerce.locale" value="${esc(st.commerce.locale || "")}"></label>
     <label><span>Tax mode <em class="p-tag">(blank = country default)</em></span><select data-set="commerce.taxMode"><option value="">— country default —</option>${geo.taxModes.map(t => `<option value="${t.key}" ${st.commerce.taxMode === t.key ? "selected" : ""}>${esc(t.label)} (${esc(t.description || t.key)})</option>`).join("")}</select></label>
@@ -45,6 +48,9 @@ async function vSettings() {
     ${inp("commerce.daysPriority", "Priority days", st.commerce.daysPriority, "number")}${inp("commerce.daysStandard", "Standard days", st.commerce.daysStandard, "number")}
     ${inp("commerce.perPage", "Results per page", st.commerce.perPage, "number")}${inp("commerce.cartMaxQty", "Cart max qty", st.commerce.cartMaxQty, "number")}
     </div></div>`)}
+  ${sec("places", "Places Served", `<p class="p-tag">A shopper in a place this store serves (or a region inside one) is shown and charged in that place's currency when "Sell in each place's own currency" is on.</p>
+    <table class="p-table"><tr><th>Place</th><th>Currency</th><th></th></tr>${(served.places || []).map(p => `<tr><td>${esc((geo.countries.find(c => c.code === p.code) || {}).name || p.code)} <code>${esc(p.code)}</code></td><td>${esc(p.currency || "—")}</td><td>${p.jurisdiction ? '<span class="p-tag">jurisdiction</span>' : `<button class="p-btn sm" data-unserve="${esc(p.code)}">Stop serving</button>`}</td></tr>`).join("")}</table>
+    <div class="row"><select id="servePlace">${geo.countries.filter(c => !(served.places || []).some(p => p.code === c.code)).map(c => `<option value="${esc(c.code)}">${esc(c.name)} (${esc(c.currency || "")})</option>`).join("")}</select><button class="p-btn" id="serveAdd">Serve this place</button></div>`)}
   ${sec("features", "Feature Flags", `<div class="p-form"><div class="row3">
     ${Object.entries(st.features).map(([k, v]) => {
       const atom = (capAtoms || {})[k.replace(/([A-Z])/g, (_, c) => "_" + c.toLowerCase())];
@@ -62,6 +68,8 @@ async function vSettings() {
     <button class="p-btn danger" id="setReset">Reset to defaults</button></div>`;
 }
 function wireSettings() {
+  const sa = $("#serveAdd"); if (sa) sa.onclick = async () => { await api("/admin/places", "POST", { place: $("#servePlace").value }); TT = await api("/config"); toast("Place added"); render(); };
+  $$("[data-unserve]").forEach(b => b.onclick = async () => { await api("/admin/places/" + encodeURIComponent(b.dataset.unserve), "DELETE"); TT = await api("/config"); toast("Place removed"); render(); });
   $$("[data-preset]").forEach(b => b.onclick = () => {
     const [a, h] = b.dataset.preset.split("|");
     $('[data-set="theme.accent"]').value = a; $('[data-set="theme.header"]').value = h;
@@ -70,7 +78,7 @@ function wireSettings() {
     const body = { brand: {}, theme: {}, commerce: {}, copy: {}, features: {}, legal: {} };
     $$("[data-set]").forEach(i => {
       const [sec, key] = i.dataset.set.split(".");
-      body[sec][key] = i.type === "number" ? Number(i.value) : i.value;
+      body[sec][key] = i.dataset.many ? [...i.selectedOptions].map(o => o.value) : key === "localCurrency" ? (i.value === "" ? null : i.value === "true") : i.type === "number" ? Number(i.value) : i.value;
     });
     $$("[data-feat]").forEach(cb => body.features[cb.dataset.feat] = cb.checked);
     for (const k of Object.keys(body)) if (!Object.keys(body[k]).length) delete body[k];

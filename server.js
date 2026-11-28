@@ -95,7 +95,7 @@ function getSession(req, res, url, cookies) {
     const u = get("SELECT tenant_id FROM users WHERE id=?", s.user_id);
     if (!u || u.tenant_id !== tenant.id) userTenantOk = false;
   }
-  const session = { sid, user_id: userTenantOk ? s.user_id : null, mfa_at: s.mfa_at || null, device: cookies[sec.DEVICE_COOKIE] || "", tenant, zip: st.zip, gift_balance: st.gift_balance, coupon: st.coupon || "", csrf: s.csrf };
+  const session = { sid, user_id: userTenantOk ? s.user_id : null, mfa_at: s.mfa_at || null, device: cookies[sec.DEVICE_COOKIE] || "", tenant, zip: st.zip, gift_balance: st.gift_balance, coupon: st.coupon || "", place: st.place || "", currency: st.currency || "", csrf: s.csrf };
   if (cookies.azp) {
     const ps = get("SELECT * FROM platform_sessions WHERE ptid=? AND expires_at > datetime('now')", cookies.azp);
     if (ps) {

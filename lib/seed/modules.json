@@ -247,7 +247,7 @@
    "capabilities": [
     "geoPro"
    ],
-   "summary": " shoppers browse prices in their own currency at live FX (settlement stays in store currency)."
+   "summary": "Shoppers choose which of the store's currencies they are shown and charged in, at live FX."
   },
   {
    "id": "billing-pro",

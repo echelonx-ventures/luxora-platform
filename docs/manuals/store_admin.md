@@ -94,7 +94,28 @@ More: [Pricing](../domains/pricing.md)
 
 Every unit of value and how they convert: currencies, points and credits, and exchange rates.
 
-_Not yet written._
+**Selling in more than one currency.** Open **Settings**.
+
+- **Places Served** lists the places your store serves, each with its currency. Pick a country and choose
+  **Serve this place** to add one. **Stop serving** removes one. Your jurisdiction is always served; to
+  drop it, move your jurisdiction first, under **Country**.
+- **Sell in each place's own currency**: **Yes** shows and charges a shopper in a place you serve in
+  that place's currency. **No** uses your store's currency everywhere. Leave it on **the platform's** to
+  follow the platform's default, which can change.
+- **Extra currencies shoppers may choose**: currencies a shopper may pick from the switch at the top of
+  the storefront, as well as your own and your places'. Pick none to use the platform's list. This needs
+  the Multi-Currency Shopper module, and the platform must allow currency overrides.
+- **Currency**: your store's own currency. Leave it blank to use your jurisdiction's.
+- **Reset** returns all three to the platform's defaults.
+
+To start or stop a value at a set time, send it with `from` and `to` to `PUT /api/currency/store`.
+`GET /api/currency/store` shows each value, where it comes from (your store, a place you serve, or the
+platform), and everything set for your store with its dates.
+
+Prices stay in your base currency. You never enter a price per currency.
+
+**Check your payment methods.** A payment provider may not take every currency. Before you serve a new
+place, make sure a payment method you offer there takes its currency.
 
 More: [Currencies and exchange](../domains/currency.md)
 

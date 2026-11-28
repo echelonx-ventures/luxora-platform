@@ -62,7 +62,21 @@ More: [Catalogue](../domains/catalog.md)
 
 Every unit of value and how they convert: currencies, points and credits, and exchange rates.
 
-_Not yet written._
+Open **Platform console → Currency**.
+
+- **What stores sell in — the platform's defaults** sets, for every store that has not set its own,
+  whether it sells in each served place's own currency and which extra currencies shoppers may choose.
+  **From** and **Until** schedule a change; leave them blank to change it now, for good.
+- **Currencies** lists every currency: its code, symbol, decimals and value against the anchor.
+- **Set rates** takes new values for one or more currencies at once. Each change is kept in the history
+  with its note.
+- **Feed** picks where rates come from. A feed source needs its web address. **Sync now** pulls the
+  feed's rates and shows how many were applied and skipped, and when.
+- **History** shows the last 60 rate changes, newest first.
+
+**Currency overrides.** Under **Provisioning**, **Currency overrides allowed** decides whether a store may
+choose a currency other than its jurisdiction's, or list extra currencies for shoppers to choose. Selling
+in the currency of each place a store serves needs no override.
 
 More: [Currencies and exchange](../domains/currency.md)
 

@@ -730,6 +730,7 @@ async function vProviders() {
 }
 async function vGeo() {
   const [cs, tm, pv, cy, fx, rules] = await Promise.all([api("/meta/entity/country"), api("/meta/entity/tax_mode"), api("/meta/entity/provider_availability"), api("/meta/entity/currency"), api("/platform/fx"), api("/meta/entity/tax_rule")]);
+  const sell = await api("/platform/currency").catch(() => ({ defaults: {} }));
   P.fx = fx;
   const cnt = {}; pv.rows.forEach(r => cnt[r.provider_id] = (cnt[r.provider_id] || 0) + 1);
   /* tax is owned by the tax engine, so a country's rate is looked up from the engine's own
@@ -752,6 +753,14 @@ async function vGeo() {
       <td class="p-tag">${cs.rows.filter(c => c.currency === x.code).map(c => c.code).join(" ") || "—"}</td>
       <td style="white-space:nowrap"><button class="p-btn sm" data-cedit="${esc(x.code)}">Edit</button> <button class="p-btn sm danger" data-cdel="${esc(x.code)}">✕</button></td></tr>`).join("")}</tbody></table></div>
     <button class="p-btn primary sm" id="addCur">+ Add currency</button></div>
+  <div class="p-panel"><h2>What stores sell in — the platform's defaults</h2>
+    <p class="p-tag">Every store inherits these unless it sets its own. A value can start and end at a time you choose.</p>
+    <div class="row3" style="display:grid;grid-template-columns:1fr 2fr 1fr 1fr auto;gap:12px;align-items:end">
+      <label><span>Sell in each served place's own currency</span><select id="psLocal"><option value="true" ${sell.defaults.local !== false ? "selected" : ""}>Yes</option><option value="false" ${sell.defaults.local === false ? "selected" : ""}>No</option></select></label>
+      <label><span>Extra currencies shoppers may choose</span><select id="psExtra" multiple size="3">${cy.rows.map(x => `<option value="${esc(x.code)}" ${(sell.defaults.extra || []).includes(x.code) ? "selected" : ""}>${esc(x.code)}</option>`).join("")}</select></label>
+      <label><span>From (blank: now)</span><input id="psFrom" type="datetime-local"></label>
+      <label><span>Until (blank: no end)</span><input id="psTo" type="datetime-local"></label>
+      <button class="p-btn sm primary" id="psSave">Save defaults</button></div></div>
   <div class="p-panel"><h2>Conversions &amp; FX feed</h2>
     <div class="row3" style="display:grid;grid-template-columns:1fr 2fr auto;gap:12px;align-items:end">
       <label><span>Rate source</span><select id="fxProv">${(fx.sources || []).map(x => `<option value="${esc(x.key)}" ${fx.provider.provider === x.key ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>
@@ -778,6 +787,8 @@ async function wireGeoFx() {
   const g = id => d.getElementById(id);
   if (!g("fxSync")) return;
   g("fxProvSave").onclick = async () => { try { await api("/platform/fx/provider", "PUT", { provider: g("fxProv").value, url: g("fxUrl").value }); toast("FX provider saved"); render(); } catch (e) { toast(e.message); } };
+  const iso = v => v ? new Date(v).toISOString() : undefined;
+  g("psSave").onclick = async () => { try { await api("/platform/currency", "PUT", { localCurrency: g("psLocal").value === "true", currencies: [...g("psExtra").selectedOptions].map(o => o.value), from: iso(g("psFrom").value), to: iso(g("psTo").value) }); toast("Defaults saved"); render(); } catch (e) { toast(e.message); } };
   g("fxSync").onclick = async () => { try { const r = await api("/platform/fx/sync", "POST", {}); toast("Synced " + r.applied.length + " rates" + (r.skipped.length ? " (skipped " + r.skipped.join(",") + ")" : "")); render(); } catch (e) { toast(e.message); } };
   const bg = g("fxBulkGo"); if (bg) bg.onclick = async () => { try { const rates = JSON.parse(g("fxBulk").value); const r = await api("/platform/fx/rates", "POST", { rates, note: "platform bulk" }); toast("Applied " + r.applied.length + (r.skipped.length ? ", skipped " + r.skipped.join(",") : "")); render(); } catch (e) { toast(e.message); } };
   g("cxGo").onclick = async () => { try { const r = await api("/fx?amount=" + encodeURIComponent(g("cxAmount").value || 1) + "&from=" + g("cxFrom").value + "&to=" + g("cxTo").value); g("cxOut").textContent = `= ${r.result.toLocaleString()} ${r.to} (rate ${r.rate})`; } catch (e) { g("cxOut").textContent = e.message; } };

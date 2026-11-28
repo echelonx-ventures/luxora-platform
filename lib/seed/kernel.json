@@ -67,6 +67,7 @@
     "shapeRecorded": "kernel.shape.recorded",
     "settingDeclared": "kernel.setting.declared",
     "valueAssigned": "kernel.value.assigned",
+    "valueEnded": "kernel.value.ended",
     "resolutionDefined": "kernel.resolution.defined",
     "viewDefined": "kernel.view.defined",
     "changeDrafted": "kernel.change.drafted",

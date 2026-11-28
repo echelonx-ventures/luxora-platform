@@ -50,6 +50,8 @@ The stores on the platform and how each is organised: creating and configuring a
 | `zip` | TEXT NOT NULL DEFAULT '98109' |
 | `gift_balance` | REAL NOT NULL DEFAULT 0 |
 | `coupon` | TEXT DEFAULT '' |
+| `place` | TEXT DEFAULT '' |
+| `currency` | TEXT DEFAULT '' |
 | `uid` | TEXT |
 
 ### `departments`
@@ -166,6 +168,9 @@ Every call is JSON over HTTPS; store calls carry the store (`?store=`) and the s
 
 | Method and path | Handler | What it does |
 |---|---|---|
+| `GET /api/admin/places` | `apiAdminPlaces` | the places the store serves, each with its currency, and which is its jurisdiction |
+| `POST /api/admin/places` | `apiAdminPlaceAdd` | the store starts serving a place (a country or region); shoppers there are sold in its currency |
+| `DELETE /api/admin/places/:code` | `apiAdminPlaceRemove` | the store stops serving a place; never its jurisdiction |
 | `GET /api/admin/addresses` | `apiStoreAddresses` | the addresses this store answers at, with the DNS record that proves each |
 | `POST /api/admin/addresses` | `apiStoreAddressAdd` | adds an address, with the DNS record to publish |
 | `POST /api/admin/addresses/:id/verify` | `apiStoreAddressVerify` | looks the DNS record up; a proven address starts answering for this store |
@@ -240,7 +245,7 @@ Actions:
 ```mermaid
 flowchart LR
   U([Store administrator / Platform administrator]) --> UI[store console, platform console]
-  UI --> API[46 API routes]
+  UI --> API[49 API routes]
   API --> ENG[branding.js, compose.js, platform-discovery.js, platform-setup.js, store-domains.js, stores.js, tenancy.js, stores.js]
   ENG --> DB[(tenants, tenant_state, departments, tenant_entities, tenancy_nodes, tenancy_config, …)]
   ENG --> SM{{2 state machines}}

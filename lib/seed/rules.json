@@ -137,8 +137,7 @@
    "provider": "currency",
    "overridable": true,
    "upper": true,
-   "options": "rows:currencies:code:name",
-   "setting": "commerce.currency"
+   "options": "rows:currencies:code:name"
   },
   {
    "key": "services",

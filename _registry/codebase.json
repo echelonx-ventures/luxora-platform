@@ -385,6 +385,8 @@
   {"path":"lib/master-view.js","owner":"Perspective"},
   {"path":"lib/seed/screens.json","owner":"Perspective"},
   {"path":"lib/value-units.js","owner":"Value"},
+  {"path":"lib/local-currency.js","owner":"Value"},
+  {"path":"lib/seed/local-currency.json","owner":"Value"},
   {"path":"lib/letters.js","owner":"Expression"},
   {"path":"lib/seed/letters.json","owner":"Expression"},
   {"path":"lib/features.js","owner":"Commerce"},
