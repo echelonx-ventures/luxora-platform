@@ -94,7 +94,16 @@ More: [Cart and checkout](../domains/cart.md)
 
 What was bought and what happens to it: orders and their lines, their life from placement to delivery, and substitutions proposed when an item is out.
 
-_Not yet written._
+Open **Your orders**.
+
+- Each order shows its state, what is in it, how it was paid, its tracking numbers and any refunds. An
+  order running late says so.
+- **Cancel** an order until it is shipped. What you paid comes back the way you paid; gift balance goes
+  back to your wallet.
+- **Return** items once the order has arrived, within the store's return window.
+- **Invoice** opens the order's invoice and any credit notes.
+- **Buy again** puts the same items back in your bag.
+- **Substitutions**: when the store proposes a substitute, accept or reject it under **Substitutions**.
 
 More: [Orders](../domains/order.md)
 

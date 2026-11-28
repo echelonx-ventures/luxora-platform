@@ -179,7 +179,16 @@ More: [Advertising](../domains/advertising.md)
 
 What was bought and what happens to it: orders and their lines, their life from placement to delivery, and substitutions proposed when an item is out.
 
-_Not yet written._
+Everything staff can do, plus:
+- **Staff roles** decide who can see and change orders. Give the orders section only to the people who
+  pack, ship and answer customers.
+- **Refunds owed**: when a payment provider refuses a refund, you are told, and it is listed under
+  **Refunds owed to customers** on the **Payments** screen. Once the reason is dealt with, choose
+  **Refund** on that payment.
+- **Substitutions** are switched on under **Capabilities**. Its settings decide whether a dearer
+  substitute is charged to the shopper.
+- **Invoices** are numbered and issued on their own. Your tax mode and fiscal year come from your country
+  under **Settings**.
 
 More: [Orders](../domains/order.md)
 

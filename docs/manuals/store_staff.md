@@ -46,7 +46,16 @@ More: [Inventory](../domains/inventory.md)
 
 What was bought and what happens to it: orders and their lines, their life from placement to delivery, and substitutions proposed when an item is out.
 
-_Not yet written._
+Open **Orders** in the store console. What you can see and change depends on your staff role.
+
+- The list shows the latest 200 orders. Type in **Filter** to find one.
+- **Ship** on an order ready to go buys a shipping label: enter the parcel's weight and, if you know
+  them, its dimensions. An order already in transit shows **Label** to see or add labels; buy another
+  only for a second parcel.
+- **Edit** changes an order's state. Moving it to cancelled or refunded gives back its stock and
+  refunds it, and cannot be undone.
+- **Substitutions**: enter the order id and choose **Open order**. For each line, **Propose** a
+  substitute (where the shopper allowed one) or mark it **Unavailable** to refund it.
 
 More: [Orders](../domains/order.md)
 

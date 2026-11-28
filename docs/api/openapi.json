@@ -12854,7 +12854,7 @@
   "/api/admin/orders": {
    "get": {
     "operationId": "apiAdminOrders",
-    "summary": "apiAdminOrders",
+    "summary": "The store's latest 200 orders with their items and payment, for staff",
     "tags": [
      "Commerce"
     ],
@@ -12934,7 +12934,7 @@
   "/api/admin/orders/{id}/status": {
    "put": {
     "operationId": "apiAdminOrderStatus",
-    "summary": "apiAdminOrderStatus",
+    "summary": "Staff move an order to another state;",
     "tags": [
      "Commerce"
     ],
@@ -18167,7 +18167,7 @@
   "/api/admin/substitutions/{orderId}": {
    "get": {
     "operationId": "apiAdminSubstitutions",
-    "summary": "apiAdminSubstitutions",
+    "summary": "An order's lines at picking, with the shopper's choice for each, and the decisions so far",
     "tags": [
      "Commerce"
     ],
@@ -18210,7 +18210,7 @@
    },
    "post": {
     "operationId": "apiAdminSubstitutionAct",
-    "summary": "apiAdminSubstitutionAct",
+    "summary": "At picking: propose a substitute for a line, or mark it unavailable to refund it",
     "tags": [
      "Commerce"
     ],
@@ -32191,7 +32191,7 @@
   "/api/orders": {
    "get": {
     "operationId": "apiOrders",
-    "summary": "apiOrders",
+    "summary": "The shopper's orders, each with its items, payment, tracking, refunds and what they may do with it",
     "tags": [
      "Commerce"
     ],
@@ -32224,7 +32224,7 @@
   "/api/orders/{id}/cancel": {
    "post": {
     "operationId": "apiOrderCancel",
-    "summary": "apiOrderCancel",
+    "summary": "The shopper cancels their own order before it is handed over;",
     "tags": [
      "Commerce"
     ],
@@ -43819,7 +43819,7 @@
   "/api/substitutions": {
    "get": {
     "operationId": "apiSubstitutionsMine",
-    "summary": "Substitutions",
+    "summary": "The signed-in shopper's substitutions and what they may do with each",
     "tags": [
      "Commerce"
     ],
@@ -43852,7 +43852,7 @@
   "/api/substitutions/{id}": {
    "post": {
     "operationId": "apiSubstitutionDecide",
-    "summary": "apiSubstitutionDecide",
+    "summary": "The shopper accepts or rejects a proposed substitute",
     "tags": [
      "Commerce"
     ],
