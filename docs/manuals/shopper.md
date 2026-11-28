@@ -78,7 +78,15 @@ More: [Gift cards](../domains/giftcard.md)
 
 From the bag to a placed order: bag lines and their terms, service fees and tips, buy now, try and buy, the payment step and the order it writes.
 
-_Not yet written._
+Everything a guest can do, plus:
+- **Your bag follows your account** on every device. A bag you filled before signing in joins it.
+- **Save for later** moves a line out of your bag to a list below it; move it back when you want it.
+- **Tips**: where the store takes them, pick an amount in the bag.
+- **Gift balance**: it is taken off your order automatically.
+- **Try before you buy**: where the store offers it, take an item on trial and pay only the deposit.
+  Under **On trial** on **Your orders**, choose **Keep** (the rest is charged to your wallet) or
+  **Return** (your deposit comes back) before the window closes. What you do not return is kept.
+- **Business purchases**: enter your tax number at checkout to have it on the invoice.
 
 More: [Cart and checkout](../domains/cart.md)
 

@@ -23,7 +23,7 @@ Every artifact the platform is built from — a code file, a table, an API route
 | [Gift cards](giftcard.md) | Commerce | Shopper, Store administrator, Platform administrator | complete |
 | [Affiliates and creators](affiliate.md) | Commerce | Partner or affiliate, Store administrator | 3 sections to write |
 | [Advertising](advertising.md) | Commerce | Seller, Store administrator | 3 sections to write |
-| [Cart and checkout](cart.md) | Commerce | Guest, Shopper | 3 sections to write |
+| [Cart and checkout](cart.md) | Commerce | Guest, Shopper | complete |
 | [Orders](order.md) | Commerce | Shopper, Store staff, Store administrator | 4 sections to write |
 | [Returns and refunds](returns.md) | Commerce | Shopper, Store staff, Store administrator | 4 sections to write |
 | [Payment gateways](payments.md) | Integration | Shopper, Store administrator, Platform administrator, Developer | 5 sections to write |

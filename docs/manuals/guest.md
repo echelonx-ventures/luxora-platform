@@ -14,7 +14,20 @@ More: [Identity](../domains/identity.md)
 
 From the bag to a placed order: bag lines and their terms, service fees and tips, buy now, try and buy, the payment step and the order it writes.
 
-_Not yet written._
+You can shop without an account.
+
+- **Add to bag** on a product page puts it in your bag. Pick the variant, time or other choice the
+  product asks for first. **Buy now** (where offered) takes you straight to checkout.
+- **Your bag** shows each line, its price and when it should arrive. Change the quantity, or
+  **Remove** a line. A line that can no longer be bought as it is shows why.
+- **Coupon**: enter a code and choose **Apply**, where the store takes coupons.
+- **Checkout**:
+  1. Enter your name, address and an email for your order confirmation. Where the store has pickup
+     points, you can collect from one instead; then no address is needed.
+  2. Choose how to pay.
+  3. Check the items, choose a delivery option and a delivery time where offered, then **Place your
+     order**.
+- Some stores ask you to sign in before checkout. Signing in keeps your bag.
 
 More: [Cart and checkout](../domains/cart.md)
 

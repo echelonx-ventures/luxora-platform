@@ -3747,7 +3747,7 @@
   "/api/admin/charges": {
    "get": {
     "operationId": "apiAdminCharges",
-    "summary": "apiAdminCharges",
+    "summary": "The store's service fee rules",
     "tags": [
      "Commerce"
     ],
@@ -3780,7 +3780,7 @@
    },
    "post": {
     "operationId": "apiAdminChargeSave",
-    "summary": "apiAdminChargeSave",
+    "summary": "Adds or changes a service fee rule",
     "tags": [
      "Commerce"
     ],
@@ -3825,7 +3825,7 @@
   "/api/admin/charges/{code}": {
    "delete": {
     "operationId": "apiAdminChargeDelete",
-    "summary": "apiAdminChargeDelete",
+    "summary": "Removes a service fee rule",
     "tags": [
      "Commerce"
     ],
@@ -18656,7 +18656,7 @@
   "/api/admin/tips": {
    "get": {
     "operationId": "apiAdminTips",
-    "summary": "apiAdminTips",
+    "summary": "What the store offers shoppers as tips",
     "tags": [
      "Commerce"
     ],
@@ -18912,7 +18912,7 @@
   "/api/admin/trials": {
    "get": {
     "operationId": "apiAdminTrials",
-    "summary": "apiAdminTrials",
+    "summary": "Every item on trial in the store, for staff",
     "tags": [
      "Commerce"
     ],
@@ -23817,7 +23817,7 @@
   "/api/cart": {
    "get": {
     "operationId": "apiCartGet",
-    "summary": "apiCartGet",
+    "summary": "The bag: its lines with their terms and prices, saved items, promotions, extras and total",
     "tags": [
      "Commerce"
     ],
@@ -23848,7 +23848,7 @@
    },
    "post": {
     "operationId": "apiCartAdd",
-    "summary": "apiCartAdd",
+    "summary": "Adds a product (a variant, a line's terms) to the bag, each checked by the feature that owns it",
     "tags": [
      "Commerce"
     ],
@@ -23889,7 +23889,7 @@
    },
    "put": {
     "operationId": "apiCartPut",
-    "summary": "apiCartPut",
+    "summary": "Sets a bag line's quantity, within the store's most per line",
     "tags": [
      "Commerce"
     ],
@@ -23932,7 +23932,7 @@
   "/api/cart/{id}": {
    "delete": {
     "operationId": "apiCartDel",
-    "summary": "apiCartDel",
+    "summary": "Removes a line from the bag (one line of a product with ?line=, else every line of it)",
     "tags": [
      "Commerce"
     ],
@@ -23975,7 +23975,7 @@
   "/api/cart/tip": {
    "post": {
     "operationId": "apiCartTip",
-    "summary": "apiCartTip",
+    "summary": "Sets the tip on the bag (0 removes it)",
     "tags": [
      "Commerce"
     ],
@@ -24178,7 +24178,7 @@
   "/api/checkout": {
    "post": {
     "operationId": "apiCheckout",
-    "summary": "apiCheckout",
+    "summary": "Places the order: one checkout per bag at a time, across servers",
     "tags": [
      "Commerce"
     ],
@@ -46134,7 +46134,7 @@
   "/api/trials": {
    "get": {
     "operationId": "apiTrialsMine",
-    "summary": "apiTrialsMine",
+    "summary": "The signed-in shopper's items on trial and what they may do with each",
     "tags": [
      "Commerce"
     ],
@@ -46167,7 +46167,7 @@
   "/api/trials/{id}": {
    "post": {
     "operationId": "apiTrialDecide",
-    "summary": "apiTrialDecide",
+    "summary": "The shopper keeps or returns an item on trial",
     "tags": [
      "Commerce"
     ],
