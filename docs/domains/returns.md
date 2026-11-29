@@ -30,6 +30,7 @@ Sending something back: return requests, their inspection and refund, and paymen
 | `reason` | TEXT |
 | `status` | TEXT DEFAULT 'requested' |
 | `created_at` | TEXT NOT NULL DEFAULT (datetime('now')) |
+| `note` | TEXT DEFAULT '{}' |
 | `deleted_at` | TEXT |
 | `uid` | TEXT |
 
@@ -58,7 +59,7 @@ Every call is JSON over HTTPS; store calls carry the store (`?store=`) and the s
 |---|---|---|
 | `POST /api/returns` | `apiReturnCreate` | the shopper asks to return one item of an order, or everything left on it |
 | `PUT /api/admin/returns/:id/disposition` | `apiReturnDisposition` | records what was decided about a returned item (refund, replace, restock, credit, reject) and moves the return where it says |
-| `GET /api/admin/returns` | `apiAdminReturns` | every return in the store with its order number, for staff |
+| `GET /api/admin/returns` | `apiAdminReturns` | every return in the store with its order number, and the decisions staff may record about an item (the store's logisticsDispositions list) |
 | `PUT /api/admin/returns/:id` | `apiAdminReturnUpdate` | staff move a return on; refunded sends the money first, and the item back to the shelf |
 
 ## Process flows
@@ -72,7 +73,16 @@ stateDiagram-v2
   [*] --> requested
   refunded --> [*]
   rejected --> [*]
+  note right of requested : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `requested` |  |  |
+| `approved` |  |  |
+| `received` |  |  |
+| `refunded` |  | terminal, refunded |
+| `rejected` |  | terminal, refused |
 
 Actions: 
 
@@ -84,7 +94,17 @@ stateDiagram-v2
   won --> [*]
   lost --> [*]
   closed --> [*]
+  note right of opened : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `opened` |  |  |
+| `won` |  | terminal, success |
+| `lost` |  | terminal, failure |
+| `closed` |  | terminal |
+
+The full list of states is the registry's `finDisputeStates`, edited in Data Studio.
 
 Actions: 
 

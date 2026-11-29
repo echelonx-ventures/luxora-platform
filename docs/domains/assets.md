@@ -87,6 +87,12 @@ stateDiagram-v2
   written_off --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | in_use, depreciating |
+| `disposed` |  | gone, sold, terminal |
+| `written_off` |  | gone, terminal |
+
 Actions: 
 
 ## Data flow

@@ -1,0 +1,15 @@
+{
+  "$comment": "Measure's declarations for the units a store weighs and measures its parcels in (lib/parcel-units.js). Nothing here is a store's saved setting: each is a setting on the kernel, assigned with a time window and answered by the resolver up the store's relationships — the store's own node, then the places it serves (and the places above them), then the whole namespace, which is the platform's default set from the Master Platform. The units themselves are the master's (the uomUnits projection: each unit's dimension and factor). A carrier says in its own adapter which units it takes; a parcel is converted to them on the way out.",
+  "actor": "measure",
+  "units": "uomUnits",
+  "settings": {
+    "mass": { "name": "measure.parcel_mass_unit", "owner": "Measure", "type": "text", "dimension": "mass", "label": "The unit parcels are weighed in", "platformDefault": "kg" },
+    "length": { "name": "measure.parcel_length_unit", "owner": "Measure", "type": "text", "dimension": "length", "label": "The unit parcels are measured in", "platformDefault": "cm" }
+  },
+  "origins": {
+    "store": "set for this store",
+    "place": "set for a place it serves",
+    "platform": "the platform's default",
+    "none": "not set"
+  }
+}

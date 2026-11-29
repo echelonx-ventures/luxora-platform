@@ -1107,6 +1107,11 @@
      "type": "json"
     },
     {
+     "key": "currencies",
+     "label": "Currencies it charges in (empty: any)",
+     "type": "json"
+    },
+    {
      "key": "fee_pct",
      "label": "Fee %",
      "type": "number",

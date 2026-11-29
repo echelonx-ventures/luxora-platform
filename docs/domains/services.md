@@ -263,6 +263,18 @@ stateDiagram-v2
   expired --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `held` |  | holding, occupies, cancellable, expirable |
+| `confirmed` |  | occupies, cancellable, attendable |
+| `checked_in` |  | occupies |
+| `completed` |  | success, terminal |
+| `cancelled` |  | void, terminal |
+| `no_show` |  | terminal |
+| `expired` |  | void, terminal |
+
+The full list of states is the registry's `bookingStatuses`, edited in Data Studio.
+
 Actions: `confirm` → confirmed · `check_in` → checked_in · `complete` → completed · `cancel` → cancelled · `no_show` → no_show · `expire` → expired
 
 ### A live audio or video session (`media_session`)
@@ -278,6 +290,16 @@ stateDiagram-v2
   missed --> [*]
   cancelled --> [*]
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `scheduled` |  | upcoming |
+| `live` |  | live |
+| `ended` |  | terminal, success |
+| `missed` |  | terminal |
+| `cancelled` |  | terminal |
+
+The full list of states is the registry's `mediaSessionStatuses`, edited in Data Studio.
 
 Actions: `start` → live · `end` → ended · `miss` → missed · `cancel` → cancelled
 
@@ -295,6 +317,15 @@ stateDiagram-v2
   cancelled --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `to_schedule` |  | to_do |
+| `scheduled` |  | to_do, booked |
+| `done` |  | terminal, success |
+| `cancelled` |  | terminal |
+
+The full list of states is the registry's `serviceVisitStatuses`, edited in Data Studio.
+
 Actions: `schedule` → scheduled · `complete` → done · `cancel` → cancelled
 
 ### A plan in force for the months its value declares (an extended warranty) (`cover_plan`)
@@ -307,6 +338,14 @@ stateDiagram-v2
   ended --> [*]
   cancelled --> [*]
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `in_force` |  | in_force |
+| `ended` |  | terminal, success, lapsed |
+| `cancelled` |  | terminal |
+
+The full list of states is the registry's `coverPlanStatuses`, edited in Data Studio.
 
 Actions: `end` → ended · `cancel` → cancelled
 

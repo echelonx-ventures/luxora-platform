@@ -387,6 +387,8 @@
   {"path":"lib/value-units.js","owner":"Value"},
   {"path":"lib/local-currency.js","owner":"Value"},
   {"path":"lib/seed/local-currency.json","owner":"Value"},
+  {"path":"lib/parcel-units.js","owner":"Measure"},
+  {"path":"lib/seed/parcel-units.json","owner":"Measure"},
   {"path":"lib/letters.js","owner":"Expression"},
   {"path":"lib/seed/letters.json","owner":"Expression"},
   {"path":"lib/features.js","owner":"Commerce"},

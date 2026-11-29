@@ -290,7 +290,18 @@ Each record's life is a declared state machine (`lib/seed/states.json`): the mov
 stateDiagram-v2
   [*] --> proposed
   retired --> [*]
+  note right of proposed : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `proposed` |  | draft |
+| `drafted` |  | draft |
+| `reviewed` |  | draft |
+| `certified` |  |  |
+| `canonical` |  | canonical |
+| `deprecated` |  | deprecated, winding_down |
+| `retired` |  | retired, winding_down, terminal |
 
 Actions: 
 

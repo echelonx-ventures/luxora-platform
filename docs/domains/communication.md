@@ -116,6 +116,14 @@ stateDiagram-v2
   closed --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `open` |  | writable |
+| `flagged` |  | writable, needs_review |
+| `closed` |  | terminal |
+
+The full list of states is the registry's `conversationStatuses`, edited in Data Studio.
+
 Actions: `close` → closed · `flag` → flagged · `reopen` → open
 
 ## Data flow

@@ -78,6 +78,12 @@ stateDiagram-v2
   closed --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `draft` |  | editable |
+| `approved` |  | approved, live |
+| `closed` |  | closed, terminal |
+
 Actions: 
 
 ## Data flow

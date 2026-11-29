@@ -233,7 +233,15 @@ Each record's life is a declared state machine (`lib/seed/states.json`): the mov
 stateDiagram-v2
   [*] --> upcoming
   paid --> [*]
+  note right of upcoming : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `upcoming` |  |  |
+| `paid` |  | settled, terminal |
+
+The full list of states is the registry's `finEmiStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -242,7 +250,13 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> active
+  note right of active : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | listed |
+| `inactive` |  |  |
 
 Actions: 
 
@@ -251,7 +265,13 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> active
+  note right of active : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | listed |
+| `inactive` |  |  |
 
 Actions: 
 
@@ -262,7 +282,16 @@ stateDiagram-v2
   [*] --> initiated
   success --> [*]
   failed --> [*]
+  note right of initiated : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `initiated` |  |  |
+| `success` |  | success, terminal |
+| `failed` |  | failure, terminal |
+
+The full list of states is the registry's `finBillStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -273,7 +302,16 @@ stateDiagram-v2
   [*] --> initiated
   success --> [*]
   failed --> [*]
+  note right of initiated : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `initiated` |  |  |
+| `success` |  | success, terminal |
+| `failed` |  | failure, terminal |
+
+The full list of states is the registry's `finRechargeStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -282,7 +320,14 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> active
+  note right of active : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | spendable |
+
+The full list of states is the registry's `finBnplStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -291,7 +336,16 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> applied
+  note right of applied : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `applied` |  |  |
+| `approved` |  | disbursable |
+| `disbursed` |  | disbursed |
+
+The full list of states is the registry's `finLoanStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -300,7 +354,15 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> quoted
+  note right of quoted : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `quoted` |  | activatable |
+| `active` |  | in_force |
+
+The full list of states is the registry's `finInsuranceStatuses`, edited in Data Studio.
 
 Actions: 
 

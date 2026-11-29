@@ -97,6 +97,15 @@ stateDiagram-v2
   cancelled --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `open` |  | joinable |
+| `succeeded` |  | terminal, success |
+| `failed` |  | terminal, refunds_members |
+| `cancelled` |  | terminal, refunds_members |
+
+The full list of states is the registry's `groupCampaignStatuses`, edited in Data Studio.
+
 Actions: `succeed` → succeeded · `fail` → failed · `cancel` → cancelled
 
 ## Data flow

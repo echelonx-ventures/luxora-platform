@@ -177,6 +177,14 @@ stateDiagram-v2
   cancelled --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `draft` |  | editable |
+| `scheduled` |  | due, editable |
+| `sending` |  | active |
+| `sent` |  | done, terminal |
+| `cancelled` |  | void, terminal |
+
 Actions: 
 
 ### Journey (`journey`)
@@ -193,6 +201,13 @@ stateDiagram-v2
   ended --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `draft` |  | editable, startable |
+| `live` |  | live |
+| `paused` |  | editable, startable, paused |
+| `ended` |  | terminal |
+
 Actions: 
 
 ### Person in a journey (`journey_enrolment`)
@@ -205,6 +220,12 @@ stateDiagram-v2
   done --> [*]
   stopped --> [*]
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | active |
+| `done` |  | done, terminal |
+| `stopped` |  | stopped, terminal |
 
 Actions: 
 

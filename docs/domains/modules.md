@@ -217,7 +217,13 @@ Each record's life is a declared state machine (`lib/seed/states.json`): the mov
 ```mermaid
 stateDiagram-v2
   [*] --> active
+  note right of active : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | listed |
+| `inactive` |  |  |
 
 Actions: 
 

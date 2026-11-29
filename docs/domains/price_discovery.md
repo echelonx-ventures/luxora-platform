@@ -155,6 +155,18 @@ stateDiagram-v2
   used --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `open` |  | live, awaiting_seller |
+| `countered` |  | live, awaiting_buyer |
+| `accepted` |  | live, agreed |
+| `refused` |  | terminal |
+| `withdrawn` |  | terminal |
+| `expired` |  | terminal |
+| `used` |  | terminal, success |
+
+The full list of states is the registry's `priceOfferStatuses`, edited in Data Studio.
+
 Actions: `counter` → countered · `rebid` → open · `accept` → accepted · `refuse` → refused · `withdraw` → withdrawn · `expire` → expired · `use` → used
 
 ### Auction (`auction`)
@@ -173,6 +185,17 @@ stateDiagram-v2
   cancelled --> [*]
   paid --> [*]
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `scheduled` |  | upcoming |
+| `live` |  | accepting_bids |
+| `sold` |  | won, awaiting_payment |
+| `unsold` |  | terminal |
+| `cancelled` |  | terminal |
+| `paid` |  | terminal, success |
+
+The full list of states is the registry's `auctionStatuses`, edited in Data Studio.
 
 Actions: `open` → live · `sell` → sold · `close_unsold` → unsold · `cancel` → cancelled · `pay` → paid
 

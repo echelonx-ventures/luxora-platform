@@ -282,6 +282,23 @@ const sessionEvent = (type, cs, extra) => ({ id: "evt_" + crypto.randomBytes(4).
       ok(q.status === 200 && q.body.rates.length === 2 && q.body.rates[0].carrier === "USPS" && q.body.rates[0].price === 7.85, "live rates come back, cheapest first", q.body);
       ok(qc && qc.headers.Authorization === "Basic " + Buffer.from("EZTK_live_key:").toString("base64"), "the carrier is called with the platform's key");
       ok(qc && qc.json.shipment.to_address.street1 === "1 Main St" && qc.json.shipment.from_address.zip === "98101" && qc.json.shipment.parcel.weight === 18, "the order's own address and the store's origin are rated", qc && qc.json);
+      /* parcel units: the store's, from the kernel with the platform's default behind them; the carrier gets its own */
+      const U0 = (await A("/api/shipping/units?store=luxora")).body.units;
+      ok(U0 && U0.mass.value === "kg" && U0.mass.origin === "platform" && U0.length.value === "cm" && U0.mass.choices.some(c => c.key === "lb"), "a store weighs parcels in the platform's default units until it sets its own", U0);
+      const sent = async parcel => { const n = calls.length; const r = await A("/api/shipping/quote?store=luxora", "POST", { order_id: row().order_id, parcel }); const c = calls.slice(n).find(x => x.url.endsWith("/v2/shipments")); return { r, p: c && c.json.shipment.parcel }; };
+      const metric = await sent({ weight: 2, length: 30, width: 20, height: 10 });
+      ok(metric.r.status === 200 && metric.p.weight === 70.5 && metric.p.length === 11.8 && metric.p.height === 3.9, "a parcel entered in kilograms and centimetres reaches the carrier in its own ounces and inches", metric.p);
+      ok((await A("/api/shipping/units?store=luxora", "PUT", { mass: "lb", length: "in" })).status === 200, "the store sets its own units");
+      const U1 = (await A("/api/shipping/units?store=luxora")).body.units;
+      const pounds = await sent({ weight: 1.5, length: 10 });
+      ok(U1.mass.value === "lb" && U1.mass.origin === "store" && pounds.p.weight === 24 && pounds.p.length === 10, "a parcel is then read in the store's own units", { U1: U1.mass, p: pounds.p });
+      ok((await A("/api/shipping/units?store=luxora", "PUT", { mass: "furlong" })).status === 400, "a unit of another dimension, or none the master knows, is refused");
+      const heavy = await sent({ weight: 2000, mass_unit: "kg" });
+      ok(heavy.r.status === 400 && /up to/.test(heavy.r.body.error || ""), "a parcel over the carrier's limit is refused in the units it was entered in", heavy.r.body);
+      await A("/api/shipping/units?store=luxora", "PUT", { mass: "", length: "" });
+      ok((await A("/api/shipping/units?store=luxora")).body.units.mass.origin === "platform", "clearing the store's own unit returns it to the platform's");
+      ok((await P("/api/platform/shipping/units", "PUT", { mass: "g" })).status === 200 && (await A("/api/shipping/units?store=luxora")).body.units.mass.value === "g", "the platform's default is set from the Master Platform and every store without its own follows it");
+      await P("/api/platform/shipping/units", "PUT", { mass: "kg" });
       const foreign = await A("/api/shipping/label?store=luxora", "POST", { shipment_id: "shp_other", rate_id: "rate_usps" });
       ok(foreign.status === 404, "a label can only be bought for a rate this store was quoted", foreign.status);
       const lab = await A("/api/shipping/label?store=luxora", "POST", { shipment_id: "shp_1", rate_id: "rate_usps" });

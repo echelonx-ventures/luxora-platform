@@ -122,6 +122,13 @@ stateDiagram-v2
   superseded --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `suggested` |  | open |
+| `converted` |  | converted, terminal |
+| `dismissed` |  | dismissed, terminal |
+| `superseded` |  | superseded, terminal |
+
 Actions: 
 
 ## Data flow

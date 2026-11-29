@@ -116,6 +116,7 @@ A gift that arrives on its day, with a message.
 | `lib/carrier-easypost.js` | the EasyPost carrier adapter. EasyPost fronts USPS, UPS, FedEx, DHL and ~100 others with one API: rate a parcel, buy the chosen rate's label, and send signed tracker webhooks. LAW-015: a vendor lives in its adapter and is chosen by configuration. The shipping engine (lib/shipping.js) finds every lib/carrier-<id>.js, seeds its provider row, and rates, buys and tracks through whichever carrier a platform admin activated — it names none of them. An adapter exports: row (its shipping_providers row), quote, buy, verify and normalize. |
 | `lib/delivery-windows.js` | delivery slots: the shopper chooses the day and hours their order arrives. |
 | `lib/logistics.js` | Logistics & Supply-Chain. Fulfilment state machine, shipment tracking events, 3PL carrier abstraction (reuses the declarative provider_defs.kind=shipping specs + lib/connect.js, no per-carrier code), multi-warehouse routing, and return disposition. All configuration lives in meta_lists so new 3PLs, fulfilment states, or SLA tiers are added from Data Studio with zero code. |
+| `lib/parcel-units.js` | the units a store weighs and measures its parcels in (Measure). Every fact is derived, none is a store's saved setting: - the units are the master's (the uomUnits projection: dimension and factor); - the store's mass and length units are settings on the kernel (lib/seed/parcel-units.json), resolved from the store's node: its own value, else one set for a place it serves, else the platform's default set from the Master Platform; - a carrier declares the units it takes in its adapter (`parcel`); a parcel entered in the store's units is converted to the carrier's on the way out. |
 | `lib/pickup.js` | Pickup points & lockers. A store runs any number of pickup points — lockers, staffed counters, its own shops; the kinds are pickupKinds registry rows. At checkout a shopper may choose a point instead of a home address: the order is reserved a place there and given a one-time code. Staff mark the parcel arrived (the shopper is told), the shopper collects with the code, and a parcel left past its holding time expires and goes back. Every step is the pickup state machine, asked by tag (holding, collectable, expirable…) and never by a state's name; the fee, holding days, code length and lock-out are the pickup_points capability's params. |
 | `lib/qcommerce.js` | Quick-commerce engine. Dark stores, delivery slots, pincode serviceability, store-inventory pinning, a delivery-promise engine, rider dispatch batching and proof-of-delivery. |
 | `lib/serviceable-areas.js` | where a store delivers: the places it serves, named by postcode. |
@@ -445,6 +446,10 @@ Every call is JSON over HTTPS; store calls carry the store (`?store=`) and the s
 | `POST /api/platform/shipping/providers/:id/disconnect` | `apiPlatformShippingDisconnect` | — |
 | `POST /api/shipping/track` | `apiShippingTrack` | — |
 | `GET /api/shipping/track/:trackingNumber` | `apiShippingTrackGet` | staff, or the customer whose order the parcel ships |
+| `GET /api/shipping/units` | `apiShippingUnits` | the units this store weighs and measures parcels in, where each came from, and the units it may choose from (lib/parcel-units.js: kernel settings, the platform's default behind them) |
+| `PUT /api/shipping/units` | `apiShippingUnitsSet` | sets the store's own parcel units; an empty value goes back to the platform's (or a served place's) |
+| `GET /api/platform/shipping/units` | `apiPlatformShippingUnits` | the parcel units every store starts with (Master Platform) |
+| `PUT /api/platform/shipping/units` | `apiPlatformShippingUnitsSet` | the platform owner changes the parcel units every store inherits |
 | `POST /api/shipping/quote` | `apiShippingQuote` | staff rate a parcel: origin is the store's ship-from address (settings commerce.shipFrom) unless the request names one; the destination is the order's own shipping address when an order is given |
 | `POST /api/shipping/label` | `apiShippingLabel` | — |
 | `GET /api/shipping/orders/:id/labels` | `apiShippingOrderLabels` | the labels already bought for an order, so the console offers them instead of a second purchase |
@@ -459,7 +464,16 @@ Each record's life is a declared state machine (`lib/seed/states.json`): the mov
 ```mermaid
 stateDiagram-v2
   [*] --> offline
+  note right of offline : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `offline` |  |  |
+| `online` |  | available |
+| `on_delivery` |  | en_route |
+
+The full list of states is the registry's `qcRiderStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -468,7 +482,15 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> onboarding
+  note right of onboarding : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `onboarding` |  |  |
+| `active` |  | serving |
+
+The full list of states is the registry's `qcStoreStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -477,7 +499,14 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> active
+  note right of active : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | serving |
+
+The full list of states is the registry's `qcAreaStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -486,7 +515,14 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> open
+  note right of open : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `open` |  | bookable |
+
+The full list of states is the registry's `qcSlotStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -496,7 +532,16 @@ Actions:
 stateDiagram-v2
   [*] --> assigned
   delivered --> [*]
+  note right of assigned : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `assigned` |  |  |
+| `out_for_delivery` |  | en_route |
+| `delivered` |  | terminal, success, hides_otp |
+
+The full list of states is the registry's `qcDispatchStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -507,7 +552,17 @@ stateDiagram-v2
   [*] --> pending
   delivered --> [*]
   failed --> [*]
+  note right of pending : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `pending` |  |  |
+| `dispatched` |  | handed_over |
+| `delivered` |  | terminal, success |
+| `failed` |  | terminal, failure |
+
+The full list of states is the registry's `logisticsStates`, edited in Data Studio.
 
 Actions: 
 
@@ -527,6 +582,17 @@ stateDiagram-v2
   cancelled --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `reserved` |  | holding, awaiting_parcel, cancellable |
+| `ready` |  | holding, collectable, expirable, cancellable |
+| `collected` |  | success, terminal |
+| `expired` |  | failure, returnable |
+| `returned` |  | terminal |
+| `cancelled` |  | void, terminal |
+
+The full list of states is the registry's `pickupStatuses`, edited in Data Studio.
+
 Actions: `arrive` → ready · `collect` → collected · `expire` → expired · `return` → returned · `cancel` → cancelled
 
 ## Data flow
@@ -534,8 +600,8 @@ Actions: `arrive` → ready · `collect` → collected · `expire` → expired �
 ```mermaid
 flowchart LR
   U([Shopper / Store staff / Store administrator / Driver or rider / Platform administrator]) --> UI[store console, platform console]
-  UI --> API[40 API routes]
-  API --> ENG[carrier-easypost.js, delivery-windows.js, logistics.js, pickup.js, qcommerce.js, serviceable-areas.js, shipping.js, cold_chain.js, consolidated_shipping.js, customs_declarations.js, dated_delivery.js, large_item_delivery.js, shipping.js]
+  UI --> API[44 API routes]
+  API --> ENG[carrier-easypost.js, delivery-windows.js, logistics.js, parcel-units.js, pickup.js, qcommerce.js, serviceable-areas.js, shipping.js, cold_chain.js, consolidated_shipping.js, customs_declarations.js, dated_delivery.js, large_item_delivery.js, shipping.js]
   ENG --> DB[(shipments, shipment_events, dark_stores, delivery_slots, service_areas, riders, …)]
   ENG --> SM{{7 state machines}}
 ```

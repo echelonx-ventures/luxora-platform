@@ -50,6 +50,15 @@ stateDiagram-v2
   cancelled --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `awaiting_proof` |  | to_do |
+| `proof_sent` |  | awaiting_shopper |
+| `approved` |  | terminal, success |
+| `cancelled` |  | terminal |
+
+The full list of states is the registry's `artworkProofStatuses`, edited in Data Studio.
+
 Actions: `send_proof` → proof_sent · `approve` → approved · `request_changes` → awaiting_proof · `cancel` → cancelled
 
 ## Data flow

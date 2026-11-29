@@ -10764,7 +10764,7 @@
    },
    "post": {
     "operationId": "apiMcpKeyIssue",
-    "summary": "Issues a key for a role (shown once)",
+    "summary": "apiMcpKeyIssue",
     "tags": [
      "Agent"
     ],
@@ -15561,7 +15561,7 @@
   "/api/admin/returns": {
    "get": {
     "operationId": "apiAdminReturns",
-    "summary": "Every return in the store with its order number, for staff",
+    "summary": "Every return in the store with its order number, and the decisions staff may record about an item (the store's logisticsDispositions list)",
     "tags": [
      "Commerce"
     ],
@@ -27357,9 +27357,62 @@
   "/api/fintech/splits": {
    "post": {
     "operationId": "apiFinSplit",
-    "summary": "Divides a payment between parties and pays each;",
+    "summary": "Divides a payment between parties;",
     "tags": [
      "Commerce"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   }
+  },
+  "/api/fintech/splits/{id}/settle": {
+   "post": {
+    "operationId": "apiFinSplitSettle",
+    "summary": "Settles a pending split by hand: every party is paid, once",
+    "tags": [
+     "Commerce"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
     ],
     "requestBody": {
      "required": false,
@@ -39064,6 +39117,78 @@
     "x-audience": "platform"
    }
   },
+  "/api/platform/shipping/units": {
+   "get": {
+    "operationId": "apiPlatformShippingUnits",
+    "summary": "The parcel units every store starts with (Master Platform)",
+    "tags": [
+     "Commerce"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   },
+   "put": {
+    "operationId": "apiPlatformShippingUnitsSet",
+    "summary": "The platform owner changes the parcel units every store inherits",
+    "tags": [
+     "Commerce"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
   "/api/platform/store-product-config": {
    "get": {
     "operationId": "apiStoreProductConfig",
@@ -43394,6 +43519,81 @@
       }
      }
     ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   }
+  },
+  "/api/shipping/units": {
+   "get": {
+    "operationId": "apiShippingUnits",
+    "summary": "The units this store weighs and measures parcels in, where each came from, and the units it may choose from (lib/parcel-units.js: kernel settings, the platform's",
+    "description": "the units this store weighs and measures parcels in, where each came from, and the units it may choose from (lib/parcel-units.js: kernel settings, the platform's default behind them)",
+    "tags": [
+     "Commerce"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   },
+   "put": {
+    "operationId": "apiShippingUnitsSet",
+    "summary": "Sets the store's own parcel units;",
+    "tags": [
+     "Commerce"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
     "responses": {
      "200": {
       "description": "Done; the answer as JSON"

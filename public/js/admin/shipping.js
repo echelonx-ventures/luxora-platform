@@ -119,6 +119,11 @@ function shippingHtml() {
       <div id="shipFrom"></div>
     </div>
     <div class="a-card">
+      <h3>Parcel units</h3>
+      <p class="a-sub">What you weigh and measure parcels in. Each carrier is sent them in its own units.</p>
+      <div id="shipUnits"></div>
+    </div>
+    <div class="a-card">
       <h3>What shoppers pay for shipping</h3>
       <p class="a-sub">A flat fee, or the connected carrier's live rate from your ship-from address to the shopper's. Free-shipping rules apply to both.</p>
       <div id="shipRates"></div>
@@ -140,6 +145,19 @@ function wireShipping() {
   loadShippingProviders();
   loadShipFrom();
   loadShipRates();
+  loadShipUnits();
+}
+/* the store's parcel units: its own, a served place's, or the platform's; "Inherit" clears its own */
+async function loadShipUnits() {
+  const box = $("#shipUnits"); if (!box) return;
+  let u; try { u = (await api("/shipping/units")).units; } catch (e) { box.innerHTML = `<p class="a-sub">${esc(e.message)}</p>`; return; }
+  const sel = (k, title) => `<label><span>${esc(title)} <span class="p-tag">(${esc(u[k].label || "")})</span></span><select data-unit="${k}">
+    <option value="">Inherit (now ${esc(u[k].value)})</option>${u[k].choices.map(c => `<option value="${esc(c.key)}" ${u[k].origin === "store" && c.key === u[k].value ? "selected" : ""}>${esc(c.name)} (${esc(c.symbol || c.key)})</option>`).join("")}</select></label>`;
+  box.innerHTML = `<div class="p-form"><div class="row">${sel("mass", "Weight")}${sel("length", "Size")}</div><button class="p-btn primary" id="shUnitsSave">Save units</button></div>`;
+  $("#shUnitsSave").onclick = async () => {
+    const body = {}; box.querySelectorAll("[data-unit]").forEach(x => { body[x.dataset.unit] = x.value; });
+    try { await api("/shipping/units", "PUT", body); toast("Parcel units saved"); loadShipUnits(); } catch (e) { toast(e.message); }
+  };
 }
 
 screen("shipping", { render: async () => shippingHtml(), wire: async () => { wireShipping(); } });

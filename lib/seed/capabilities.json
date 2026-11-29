@@ -254,7 +254,7 @@
     "settle_immediately": {
      "type": "bool",
      "default": true,
-     "label": "Settle the parts when the payment lands"
+     "label": "Pay the parties as soon as the split is made (off: once its payment is captured, or by hand)"
     }
    }
   },

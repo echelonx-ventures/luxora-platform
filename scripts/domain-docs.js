@@ -80,12 +80,28 @@ function completeness() {
 }
 
 /* ---------- writing ---------- */
+/* the states a machine declares: its own list, else those its meta describes (a list:<name> is the
+   registry's, edited in the console, so only what the seed itself says is drawn) */
+const statesOf = m => [...new Set([m.initial, ...(Array.isArray(m.states) ? m.states : []), ...Object.keys(m.meta || {})].filter(Boolean))];
 const mmState = m => {
-  const lines = ["stateDiagram-v2", "  [*] --> " + m.initial];
+  const lines = ["stateDiagram-v2"];
+  for (const st of statesOf(m)) { const l = ((m.meta || {})[st] || {}).label; if (l && l !== st) lines.push(`  state "${String(l).replace(/"/g, "'")}" as ${st}`); }
+  lines.push("  [*] --> " + m.initial);
   const t = typeof m.transitions === "object" && !Array.isArray(m.transitions) ? m.transitions : {};
   for (const [from, tos] of Object.entries(t)) for (const to of tos) lines.push(`  ${from === "*" ? "[*]" : from} --> ${to}`);
-  for (const [s, meta] of Object.entries(m.meta || {})) if ((meta.tags || []).includes("terminal")) lines.push(`  ${s} --> [*]`);
+  const terminal = Object.entries(m.meta || {}).filter(([, meta]) => (meta.tags || []).includes("terminal")).map(([st]) => st);
+  for (const st of terminal) lines.push(`  ${st} --> [*]`);
+  /* a free machine declares no moves: the states engine lets any state follow any other, and the
+     domain that owns the record decides what may leave a terminal state */
+  if (m.free && !Object.keys(t).length) lines.push(`  note right of ${m.initial} : free — no moves declared, any state may follow any other`);
+  else if (typeof m.transitions === "string") lines.push(`  note right of ${m.initial} : moves are the registry's ${m.transitions.replace(/^list:/, "")}`);
   return lines.join("\n");
+};
+/* what each state means to the engines: its tags (they ask by tag, never by name) */
+const stateTable = m => {
+  const rows = statesOf(m).map(st => { const meta = (m.meta || {})[st] || {}; return `| \`${st}\` | ${meta.label || ""} | ${(meta.tags || []).join(", ")} |`; });
+  const from = typeof m.states === "string" ? `\n\nThe full list of states is the registry's \`${m.states.replace(/^list:/, "")}\`, edited in Data Studio.` : "";
+  return ["| State | Shown as | Means |", "|---|---|---|", ...rows].join("\n") + from;
 };
 function domainDoc(d, ctx) {
   const userName = Object.fromEntries(ctx.cat.userTypes.map(u => [u.key, u.name]));
@@ -119,7 +135,7 @@ function domainDoc(d, ctx) {
   const ms = own("machines");
   if (ms.length) {
     o.push("## Process flows", "", "Each record's life is a declared state machine (`lib/seed/states.json`): the moves it may make, and the actions that make them.", "");
-    for (const k of ms) { const m = ctx.machines[k]; if (!m) continue; o.push(`### ${m.name || k} (\`${k}\`)`, "", "```mermaid", mmState(m), "```", "", "Actions: " + Object.entries(m.actions || {}).map(([v, t]) => `\`${v}\` → ${t}`).join(" · "), ""); }
+    for (const k of ms) { const m = ctx.machines[k]; if (!m) continue; o.push(`### ${m.name || k} (\`${k}\`)`, "", "```mermaid", mmState(m), "```", "", stateTable(m), "", "Actions: " + Object.entries(m.actions || {}).map(([v, t]) => `\`${v}\` → ${t}`).join(" · "), ""); }
   }
   o.push("## Data flow", "", "```mermaid", "flowchart LR",
     `  U([${d.users.map(u => userName[u] || u).join(" / ")}]) --> UI[${[...own("pages").map(p => p + ".html"), own("screens").length ? "store console" : "", own("platformScreens").length ? "platform console" : ""].filter(Boolean).join(", ") || "API"}]`,

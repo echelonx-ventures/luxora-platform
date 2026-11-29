@@ -410,7 +410,18 @@ Each record's life is a declared state machine (`lib/seed/states.json`): the mov
 ```mermaid
 stateDiagram-v2
   [*] --> submitted
+  note right of submitted : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `submitted` |  | awaiting_review |
+| `approved` |  | approved, decision |
+| `rejected` |  | decision, rejected |
+| `documents_pending` |  | decision |
+| `verification` |  | decision |
+
+The full list of states is the registry's `mktOnboardingStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -419,7 +430,15 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> active
+  note right of active : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | live |
+| `suspended` |  | health_suspended |
+
+The full list of states is the registry's `mktOfferStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -428,7 +447,17 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> created
+  note right of created : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `created` |  | receivable |
+| `in_transit` |  | receivable |
+| `receiving` |  | receivable |
+| `received` |  | received |
+
+The full list of states is the registry's `mktFbaStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -437,7 +466,16 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> opened
+  note right of opened : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `opened` |  |  |
+| `resolved_buyer` |  | resolution, resolution:buyer, refunds_buyer |
+| `resolved_seller` |  | resolution, resolution:seller |
+
+The full list of states is the registry's `mktClaimStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -446,7 +484,14 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> enrolled
+  note right of enrolled : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `enrolled` |  |  |
+
+The full list of states is the registry's `mktSmartStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -462,6 +507,15 @@ stateDiagram-v2
   revoked --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `submitted` |  | in_review, pending |
+| `approved` |  | owner, decision |
+| `rejected` |  | decision |
+| `revoked` |  | terminal |
+
+The full list of states is the registry's `brandClaimStatuses`, edited in Data Studio.
+
 Actions: `approve` → approved · `reject` → rejected · `resubmit` → submitted · `revoke` → revoked
 
 ### Brand infringement report (`brand_report`)
@@ -474,6 +528,14 @@ stateDiagram-v2
   actioned --> [*]
   dismissed --> [*]
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `open` |  | in_review |
+| `actioned` |  | upheld, terminal |
+| `dismissed` |  | terminal |
+
+The full list of states is the registry's `brandReportStatuses`, edited in Data Studio.
 
 Actions: `uphold` → actioned · `dismiss` → dismissed
 
@@ -498,6 +560,17 @@ stateDiagram-v2
   sold --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `draft` |  | editable |
+| `submitted` |  | in_review |
+| `live` |  | on_sale |
+| `rejected` |  | editable, decision |
+| `withdrawn` |  | off_sale |
+| `sold` |  | terminal, success |
+
+The full list of states is the registry's `listingStatuses`, edited in Data Studio.
+
 Actions: `submit` → submitted · `approve` → live · `publish` → live · `reject` → rejected · `withdraw` → withdrawn · `reopen` → draft · `sell_out` → sold
 
 ### Seller earning (`peer_earning`)
@@ -510,6 +583,14 @@ stateDiagram-v2
   credited --> [*]
   void --> [*]
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `pending` |  | held |
+| `credited` |  | terminal, success |
+| `void` |  | terminal |
+
+The full list of states is the registry's `earningStatuses`, edited in Data Studio.
 
 Actions: `credit` → credited · `void` → void
 

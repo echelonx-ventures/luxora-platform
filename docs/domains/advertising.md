@@ -111,7 +111,19 @@ Each record's life is a declared state machine (`lib/seed/states.json`): the mov
 stateDiagram-v2
   [*] --> active
   completed --> [*]
+  note right of active : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | serving |
+| `draft` |  |  |
+| `in_review` |  |  |
+| `approved` |  |  |
+| `rejected` |  |  |
+| `live` |  | serving |
+| `paused` |  |  |
+| `completed` |  | terminal |
 
 Actions: 
 

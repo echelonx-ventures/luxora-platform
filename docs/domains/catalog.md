@@ -310,6 +310,15 @@ stateDiagram-v2
   withdrawn --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `proposed` |  | awaiting_review |
+| `approved` |  | terminal, success |
+| `rejected` |  | terminal, decision |
+| `withdrawn` |  | terminal |
+
+The full list of states is the registry's `contributionStatuses`, edited in Data Studio.
+
 Actions: `approve` → approved · `reject` → rejected · `withdraw` → withdrawn
 
 ## Data flow

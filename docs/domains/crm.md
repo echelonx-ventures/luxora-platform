@@ -136,6 +136,12 @@ stateDiagram-v2
   won --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `open` |  | open |
+| `won` |  | won, closed, terminal |
+| `lost` |  | lost, closed |
+
 Actions: 
 
 ## Data flow

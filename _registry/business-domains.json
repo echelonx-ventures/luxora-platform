@@ -1755,6 +1755,7 @@
     "files": [
      "lib/shipping.js",
      "lib/carrier-easypost.js",
+     "lib/parcel-units.js",
      "lib/logistics.js",
      "lib/pickup.js",
      "lib/qcommerce.js",

@@ -162,6 +162,15 @@ stateDiagram-v2
   returned --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `on_trial` |  | open |
+| `kept` |  | terminal, kept, success, by_shopper |
+| `lapsed` |  | terminal, kept |
+| `returned` |  | terminal, returned, by_shopper |
+
+The full list of states is the registry's `trialStatuses`, edited in Data Studio.
+
 Actions: `keep` → kept · `return` → returned · `lapse` → lapsed
 
 ## Data flow

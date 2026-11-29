@@ -196,7 +196,7 @@ Every call is JSON over HTTPS; store calls carry the store (`?store=`) and the s
 | `POST /api/assistant/:key/ask` | `apiAssistantAsk` | asks one of the store's assistants (the store switches the AI assistant on in Capabilities) |
 | `POST /api/assistant/turns/:id/rate` | `apiAssistantRate` | a person rates or corrects an answer |
 | `GET /api/admin/mcp-keys` | `apiMcpKeys` | the store's MCP access keys: each acts as one store role |
-| `POST /api/admin/mcp-keys` | `apiMcpKeyIssue` | issues a key for a role (shown once) |
+| `POST /api/admin/mcp-keys` | `apiMcpKeyIssue` | — |
 | `DELETE /api/admin/mcp-keys/:id` | `apiMcpKeyRevoke` | revokes a key |
 | `POST /api/mcp` | `apiMcp` | the MCP server: JSON-RPC 2.0. A Bearer MCP key acts as its role in its own store; otherwise the caller is whoever the session is (a staff role, or a shopper) |
 | `GET /api/admin/ai-gateways` | `apiAdminAiGateways` | — |

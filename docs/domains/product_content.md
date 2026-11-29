@@ -81,6 +81,16 @@ stateDiagram-v2
   retired --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `draft` |  | editable |
+| `submitted` |  | in_review |
+| `approved` |  | live, decision |
+| `rejected` |  | editable, decision |
+| `retired` |  | terminal |
+
+The full list of states is the registry's `richContentStatuses`, edited in Data Studio.
+
 Actions: `submit` → submitted · `approve` → approved · `reject` → rejected · `retire` → retired
 
 ## Data flow

@@ -817,7 +817,7 @@ CREATE TRIGGER trg_order_items_uid AFTER INSERT ON order_items
 CREATE TABLE returns (
   id INTEGER PRIMARY KEY AUTOINCREMENT, tenant_id INTEGER NOT NULL, ref TEXT NOT NULL UNIQUE,
   order_id INTEGER, product_id TEXT, qty INTEGER DEFAULT 1, reason TEXT, status TEXT DEFAULT 'requested',
-  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  created_at TEXT NOT NULL DEFAULT (datetime('now')), note TEXT DEFAULT '{}'
 , deleted_at TEXT, uid TEXT);
 CREATE TABLE disputes (
   id INTEGER PRIMARY KEY AUTOINCREMENT, tenant_id INTEGER NOT NULL, payment_id INTEGER, order_id INTEGER,
@@ -2688,7 +2688,7 @@ CREATE TABLE provider_defs (
   id TEXT NOT NULL, kind TEXT NOT NULL, name TEXT NOT NULL, emoji TEXT, description TEXT,
   methods TEXT DEFAULT '[]', fee_pct REAL DEFAULT 0, fee_fixed REAL DEFAULT 0, fields TEXT DEFAULT '[]',
   base_fee REAL DEFAULT 0, eta_min INTEGER, eta_max INTEGER, position INTEGER DEFAULT 0,
-  enabled INTEGER DEFAULT 1, spec TEXT DEFAULT '{}', global INTEGER DEFAULT 0, uid TEXT, PRIMARY KEY (id, kind)
+  enabled INTEGER DEFAULT 1, currencies TEXT DEFAULT '[]', spec TEXT DEFAULT '{}', global INTEGER DEFAULT 0, uid TEXT, PRIMARY KEY (id, kind)
 );
 CREATE TABLE provider_availability (
   provider_id TEXT NOT NULL, country_code TEXT NOT NULL REFERENCES countries(code), uid TEXT,

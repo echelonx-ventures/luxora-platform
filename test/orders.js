@@ -155,6 +155,52 @@ const hook = async (type, cs, extra) => {
     ok((await C4("/api/returns" + Q, "POST", { order_num: n6 })).status === 409, "nothing is left to return");
     const stranger = await shopper();
     ok((await stranger("/api/returns" + Q, "POST", { order_num: n5 })).status === 404, "another shopper's order cannot be returned");
+    /* what is decided about a returned item: the store's list, each decision moving the return where it says */
+    const n7 = await paid(C4, [[Y, 2]]), o7 = row(n7);
+    await A("/api/admin/orders/" + o7.id + "/status" + Q, "PUT", { status: "shipped" });
+    await A("/api/admin/orders/" + o7.id + "/status" + Q, "PUT", { status: "delivered" });
+    const d1 = (await C4("/api/returns" + Q, "POST", { order_num: n7, product_id: Y, qty: 1, reason: "scratched" })).body.returns[0];
+    const d2 = (await C4("/api/returns" + Q, "POST", { order_num: n7, product_id: Y, qty: 1, reason: "unwanted" })).body.returns[0];
+    const decisions = (await A("/api/admin/returns" + Q)).body.dispositions || [];
+    ok(["refund", "replace", "restock", "credit", "reject"].every(k => decisions.some(d => d.key === k)), "staff are offered the store's decisions for a returned item", decisions);
+    ok((await A("/api/admin/returns/" + d1.id + "/disposition" + Q, "PUT", { disposition: "keep-it-forever" })).status === 400, "a decision the store does not list is refused");
+    const refundedBefore = pay(n7).refunded || 0;
+    const rej = await A("/api/admin/returns/" + d1.id + "/disposition" + Q, "PUT", { disposition: "reject", extra: { note: "damage not ours" } });
+    ok(rej.status === 200 && rej.body.return.status === "rejected" && (pay(n7).refunded || 0) === refundedBefore, "rejecting closes the return and refunds nothing", rej.body);
+    const shelf = counts(Y)[0];
+    const rs = await A("/api/admin/returns/" + d2.id + "/disposition" + Q, "PUT", { disposition: "restock" });
+    ok(rs.status === 200 && rs.body.return.status === "requested" && counts(Y)[0] === shelf + 1, "restocking puts the item back on the shelf and leaves the return open", { status: rs.body.return && rs.body.return.status, shelf, now: counts(Y)[0] });
+
+    /* a split the store settles once its payment lands is paid out when the gateway confirms it */
+    {
+      const caps = require("../lib/capabilities.js"), fin = require("../lib/fintech.js");
+      const wasOn = caps.on(1, "split_payments");
+      caps.tune(1, "split_payments", "settle_immediately", false);
+      set(Y, 5);
+      const C8 = await shopper();
+      const r8 = await place(C8, [[Y, 1]], "stripe"), p8 = pay(r8.body.order.num);
+      const sp8 = fin.splitPayment(1, p8.id, row(r8.body.order.num).id, p8.amount, [{ party: "u:seller-split", amount: p8.amount }]);
+      const pendingFirst = sp8.status === "pending";
+      await hook("checkout.session.completed", p8.txn_ref, { amount_total: Math.round(p8.amount * 100) });
+      const after = db.get("SELECT status FROM split_payments WHERE id=?", sp8.id).status;
+      ok(pendingFirst && after === "settled", "a split waiting for its payment is paid out when the gateway confirms the payment", { pendingFirst, after });
+      caps.tune(1, "split_payments", "settle_immediately", true);
+      if (!wasOn) caps.disable(1, "split_payments");
+    }
+
+    /* a gateway charges only in the currencies its provider lists (none listed: any) */
+    {
+      db.run("UPDATE provider_defs SET currencies=? WHERE id='cod' AND kind='payment'", JSON.stringify(["ZZZ"]));
+      set(Y, 5);
+      const C9 = await shopper();
+      await C9("/api/cart" + Q, "POST", { id: Y, qty: 1 });
+      const offered = ((await C9("/api/providers" + Q)).body.gateways || []).map(g => g.id);
+      const refused = await C9("/api/checkout" + Q, "POST", { ...dest, gateway: "cod" });
+      ok(!offered.includes("cod") && offered.includes("stripe"), "a gateway that cannot charge in the shopper's currency is not offered", offered);
+      ok(refused.status === 422 && /cannot charge in/.test(refused.body.error || ""), "…and is refused at checkout, saying why", refused.body);
+      db.run("UPDATE provider_defs SET currencies='[]' WHERE id='cod' AND kind='payment'");
+      ok(((await C9("/api/providers" + Q)).body.gateways || []).some(g => g.id === "cod"), "a provider that lists no currencies charges in any");
+    }
 
     console.log("▸ INVOICES");
     const IV = require("../lib/invoices.js");

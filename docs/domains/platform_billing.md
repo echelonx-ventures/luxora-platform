@@ -157,7 +157,14 @@ Each record's life is a declared state machine (`lib/seed/states.json`): the mov
 stateDiagram-v2
   [*] --> draft
   paid --> [*]
+  note right of draft : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `draft` | draft | collectable, open |
+| `overdue` | overdue | collectable, open, late |
+| `paid` | paid | terminal, success |
 
 Actions: 
 
@@ -167,7 +174,13 @@ Actions:
 stateDiagram-v2
   [*] --> issued
   voided --> [*]
+  note right of issued : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `issued` |  | live |
+| `voided` |  | void, terminal |
 
 Actions: 
 
@@ -177,7 +190,15 @@ Actions:
 stateDiagram-v2
   [*] --> trialing
   cancelled --> [*]
+  note right of trialing : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `trialing` |  | current, trial |
+| `active` |  | current, paying |
+| `past_due` |  |  |
+| `cancelled` |  | terminal |
 
 Actions: 
 

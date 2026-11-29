@@ -151,6 +151,15 @@ stateDiagram-v2
   cancelled --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `draft` |  | editable |
+| `sent` |  | receivable |
+| `partly_received` |  | receivable, partial |
+| `received` |  | success |
+| `closed` |  | terminal |
+| `cancelled` |  | terminal, void |
+
 Actions: 
 
 ### Goods receipt (`goods_receipt`)
@@ -159,7 +168,12 @@ Actions:
 stateDiagram-v2
   [*] --> posted
   posted --> [*]
+  note right of posted : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `posted` |  | posted, terminal |
 
 Actions: 
 
@@ -175,6 +189,13 @@ stateDiagram-v2
   paid --> [*]
   void --> [*]
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `open` |  | approved, payable |
+| `held` |  | held |
+| `paid` |  | approved, success, terminal |
+| `void` |  | void, terminal |
 
 Actions: 
 

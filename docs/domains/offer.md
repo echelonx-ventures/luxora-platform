@@ -230,7 +230,18 @@ Each record's life is a declared state machine (`lib/seed/states.json`): the mov
 stateDiagram-v2
   [*] --> accrued
   reconciled --> [*]
+  note right of accrued : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `accrued` | accrued | open, approvable, accruing |
+| `approved` |  | open, approved |
+| `paid` |  | paid_out, reconcilable |
+| `reconciled` |  | paid_out, terminal, reconciled |
+| `reversed` |  | reversal |
+
+The full list of states is the registry's `goipSettlementStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -241,7 +252,16 @@ stateDiagram-v2
   [*] --> active
   consumed --> [*]
   revoked --> [*]
+  note right of active : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | live |
+| `consumed` |  | used, terminal |
+| `revoked` |  | revoked, terminal |
+
+The full list of states is the registry's `goipEntitlementStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -250,7 +270,14 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> open
+  note right of open : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `open` |  | available |
+| `exhausted` |  | spent |
+| `closed` |  |  |
 
 Actions: 
 
@@ -259,7 +286,16 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> draft
+  note right of draft : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `draft` |  |  |
+| `active` |  | live |
+| `inactive` |  | off |
+
+The full list of states is the registry's `offerStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -268,7 +304,19 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> draft
+  note right of draft : moves are the registry's goipGovernanceTransitions
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `draft` |  |  |
+| `approved` |  | in_force |
+| `certified` |  | in_force |
+| `published` |  | in_force, publishes |
+| `suspended` |  | withdraws |
+| `retired` |  | withdraws, retired |
+
+The full list of states is the registry's `goipGovernanceStates`, edited in Data Studio.
 
 Actions: `submit` → submitted · `approve` → approved · `reject` → rejected · `certify` → certified · `publish` → published · `suspend` → suspended · `retire` → retired · `reopen` → draft
 

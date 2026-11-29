@@ -191,6 +191,17 @@ stateDiagram-v2
   rejected --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `draft` |  | creatable |
+| `approved` |  | approved |
+| `received` |  | terminal, success |
+| `rejected` |  | terminal, failure |
+| `submitted` |  | creatable |
+| `ordered` |  | placed |
+
+The full list of states is the registry's `opsPrStatuses`, edited in Data Studio.
+
 Actions: 
 
 ### Approval (`approval`)
@@ -198,7 +209,14 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> pending
+  note right of pending : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `pending` |  |  |
+| `approved` |  | decision, granted |
+| `rejected` |  | decision, refused |
 
 Actions: 
 
@@ -209,7 +227,18 @@ stateDiagram-v2
   [*] --> suggested
   received --> [*]
   skipped --> [*]
+  note right of suggested : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `suggested` |  | proposed |
+| `approved` |  | po_open |
+| `ordered` |  | po_open, committed, issued |
+| `received` |  | terminal, success, committed |
+| `skipped` |  | terminal, failure, not_needed |
+
+The full list of states is the registry's `planStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -218,7 +247,15 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> trial
+  note right of trial : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `trial` |  |  |
+| `active` |  | trusted |
+
+The full list of states is the registry's `supplierStatuses`, edited in Data Studio.
 
 Actions: 
 

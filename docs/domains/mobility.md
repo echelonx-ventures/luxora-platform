@@ -341,10 +341,28 @@ Each record's life is a declared state machine (`lib/seed/states.json`): the mov
 
 ```mermaid
 stateDiagram-v2
+  state "Finding a driver" as requested
+  state "Driver on the way" as accepted
+  state "Driver is at the pickup" as arrived
+  state "On the trip" as trip_start
+  state "Arrived" as completed
+  state "Cancelled" as cancelled
   [*] --> requested
   completed --> [*]
   cancelled --> [*]
+  note right of requested : moves are the registry's mobilityTransitions
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `requested` | Finding a driver | open, active |
+| `accepted` | Driver on the way | open, active, assigned |
+| `arrived` | Driver is at the pickup | active |
+| `trip_start` | On the trip | active, in_progress |
+| `completed` | Arrived | terminal, success, rateable, billable |
+| `cancelled` | Cancelled | terminal, failure, billable |
+
+The full list of states is the registry's `mobilityRideStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -353,7 +371,15 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> offline
+  note right of offline : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `offline` |  | off |
+| `online` |  | available, online |
+| `busy` |  | engaged, online |
+| `suspended` |  | blocked |
 
 Actions: 
 
@@ -363,7 +389,14 @@ Actions:
 stateDiagram-v2
   [*] --> active
   retired --> [*]
+  note right of active : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  |  |
+| `maintenance` |  |  |
+| `retired` |  | terminal |
 
 Actions: 
 
@@ -380,6 +413,13 @@ stateDiagram-v2
   missed --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `scheduled` |  | waiting |
+| `dispatched` |  | dispatched, terminal |
+| `cancelled` |  | cancelled, terminal |
+| `missed` |  | missed, terminal |
+
 Actions: 
 
 ### Shared ride (`ride_pool`)
@@ -390,6 +430,11 @@ stateDiagram-v2
   forming --> closed
   closed --> [*]
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `forming` |  | joinable |
+| `closed` |  | terminal |
 
 Actions: 
 
@@ -403,6 +448,12 @@ stateDiagram-v2
   acknowledged --> resolved
   resolved --> [*]
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `open` |  | open, unhandled |
+| `acknowledged` |  | open, handling |
+| `resolved` |  | resolved, terminal |
 
 Actions: 
 
@@ -418,6 +469,13 @@ stateDiagram-v2
   paid --> [*]
   void --> [*]
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `pending` |  | editable, holds |
+| `approved` |  | owed, holds |
+| `paid` |  | success, terminal, holds |
+| `void` |  | void, terminal |
 
 Actions: 
 

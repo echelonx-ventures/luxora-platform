@@ -50,6 +50,7 @@ Connecting outside systems: connectors and providers registered as data, custom 
 | `eta_max` | INTEGER |
 | `position` | INTEGER DEFAULT 0 |
 | `enabled` | INTEGER DEFAULT 1 |
+| `currencies` | TEXT DEFAULT '[]' |
 | `spec` | TEXT DEFAULT '{}' |
 | `global` | INTEGER DEFAULT 0 |
 | `uid` | TEXT |
@@ -140,7 +141,16 @@ Each record's life is a declared state machine (`lib/seed/states.json`): the mov
 stateDiagram-v2
   [*] --> queued
   skipped --> [*]
+  note right of queued : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `queued` |  | due |
+| `in_flight` |  | sending |
+| `delivered` |  | success |
+| `failed` |  | failure, due |
+| `skipped` |  | terminal |
 
 Actions: 
 

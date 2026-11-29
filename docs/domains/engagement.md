@@ -210,6 +210,14 @@ stateDiagram-v2
   cancelled --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | watching, live |
+| `fired` |  | fired, ended |
+| `cancelled` |  | ended, terminal |
+
+The full list of states is the registry's `watchStatuses`, edited in Data Studio.
+
 Actions: `cancel` → cancelled · `rearm` → active
 
 ## Data flow

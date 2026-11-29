@@ -507,7 +507,16 @@ async function vCarrierAccounts() {
       ${hook ? '<button class="p-btn" data-crcopy>Copy webhook URL</button>' : ""}
       ${p.status === "active" || Object.values(k).some(Boolean) ? '<button class="p-btn danger" data-crdisconnect>Disconnect</button>' : ""}</div>
     </div></div>`;
-  }).join("");
+  }).join("") + await vParcelUnits();
+}
+/* the parcel units every store starts with; a store or a place it serves may set its own */
+async function vParcelUnits() {
+  const r = await api("/platform/shipping/units").catch(() => null);
+  if (!r) return "";
+  const sel = (k, title) => `<label><span>${esc(title)}</span><select data-punit="${k}">${(r.choices[k] || []).map(c => `<option value="${esc(c.key)}" ${c.key === r.defaults[k] ? "selected" : ""}>${esc(c.name)} (${esc(c.symbol || c.key)})</option>`).join("")}</select></label>`;
+  return `<div class="p-panel" id="parcelUnits"><h2>📏 Parcel units — the platform's defaults</h2>
+    <p class="p-tag">What stores weigh and measure parcels in unless they set their own. Each carrier is sent its own units.</p>
+    <div class="p-form"><div class="row">${sel("mass", "Weight")}${sel("length", "Size")}</div><button class="p-btn primary" data-punitsave>Save defaults</button></div></div>`;
 }
 async function vProviders() {
   const { custom, availability } = await api("/platform/custom-providers");
@@ -1374,6 +1383,11 @@ document.addEventListener("click", async e => {
       }
       return { valid: true };
     };
+    if (e.target.matches && e.target.matches("[data-punitsave]")) {
+      const body = {}; document.querySelectorAll("[data-punit]").forEach(x => { body[x.dataset.punit] = x.value; });
+      try { await api("/platform/shipping/units", "PUT", body); toast("Parcel unit defaults saved"); } catch (x) { toast(x.message); }
+      return;
+    }
     const cr = e.target.closest && e.target.closest("[data-carrier]");
     if (cr && e.target.matches("[data-crsave]")) {
       const id = cr.dataset.carrier, config = {}, name = cr.querySelector("h2").innerText.split("·").pop().replace(/(not )?connected/, "").trim();

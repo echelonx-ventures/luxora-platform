@@ -463,7 +463,7 @@ stateDiagram-v2
 | **Contract** | [UCOS-MEA-000001 Measure Architecture](#ucos-mea-000001) |
 | **Artifacts** | [UCOS-MEA-000001](#ucos-mea-000001) |
 | **Concepts** | 189 — `node _registry/compile.js --search <words> --kind concept --owner "Measure"` |
-| **Code** | `lib/platform-master.js` |
+| **Code** | `lib/platform-master.js`, `lib/parcel-units.js`, `lib/seed/parcel-units.json` |
 | **Managed in** | `_registry/domains.json` → `D-MEA` |
 
 **Live routes:** none yet.

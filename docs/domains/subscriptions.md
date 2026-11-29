@@ -121,7 +121,16 @@ Each record's life is a declared state machine (`lib/seed/states.json`): the mov
 stateDiagram-v2
   [*] --> active
   cancelled --> [*]
+  note right of active : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | live, can:skip, can:pause, can:cancel |
+| `paused` |  | on_hold, can:resume, can:cancel |
+| `cancelled` |  | ended, terminal |
+
+The full list of states is the registry's `recSchedStatuses`, edited in Data Studio.
 
 Actions: `pause` → paused · `resume` → active · `cancel` → cancelled
 
@@ -130,7 +139,16 @@ Actions: `pause` → paused · `resume` → active · `cancel` → cancelled
 ```mermaid
 stateDiagram-v2
   [*] --> scheduled
+  note right of scheduled : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `scheduled` |  | pending_ship |
+| `skipped` |  | skipped |
+| `shipped` |  | dispatched |
+
+The full list of states is the registry's `recCycleStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -140,7 +158,15 @@ Actions:
 stateDiagram-v2
   [*] --> active
   cancelled --> [*]
+  note right of active : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | live |
+| `cancelled` |  | ended, terminal |
+
+The full list of states is the registry's `membershipStatuses`, edited in Data Studio.
 
 Actions: 
 

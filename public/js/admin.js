@@ -1253,27 +1253,30 @@ async function shipModal(orderId, num) {
   const box = m.querySelector("#shipBody");
   m.querySelector("[data-mclose]").onclick = () => { m.innerHTML = ""; };
   const labelRow = l => `<tr><td>${esc(l.carrier || "")} ${esc(l.service || "")}</td><td><code>${esc(l.tracking_number)}</code></td><td><span class="badge ${esc(l.status)}">${esc(l.status)}</span></td><td>${/^https:\/\//.test(l.label_url || "") ? `<a href="${esc(l.label_url)}" target="_blank" rel="noopener">Print label ↗</a>` : ""}</td></tr>`;
-  let existing = [];
-  try { existing = (await api(`/shipping/orders/${encodeURIComponent(orderId)}/labels`)).labels || []; }
+  let existing = [], U = null;
+  /* the store's parcel units (its own, a served place's or the platform's); the carrier's are applied server-side */
+  try { [existing, U] = await Promise.all([api(`/shipping/orders/${encodeURIComponent(orderId)}/labels`).then(r => r.labels || []), api("/shipping/units").then(r => r.units)]); }
   catch (e) { box.innerHTML = `<p class="a-sub">${esc(e.message)}</p>`; return; }
+  const unitOpts = u => (u.choices || []).map(c => `<option value="${esc(c.key)}" ${c.key === u.value ? "selected" : ""}>${esc(c.symbol || c.key)}</option>`).join("");
   const form = () => {
     box.innerHTML = `${existing.length ? `<p class="a-sub">This order already has ${existing.length === 1 ? "a label" : existing.length + " labels"}:</p>
       <table class="p-table"><tbody>${existing.map(labelRow).join("")}</tbody></table>
       <p class="a-sub" style="margin-top:12px">Buy another only if the order ships in more than one parcel.</p>` : ""}
       <div class="p-form">
-        <div class="row"><label><span>Weight (oz) *</span><input id="shW" type="number" min="0.1" step="0.1" placeholder="e.g. 18 (16 oz = 1 lb)"></label>
-        <label><span>Length × width × height (in, optional)</span><span style="display:flex;gap:6px"><input id="shL" type="number" min="0" step="0.1" placeholder="L"><input id="shWd" type="number" min="0" step="0.1" placeholder="W"><input id="shH" type="number" min="0" step="0.1" placeholder="H"></span></label></div>
+        <div class="row"><label><span>Weight *</span><span style="display:flex;gap:6px"><input id="shW" type="number" min="0" step="any"><select id="shWU">${unitOpts(U.mass)}</select></span></label>
+        <label><span>Length × width × height (optional)</span><span style="display:flex;gap:6px"><input id="shL" type="number" min="0" step="any" placeholder="L"><input id="shWd" type="number" min="0" step="any" placeholder="W"><input id="shH" type="number" min="0" step="any" placeholder="H"><select id="shLU">${unitOpts(U.length)}</select></span></label></div>
         <button class="p-btn primary" id="shRate">Get rates</button>
       </div><div id="shRates"></div>`;
     box.querySelector("#shRate").onclick = rate;
   };
   const rate = async () => {
     const weight = Number(box.querySelector("#shW").value);
-    if (!(weight > 0)) return toast("Enter the parcel weight in ounces");
+    const massUnit = box.querySelector("#shWU").value, lengthUnit = box.querySelector("#shLU").value;
+    if (!(weight > 0)) return toast("Enter the parcel's weight in " + massUnit);
     const out = box.querySelector("#shRates");
     out.innerHTML = `<p class="a-sub">Asking the carriers…</p>`;
     let q;
-    try { q = await api("/shipping/quote", "POST", { order_id: Number(orderId), parcel: { weight_oz: weight, length: Number(box.querySelector("#shL").value) || undefined, width: Number(box.querySelector("#shWd").value) || undefined, height: Number(box.querySelector("#shH").value) || undefined } }); }
+    try { q = await api("/shipping/quote", "POST", { order_id: Number(orderId), parcel: { weight, mass_unit: massUnit, length_unit: lengthUnit, length: Number(box.querySelector("#shL").value) || undefined, width: Number(box.querySelector("#shWd").value) || undefined, height: Number(box.querySelector("#shH").value) || undefined } }); }
     catch (e) { out.innerHTML = `<p class="a-sub">${esc(e.message)}${/ship-from/.test(e.message) ? ' — set it in <b>Shipping &amp; Tracking</b>.' : ""}</p>`; return; }
     if (!q.rates.length) { out.innerHTML = `<p class="a-sub">No carrier offered a rate for this parcel.${q.messages && q.messages.length ? " " + esc(q.messages.join(" · ")) : ""}</p>`; return; }
     out.innerHTML = `<table class="p-table" style="margin-top:12px"><thead><tr><th>Carrier</th><th>Service</th><th class="num">Days</th><th class="num">Price</th><th></th></tr></thead><tbody>${

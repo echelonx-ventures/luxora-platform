@@ -243,7 +243,14 @@ Each record's life is a declared state machine (`lib/seed/states.json`): the mov
 stateDiagram-v2
   [*] --> draft
   paid --> [*]
+  note right of draft : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `draft` |  | can:approve |
+| `approved` |  | can:pay |
+| `paid` |  | terminal, success |
 
 Actions: `approve` → approved · `pay` → paid
 
@@ -253,7 +260,13 @@ Actions: `approve` → approved · `pay` → paid
 stateDiagram-v2
   [*] --> pending
   paid --> [*]
+  note right of pending : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `pending` |  |  |
+| `paid` |  | terminal, success |
 
 Actions: 
 
@@ -277,6 +290,16 @@ stateDiagram-v2
   scrapped --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `planned` |  | creatable |
+| `released` |  | creatable |
+| `in_progress` |  | creatable, completable |
+| `done` |  | terminal, success, locked, completion |
+| `scrapped` |  | terminal, failure, locked |
+
+The full list of states is the registry's `opsWoStatuses`, edited in Data Studio.
+
 Actions: 
 
 ### Employee (`employee`)
@@ -285,7 +308,14 @@ Actions:
 stateDiagram-v2
   [*] --> active
   terminated --> [*]
+  note right of active : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | current, payable |
+| `on_leave` |  |  |
+| `terminated` |  | terminal, exited |
 
 Actions: 
 
@@ -296,7 +326,17 @@ stateDiagram-v2
   [*] --> planning
   done --> [*]
   cancelled --> [*]
+  note right of planning : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `planning` |  |  |
+| `done` |  | terminal, completed |
+| `cancelled` |  | terminal |
+| `active` |  | running |
+
+The full list of states is the registry's `opsProjectStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -306,7 +346,15 @@ Actions:
 stateDiagram-v2
   [*] --> todo
   done --> [*]
+  note right of todo : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `todo` |  |  |
+| `done` |  | terminal, completed |
+
+The full list of states is the registry's `opsTaskStatuses`, edited in Data Studio.
 
 Actions: 
 

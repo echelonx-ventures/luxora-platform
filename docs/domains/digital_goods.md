@@ -98,6 +98,14 @@ stateDiagram-v2
   revoked --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `awaited` |  | open |
+| `delivered` |  | delivered, success |
+| `revoked` |  | terminal |
+
+The full list of states is the registry's `deliverableStatuses`, edited in Data Studio.
+
 Actions: `deliver` → delivered · `revoke` → revoked
 
 ## Data flow

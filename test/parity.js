@@ -261,6 +261,19 @@ console.log("\n▸ FINTECH — one ledger, escrow, KYC-gated credit");
   const sp = fin.splitPayment(T, 1, 8, 100, [{ party: "u:a", amount: 60, kind: "payout" }, { party: "u:b", amount: 40, kind: "commission" }]);
   ok(sp.status === "settled", "a balanced split settles immediately");
   ok(one("SELECT balance FROM wallets WHERE owner='u:a'").balance === 60 && one("SELECT balance FROM wallets WHERE owner='u:b'").balance === 40, "each party is paid into the one ledger");
+  /* a store that pays the parties later: pending until its payment is captured, or settled by hand — once */
+  const splitWasOn = caps.on(T, "split_payments");
+  caps.tune(T, "split_payments", "settle_immediately", false);
+  const later = fin.splitPayment(T, 77, 9, 30, [{ party: "u:c", amount: 30 }]);
+  ok(later.status === "pending" && !one("SELECT balance FROM wallets WHERE owner='u:c'"), "where the store settles later, a split waits and pays nobody yet", later);
+  const landed = fin.settleSplitsOf(T, 77);
+  ok(landed.length === 1 && landed[0].status === "settled" && one("SELECT balance FROM wallets WHERE owner='u:c'").balance === 30, "its payment captured, every party is paid");
+  let twiceSplit = false; try { fin.settleSplit(T, later.id); } catch (e) { twiceSplit = /already settled/.test(e.message); }
+  ok(twiceSplit && one("SELECT balance FROM wallets WHERE owner='u:c'").balance === 30, "a split is settled only once");
+  const byHand = fin.splitPayment(T, null, 10, 12, [{ party: "u:d", amount: 12 }]);
+  ok(fin.settleSplit(T, byHand.id).status === "settled" && one("SELECT balance FROM wallets WHERE owner='u:d'").balance === 12, "staff can settle a pending split by hand");
+  caps.tune(T, "split_payments", "settle_immediately", true);
+  if (!splitWasOn) caps.disable(T, "split_payments");
   /* KYC gates credit */
   let noKyc = false;
   try { fin.openBnpl(T, "u:nokyc", { credit_limit: 500 }); } catch (e) { noKyc = /KYC/.test(e.message); }

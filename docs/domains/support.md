@@ -145,7 +145,18 @@ Each record's life is a declared state machine (`lib/seed/states.json`): the mov
 stateDiagram-v2
   [*] --> new
   closed --> [*]
+  note right of new : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `new` |  | unanswered |
+| `open` |  | working |
+| `pending` |  | awaiting |
+| `resolved` |  | resolved |
+| `closed` |  | resolved, terminal |
+
+The full list of states is the registry's `hdStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -154,7 +165,15 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> offline
+  note right of offline : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `offline` |  |  |
+| `online` |  |  |
+| `busy` |  |  |
+| `away` |  |  |
 
 Actions: 
 
@@ -175,6 +194,16 @@ stateDiagram-v2
   withdrawn --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `submitted` |  | open |
+| `in_review` |  | open |
+| `approved` |  | terminal, success |
+| `rejected` |  | terminal, decision |
+| `withdrawn` |  | terminal |
+
+The full list of states is the registry's `caseStatuses`, edited in Data Studio.
+
 Actions: `review` → in_review · `approve` → approved · `reject` → rejected · `withdraw` → withdrawn
 
 ### An enquiry a seller follows up (`enquiry`)
@@ -192,6 +221,16 @@ stateDiagram-v2
   lost --> [*]
   withdrawn --> [*]
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `new` |  | open |
+| `contacted` |  | open |
+| `won` |  | terminal, success |
+| `lost` |  | terminal, decision |
+| `withdrawn` |  | terminal |
+
+The full list of states is the registry's `leadStatuses`, edited in Data Studio.
 
 Actions: `contact` → contacted · `win` → won · `lose` → lost · `withdraw` → withdrawn
 

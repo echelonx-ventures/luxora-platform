@@ -145,6 +145,7 @@ Each record's life is a declared state machine (`lib/seed/states.json`): the mov
 
 ```mermaid
 stateDiagram-v2
+  state "Restricted — may only receive" as restricted
   [*] --> active
   active --> restricted
   active --> suspended
@@ -157,6 +158,15 @@ stateDiagram-v2
   suspended --> closed
   closed --> [*]
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | operates, receives |
+| `restricted` | Restricted — may only receive | receives |
+| `suspended` |  | blocked |
+| `closed` |  | closed, terminal |
+
+The full list of states is the registry's `walletStatuses`, edited in Data Studio.
 
 Actions: `reactivate` → active · `restrict` → restricted · `suspend` → suspended · `close` → closed
 
@@ -177,6 +187,16 @@ stateDiagram-v2
   released --> [*]
   expired --> [*]
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | keeps |
+| `partly_spent` |  | keeps |
+| `spent` |  | terminal, success |
+| `released` |  | terminal |
+| `expired` |  | terminal, lapsed |
+
+The full list of states is the registry's `walletHoldStatuses`, edited in Data Studio.
 
 Actions: `capture` → spent · `capture_part` → partly_spent · `release` → released · `expire` → expired
 

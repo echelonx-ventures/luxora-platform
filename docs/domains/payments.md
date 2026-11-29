@@ -64,7 +64,7 @@ Divide a payment across parties at order time. The parts must sum to the total, 
 | Setting | Meaning | Default |
 |---|---|---|
 | `tolerance` | Rounding tolerance when comparing the split sum with the total | `0.01` |
-| `settle_immediately` | Settle the parts when the payment lands | `true` |
+| `settle_immediately` | Pay the parties as soon as the split is made (off: once its payment is captured, or by hand) | `true` |
 
 ### Payment offers (`payment_instrument_offers`)
 
@@ -292,7 +292,8 @@ Every call is JSON over HTTPS; store calls carry the store (`?store=`) and the s
 | `POST /api/fintech/escrow` | `apiFinEscrowHold` | holds an amount in escrow for a seller |
 | `POST /api/fintech/escrow/:id/release` | `apiFinEscrowRelease` | pays an escrow hold to its seller, unless it is in dispute |
 | `POST /api/fintech/escrow/:id/dispute` | `apiFinEscrowDispute` | opens or closes a dispute on an escrow hold |
-| `POST /api/fintech/splits` | `apiFinSplit` | divides a payment between parties and pays each; the parts must add up to the total |
+| `POST /api/fintech/splits` | `apiFinSplit` | divides a payment between parties; each is paid now, or once the payment is captured where the store settles later |
+| `POST /api/fintech/splits/:id/settle` | `apiFinSplitSettle` | settles a pending split by hand: every party is paid, once |
 | `GET /api/admin/notifiers` | `apiAdminNotifiers` | lists every email / SMS provider the platform declares, with its fields, whether this store has it enabled and live, and its stored values masked |
 | `PUT /api/admin/notifiers` | `apiAdminNotifiersPut` | saves the store's email / SMS senders: enabled, mode and credentials, encrypted; a masked or empty value keeps what is stored |
 | `POST /api/admin/notifiers/test/:channel` | `apiAdminNotifierTest` | sends one test message to the signed-in admin's own address through the store's transport |
@@ -316,7 +317,21 @@ stateDiagram-v2
   [*] --> initiated
   failed --> [*]
   refunded --> [*]
+  note right of initiated : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `initiated` |  | awaiting, created |
+| `pending` |  | awaiting, held |
+| `approved` |  | authorized, awaiting_capture |
+| `captured` |  | settled, refundable, booked, success |
+| `succeeded` |  | settled, booked, success |
+| `retrying` |  | retrying |
+| `failed` |  | failure, terminal |
+| `refunded` |  | reversed, terminal |
+| `disputed_lost` |  | lost, booked |
+| `disputed_won` |  | booked, settled |
 
 Actions: 
 
@@ -325,7 +340,15 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> pending_verification
+  note right of pending_verification : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `pending_verification` |  | visible |
+| `active` |  | usable, visible |
+
+The full list of states is the registry's `finUpiStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -336,7 +359,16 @@ stateDiagram-v2
   [*] --> initiated
   success --> [*]
   failed --> [*]
+  note right of initiated : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `initiated` |  |  |
+| `success` |  | success, terminal |
+| `failed` |  | failure, terminal |
+
+The full list of states is the registry's `finCollectStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -345,7 +377,14 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> active
+  note right of active : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | live |
+
+The full list of states is the registry's `finQrStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -355,7 +394,15 @@ Actions:
 stateDiagram-v2
   [*] --> issued
   paid --> [*]
+  note right of issued : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `issued` |  | payable |
+| `paid` |  | success, terminal |
+
+The full list of states is the registry's `finLinkStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -364,7 +411,15 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> registered
+  note right of registered : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `registered` |  | chargeable |
+| `active` |  | chargeable |
+
+The full list of states is the registry's `finMandateStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -374,7 +429,16 @@ Actions:
 stateDiagram-v2
   [*] --> held
   released --> [*]
+  note right of held : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `held` |  | holding |
+| `released` |  | released, terminal |
+| `disputed` |  | in_dispute |
+
+The full list of states is the registry's `finEscrowStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -384,7 +448,15 @@ Actions:
 stateDiagram-v2
   [*] --> pending
   settled --> [*]
+  note right of pending : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `pending` |  |  |
+| `settled` |  | settled, terminal |
+
+The full list of states is the registry's `finSplitStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -393,7 +465,7 @@ Actions:
 ```mermaid
 flowchart LR
   U([Shopper / Store administrator / Platform administrator / Developer]) --> UI[store console, platform console]
-  UI --> API[25 API routes]
+  UI --> API[26 API routes]
   API --> ENG[refunds.js, instalments_without_cost.js, payment_instrument_offers.js, payments.js]
   ENG --> DB[(tenant_gateways, payments, payment_attempts, upi_handles, upi_collects, qr_codes, …)]
   ENG --> SM{{8 state machines}}

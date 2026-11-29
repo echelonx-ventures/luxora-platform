@@ -336,7 +336,16 @@ stateDiagram-v2
   accepted --> [*]
   rejected --> [*]
   closed --> [*]
+  note right of open : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `open` |  | unquoted |
+| `quoted` |  | quoted |
+| `accepted` |  | terminal, closed, awarded |
+| `rejected` |  | terminal, closed |
+| `closed` |  | terminal, closed |
 
 Actions: 
 
@@ -347,7 +356,16 @@ stateDiagram-v2
   [*] --> submitted
   accepted --> [*]
   rejected --> [*]
+  note right of submitted : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `submitted` |  | competing |
+| `accepted` |  | terminal, awarded |
+| `rejected` |  | terminal, lost |
+
+The full list of states is the registry's `b2bQuoteStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -357,7 +375,15 @@ Actions:
 stateDiagram-v2
   [*] --> open
   awarded --> [*]
+  note right of open : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `open` |  |  |
+| `awarded` |  | terminal, awarded |
+
+The full list of states is the registry's `tenderStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -368,7 +394,16 @@ stateDiagram-v2
   [*] --> submitted
   awarded --> [*]
   rejected --> [*]
+  note right of submitted : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `submitted` |  | competing |
+| `awarded` |  | terminal, awarded |
+| `rejected` |  | terminal, lost |
+
+The full list of states is the registry's `b2bBidStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -377,7 +412,16 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> pending
+  note right of pending : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `pending` |  |  |
+| `approved` |  | passed |
+| `rejected` |  | failed |
+
+The full list of states is the registry's `b2bVerificationStatuses`, edited in Data Studio.
 
 Actions: 
 
@@ -386,7 +430,14 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> active
+  note right of active : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `active` |  | current |
+| `expired` |  |  |
+| `cancelled` |  |  |
 
 Actions: 
 
@@ -395,7 +446,15 @@ Actions:
 ```mermaid
 stateDiagram-v2
   [*] --> draft
+  note right of draft : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `draft` |  |  |
+| `active` |  | in_force |
+
+The full list of states is the registry's `contractStatuses`, edited in Data Studio.
 
 Actions: 
 

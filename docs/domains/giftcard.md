@@ -65,6 +65,15 @@ stateDiagram-v2
   voided --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `issued` |  | redeemable |
+| `redeemed` |  | terminal, success |
+| `expired` |  | terminal, lapsed |
+| `voided` |  | terminal |
+
+The full list of states is the registry's `giftCardStatuses`, edited in Data Studio.
+
 Actions: `redeem` → redeemed · `expire` → expired · `void` → voided
 
 ## Data flow

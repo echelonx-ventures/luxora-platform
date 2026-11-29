@@ -89,7 +89,16 @@ Each record's life is a declared state machine (`lib/seed/states.json`): the mov
 stateDiagram-v2
   [*] --> draft
   completed --> [*]
+  note right of draft : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `draft` |  |  |
+| `running` |  | live |
+| `completed` |  | terminal |
+
+The full list of states is the registry's `expStatuses`, edited in Data Studio.
 
 Actions: 
 

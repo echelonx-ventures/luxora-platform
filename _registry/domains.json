@@ -460,6 +460,79 @@
    "scripts/browser-check.js waits for the render, retries a dropped evaluation once, reports a harness error on its page",
    "roadmap.json: GAP-23, GAP-28, GAP-29 closed"
   ]
+ },
+ {
+  "amendmentId": "AMD-0078",
+  "date": "2026-11-29",
+  "authorisedBy": "Platform owner",
+  "summary": "A parcel is weighed and measured in the store's own units, never assumed to be ounces and inches. The units are the master's (the uomUnits projection: each unit's dimension and factor). The store's mass and length units are two Measure settings on the kernel (lib/seed/parcel-units.json), resolved from the store's node: its own value, else one set for a place it serves, else the platform's default (kilograms and centimetres), which the platform owner changes from the Provider Registry. A carrier declares in its adapter the units it takes and its limits in them (EasyPost: ounces and inches, up to 2,400 oz and 200 in a side); a parcel is converted on the way out, and one over the limit is refused in the units it was entered in. Checkout's live rate passes the cart's weight in kilograms instead of computing ounces itself. The Ship dialog offers the store's units with a choice per parcel; Shipping & Tracking sets the store's own or inherits.",
+  "changes": [
+   "lib/parcel-units.js, lib/seed/parcel-units.json: the two settings, conversion through the master's factors, toCarrier",
+   "lib/carrier-easypost.js declares parcel units and limits; lib/shipping.js converts with them",
+   "lib/api.js live rates in kilograms; lib/db.js declares the settings at boot",
+   "lib/routes/shipping.js GET/PUT /api/shipping/units, GET/PUT /api/platform/shipping/units",
+   "public/js/admin.js Ship dialog in the store's units; public/js/admin/shipping.js Parcel units card; public/js/platform.js the platform's defaults",
+   "test/integrations.js metric and imperial parcels reach the carrier in its units; store, inherit and platform defaults"
+  ]
+ },
+ {
+  "amendmentId": "AMD-0079",
+  "date": "2026-11-29",
+  "authorisedBy": "Platform owner",
+  "summary": "What is decided about a returned item can be recorded, from the console as well as the API. Recording any decision used to fail with a server error after the return had already moved, because the decision was written to a column the returns table did not have; the table now has it (returns.note), new installs and old. The Returns screen gives an open return a Decide button: the store's decisions (logisticsDispositions), each saying where it moves the return, whether the item goes back on the shelf and whether the refund is store credit, with a note. GET /api/admin/returns carries the list.",
+  "changes": [
+   "lib/db.js returns.note",
+   "lib/routes/returns.js the decisions with the returns",
+   "public/js/admin/returns.js Decide",
+   "test/orders.js the list, an unknown decision refused, reject closes and refunds nothing, restock shelves and leaves it open"
+  ]
+ },
+ {
+  "amendmentId": "AMD-0080",
+  "date": "2026-11-29",
+  "authorisedBy": "Platform owner",
+  "summary": "Each domain document's process flows show every declared state with its label, and a table of what each state means (its tags). A free machine — 75 of the 123 declare no moves — is drawn with its states and a note that any may follow any other, instead of a single arrow; a machine whose states or moves are a registry list names that list.",
+  "changes": [
+   "scripts/domain-docs.js statesOf, mmState, stateTable",
+   "docs/domains/*.md regenerated"
+  ]
+ },
+ {
+  "amendmentId": "AMD-0081",
+  "date": "2026-11-29",
+  "authorisedBy": "Platform owner",
+  "summary": "Split payments' 'settle immediately' setting works. On, the parties are paid when the split is made; off, the split waits and is paid out when its payment is captured (the gateway's confirmation settles a payment's pending splits) or when staff settle it (POST /api/fintech/splits/:id/settle). A split is claimed before anyone is paid, so it is settled once.",
+  "changes": [
+   "lib/fintech.js settleSplit claims first and refuses a settled split; settleSplitsOf; splitPayment honours settle_immediately",
+   "lib/api.js a captured payment settles its pending splits",
+   "lib/routes/payments.js POST /api/fintech/splits/:id/settle",
+   "lib/seed/capabilities.json the setting's label says what off does",
+   "test/parity.js pending, settled on capture, once, by hand; test/orders.js settled by the gateway's confirmation"
+  ]
+ },
+ {
+  "amendmentId": "AMD-0082",
+  "date": "2026-11-29",
+  "authorisedBy": "Platform owner",
+  "summary": "A gateway charges only in the currencies its provider lists. Each provider record has a currencies list (provider_defs.currencies, edited in the Provider Registry; empty is any). Checkout offers only gateways that can charge in the currency the shopper is shown, and refuses one chosen anyway, saying it cannot charge in that currency.",
+  "changes": [
+   "lib/db.js provider_defs.currencies",
+   "lib/registry.js providerDefs and providersFor carry currencies; chargesIn",
+   "lib/api.js permittedGateways and checkout check the shopper's currency",
+   "lib/seed/entity.json provider_def currencies field",
+   "test/orders.js not offered, refused with the reason, any when none listed"
+  ]
+ },
+ {
+  "amendmentId": "AMD-0083",
+  "date": "2026-11-29",
+  "authorisedBy": "Platform owner",
+  "summary": "Security review of the work since the go-live hardening (AMD-0051): three ways to gain more than one was given are closed. A store key (the same key MCP clients use) acts as its role across the whole API, and any role that could issue keys could issue one for the owner role; a key is now never given a role reaching further, section by section, than its issuer's own grants (role and personal grants). Creating a staff member had no owner check, so whoever managed the team could create an owner, or give anyone custom permissions, with a password of their choosing; it now has the same rule as changing one. Changing a staff member read the acting person's role from the session's user, which a key does not have, so a key counted as the owner; the acting role is now the person's, the key's, or the platform administrator's. Reviewed and found sound: every new store route answers only to an administrator whose role grants its section (a write to an unmapped route needs settings write); the new modules read records within the store; ride, knowledge-base and record actions check ownership; public links (proposal answers, campaign and journey tracking and unsubscribes) are random tokens of 144 bits or more, answered once, and a click redirects only to a link stored in its own message.",
+  "changes": [
+   "lib/routes/ai.js a key's role may not exceed its issuer's grants",
+   "lib/routes/access.js the acting role is the person's, the key's or the platform administrator's; creating staff follows the owner rule",
+   "test/assistant.js a key keeper cannot mint an owner key; a team lead's key cannot create or promote an owner or give custom permissions (each failed before the fix)"
+  ]
  }
   ],
   "domains": [

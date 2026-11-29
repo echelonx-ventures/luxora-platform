@@ -83,6 +83,13 @@ stateDiagram-v2
   cancelled --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `submitted` |  | pending, counts |
+| `approved` |  | approved, counts, taken |
+| `rejected` |  | rejected, terminal |
+| `cancelled` |  | cancelled, terminal |
+
 Actions: 
 
 ## Data flow

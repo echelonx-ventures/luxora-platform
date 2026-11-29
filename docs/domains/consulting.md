@@ -237,6 +237,13 @@ stateDiagram-v2
   approved --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `draft` |  | editable |
+| `submitted` |  | pending |
+| `approved` |  | approved, terminal |
+| `rejected` |  | rejected |
+
 Actions: 
 
 ### Expense claim (`expense_claim`)
@@ -252,6 +259,14 @@ stateDiagram-v2
   reimbursed --> [*]
 ```
 
+| State | Shown as | Means |
+|---|---|---|
+| `draft` |  | editable |
+| `submitted` |  | pending |
+| `approved` |  | approved, payable |
+| `rejected` |  | rejected |
+| `reimbursed` |  | approved, success, terminal |
+
 Actions: 
 
 ### Client invoice (`client_invoice`)
@@ -266,6 +281,13 @@ stateDiagram-v2
   paid --> [*]
   void --> [*]
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `draft` |  | editable |
+| `issued` |  | billed, receivable |
+| `paid` |  | billed, success, terminal |
+| `void` |  | void, terminal |
 
 Actions: 
 
@@ -285,6 +307,15 @@ stateDiagram-v2
   withdrawn --> draft
   accepted --> [*]
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `draft` |  | editable |
+| `sent` |  | awaiting |
+| `accepted` |  | accepted, answered, terminal |
+| `declined` |  | declined, answered, closed |
+| `expired` |  | expired, closed |
+| `withdrawn` |  | withdrawn, closed |
 
 Actions: 
 

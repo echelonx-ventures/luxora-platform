@@ -168,10 +168,26 @@ Each record's life is a declared state machine (`lib/seed/states.json`): the mov
 
 ```mermaid
 stateDiagram-v2
+  state "Processing" as processing
+  state "Awaiting payment" as pending_payment
+  state "Shipped" as shipped
+  state "Delivered" as delivered
+  state "Cancelled" as cancelled
+  state "Refunded" as refunded
   [*] --> processing
   cancelled --> [*]
   refunded --> [*]
+  note right of processing : free — no moves declared, any state may follow any other
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `processing` | Processing | open, accepted, cancellable, shippable, fulfilment |
+| `pending_payment` | Awaiting payment | awaiting_payment, cancellable, not_shippable |
+| `shipped` | Shipped | open, fulfilment, in_transit, cancellable, dispatched |
+| `delivered` | Delivered | fulfilled, success, fulfilment, dispatched |
+| `cancelled` | Cancelled | aborted, void, terminal, failure, not_shippable |
+| `refunded` | Refunded | void, terminal |
 
 Actions: 
 
@@ -187,6 +203,15 @@ stateDiagram-v2
   applied --> [*]
   refunded --> [*]
 ```
+
+| State | Shown as | Means |
+|---|---|---|
+| `proposed` |  | awaiting_shopper |
+| `applied` |  | terminal, success |
+| `rejected` |  | decision |
+| `refunded` |  | terminal |
+
+The full list of states is the registry's `substitutionStatuses`, edited in Data Studio.
 
 Actions: `apply` → applied · `reject` → rejected · `refund` → refunded
 
