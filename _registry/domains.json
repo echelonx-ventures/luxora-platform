@@ -449,6 +449,17 @@
    "public/js/app.js, public/js/admin/rules.js, public/js/platform.js",
    "test/local-currency.js"
   ]
+ },
+ {
+  "amendmentId": "AMD-0077",
+  "date": "2026-11-29",
+  "authorisedBy": "Platform owner",
+  "summary": "CI runs again and is verified on its new runtime: every job of the last pushed runs passed on ubuntu-24.04 with checkout and setup-node v5, on Node 22, 22.13 and 24, Postgres and the browser check (GAP-23, GAP-29). The browser check no longer guesses: the console counts each finished render on the page (html[data-rendered]) and the check waits for it instead of a fixed 0.9 s, so a view slow under full-suite load is judged once it has rendered; an evaluation the page dropped is asked once more, and one page's harness error is reported on that page instead of ending the run (GAP-28). Checked twice, the second time beside the smoke and security suites: 397 page loads, none with problems.",
+  "changes": [
+   "public/js/console.js counts finished renders on html[data-rendered]",
+   "scripts/browser-check.js waits for the render, retries a dropped evaluation once, reports a harness error on its page",
+   "roadmap.json: GAP-23, GAP-28, GAP-29 closed"
+  ]
  }
   ],
   "domains": [

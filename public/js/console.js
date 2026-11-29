@@ -333,6 +333,9 @@ async function render() {
     afterBundleRender();
     syncUrl();
   } catch (e) { body.innerHTML = `<div class="p-empty">⚠️ ${esc(e.message)}</div>`; }
+  /* each finished render is counted on the page, so anything watching (a person's tools, the
+     browser check) can wait for the view rather than guess how long it takes */
+  finally { document.documentElement.dataset.rendered = String(Number(document.documentElement.dataset.rendered || 0) + 1); }
 }
 /* the bundle's render replaced #app with its own shell — its own nav, its own
    single-scope sign-out, and no switcher. The one console puts its chrome back:

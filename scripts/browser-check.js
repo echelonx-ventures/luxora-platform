@@ -52,7 +52,13 @@ class Tab {
   static open(url) { return new Promise((res, rej) => { const ws = new WebSocket(url); ws.onopen = () => res(new Tab(ws)); ws.onerror = e => rej(new Error("devtools socket: " + (e.message || "error"))); }); }
   send(method, params) { const id = ++this.id; this.ws.send(JSON.stringify({ id, method, params: params || {} })); return new Promise((res, rej) => { this.wait.set(id, { res, rej }); setTimeout(() => { if (this.wait.has(id)) { this.wait.delete(id); rej(new Error(method + " timed out")); } }, 20000); }); }
   once(method, ms) { return new Promise(res => { const t = setTimeout(() => res(null), ms); const f = d => { if (d.method === method) { clearTimeout(t); this.listeners = this.listeners.filter(x => x !== f); res(d); } }; this.listeners.push(f); }); }
-  async eval(expr) { const r = await this.send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true }); return r.result && r.result.value; }
+  /* an evaluation the page dropped (a navigation under it, a page busy past the timeout) is
+     asked once more before it counts as a failure */
+  async eval(expr) {
+    let r;
+    try { r = await this.send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true }); }
+    catch (e) { if (!/timed out/.test(e.message)) throw e; r = await this.send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true }); }
+    return r.result && r.result.value; }
   close() { try { this.ws.close(); } catch (e) { } }
 }
 
@@ -118,6 +124,7 @@ if (require.main === module) (async () => {
     }
     for (const [p, ready] of pages) {
       tab.events = [];
+      try {
       const url = BASE + p.replace("__PRODUCT__", encodeURIComponent(product));
       await tab.send("Page.navigate", { url });
       await tab.once("Page.loadEventFired", 15000);
@@ -128,6 +135,7 @@ if (require.main === module) (async () => {
       if (!ok) issues.unshift("page did not render");
       checked++;
       report.push({ page: p, who, issues });
+      } catch (e) { checked++; report.push({ page: p, who, issues: ["check could not finish: " + e.message] }); }
     }
     /* every section of a console, opened the way a person would: its nav button */
     if (signIn && signIn.walk) {
@@ -138,8 +146,11 @@ if (require.main === module) (async () => {
       if (!views.length) report.push({ page: signIn.walk + " (sections)", who, issues: ["no section navigation found"] });
       for (const v of views) {
         tab.events = [];
+        /* wait for the view's own render to finish (the console counts them), not a fixed time */
+        const before = await tab.eval("document.documentElement.dataset.rendered || '0'").catch(() => "0");
         await tab.eval(`(() => { const b = document.querySelector('#pSide .p-nav button[data-v="${v}"]'); if (b) b.click(); return !!b; })()`);
-        await sleep(900);
+        for (let i = 0; i < 100; i++) { const now = await tab.eval("document.documentElement.dataset.rendered || '0'").catch(() => before); if (now !== before) break; await sleep(150); }
+        await sleep(300); /* let late async work surface its errors */
         const empty = await tab.eval("(() => { const m = document.querySelector('#view, .p-main, main'); return !m || m.innerText.trim().length < 5 })()").catch(() => false);
         const issues = problems(tab.events);
         if (empty) issues.unshift("section rendered nothing");
