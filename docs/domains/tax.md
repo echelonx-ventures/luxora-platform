@@ -51,6 +51,19 @@ Import duty paid up front. A rate is for a country and the beginning of an item'
 | `zero` | REAL |
 | `note` | TEXT |
 
+### `tax_rate_changes`
+
+| Column | Type |
+|---|---|
+| `id` | INTEGER PRIMARY KEY AUTOINCREMENT |
+| `country` | TEXT NOT NULL |
+| `field` | TEXT NOT NULL |
+| `value` | REAL |
+| `effective_from` | TEXT NOT NULL |
+| `note` | TEXT DEFAULT '' |
+| `created_by` | TEXT DEFAULT '' |
+| `created_at` | TEXT NOT NULL DEFAULT (datetime('now')) |
+
 ## API reference
 
 Every call is JSON over HTTPS; store calls carry the store (`?store=`) and the session; mutating calls accept an `Idempotency-Key` header where noted.
@@ -58,7 +71,12 @@ Every call is JSON over HTTPS; store calls carry the store (`?store=`) and the s
 | Method and path | Handler | What it does |
 |---|---|---|
 | `GET /api/admin/tax/report` | `apiTaxReport` | — |
-| `GET /api/admin/tax` | `apiAdminTaxConfig` | — |
+| `GET /api/admin/tax` | `apiAdminTaxConfig` | the store's tax: its jurisdiction's rule as it stands now, the classes a product or variant may name, the store's own rate, and where its tax applies |
+| `PUT /api/admin/tax/basis` | `apiAdminTaxBasis` | sets where the store's tax applies; an empty value goes back to the platform's (or a served place's) |
+| `GET /api/platform/tax` | `apiPlatformTax` | the platform's default for where tax applies, and the scheduled rate changes |
+| `PUT /api/platform/tax/basis` | `apiPlatformTaxBasis` | the platform owner changes the default every store without its own follows |
+| `POST /api/platform/tax/changes` | `apiPlatformTaxChange` | schedules a jurisdiction's rate (`country`, `field`: standard, reduced, digital or zero, `value`) to change from `effective_from`; checkout charges it from then on |
+| `DELETE /api/platform/tax/changes/:id` | `apiPlatformTaxChangeWithdraw` | withdraws a scheduled change that is not yet in force |
 | `POST /api/admin/tax/quote` | `apiAdminTaxQuote` | — |
 
 ## Data flow
@@ -66,9 +84,9 @@ Every call is JSON over HTTPS; store calls carry the store (`?store=`) and the s
 ```mermaid
 flowchart LR
   U([Store administrator / Platform administrator]) --> UI[API]
-  UI --> API[3 API routes]
+  UI --> API[8 API routes]
   API --> ENG[tax.js, duties_at_checkout.js, tax.js]
-  ENG --> DB[(tax_modes, tax_rules)]
+  ENG --> DB[(tax_modes, tax_rules, tax_rate_changes)]
 
 ```
 

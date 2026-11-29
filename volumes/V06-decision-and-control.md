@@ -267,7 +267,7 @@ stateDiagram-v2
 | **Code** | `lib/registry.js`, `lib/rules.js`, `lib/gates.js`, `lib/tax.js`, `lib/routes/rules.js`, `lib/routes/tax.js`, `lib/seed/gates.json`, `lib/seed/rules.json`, `lib/seed/tax.json` |
 | **Managed in** | `_registry/domains.json` → `D-RUL` |
 
-**Live routes (14)** — what the platform serves today for this domain:
+**Live routes (19)** — what the platform serves today for this domain:
 
 - `GET /api/platform/rules`
 - `POST /api/platform/rules`
@@ -282,6 +282,11 @@ stateDiagram-v2
 - `POST /api/rules/check`
 - `GET /api/admin/tax/report`
 - `GET /api/admin/tax`
+- `PUT /api/admin/tax/basis`
+- `GET /api/platform/tax`
+- `PUT /api/platform/tax/basis`
+- `POST /api/platform/tax/changes`
+- `DELETE /api/platform/tax/changes/:id`
 - `POST /api/admin/tax/quote`
 
 <a id="ucos-rul-000001"></a>

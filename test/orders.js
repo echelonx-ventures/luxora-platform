@@ -202,6 +202,50 @@ const hook = async (type, cs, extra) => {
       ok(((await C9("/api/providers" + Q)).body.gateways || []).some(g => g.id === "cod"), "a provider that lists no currencies charges in any");
     }
 
+    console.log("▸ TAX — where it applies, each line's own rule, rates that change on a date");
+    {
+      const TX = require("../lib/tax.js");
+      set(Y, 9);
+      const CT = await shopper();
+      const sk = db.get("SELECT id FROM skus WHERE tenant_id=1 AND product_id=? AND active=1", Y);
+      await CT("/api/cart" + Q, "POST", { id: Y, qty: 1, sku_id: sk.id });
+      const quote = async country => (await CT("/api/checkout/quote" + Q, "POST", { ...dest, country })).body;
+      const rateOf = q => +(q.tax / (q.total - q.tax)).toFixed(4);
+      const home = await quote("US");
+      const homeRate = TX.forCheckout(1, { goodsBase: 1, otherTaxable: 0, storeRate: (await A("/api/admin/settings" + Q)).body.settings.commerce.taxRate ?? TX.defaultRateFor("US").rate, destination: "US" }).standard;
+      ok(TX.basisFor(1).value === "origin" && TX.basisFor(1).origin === "platform" && home.tax > 0, "by default a store taxes every order at its own rate, as the platform's default says", TX.basisFor(1));
+      ok(rateOf(await quote("GB")) === rateOf(home), "…wherever the order goes", [rateOf(await quote("GB")), rateOf(home)]);
+      ok((await A("/api/admin/settings" + Q, "PUT", { commerce: { taxBasis: "destination" } })).status === 200 && TX.basisFor(1).origin === "store", "the store chooses where its tax applies");
+      const gb = await quote("GB");
+      ok(Math.abs(rateOf(gb) - 0.2) < 0.0006 && rateOf(await quote("US")) === rateOf(home), "taxed where it is delivered: the United Kingdom's rate for an order sent there, its own at home", [rateOf(gb)]);
+      await A("/api/admin/settings" + Q, "PUT", { commerce: { taxBasis: "export_zero" } });
+      ok((await quote("GB")).tax === 0 && (await quote("US")).tax > 0, "or no tax on orders delivered outside its country");
+      ok((await A("/api/admin/settings" + Q, "PUT", { commerce: { taxBasis: "nowhere" } })).status === 400, "a choice that is not on the list is refused");
+      /* a rate the law changes on a date */
+      await A("/api/admin/settings" + Q, "PUT", { commerce: { taxBasis: "destination" } });
+      const later = TX.scheduleChange({ country: "GB", field: "standard", value: 0.25, effective_from: "2999-01-01" }, "test");
+      ok(Math.abs(rateOf(await quote("GB")) - 0.2) < 0.0006, "a change scheduled for later is not charged yet");
+      ok(TX.ruleFor("GB", "2999-06-01").standard === 0.25, "…and is the rate from its date");
+      TX.withdrawChange(later.id);
+      const nowC = TX.scheduleChange({ country: "GB", field: "standard", value: 0.25, effective_from: "2000-01-01" }, "test");
+      ok(Math.abs(rateOf(await quote("GB")) - 0.25) < 0.0006, "a change whose date has come is charged with nothing else edited", rateOf(await quote("GB")));
+      let held = false; try { TX.withdrawChange(nowC.id); } catch (e) { held = e.status === 409; }
+      ok(held, "a change already in force cannot be withdrawn, only followed by another");
+      db.run("DELETE FROM tax_rate_changes WHERE id=?", nowC.id);
+      /* each line's own rule: the variant's over the product's, where per-line rules are switched on */
+      db.run("INSERT OR REPLACE INTO tenant_modules(tenant_id,module_id,status,config) VALUES(1,'tax-perline','installed','{}')");
+      db.run("UPDATE skus SET tax_rule=? WHERE id=?", JSON.stringify({ class: "reduced" }), sk.id);
+      const reduced = await quote("GB");
+      db.run("UPDATE skus SET tax_rule=? WHERE id=?", JSON.stringify({ exempt: true }), sk.id);
+      const exempt = await quote("GB");
+      ok(reduced.tax < gb.tax && exempt.tax < reduced.tax, "a variant's own class or exemption taxes its line by that rule", [gb.tax, reduced.tax, exempt.tax]);
+      db.run("UPDATE skus SET tax_rule='{}' WHERE id=?", sk.id);
+      db.run("DELETE FROM tenant_modules WHERE tenant_id=1 AND module_id='tax-perline'");
+      await A("/api/admin/settings" + Q, "PUT", { commerce: { taxBasis: "" } });
+      ok(TX.basisFor(1).origin === "platform", "clearing the store's choice returns it to the platform's");
+      void homeRate;
+    }
+
     console.log("▸ INVOICES");
     const IV = require("../lib/invoices.js");
     ok(IV.yearLabel(new Date("2026-03-31T12:00:00Z"), 4) === "2526" && IV.yearLabel(new Date("2026-04-01T12:00:00Z"), 4) === "2627" && IV.yearLabel(new Date("2026-04-01"), 1) === "26", "a fiscal year starts when its rule says");

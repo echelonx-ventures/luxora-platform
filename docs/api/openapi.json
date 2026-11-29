@@ -18265,10 +18265,55 @@
   "/api/admin/tax": {
    "get": {
     "operationId": "apiAdminTaxConfig",
-    "summary": "apiAdminTaxConfig",
+    "summary": "The store's tax: its jurisdiction's rule as it stands now, the classes a product or variant may name, the store's own rate, and where its tax applies",
     "tags": [
      "Rule"
     ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "storeKey": []
+     },
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "store-staff"
+   }
+  },
+  "/api/admin/tax/basis": {
+   "put": {
+    "operationId": "apiAdminTaxBasis",
+    "summary": "Sets where the store's tax applies;",
+    "tags": [
+     "Rule"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
     "responses": {
      "200": {
       "description": "Done; the answer as JSON"
@@ -39279,6 +39324,165 @@
      },
      {
       "name": "global_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/tax": {
+   "get": {
+    "operationId": "apiPlatformTax",
+    "summary": "The platform's default for where tax applies, and the scheduled rate changes",
+    "tags": [
+     "Rule"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/tax/basis": {
+   "put": {
+    "operationId": "apiPlatformTaxBasis",
+    "summary": "The platform owner changes the default every store without its own follows",
+    "tags": [
+     "Rule"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/tax/changes": {
+   "post": {
+    "operationId": "apiPlatformTaxChange",
+    "summary": "Schedules a jurisdiction's rate (`country`, `field`: standard, reduced, digital or zero, `value`) to change from `effective_from`;",
+    "description": "schedules a jurisdiction's rate (`country`, `field`: standard, reduced, digital or zero, `value`) to change from `effective_from`; checkout charges it from then on",
+    "tags": [
+     "Rule"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/tax/changes/{id}": {
+   "delete": {
+    "operationId": "apiPlatformTaxChangeWithdraw",
+    "summary": "Withdraws a scheduled change that is not yet in force",
+    "tags": [
+     "Rule"
+    ],
+    "parameters": [
+     {
+      "name": "id",
       "in": "path",
       "required": true,
       "schema": {

@@ -4,7 +4,7 @@
 "use strict";
 
 async function vSettings() {
-  const { settings: st, countries, taxModes, currencies, legalFields, legalGaps, selling } = await api("/admin/settings");
+  const { settings: st, countries, taxModes, currencies, legalFields, legalGaps, selling, taxBasis } = await api("/admin/settings");
   const geo = { countries, taxModes, currencies };
   const reg = await api("/meta");
   const served = await api("/admin/places").catch(() => ({ places: [] }));
@@ -44,6 +44,7 @@ async function vSettings() {
     <label><span>Locale <em class="p-tag">(blank = from country)</em></span><input data-set="commerce.locale" value="${esc(st.commerce.locale || "")}"></label>
     <label><span>Tax mode <em class="p-tag">(blank = country default)</em></span><select data-set="commerce.taxMode"><option value="">— country default —</option>${geo.taxModes.map(t => `<option value="${t.key}" ${st.commerce.taxMode === t.key ? "selected" : ""}>${esc(t.label)} (${esc(t.description || t.key)})</option>`).join("")}</select></label>
     <label><span>Tax rate (0-1, blank = country default)</span><input data-set="commerce.taxRate" type="number" step="any" value="${st.commerce.taxRate == null ? "" : st.commerce.taxRate}"></label>
+    ${taxBasis ? `<label><span>Where tax applies <em class="p-tag">(${esc(taxBasis.label || "")}; each product or variant may name its own tax class)</em></span><select data-set="commerce.taxBasis"><option value="">— inherit (now: ${esc((taxBasis.choices.find(c => c.key === taxBasis.value) || {}).name || taxBasis.value)}) —</option>${taxBasis.choices.map(c => `<option value="${esc(c.key)}" ${taxBasis.origin === "store" && taxBasis.value === c.key ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>` : ""}
     ${inp("commerce.freeShipThreshold", "Free shipping ≥", st.commerce.freeShipThreshold, "number")}${inp("commerce.shipFee", "Shipping fee", st.commerce.shipFee, "number")}${inp("commerce.returnDays", "Days a customer may return an item (0 = no limit)", st.commerce.returnDays, "number")}
     ${inp("commerce.daysPriority", "Priority days", st.commerce.daysPriority, "number")}${inp("commerce.daysStandard", "Standard days", st.commerce.daysStandard, "number")}
     ${inp("commerce.perPage", "Results per page", st.commerce.perPage, "number")}${inp("commerce.cartMaxQty", "Cart max qty", st.commerce.cartMaxQty, "number")}

@@ -46,7 +46,7 @@
     {"pattern": "^/api/admin/(privacy|compliance|retention)(/|$)", "owner": "Compliance"},
     {"pattern": "^/api/(admin|platform)/(audit|chain)(/|$)", "owner": "Audit"},
     {"pattern": "^/api/admin/trash(/|$)", "owner": "Evolution"},
-    {"pattern": "^/api/(rules|admin/rules|platform/rules|admin/tax)(/|$)", "owner": "Rule"},
+    {"pattern": "^/api/(rules|admin/rules|platform/rules|admin/tax|platform/tax)(/|$)", "owner": "Rule"},
     {"pattern": "^/api/platform/policies(/|$)", "owner": "Policy"},
     {"pattern": "^/api/(user|addresses|tenancy|tenant)(/|$)", "owner": "Party"},
     {"pattern": "^/api/admin/(account|users|staff|mode)(/|$)", "owner": "Party"},

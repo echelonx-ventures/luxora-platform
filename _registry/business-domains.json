@@ -1675,10 +1675,12 @@
     ],
     "tables": [
      "tax_rules",
+     "tax_rate_changes",
      "tax_modes"
     ],
     "routes": [
-     "^/api/admin/tax(/|$)"
+     "^/api/admin/tax(/|$)",
+     "^/api/platform/tax(/|$)"
     ],
     "machines": [],
     "capabilities": [

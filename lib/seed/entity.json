@@ -1492,6 +1492,11 @@
      "key": "variant",
      "label": "Variant Attributes",
      "type": "json"
+    },
+    {
+     "key": "tax_rule",
+     "label": "Tax rule (class, rate or exempt; over its product's)",
+     "type": "json"
     }
    ]
   },

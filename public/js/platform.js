@@ -740,6 +740,7 @@ async function vProviders() {
 async function vGeo() {
   const [cs, tm, pv, cy, fx, rules] = await Promise.all([api("/meta/entity/country"), api("/meta/entity/tax_mode"), api("/meta/entity/provider_availability"), api("/meta/entity/currency"), api("/platform/fx"), api("/meta/entity/tax_rule")]);
   const sell = await api("/platform/currency").catch(() => ({ defaults: {} }));
+  const taxp = await api("/platform/tax").catch(() => null);
   P.fx = fx;
   const cnt = {}; pv.rows.forEach(r => cnt[r.provider_id] = (cnt[r.provider_id] || 0) + 1);
   /* tax is owned by the tax engine, so a country's rate is looked up from the engine's own
@@ -770,6 +771,19 @@ async function vGeo() {
       <label><span>From (blank: now)</span><input id="psFrom" type="datetime-local"></label>
       <label><span>Until (blank: no end)</span><input id="psTo" type="datetime-local"></label>
       <button class="p-btn sm primary" id="psSave">Save defaults</button></div></div>
+  ${taxp ? `<div class="p-panel"><h2>Where tax applies, and rate changes</h2>
+    <p class="p-tag">Every store follows this unless it sets its own. A rate change takes effect on its date by itself; until then it can be withdrawn.</p>
+    <div class="row3" style="display:grid;grid-template-columns:2fr auto;gap:12px;align-items:end">
+      <label><span>Where tax applies — the platform's default</span><select id="txBasis">${taxp.choices.map(c => `<option value="${esc(c.key)}" ${taxp.basis === c.key ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>
+      <button class="p-btn sm primary" id="txBasisSave">Save default</button></div>
+    <div class="row3" style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 2fr auto;gap:12px;align-items:end;margin-top:12px">
+      <label><span>Country</span><select id="txCountry">${cs.rows.map(x => `<option value="${esc(x.code)}">${esc(x.code)} · ${esc(x.name)}</option>`).join("")}</select></label>
+      <label><span>Rate</span><select id="txField"><option>standard</option><option>reduced</option><option>digital</option><option>zero</option></select></label>
+      <label><span>New rate (0.18 = 18%)</span><input id="txValue" type="number" step="any" min="0" max="1"></label>
+      <label><span>From</span><input id="txFrom" type="datetime-local"></label>
+      <label><span>Note</span><input id="txNote" maxlength="200" placeholder="e.g. budget change"></label>
+      <button class="p-btn sm primary" id="txSchedule">Schedule</button></div>
+    <table class="p-table" style="margin-top:12px"><thead><tr><th>Country</th><th>Rate</th><th class="num">New rate</th><th>From</th><th>Note</th><th></th></tr></thead><tbody>${(taxp.changes || []).map(c => `<tr><td>${esc(c.country)}</td><td>${esc(c.field)}</td><td class="num">${c.value == null ? "—" : esc((c.value * 100).toFixed(2)) + "%"}</td><td>${esc(c.effective_from)}</td><td class="p-tag">${esc(c.note || "")}</td><td>${c.effective_from > new Date().toISOString().slice(0, 19).replace("T", " ") ? `<button class="p-btn sm danger" data-txw="${c.id}">Withdraw</button>` : '<span class="p-tag">in force</span>'}</td></tr>`).join("") || '<tr><td colspan="6" class="p-empty">No rate changes scheduled</td></tr>'}</tbody></table></div>` : ""}
   <div class="p-panel"><h2>Conversions &amp; FX feed</h2>
     <div class="row3" style="display:grid;grid-template-columns:1fr 2fr auto;gap:12px;align-items:end">
       <label><span>Rate source</span><select id="fxProv">${(fx.sources || []).map(x => `<option value="${esc(x.key)}" ${fx.provider.provider === x.key ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>
@@ -797,6 +811,11 @@ async function wireGeoFx() {
   if (!g("fxSync")) return;
   g("fxProvSave").onclick = async () => { try { await api("/platform/fx/provider", "PUT", { provider: g("fxProv").value, url: g("fxUrl").value }); toast("FX provider saved"); render(); } catch (e) { toast(e.message); } };
   const iso = v => v ? new Date(v).toISOString() : undefined;
+  if (g("txBasisSave")) {
+    g("txBasisSave").onclick = async () => { try { await api("/platform/tax/basis", "PUT", { basis: g("txBasis").value }); toast("Default saved"); } catch (e) { toast(e.message); } };
+    g("txSchedule").onclick = async () => { try { await api("/platform/tax/changes", "POST", { country: g("txCountry").value, field: g("txField").value, value: g("txValue").value === "" ? null : Number(g("txValue").value), effective_from: g("txFrom").value ? g("txFrom").value.replace("T", " ") : undefined, note: g("txNote").value }); toast("Rate change scheduled"); render(); } catch (e) { toast(e.message); } };
+    d.querySelectorAll("[data-txw]").forEach(b => b.onclick = async () => { try { await api("/platform/tax/changes/" + b.dataset.txw, "DELETE"); toast("Withdrawn"); render(); } catch (e) { toast(e.message); } });
+  }
   g("psSave").onclick = async () => { try { await api("/platform/currency", "PUT", { localCurrency: g("psLocal").value === "true", currencies: [...g("psExtra").selectedOptions].map(o => o.value), from: iso(g("psFrom").value), to: iso(g("psTo").value) }); toast("Defaults saved"); render(); } catch (e) { toast(e.message); } };
   g("fxSync").onclick = async () => { try { const r = await api("/platform/fx/sync", "POST", {}); toast("Synced " + r.applied.length + " rates" + (r.skipped.length ? " (skipped " + r.skipped.join(",") + ")" : "")); render(); } catch (e) { toast(e.message); } };
   const bg = g("fxBulkGo"); if (bg) bg.onclick = async () => { try { const rates = JSON.parse(g("fxBulk").value); const r = await api("/platform/fx/rates", "POST", { rates, note: "platform bulk" }); toast("Applied " + r.applied.length + (r.skipped.length ? ", skipped " + r.skipped.join(",") : "")); render(); } catch (e) { toast(e.message); } };

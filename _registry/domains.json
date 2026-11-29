@@ -533,6 +533,23 @@
    "lib/routes/access.js the acting role is the person's, the key's or the platform administrator's; creating staff follows the owner rule",
    "test/assistant.js a key keeper cannot mint an owner key; a team lead's key cannot create or promote an owner or give custom permissions (each failed before the fix)"
   ]
+ },
+ {
+  "amendmentId": "AMD-0084",
+  "date": "2026-11-29",
+  "authorisedBy": "Platform owner",
+  "summary": "Tax is configured, rule-driven and kept current, per line. Checkout's tax now comes from the tax engine instead of one store rate. Where a store's tax applies is a Rule setting on the kernel (tax.basis; the choices are lib/seed/tax.json BASIS): where the store is (the platform's default, so nothing changes until someone chooses), where the order is delivered (that country's rule, the store's own where it has none), or the store's rate at home and none on orders delivered abroad — resolved from the store's node, a place it serves, or the platform's default set from the Master Platform. Each line is taxed by its own rule where per-line rules are switched on: the variant's (skus.tax_rule) over the product's, else the default class, a class taking its rate from the jurisdiction's rule. A jurisdiction's rate can be scheduled to change from a date (tax_rate_changes): from then on every store charges it with nothing edited on the day, a store without its own rate included; a change not yet in force can be withdrawn. Store console → Settings → Where tax applies; Platform console → Geo → Where tax applies, and rate changes.",
+  "changes": [
+   "lib/tax.js ruleFor at a moment with scheduled changes; scheduleChange, changes, withdrawChange; declare, basisFor, setBasis, platformBasis; forCheckout",
+   "lib/seed/tax.json BASIS",
+   "lib/db.js tax_rate_changes, skus.tax_rule; the setting declared at boot",
+   "lib/api.js computeTax through forCheckout with the order's destination; each line's rule is the variant's over the product's",
+   "lib/settings.js commerce.taxBasis goes to the kernel; lib/routes/rules.js serves it",
+   "lib/routes/tax.js PUT /api/admin/tax/basis, GET /api/platform/tax, PUT /api/platform/tax/basis, POST /api/platform/tax/changes, DELETE /api/platform/tax/changes/:id",
+   "lib/seed/entity.json sku tax_rule",
+   "public/js/admin/rules.js Where tax applies; public/js/platform.js the default and rate changes",
+   "test/orders.js origin by default; destination; none abroad; a refused choice; a change later, from its date, withdrawn, in force; a variant's class and exemption; inherit again"
+  ]
  }
   ],
   "domains": [

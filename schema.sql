@@ -404,7 +404,7 @@ CREATE TABLE skus (
   id INTEGER PRIMARY KEY AUTOINCREMENT, tenant_id INTEGER NOT NULL, product_id TEXT NOT NULL,
   code TEXT NOT NULL, name TEXT DEFAULT '', identity TEXT DEFAULT '{}', variant TEXT DEFAULT '{}',
   price REAL, mrp REAL, stock INTEGER DEFAULT 0, active INTEGER DEFAULT 1
-, group_id INTEGER, uid TEXT);
+, tax_rule TEXT DEFAULT '{}', group_id INTEGER, uid TEXT);
 CREATE TABLE relationships (
   id INTEGER PRIMARY KEY AUTOINCREMENT, tenant_id INTEGER NOT NULL,
   from_id TEXT NOT NULL, to_id TEXT NOT NULL, type TEXT NOT NULL
@@ -1369,6 +1369,10 @@ CREATE TABLE tax_rules (
   mode TEXT NOT NULL DEFAULT 'manual',
   standard REAL NOT NULL DEFAULT 0,
   reduced REAL, digital REAL, zero REAL, note TEXT
+);
+CREATE TABLE tax_rate_changes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, country TEXT NOT NULL, field TEXT NOT NULL, value REAL,
+  effective_from TEXT NOT NULL, note TEXT DEFAULT '', created_by TEXT DEFAULT '', created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE UNIQUE INDEX ux_tax_modes_uid ON tax_modes(uid);
 CREATE TRIGGER trg_tax_modes_uid AFTER INSERT ON tax_modes

@@ -181,6 +181,7 @@ Priced per unit of weight; stock is counted in the smallest step.
 | `mrp` | REAL |
 | `stock` | INTEGER DEFAULT 0 |
 | `active` | INTEGER DEFAULT 1 |
+| `tax_rule` | TEXT DEFAULT '{}' |
 | `group_id` | INTEGER |
 | `uid` | TEXT |
 

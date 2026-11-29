@@ -207,5 +207,40 @@
     "address"
    ]
   }
+ },
+ "BASIS": {
+  "$comment": "Where a store's tax applies is a Tax setting on the kernel (lib/tax.js), resolved from the store's node: its own value, else one set for a place it serves, else the platform's default set from the Master Platform. The choices are this list; each says which jurisdiction's rule taxes an order.",
+  "actor": "tax",
+  "setting": {
+   "name": "tax.basis",
+   "owner": "Rule",
+   "type": "text",
+   "label": "Where the store's tax applies",
+   "platformDefault": "origin"
+  },
+  "choices": [
+   {
+    "key": "origin",
+    "name": "Where the store is",
+    "jurisdiction": "store"
+   },
+   {
+    "key": "destination",
+    "name": "Where the order is delivered (the store's own rule where that place has none)",
+    "jurisdiction": "destination"
+   },
+   {
+    "key": "export_zero",
+    "name": "The store's rate at home, none on orders delivered outside its country",
+    "jurisdiction": "store",
+    "zeroAbroad": true
+   }
+  ],
+  "origins": {
+   "store": "set for this store",
+   "place": "set for a place it serves",
+   "platform": "the platform's default",
+   "none": "not set"
+  }
  }
 }
