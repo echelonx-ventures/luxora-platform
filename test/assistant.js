@@ -112,6 +112,28 @@ const birth = { date: "1990-03-15", time: "11:00", timeZone: "Asia/Kolkata", lat
     ok(cols.st === 200 && cols.b.collections.some(c => c.key === "astro") && cols.b.modes.length === 4, "the owner sees the collections and the four modes");
     const key = await f("/api/admin/mcp-keys", "POST", { name: "Claude Desktop", role: "support" });
     ok(key.st === 200 && /^lxm_/.test(key.b.key), "the owner issues an MCP key for the support role (shown once)");
+    /* a key is never given more than its issuer holds: a role that may manage keys (AI and settings) but
+       not the team cannot mint an owner key, which could */
+    await f("/api/admin/roles", "POST", { key: "keykeeper", name: "Key keeper", sections: { ai: "write", settings: "write" } });
+    const mk = await f("/api/admin/mcp-keys", "POST", { name: "Key keeper tool", role: "keykeeper" });
+    const asKey = (path, body) => fetch(BASE + path, { method: "POST", headers: { Authorization: "Bearer " + mk.b.key, "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(async r => ({ st: r.status, b: await r.json().catch(() => ({})) }));
+    const up = await asKey("/api/admin/mcp-keys", { name: "escalate", role: "owner" });
+    ok(mk.st === 200 && up.st === 403 && /more than you hold/.test(up.b.error || ""), "a key cannot be given a role reaching further than its issuer's own", up);
+    const same = await asKey("/api/admin/mcp-keys", { name: "another key keeper", role: "keykeeper" });
+    ok(same.st === 200 && /^lxm_/.test(same.b.key || ""), "…but one no wider than the issuer's is issued", same.st);
+    /* a role that manages the team, acting through its key, cannot make an owner — a key has no user, so it
+       is never mistaken for the owner */
+    await f("/api/admin/roles", "POST", { key: "teamlead", name: "Team lead", sections: { team: "write" } });
+    const tk = await f("/api/admin/mcp-keys", "POST", { name: "Team tool", role: "teamlead" });
+    const asTeam = (method, path, body) => fetch(BASE + path, { method, headers: { Authorization: "Bearer " + tk.b.key, "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(async r => ({ st: r.status, b: await r.json().catch(() => ({})) }));
+    const mkOwner = await asTeam("POST", "/api/admin/staff", { name: "Shadow", email: "shadow@example.com", password: "Long-Enough-Pass-9", staff_role: "owner" });
+    ok(mkOwner.st === 403, "a team lead cannot create an owner", mkOwner);
+    const mkPerms = await asTeam("POST", "/api/admin/staff", { name: "Shadow", email: "shadow@example.com", password: "Long-Enough-Pass-9", staff_role: "support", perms: { payments: "write" } });
+    ok(mkPerms.st === 403, "…nor give someone custom permissions", mkPerms);
+    const mkSupport = await asTeam("POST", "/api/admin/staff", { name: "Helper", email: "helper@example.com", password: "Long-Enough-Pass-9", staff_role: "support" });
+    ok(mkSupport.st === 200, "…but can add a support member", mkSupport);
+    const promote = await asTeam("PUT", "/api/admin/staff/" + mkSupport.b.id, { staff_role: "owner" });
+    ok(promote.st === 403, "…and cannot promote anyone to owner through a key", promote);
     const B = { Authorization: "Bearer " + key.b.key, "Content-Type": "application/json" };
     const rpc = async m => (await fetch(BASE + "/api/mcp", { method: "POST", headers: B, body: JSON.stringify(m) })).json();
     const tl = await rpc({ jsonrpc: "2.0", id: 1, method: "tools/list" });
@@ -121,7 +143,7 @@ const birth = { date: "1990-03-15", time: "11:00", timeZone: "Asia/Kolkata", lat
     const bad = await fetch(BASE + "/api/mcp", { method: "POST", headers: { Authorization: "Bearer lxm_" + "0".repeat(48), "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }) });
     ok(bad.status === 401, "an unknown key is refused");
     const ks = (await f("/api/admin/mcp-keys")).b.keys;
-    await f("/api/admin/mcp-keys/" + ks[0].id, "DELETE");
+    await f("/api/admin/mcp-keys/" + ks.find(k => k.name === "Claude Desktop").id, "DELETE");
     ok((await fetch(BASE + "/api/mcp", { method: "POST", headers: B, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }) })).status === 401, "a revoked key stops working at once");
   } catch (e) { failed++; console.log("  ✗ harness error: " + (e && e.stack || e)); }
   finally { srv.kill("SIGTERM"); await sleep(300); clean(); }
