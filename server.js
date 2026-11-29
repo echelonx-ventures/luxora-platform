@@ -480,6 +480,8 @@ setInterval(() => CL.once("hourly", 3600 * 1000, () => {
 }), 3600 * 1000).unref();
 /* live payments whose webhook never came are looked up with their gateway on a cadence */
 require("./lib/api.js").startPaymentSweep();
+/* the platform's own billing: renewals, trials ending, unpaid falling back, usage invoiced (lib/price-book.js) */
+require("./lib/price-book.js").start();
 /* shoppers' alerts are re-checked (prices also move by imports and rules, not only edits) and
    pickup parcels past their holding time expire, on the platform policy's cadence */
 (function shopperSweep() {

@@ -460,10 +460,43 @@ async function tenantModal(id) {
   };
 }
 
+/* the price book: what everything a store can get costs — from the item, its group or its kind, for
+   every store, a place or one store — and the platform's own billing settings */
+const termsText = t => !t || t.model === "free" ? "Free" : t.model === "one_time" ? money(t.amount) + " once" : t.model === "recurring" ? money(t.amount) + " / " + (t.interval || "month") + (t.trial_days ? " · " + t.trial_days + "-day trial" : "") : money(t.amount) + " per " + (t.unit || "unit");
+async function vPriceBook() {
+  const [pb, tenants] = await Promise.all([api("/platform/billing/pricing").catch(() => null), api("/platform/tenants").catch(() => ({ tenants: [] }))]);
+  if (!pb) return "";
+  P.pb = pb;
+  const st = pb.settings, sh = pb.settingsShape, tl = (tenants.tenants || tenants || []);
+  const opt = (vals, cur) => vals.map(v => `<option value="${esc(v)}" ${String(cur) === String(v) ? "selected" : ""}>${esc(v)}</option>`).join("");
+  return `<div class="p-panel" id="priceBook"><h2>💲 Price book</h2>
+    <p class="p-tag">Every module, capability, plan and add-on is free, one-time, recurring or per unit. A price is found from the item, then its own catalogue price, then its group, then its whole kind — for one store, a place it serves, or every store — else it is free. Recurring prices renew at the price in force on the day.</p>
+    <div class="row3" style="display:grid;grid-template-columns:repeat(5,1fr) auto;gap:12px;align-items:end">
+      <label><span>Settings for</span><select id="pbsStore"><option value="">Every store</option>${tl.map(t => `<option value="${t.id}">${esc(t.name || t.slug)}</option>`).join("")}</select></label>
+      <label><span>Billing</span><select id="pbsMode">${opt(sh.mode.choices, st.mode)}</select></label>
+      <label><span>Grace days</span><input id="pbsGrace" type="number" min="0" value="${esc(st.graceDays)}"></label>
+      <label><span>When unpaid</span><select id="pbsUnpaid">${opt(sh.onUnpaid.choices, st.onUnpaid)}</select></label>
+      <label><span>Fall back to plan (blank: the first)</span><input id="pbsPlan" value="${esc(st.fallbackPlan)}"></label>
+      <button class="p-btn sm primary" id="pbsSave">Save settings</button></div>
+    <div class="row3" style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;margin-top:14px">
+      <label><span>Kind</span><select id="pbKind">${Object.entries(pb.kinds).map(([k, d]) => `<option value="${k}">${esc(d.name)}</option>`).join("")}</select></label>
+      <label><span>Level</span><select id="pbLevel">${pb.levels.map(l => `<option value="${l.key}">${esc(l.key)}</option>`).join("")}</select></label>
+      <label><span>Item or group</span><input id="pbKey" placeholder="item key, or group"></label>
+      <label><span>For</span><select id="pbStore"><option value="">Every store (list price)</option>${tl.map(t => `<option value="${t.id}">${esc(t.name || t.slug)}</option>`).join("")}</select></label>
+      <label><span>Model</span><select id="pbModel">${pb.models.map(m => `<option value="${esc(m.key)}">${esc(m.name || m.key)}</option>`).join("")}</select></label>
+      <label><span>Amount</span><input id="pbAmount" type="number" step="any" min="0"></label>
+      <label><span>Currency (blank: platform's)</span><input id="pbCur" maxlength="3"></label>
+      <label><span>Every</span><select id="pbInterval">${Object.keys(pb.intervals).map(k => `<option>${esc(k)}</option>`).join("")}</select></label>
+      <label><span>Trial days</span><input id="pbTrial" type="number" min="0"></label>
+      <label><span>From (blank: now)</span><input id="pbFrom" type="datetime-local"></label>
+      <label><span>Until (blank: no end)</span><input id="pbTo" type="datetime-local"></label>
+      <span style="display:flex;gap:6px"><button class="p-btn sm primary" id="pbSave">Set price</button><button class="p-btn sm" id="pbClear">Clear</button></span></div>
+    <div class="p-scroll-x" style="margin-top:12px"><table class="p-table"><thead><tr><th>Kind</th><th>Item</th><th>Group</th><th>Price</th><th>From</th><th></th></tr></thead><tbody>${pb.items.map(i => `<tr><td>${esc(i.kind)}</td><td><b>${esc(i.name)}</b><br><code style="font-size:11px">${esc(i.key)}</code></td><td class="p-tag">${esc(i.group || "")}</td><td>${esc(termsText(i.terms))}</td><td class="p-tag">${esc(i.label || i.origin)}</td><td><button class="p-btn sm" data-pbedit="${esc(i.kind + "|" + i.key)}">Edit</button></td></tr>`).join("")}</tbody></table></div></div>`;
+}
 async function vPlans() {
   const { plans } = await api("/platform/plans");
   P.plans = plans;
-  return `<div class="p-panel"><div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+  return await vPriceBook() + `<div class="p-panel"><div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
     <h2 style="margin:0">Plans</h2><span style="flex:1"></span><button class="p-btn primary sm" id="newPlan">+ New plan</button></div>
     <table class="p-table"><thead><tr><th>Name</th><th class="num">Price/mo</th><th>Currency</th><th class="num">Max products</th><th class="num">Max orders/mo</th><th></th></tr></thead>
     <tbody>${plans.map(p => `<tr><td><b>${esc(p.name)}</b></td><td class="num">${money(p.price_month)}</td><td>${esc(p.currency)}</td><td class="num">${p.max_products.toLocaleString()}</td><td class="num">${p.max_orders_month.toLocaleString()}</td>
@@ -1402,6 +1435,27 @@ document.addEventListener("click", async e => {
       }
       return { valid: true };
     };
+    /* the price book: settings, a price set or cleared, a row picked into the editor */
+    if (e.target.matches && e.target.matches("#pbsSave")) {
+      const v = id => document.getElementById(id).value, t = v("pbsStore");
+      try { await api("/platform/billing/pricing/settings", "PUT", { tenant_id: t ? Number(t) : undefined, mode: v("pbsMode"), graceDays: Number(v("pbsGrace")), onUnpaid: v("pbsUnpaid"), fallbackPlan: v("pbsPlan") }); toast("Billing settings saved"); } catch (x) { toast(x.message); }
+      return;
+    }
+    if (e.target.matches && (e.target.matches("#pbSave") || e.target.matches("#pbClear"))) {
+      const v = id => document.getElementById(id).value, clear = e.target.id === "pbClear";
+      const iso = x => x ? new Date(x).toISOString() : undefined;
+      const terms = clear ? null : { model: v("pbModel"), amount: v("pbAmount") === "" ? 0 : Number(v("pbAmount")), currency: v("pbCur") || undefined, interval: v("pbInterval"), trial_days: v("pbTrial") ? Number(v("pbTrial")) : undefined };
+      try { await api("/platform/billing/pricing/price", "PUT", { kind: v("pbKind"), level: v("pbLevel"), key: v("pbKey"), tenant_id: v("pbStore") ? Number(v("pbStore")) : undefined, terms, from: iso(v("pbFrom")), to: iso(v("pbTo")) }); toast(clear ? "Price cleared" : "Price set"); render(); } catch (x) { toast(x.message); }
+      return;
+    }
+    const pbe = e.target.closest && e.target.closest("[data-pbedit]");
+    if (pbe && P.pb) {
+      const [kind, key] = pbe.dataset.pbedit.split("|"), it = P.pb.items.find(i => i.kind === kind && i.key === key) || {}, t = it.terms || {};
+      const put = (id, val) => { const el = document.getElementById(id); if (el) el.value = val == null ? "" : val; };
+      put("pbKind", kind); put("pbLevel", "item"); put("pbKey", key); put("pbModel", t.model || "free"); put("pbAmount", t.amount); put("pbCur", t.currency); put("pbInterval", t.interval || "month"); put("pbTrial", t.trial_days);
+      document.getElementById("pbKey").scrollIntoView({ block: "center" });
+      return;
+    }
     if (e.target.matches && e.target.matches("[data-punitsave]")) {
       const body = {}; document.querySelectorAll("[data-punit]").forEach(x => { body[x.dataset.punit] = x.value; });
       try { await api("/platform/shipping/units", "PUT", body); toast("Parcel unit defaults saved"); } catch (x) { toast(x.message); }

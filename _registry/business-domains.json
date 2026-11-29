@@ -341,10 +341,12 @@
    ],
    "owns": {
     "files": [
-     "lib/billing.js"
+     "lib/billing.js",
+     "lib/price-book.js"
     ],
     "tables": [
      "plans",
+     "billing_items",
      "invoices",
      "invoice_lines",
      "credit_notes",

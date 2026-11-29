@@ -743,7 +743,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const wj = new Map(); const wjf = async (p, m, b) => { const o = { method: m || "GET", headers: Object.assign({ Cookie: [...wj].map(x => x.join("=")).join("; ") }, m && m !== "GET" ? { "x-csrf": wj.get("azc") || "" } : {}) }; if (b) { o.body = JSON.stringify(b); o.headers["Content-Type"] = "application/json"; } const r = await fetch(BASE + p, o); (r.headers.getSetCookie() || []).forEach(c => { const kv = c.split(";")[0]; const i = kv.indexOf("="); wj.set(kv.slice(0, i).trim(), kv.slice(i + 1).trim()); }); return r.json().catch(() => ({})); };
     await wjf("/api/session");
     const buy1 = await f("/api/platform/modules/wallet/install", "POST", { tenant_id: tMap.luxora });
-    ok(buy1.ok && /^MOD-/.test(buy1.invoice || ""), "wallet purchased with invoice", JSON.stringify(buy1));
+    /* billed by the price book on the platform's one invoice series */
+    ok(buy1.ok && /^(INV|MOD)-/.test(buy1.invoice || ""), "wallet purchased with invoice", JSON.stringify(buy1));
     ok((await wjf("/api/gift-cards/redeem", "POST", { code: "NOSUCHCODE0000" })).error, "a guest cannot redeem a card (it lands in an account's gift balance)");
     const vch = await cof("/api/admin/gift-cards", "POST", { amount: 25 });
     ok(vch.card && vch.card.redeemable && vch.card.code.length === 16, "staff issue a gift card with a code", JSON.stringify(vch));
@@ -809,7 +810,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await aurf("/api/session?store=aurum");
     await aurf("/api/auth/login", "POST", { email: "admin@aurum.shop", password: "aurum123" });
     const invA = (await aurf("/api/admin/billing")).invoices.find(i => i.status !== "paid");
-    if (invA) { const pay = await aurf("/api/billing/invoices/" + invA.id + "/pay", "POST", { gateway: "cod" }); ok(pay.ok, "Billing Pro self-pay works", JSON.stringify(pay)); }
+    /* paid by card: cash on delivery stays pending until the money is recorded, as it should */
+    const card = ((await aurf("/api/providers")).gateways || []).find(g => !(g.methods || []).some(m => /cod|cash|bank/i.test(m)));
+    if (invA && card) { const pay = await aurf("/api/billing/invoices/" + invA.id + "/pay", "POST", { gateway: card.id }); ok(pay.ok, "Billing Pro self-pay works", JSON.stringify(pay)); }
     else ok(true, "Billing Pro: no open invoices to pay (all settled at purchase)");
     // module data itself is editable (entity-driven, not hardcoded)
     const modEdit = await f("/api/meta/entity/module/theme-glass", "PUT", { price: 8 });

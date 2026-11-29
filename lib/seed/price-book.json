@@ -1,0 +1,155 @@
+{
+  "$comment": "The price book (lib/price-book.js): what everything a store can get costs, and how the platform bills it itself. Nothing here is a store's saved setting: a price is a record setting on the kernel named billing.price.<kind>.<item>, assigned with a time window and answered by the resolver up the store's relationships — the store's own price, else one set for a place it serves, else the platform's list price — and, where none is assigned, the item's own catalogue price (`listFrom`), and finally free. The billing settings are kernel settings the same way, so one store (a partner, a pilot) can be given everything free, its own grace period or its own fallback. A price's model is one of `models`; a recurring price renews every `interval`, at the price in force on the day it renews. A price is looked for from the most particular entity to the most general — the item, then its group, then its whole kind (billing.price.<kind>.item.<item>, .group.<group>, .all) — and at each level the resolver answers for the store, a place it serves, then the platform, in the price's time window. The models and intervals are registry lists (billingModels, billingIntervals) an operator extends in Data Studio.",
+  "actor": "billing",
+  "owner": "Offering",
+  "pricePrefix": "billing.price",
+  "models": [
+    {
+      "key": "free",
+      "name": "Free"
+    },
+    {
+      "key": "one_time",
+      "name": "One-time"
+    },
+    {
+      "key": "recurring",
+      "name": "Recurring"
+    },
+    {
+      "key": "usage",
+      "name": "Per unit used"
+    }
+  ],
+  "intervals": {
+    "month": 1,
+    "year": 12
+  },
+  "kinds": {
+    "module": {
+      "name": "Module",
+      "listFrom": "module",
+      "groupBy": "category",
+      "groupName": "Module category"
+    },
+    "capability": {
+      "name": "Capability",
+      "listFrom": "free",
+      "groupBy": "domain",
+      "groupName": "Capability domain"
+    },
+    "plan": {
+      "name": "Plan",
+      "listFrom": "plan"
+    },
+    "addon": {
+      "name": "Add-on",
+      "listFrom": "addon",
+      "groupBy": "group",
+      "groupName": "Add-on group"
+    }
+  },
+  "addons": [
+    {
+      "key": "extra_products",
+      "name": "More products",
+      "limit": "max_products",
+      "per": 100,
+      "listPrice": {
+        "model": "recurring",
+        "amount": 5,
+        "interval": "month"
+      },
+      "group": "allowance"
+    },
+    {
+      "key": "extra_orders",
+      "name": "More orders a month",
+      "limit": "max_orders_month",
+      "per": 500,
+      "listPrice": {
+        "model": "recurring",
+        "amount": 5,
+        "interval": "month"
+      },
+      "group": "allowance"
+    },
+    {
+      "key": "ai_units",
+      "name": "AI usage",
+      "listPrice": {
+        "model": "usage",
+        "amount": 0.002,
+        "unit": "unit"
+      },
+      "group": "usage"
+    }
+  ],
+  "settings": {
+    "mode": {
+      "name": "billing.mode",
+      "type": "text",
+      "label": "Charge for what stores get, or give everything free",
+      "platformDefault": "charge",
+      "choices": [
+        "charge",
+        "free"
+      ]
+    },
+    "graceDays": {
+      "name": "billing.grace_days",
+      "type": "integer",
+      "label": "Days an invoice may stay unpaid before what it pays for falls back",
+      "platformDefault": 7
+    },
+    "onUnpaid": {
+      "name": "billing.on_unpaid",
+      "type": "text",
+      "label": "What happens when an invoice is still unpaid after the grace days",
+      "platformDefault": "fallback",
+      "choices": [
+        "fallback",
+        "keep"
+      ]
+    },
+    "fallbackPlan": {
+      "name": "billing.fallback_plan",
+      "type": "text",
+      "label": "The plan a store falls back to (blank: the first plan)",
+      "platformDefault": ""
+    }
+  },
+  "statuses": {
+    "trial": "trial",
+    "active": "active",
+    "unpaid": "unpaid",
+    "fallback": "fallback",
+    "ended": "ended"
+  },
+  "origins": {
+    "store": "set for this store",
+    "place": "set for a place it serves",
+    "platform": "the platform's list price",
+    "catalogue": "the item's catalogue price",
+    "free": "free — no price set",
+    "mode": "free — the store is on free billing"
+  },
+  "levels": [
+    {
+      "key": "item",
+      "name": "The item itself"
+    },
+    {
+      "key": "group",
+      "name": "Its group (a module's category, a capability's domain, an add-on's group)"
+    },
+    {
+      "key": "kind",
+      "name": "Everything of its kind"
+    }
+  ],
+  "registries": {
+    "models": "billingModels",
+    "intervals": "billingIntervals"
+  }
+}

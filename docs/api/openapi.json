@@ -1506,10 +1506,135 @@
     "x-audience": "store-staff"
    }
   },
+  "/api/admin/billing/addons": {
+   "post": {
+    "operationId": "apiAdminAddonBuy",
+    "summary": "Buys `units` of an add-on (more products, more orders a month…), billed at the store's price for it",
+    "tags": [
+     "Offering"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "storeKey": []
+     },
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "store-staff"
+   }
+  },
+  "/api/admin/billing/addons/{key}": {
+   "delete": {
+    "operationId": "apiAdminAddonRelease",
+    "summary": "Gives up an add-on: nothing more is billed and its allowance goes",
+    "tags": [
+     "Offering"
+    ],
+    "parameters": [
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "storeKey": []
+     },
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "store-staff"
+   }
+  },
   "/api/admin/billing/detail": {
    "get": {
     "operationId": "apiAdminBillingDetail",
     "summary": "apiAdminBillingDetail",
+    "tags": [
+     "Offering"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "storeKey": []
+     },
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "store-staff"
+   }
+  },
+  "/api/admin/billing/pricing": {
+   "get": {
+    "operationId": "apiAdminPricing",
+    "summary": "What the store pays for what it can get, why, and what it has taken",
     "tags": [
      "Offering"
     ],
@@ -32851,6 +32976,209 @@
       }
      }
     },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/billing/pricing": {
+   "get": {
+    "operationId": "apiPlatformPricing",
+    "summary": "The price book as the platform sets it: every item with its list price and where it comes from (the item, its group or its kind;",
+    "description": "the price book as the platform sets it: every item with its list price and where it comes from (the item, its group or its kind; the catalogue; free), the billing settings and the choices",
+    "tags": [
+     "Offering"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/billing/pricing/price": {
+   "put": {
+    "operationId": "apiPlatformPricingSet",
+    "summary": "Sets a price: `kind`, `key` and `level` (item, group or kind);",
+    "description": "sets a price: `kind`, `key` and `level` (item, group or kind); `terms` (null clears); for every store (the list price), one store (`tenant_id`) or a place (`place`); from `from` until `to`",
+    "tags": [
+     "Offering"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/billing/pricing/run": {
+   "post": {
+    "operationId": "apiPlatformPricingRun",
+    "summary": "Runs the billing sweep now: renewals, trials ending, unpaid falling back, paid coming back, usage",
+    "tags": [
+     "Offering"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/billing/pricing/settings": {
+   "put": {
+    "operationId": "apiPlatformPricingSettings",
+    "summary": "The billing settings — charge or everything free, grace days, on unpaid, fallback plan — for every store, or one (`tenant_id`;",
+    "description": "the billing settings — charge or everything free, grace days, on unpaid, fallback plan — for every store, or one (`tenant_id`; a blank value returns it to the platform's)",
+    "tags": [
+     "Offering"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/billing/pricing/stores/{id}": {
+   "get": {
+    "operationId": "apiPlatformPricingStore",
+    "summary": "One store's prices and billing: what each item costs it and why, its settings, what it has taken",
+    "tags": [
+     "Offering"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
     "responses": {
      "200": {
       "description": "Done; the answer as JSON"

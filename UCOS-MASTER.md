@@ -1,6 +1,6 @@
 # UCOS Ω∞ — Master Document
 
-**Projected from** `_registry/` (the single source of truth). Never edit this file or a volume: change the registry, then run `npm run registry`. Last amendment: AMD-0084 (2026-11-29).
+**Projected from** `_registry/` (the single source of truth). Never edit this file or a volume: change the registry, then run `npm run registry`. Last amendment: AMD-0085 (2026-11-29).
 
 ## Contents
 
@@ -447,6 +447,7 @@ Ready-made, editable compositions of domains. Volume: [V13](volumes/V13-composit
 | <a id="amd-0082"></a>AMD-0082 | 2026-11-29 | Platform owner | A gateway charges only in the currencies its provider lists. Each provider record has a currencies list (provider_defs.currencies, edited in the Provider Registry; empty is any). Checkout offers only gateways that can charge in the currency the shopper is shown, and refuses one chosen anyway, saying it cannot charge in that currency. |
 | <a id="amd-0083"></a>AMD-0083 | 2026-11-29 | Platform owner | Security review of the work since the go-live hardening (AMD-0051): three ways to gain more than one was given are closed. A store key (the same key MCP clients use) acts as its role across the whole API, and any role that could issue keys could issue one for the owner role; a key is now never given a role reaching further, section by section, than its issuer's own grants (role and personal grants). Creating a staff member had no owner check, so whoever managed the team could create an owner, or give anyone custom permissions, with a password of their choosing; it now has the same rule as changing one. Changing a staff member read the acting person's role from the session's user, which a key does not have, so a key counted as the owner; the acting role is now the person's, the key's, or the platform administrator's. Reviewed and found sound: every new store route answers only to an administrator whose role grants its section (a write to an unmapped route needs settings write); the new modules read records within the store; ride, knowledge-base and record actions check ownership; public links (proposal answers, campaign and journey tracking and unsubscribes) are random tokens of 144 bits or more, answered once, and a click redirects only to a link stored in its own message. |
 | <a id="amd-0084"></a>AMD-0084 | 2026-11-29 | Platform owner | Tax is configured, rule-driven and kept current, per line. Checkout's tax now comes from the tax engine instead of one store rate. Where a store's tax applies is a Rule setting on the kernel (tax.basis; the choices are lib/seed/tax.json BASIS): where the store is (the platform's default, so nothing changes until someone chooses), where the order is delivered (that country's rule, the store's own where it has none), or the store's rate at home and none on orders delivered abroad — resolved from the store's node, a place it serves, or the platform's default set from the Master Platform. Each line is taxed by its own rule where per-line rules are switched on: the variant's (skus.tax_rule) over the product's, else the default class, a class taking its rate from the jurisdiction's rule. A jurisdiction's rate can be scheduled to change from a date (tax_rate_changes): from then on every store charges it with nothing edited on the day, a store without its own rate included; a change not yet in force can be withdrawn. Store console → Settings → Where tax applies; Platform console → Geo → Where tax applies, and rate changes. |
+| <a id="amd-0085"></a>AMD-0085 | 2026-11-29 | Platform owner | The price book: everything a store can get — every module, capability, plan and add-on — is free, one-time, recurring (monthly or yearly, with an optional trial) or per unit used, and the platform bills it itself. A price is a record setting on the kernel, derived from the item's entity hierarchy and the store's relationships: the item's own price, then the item's own catalogue price (a module's listed price, a plan's monthly price, an add-on's seed price), then its group's (a module's category, a capability's domain, an add-on's group), then its whole kind's — each answered for the store, a place it serves, or every store, in its time window — and otherwise free. The models and intervals are registry lists. The billing settings are kernel settings the same way, for every store or one: charge, or give everything free; the grace days; what happens when an invoice stays unpaid (fall back, or keep); the plan to fall back to. Taking a module, switching on a capability, changing plan or buying an add-on records a billing item: one-time is invoiced at once, recurring starts with its trial or its first invoice and renews each period at the price in force that day, usage is metered at its unit price and invoiced after its month; an invoice unpaid past the grace days switches what it pays for off (a module uninstalled, a capability off, the plan dropped to the fallback plan, an add-on's allowance gone) and paying it brings it back. Add-ons raise the plan's limits. A sweep runs hourly on one server, or on demand. |
 
 <a id="kernel"></a>
 ## 5. Kernel
@@ -1315,7 +1316,7 @@ Every primitive and term, once, with its single owner.
 <a id="code-map"></a>
 ## 8. Code and document map
 
-Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, `public/js/admin/*.js`, `public/js/*.js`, `public/docs/*`, `scripts/*` and the single domain that owns it. A file that mixes concerns is split into parts, each with one owner. 405 files.
+Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, `public/js/admin/*.js`, `public/js/*.js`, `public/docs/*`, `scripts/*` and the single domain that owns it. A file that mixes concerns is split into parts, each with one owner. 407 files.
 
 ### C02 · Meaning
 
@@ -1695,6 +1696,8 @@ Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, 
 | `lib/seed/offerings.json` | [Offering](volumes/V11.2-platform.md#d-ofg) |  |
 | `scripts/test-shard.js` | [Quality](volumes/V11.2-platform.md#d-qlt) |  |
 | `scripts/test-times.json` | [Quality](volumes/V11.2-platform.md#d-qlt) |  |
+| `lib/price-book.js` | [Offering](volumes/V11.2-platform.md#d-ofg) |  |
+| `lib/seed/price-book.json` | [Offering](volumes/V11.2-platform.md#d-ofg) |  |
 | `lib/readiness.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
 | `lib/cluster.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
 | `lib/seed/cluster.json` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
@@ -2651,6 +2654,7 @@ Derived from _registry/classification.json → containers (u:<universe key>): ea
 | AMD-0082 | amendment | A gateway charges only in the currencies its provider lists. | [constitution](#amd-0082) |
 | AMD-0083 | amendment | Security review of the work since the go-live hardening (AMD | [constitution](#amd-0083) |
 | AMD-0084 | amendment | Tax is configured, rule-driven and kept current, per line. C | [constitution](#amd-0084) |
+| AMD-0085 | amendment | The price book | [constitution](#amd-0085) |
 | C01 | category | Constitution | [V01](volumes/V01-constitution.md) |
 | C02 | category | Meaning | [V02](volumes/V02-meaning.md) |
 | C03 | category | Reality and Reasoning | [V03.1](volumes/V03.1-reality-and-reasoning.md), [V03.2](volumes/V03.2-reality-and-reasoning.md) |

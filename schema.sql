@@ -323,6 +323,12 @@ CREATE TABLE invoices (
   status TEXT NOT NULL DEFAULT 'draft', issued_at TEXT NOT NULL DEFAULT (datetime('now')),
   paid_at TEXT, note TEXT DEFAULT ''
 , trace_id TEXT, uid TEXT);
+CREATE TABLE billing_items (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, tenant_id INTEGER NOT NULL, kind TEXT NOT NULL, item TEXT NOT NULL,
+  model TEXT NOT NULL, amount REAL DEFAULT 0, currency TEXT DEFAULT '', interval_key TEXT DEFAULT '', units INTEGER DEFAULT 1,
+  status TEXT NOT NULL, period_start TEXT, period_end TEXT, invoice_id INTEGER, origin TEXT DEFAULT '', note TEXT DEFAULT '',
+  started_at TEXT NOT NULL DEFAULT (datetime('now')), ended_at TEXT
+);
 CREATE TABLE invoice_lines (
   id INTEGER PRIMARY KEY AUTOINCREMENT, invoice_id INTEGER NOT NULL, tenant_id INTEGER NOT NULL,
   kind TEXT NOT NULL DEFAULT 'plan', description TEXT NOT NULL, qty REAL DEFAULT 1,

@@ -550,6 +550,22 @@
    "public/js/admin/rules.js Where tax applies; public/js/platform.js the default and rate changes",
    "test/orders.js origin by default; destination; none abroad; a refused choice; a change later, from its date, withdrawn, in force; a variant's class and exemption; inherit again"
   ]
+ },
+ {
+  "amendmentId": "AMD-0085",
+  "date": "2026-11-29",
+  "authorisedBy": "Platform owner",
+  "summary": "The price book: everything a store can get — every module, capability, plan and add-on — is free, one-time, recurring (monthly or yearly, with an optional trial) or per unit used, and the platform bills it itself. A price is a record setting on the kernel, derived from the item's entity hierarchy and the store's relationships: the item's own price, then the item's own catalogue price (a module's listed price, a plan's monthly price, an add-on's seed price), then its group's (a module's category, a capability's domain, an add-on's group), then its whole kind's — each answered for the store, a place it serves, or every store, in its time window — and otherwise free. The models and intervals are registry lists. The billing settings are kernel settings the same way, for every store or one: charge, or give everything free; the grace days; what happens when an invoice stays unpaid (fall back, or keep); the plan to fall back to. Taking a module, switching on a capability, changing plan or buying an add-on records a billing item: one-time is invoiced at once, recurring starts with its trial or its first invoice and renews each period at the price in force that day, usage is metered at its unit price and invoiced after its month; an invoice unpaid past the grace days switches what it pays for off (a module uninstalled, a capability off, the plan dropped to the fallback plan, an add-on's allowance gone) and paying it brings it back. Add-ons raise the plan's limits. A sweep runs hourly on one server, or on demand.",
+  "changes": [
+   "lib/price-book.js, lib/seed/price-book.json: prices by level and scope, billing settings, billing items, acquire, release, use, allowance, sweep",
+   "lib/billing.js issueInvoice takes the price book's own lines",
+   "lib/db.js billing_items; the settings and registries declared at boot; server.js starts the sweep",
+   "lib/routes/modules.js module purchase, install, release and capability on and off go through the price book; lib/routes/stores.js a plan change does",
+   "lib/api.js plan limits include add-ons",
+   "lib/routes/platform_billing.js GET /api/platform/billing/pricing, GET /api/platform/billing/pricing/stores/:id, PUT /api/platform/billing/pricing/price, PUT /api/platform/billing/pricing/settings, POST /api/platform/billing/pricing/run, GET /api/admin/billing/pricing, POST /api/admin/billing/addons, DELETE /api/admin/billing/addons/:key",
+   "public/js/platform.js Plans → Price book; public/js/admin/platform_billing.js Billing → What you pay for, add-ons",
+   "test/price-book.js 29 checks"
+  ]
  }
   ],
   "domains": [
