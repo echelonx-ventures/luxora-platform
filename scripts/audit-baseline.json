@@ -1,10 +1,10 @@
 {
  "summary": {
-  "branch": 64,
-  "fallback": 80,
+  "branch": 72,
+  "fallback": 84,
   "seedConstants": {
-   "count": 7,
-   "lines": 222
+   "count": 6,
+   "lines": 194
   }
  },
  "hits": {
@@ -56,14 +56,21 @@
    "lib/ucos-foundations.js · governance": 2,
    "lib/ugc.js · review": 1,
    "lib/webauthn.js · packed": 1,
+   "public/js/admin/platform_billing.js · ended": 1,
+   "public/js/admin/platform_billing.js · free": 2,
+   "public/js/admin/platform_billing.js · one_time": 1,
+   "public/js/admin/platform_billing.js · recurring": 1,
    "public/js/app.js · coupon": 1,
    "public/js/app.js · rent": 2,
    "public/js/app.js · sku": 1,
    "public/js/platform.js · bar": 1,
    "public/js/platform.js · donut": 1,
+   "public/js/platform.js · free": 1,
    "public/js/platform.js · installed": 1,
    "public/js/platform.js · kpi": 1,
-   "public/js/platform.js · line": 1
+   "public/js/platform.js · line": 1,
+   "public/js/platform.js · one_time": 1,
+   "public/js/platform.js · recurring": 1
   },
   "fallback": {
    "lib/affiliate.js · bank": 1,
@@ -120,17 +127,19 @@
    "lib/ucos.js · registry": 2,
    "public/js/admin.js · block": 1,
    "public/js/admin.js · processing": 1,
+   "public/js/admin/platform_billing.js · month": 1,
    "public/js/admin/shipping.js · dark_store": 1,
    "public/js/console.js · block": 1,
    "public/js/platform.js · block": 4,
    "public/js/platform.js · constitution": 1,
    "public/js/platform.js · custom": 1,
    "public/js/platform.js · declared": 1,
+   "public/js/platform.js · free": 1,
+   "public/js/platform.js · month": 2,
    "public/js/platform.js · service": 1
   }
  },
  "seedConstants": {
-  "lib/api.js · STORE_ROUTE_SECTION": 28,
   "lib/authz.js · ROUTE_SECTION": 35,
   "lib/goip.js · GOIP_HANDLERS": 39,
   "lib/goip.js · INTEL": 30,

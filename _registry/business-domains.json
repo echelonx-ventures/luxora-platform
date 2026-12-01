@@ -594,7 +594,8 @@
    "owns": {
     "files": [
      "lib/features/sale_events.js",
-     "lib/features/club_pricing.js"
+     "lib/features/club_pricing.js",
+     "public/js/seed/pricing-models.js"
     ],
     "tables": [
      "price_lists",

@@ -1,0 +1,9 @@
+{
+  "$comment": "Pricing model vocabulary — every model and its display names",
+  "MODELS": {
+    "recurring": { "display": "Recurring", "interval": "month" },
+    "one_time": { "display": "One-time" },
+    "free": { "display": "Free" },
+    "usage": { "display": "Usage-based" }
+  }
+}

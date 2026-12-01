@@ -116,3 +116,9 @@ $RECYCLE.BIN/
 # owner-supplied execution directive; retained locally but excluded from the
 # white-label source corpus because it contains external comparison examples
 LUXORA-Complete-Master-Execution-Prompt.md
+
+# Added by Euron Code
+.euron/cache/
+.euron/knowledge/
+.euron/security/
+.euron/settings.local.json

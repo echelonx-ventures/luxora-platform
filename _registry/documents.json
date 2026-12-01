@@ -9,6 +9,7 @@
   "covers": ["*.md", "*.txt", "_superseded/*.md"],
   "statuses": ["corpus-source", "projection", "living-record", "guidance", "superseded"],
   "documents": [
+    {"path": "EURON.md", "status": "living-record", "owner": "Guidance", "note": "project setup and conventions: stack, commands, layout, entry points"},
     {"path": "Architecture1.txt", "status": "corpus-source", "owner": "Constitutional Authority", "note": "compiled into the sealed registry (lib/seed/ucos.json → DOCS)"},
     {"path": "Architecture2.txt", "status": "corpus-source", "owner": "Constitutional Authority", "note": "compiled into the sealed registry (lib/seed/ucos.json → DOCS)"},
     {"path": "Architecture3.txt", "status": "corpus-source", "owner": "Constitutional Authority", "note": "compiled into the sealed registry (lib/seed/ucos.json → DOCS)"},
