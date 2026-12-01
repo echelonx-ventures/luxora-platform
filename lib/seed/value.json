@@ -1,11 +1,12 @@
 {
-  "$comment": "Value's declarations (lib/registry.js units). Every unit of value is one row of Value's master (the currencies table): an ISO 4217 currency, a colony's credits, carbon credits, loyalty points — any of them, by configuration. A unit's class says what kind of value it is (the class list is Value's registry; a class that is `money` prices goods), and `settleable` whether it can be paid out. A unit's code is letters, digits and underscores — ISO 4217's three letters are one case of it, not an assumption. `units` are the units this platform ships beyond the currency seed; they arrive switched off, for an operator to switch on. Units an operator added to the offer engine's old list (legacyUnitList) are imported once.",
+  "$comment": "Value's declarations (lib/registry.js units). Every unit of value is one row of Value's master (the currencies table): an ISO 4217 currency, a colony's credits, carbon credits, loyalty points — any of them, by configuration. A unit's class says what kind of value it is (the class list is Value's registry; a class that is `money` prices goods), and `settleable` whether it can be paid out. A unit's code is letters, digits and underscores — ISO 4217's three letters are one case of it, not an assumption. `units` are the units this platform ships beyond the currency seed; they arrive switched off, for an operator to switch on. Units an operator added to the offer engine's old list (legacyUnitList) are imported once. The `anchorUnit` is the unit all rates are expressed relative to — any unit may serve as anchor; the platform ships with USD as default.",
   "classList": "valueClasses",
   "defaultClass": "fiat",
   "codePattern": "^[A-Z][A-Z0-9_]{1,31}$",
   "codeHint": "capital letters, digits and _ (an ISO 4217 code, or any unit's own)",
   "legacyUnitList": "goipEconomicUnits",
   "legacyClassList": "goipAssetClasses",
+  "anchorUnit": "USD",
   "classes": [
     { "key": "fiat", "name": "Fiat money", "money": true },
     { "key": "colonial", "name": "Colonial credit" },
