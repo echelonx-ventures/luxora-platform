@@ -247,6 +247,7 @@
     {"path": "lib/substitutions.js", "owner": "Commerce"},
     {"path": "lib/tell.js", "owner": "Notification"},
     {"path": "lib/affiliate.js", "owner": "Commerce"},
+    {"path": "lib/advertising.js", "owner": "Commerce"},
     {"path": "lib/trade.js", "owner": "Commerce"},
     {"path": "lib/qcommerce.js", "owner": "Commerce"},
     {"path": "lib/mobility.js", "owner": "Commerce"},
