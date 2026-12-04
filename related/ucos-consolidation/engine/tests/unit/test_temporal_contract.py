@@ -592,6 +592,11 @@ def _clock_reads() -> tuple[set[tuple[str, str]], set[str]]:
         .stdout.decode("utf-8")
         .strip()
     )
+    # this project may sit inside a larger repository (LUXORA keeps it under related/): its
+    # root is then the project's own directory, and git ls-files there lists paths relative to it
+    from engine.execution_environment.discovery import repo_root as _project_root
+
+    root = _project_root(here) if root else root
     listing = subprocess.run(  # noqa: S603
         ["git", "ls-files", "-z"],  # noqa: S607
         capture_output=True,

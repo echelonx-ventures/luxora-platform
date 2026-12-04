@@ -83,6 +83,11 @@ def repo_root(start: str | Path | None = None) -> str:
     except (OSError, ValueError):  # pragma: no cover - git absent is covered by the walk below
         pass
 
+    # Without git: the nearest directory holding this project's own declaration is its root
+    # (it may sit inside a larger repository); failing that, the nearest .git.
+    for candidate in [base, *base.parents]:
+        if (candidate / DECLARATION_RELATIVE_PATH).is_file():
+            return str(candidate.resolve())
     for candidate in [base, *base.parents]:
         if (candidate / ".git").exists():
             return str(candidate.resolve())

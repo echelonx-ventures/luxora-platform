@@ -191,6 +191,21 @@ def _git(root: str, *args: str) -> str:
     return completed.stdout
 
 
+def _prefix(root: str) -> str:
+    """Where this project sits inside its git repository ("" when it is the repository).
+
+    LUXORA keeps the project under related/ of a larger repository; a path at a commit
+    (``<sha>:<path>``) is relative to the repository's top level, not to this project.
+    """
+    return _git(root, "rev-parse", "--show-prefix").strip()
+
+
+def _tree(root: str, sha: str) -> str:
+    """The tree-ish of this project at ``sha``: the commit itself, or its subtree."""
+    prefix = _prefix(root).rstrip("/")
+    return f"{sha}:{prefix}" if prefix else sha
+
+
 def resolve_sha(root: str, revision: str = "HEAD") -> str:
     return _git(root, "rev-parse", revision).strip()
 
@@ -210,7 +225,7 @@ def fingerprint(root: str) -> Fingerprint:
 
 def _dependency_digest(root: str, sha: str) -> str:
     """Hash the dependency declaration of the COMMIT, not of the working tree."""
-    pyproject = _git(root, "show", f"{sha}:pyproject.toml")
+    pyproject = _git(root, "show", f"{sha}:{_prefix(root)}pyproject.toml")
     return hashlib.sha256(pyproject.encode()).hexdigest()
 
 
@@ -223,8 +238,10 @@ def extract(root: str, sha: str, destination: str) -> None:
     """
     os.makedirs(destination, exist_ok=True)
     archive = subprocess.Popen(  # noqa: S603
-        ["git", "archive", "--format=tar", sha],  # noqa: S607
-        cwd=root,
+        ["git", "archive", "--format=tar", _tree(root, sha)],  # noqa: S607
+        # from the top level: run inside a subdirectory, git archive keeps only that
+        # subdirectory's paths, and a subtree tree-ish has none of them
+        cwd=_git(root, "rev-parse", "--show-toplevel").strip(),
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
     )

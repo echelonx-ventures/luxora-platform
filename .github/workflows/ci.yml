@@ -89,12 +89,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install test dependencies (the engine's own pinned dev toolchain, incl. coverage)
+      # the engine's own canonical path (ENVIRONMENT-SETUP.md): its pinned .ec1-venv, then the
+      # generated inputs its gates read (git-ignored, so a fresh checkout never has them)
+      - name: Bootstrap the engine's environment (.ec1-venv, pinned dev toolchain)
         working-directory: related/ucos-consolidation
-        run: pip install -e '.[dev]' pytest-timeout
+        run: UCOS_PYTHON="$(command -v python3)" ./bootstrap.sh && ./.ec1-venv/bin/python -m pip install -q pytest-timeout
+      - name: Generate prerequisites
+        working-directory: related/ucos-consolidation
+        run: PYTHON="$PWD/.ec1-venv/bin/python" bash scripts/generate-prerequisites.sh
       - name: Python unit tests
         working-directory: related/ucos-consolidation
-        run: python3 -m pytest engine/tests/unit -q -p no:warnings --timeout=120
+        run: ./.ec1-venv/bin/python -m pytest engine/tests/unit -q -p no:warnings --timeout=120
 
   # ── tracker & progress ─────────────────────────────────────────────────
   tracker-sync:

@@ -58,14 +58,27 @@ UCOS_PYTHON_SERIES="${UCOS_PYTHON_SERIES:-3.12}"
 # the way file layout can. The BASH_SOURCE derivation is retained as a fallback for the case
 # git genuinely cannot answer (git absent, or a source export with no .git), and the
 # fallback is guarded so an unset BASH_SOURCE resolves through $PWD instead of through "".
+#
+# This project may also sit INSIDE a larger repository (LUXORA keeps it under related/). Its
+# root is then not the git top level but the nearest directory, up to that top level, that
+# holds this library: git still bounds the answer, the project's own file names it.
+# the directory this library was sourced from (an unset BASH_SOURCE resolves through $PWD)
+_ucos_here() {
+  cd "$(dirname "${BASH_SOURCE[0]:-$PWD/scripts/ucos-env.sh}")" 2>/dev/null && pwd || printf '%s\n' "$PWD/scripts"
+}
 ucos_repo_root() {
-  local root here
-  if root="$(git rev-parse --show-toplevel 2>/dev/null)" && [ -n "$root" ]; then
+  local root dir
+  if root="$(cd "$(_ucos_here)" && git rev-parse --show-toplevel 2>/dev/null)" && [ -n "$root" ]; then
+    dir="$(_ucos_here)"
+    while :; do
+      if [ -f "$dir/scripts/ucos-env.sh" ]; then printf '%s\n' "$dir"; return 0; fi
+      if [ "$dir" = "$root" ] || [ "$dir" = "/" ]; then break; fi
+      dir="$(dirname "$dir")"
+    done
     printf '%s\n' "$root"
     return 0
   fi
-  here="$(cd "$(dirname "${BASH_SOURCE[0]:-$PWD/scripts/ucos-env.sh}")" && pwd)"
-  cd "$here/.." && pwd
+  cd "$(_ucos_here)/.." && pwd
 }
 UCOS_REPO="$(ucos_repo_root)"
 UCOS_VENV_DIR="${UCOS_VENV_DIR:-$UCOS_REPO/.ec1-venv}"
@@ -345,7 +358,7 @@ ucos_identity_gate() {
   # reports false anonymity for every one of them. That error was made while measuring this
   # (121 false positives) before `-z` was used.
   local py; py="$(ucos_venv_python)"
-  local repo; repo="$(git rev-parse --show-toplevel)"
+  local repo; repo="$(ucos_repo_root)"
   "$py" - "$repo" <<'IDENTITY_EOF'
 import json
 import subprocess
@@ -425,7 +438,7 @@ ucos_ruff_gate() {
   # deletion case, and no path rewriting at all (we cd to the repo root instead, so ruff
   # receives the repository-relative paths git actually emitted).
   local py; py="$(ucos_venv_python)"
-  local repo; repo="$(git rev-parse --show-toplevel)"
+  local repo; repo="$(ucos_repo_root)"
 
   # Tracked Python under the governed source roots, NUL-delimited, filtered to paths that
   # exist on disk so a staged/unstaged deletion cannot break the gate.

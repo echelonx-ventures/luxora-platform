@@ -295,8 +295,13 @@ class TestModel:
 
 class TestDiscovery:
     def test_the_root_is_the_repository_git_reports(self):
-        expected = _git("rev-parse", "--show-toplevel").strip()
-        assert Path(repo_root()) == Path(expected).resolve()
+        """Git answers, and the root is this project: the top level git reports when the
+        project is its own repository, the project's own directory inside it when the project
+        sits in a larger one (LUXORA keeps it under related/)."""
+        top = Path(_git("rev-parse", "--show-toplevel").strip()).resolve()
+        prefix = _git("rev-parse", "--show-prefix").strip()
+        assert Path(repo_root()) == (top / prefix).resolve()
+        assert Path(repo_root()) == REPO.resolve()
 
     def test_a_directory_that_is_no_repository_is_a_fault_not_a_guess(self, tmp_path):
         with pytest.raises(ExecutionEnvironmentError, match="no repository root"):

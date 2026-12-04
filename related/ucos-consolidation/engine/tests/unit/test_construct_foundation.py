@@ -32,6 +32,7 @@ import os
 import re
 import runpy
 import subprocess
+import sys
 from dataclasses import replace
 from pathlib import Path
 
@@ -2076,7 +2077,8 @@ def test_the_cli_rejects_a_malformed_payload(capsys) -> None:
 
 def test_the_module_entry_point_is_reachable() -> None:
     """`python -m engine.construct` must reach the same surface the console script publishes."""
-    interpreter = os.path.join(REPO, ".ec1-venv", "bin", "python")
+    # the interpreter running this suite: the standard .ec1-venv locally, the runner's in CI
+    interpreter = sys.executable
     result = subprocess.run(  # noqa: S603
         [
             interpreter,
