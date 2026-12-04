@@ -31,6 +31,7 @@ from engine.knowledge.errors import (
     DuplicateKnowledgeError,
     KnowledgeNotFoundError,
     KnowledgeSourceError,
+    ContradictionError,
 )
 from engine.knowledge.graph import KnowledgeGraph
 from engine.knowledge.model import (
@@ -162,6 +163,60 @@ class KnowledgeBase:
 
     def active_objects(self) -> tuple[CanonicalKnowledgeObject, ...]:
         return tuple(o for o in self._objects if o.is_active)
+
+    # -- contradiction detection (KA.3) ----------------------------------------
+
+    def contradictions(self) -> tuple[tuple[str, str], ...]:
+        """Return all pairs of active objects that declare mutual conflicts.
+
+        A contradiction exists when two active objects both list each other in
+        their ``conflicts_with`` fields, or when one active object declares a
+        conflict with another active object (unidirectional conflict is still
+        a contradiction requiring resolution).
+        """
+        conflicts: list[tuple[str, str]] = []
+        active = {o.cko_id: o for o in self._objects if o.is_active}
+        for cko_id, obj in active.items():
+            for conflict_id in obj.conflicts_with:
+                if conflict_id in active:
+                    # Order consistently to avoid duplicates
+                    pair = tuple(sorted((cko_id, conflict_id)))
+                    if pair not in conflicts:
+                        conflicts.append(pair)
+        return tuple(conflicts)
+
+    def has_contradictions(self) -> bool:
+        """True iff the base contains any active contradictions."""
+        return bool(self.contradictions())
+
+    def contradiction_report(self) -> dict[str, Any]:
+        """Detailed report of all contradictions for resolution workflows."""
+        pairs = self.contradictions()
+        return {
+            "count": len(pairs),
+            "pairs": [
+                {
+                    "cko_id_a": a,
+                    "cko_id_b": b,
+                    "a_conflicts_with_b": b in self._by_object[a].conflicts_with,
+                    "b_conflicts_with_a": a in self._by_object[b].conflicts_with,
+                    "a_kind": self._by_object[a].kind.value,
+                    "b_kind": self._by_object[b].kind.value,
+                    "a_authority": self._by_object[a].authority.value,
+                    "b_authority": self._by_object[b].authority.value,
+                }
+                for a, b in pairs
+            ],
+        }
+
+    def require_no_contradictions(self) -> None:
+        """Raise :class:`ContradictionError` if any active contradictions exist."""
+        pairs = self.contradictions()
+        if pairs:
+            raise ContradictionError(
+                "active contradictions detected in knowledge base",
+                pairs=[{"cko_id_a": a, "cko_id_b": b} for a, b in pairs],
+            )
 
     # -- derived views ---------------------------------------------------------
 

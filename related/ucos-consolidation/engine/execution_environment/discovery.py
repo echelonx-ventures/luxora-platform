@@ -25,6 +25,7 @@ from importlib import metadata
 from pathlib import Path
 
 from engine.execution_environment.model import (
+    DECLARATION_RELATIVE_PATH,
     Dependencies,
     ExecutionEnvironment,
     ExecutionEnvironmentError,
@@ -69,7 +70,16 @@ def repo_root(start: str | Path | None = None) -> str:
             check=False,
         )
         if completed.returncode == 0 and completed.stdout.strip():
-            return str(Path(completed.stdout.strip()).resolve())
+            top = Path(completed.stdout.strip()).resolve()
+            # This project may sit inside a larger repository (LUXORA keeps it under
+            # related/). Its root is then the nearest directory, up to the git top level,
+            # that holds its own declaration; otherwise the git top level itself.
+            for candidate in [base.resolve(), *base.resolve().parents]:
+                if (candidate / DECLARATION_RELATIVE_PATH).is_file():
+                    return str(candidate)
+                if candidate == top:
+                    break
+            return str(top)
     except (OSError, ValueError):  # pragma: no cover - git absent is covered by the walk below
         pass
 

@@ -1,0 +1,8 @@
+{
+  "$comment": "Advertising's declarations (lib/advertising.js, lib/routes/advertising.js): what a placement shows when none is named, and how a conversion is credited when the caller does not say.",
+  "defaults": {
+    "zone": "generic",
+    "format": "banner",
+    "attributionType": "click"
+  }
+}

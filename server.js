@@ -19,6 +19,7 @@ const crypto = require("crypto");
 const zlib = require("zlib");
 const { run, get, all, masterTenant } = require("./lib/db.js");
 const api = require("./lib/api.js");
+const { apiVersionMiddleware } = require("./lib/api.js");
 const metrics = require("./lib/metrics.js");
 const sec = require("./lib/security.js");
 sec.initDb({ get, run, all });
@@ -222,6 +223,9 @@ const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,63}$/i;
 const handler = async (req, res) => {
   /* the Host header is client-supplied: a malformed one (`Host: %`) made new URL throw
      here, outside the try below, and killed the process */
+  /* API versioning: /api/v1/… is answered by the /api/… route, and the version is stated in the
+     response headers. It must run before the URL is parsed: routing reads `url`, not req.url. */
+  if (req.url.startsWith("/api/")) apiVersionMiddleware(req, res, () => {});
   let url;
   try { url = new URL(req.url, `http://${req.headers.host || "localhost"}`); }
   catch (e) { res.writeHead(400, { "Content-Type": "text/plain" }); return res.end("Bad Request"); }
@@ -269,6 +273,7 @@ const handler = async (req, res) => {
       if (!session) return api.bad(res, "No store configured", 500);
       res.__tenantId = session.tenant.id;
       if (!sec.checkTenant(session.tenant.id)) { res.writeHead(429, { "Content-Type": "application/json", "Retry-After": "5" }); return res.end(JSON.stringify({ error: "Rate limit exceeded for your store" })); }
+
       /* L2: CSRF double-submit for cookie-carrying mutations. The azc cookie is
          sent with any response to a request that did not carry this session's token,
          not just when the token is first minted: the console reads it from

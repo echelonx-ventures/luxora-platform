@@ -168,6 +168,69 @@ MANDATED_FACETS: tuple[Facet, ...] = (
         "traceability_rules",
         "The rules linking this artifact to the determination that required it.",
     ),
+    # CEL-12: Hard coding is architecturally forbidden
+    Facet(
+        "hard_coding_check",
+        "The artifact declares it contains no literal domain concepts — country, currency, calendar, locale, text direction, category, brand, tenant, organisation, person, marketplace, store, industry, service, product, offering, subscription, contract — that are not resolved from the canonical registry.",
+        cardinality="one",
+        blocking=True,
+    ),
+    # CEL-13: Projection is the only derivation
+    Facet(
+        "projection_proof",
+        "The artifact declares it was produced by the projection engine from the registry, and is not a hand-authored document or a stored projection that has drifted from the registry.",
+        cardinality="one",
+        blocking=True,
+    ),
+    # CEL-14: Explainability is a precondition of execution
+    Facet(
+        "explainability",
+        "The execution request declares what it does, why it is permitted, which policy allows it, what evidence supports it, what confidence exists, and what alternatives were evaluated.",
+        cardinality="one",
+        blocking=True,
+    ),
+    # CEL-15: Configuration drives behaviour, code does not
+    Facet(
+        "configuration_binding",
+        "The artifact declares its behaviour is driven by metadata, ontologies, policies, rules, registries and configuration — not by product-specific code that encodes business behaviour.",
+        cardinality="one",
+        blocking=True,
+    ),
+    # CEL-16: Authorities are independent and non-embedding
+    Facet(
+        "independence_declaration",
+        "The artifact declares it does not embed another domain's primitive or schema type — no domain owns another domain's concern (identity, geography, time, value, security, knowledge, intelligence, analytics, governance).",
+        cardinality="one",
+        blocking=True,
+    ),
+    # CEL-17: Generated artifacts are the only artifacts
+    Facet(
+        "generation_proof",
+        "The artifact declares it was generated from declarations (data models, APIs, interfaces, workflows, state machines, reports, dashboards, permissions, integrations, documentation, SDKs, tests) and is not a hand-written artifact for which a generator exists and is current.",
+        cardinality="one",
+        blocking=True,
+    ),
+    # CEL-19: Extensibility is by registration, never redesign
+    Facet(
+        "extensibility_mode",
+        "The artifact declares new kinds, places, categories and domains arrive by registration and configuration only — no code change is required for a concept to exist.",
+        cardinality="one",
+        blocking=True,
+    ),
+    # CEL-20: Technology is an adapter, never a dependency
+    Facet(
+        "adapter_layer",
+        "The artifact declares it names no vendor, database or driver outside the adapter layer — each technology is an adapter chosen by configuration, per domain or per tenant.",
+        cardinality="one",
+        blocking=True,
+    ),
+    # CEL-21: Context resolves down, never up
+    Facet(
+        "context_resolution",
+        "The artifact declares context resolution projects what applies down place hierarchies (expression, value units, tax, compliance, catalogue, pricing) — a setting at a subdivision applies there and below, never above.",
+        cardinality="one",
+        blocking=True,
+    ),
 )
 
 #: ``facet_id → Facet`` for lookup.

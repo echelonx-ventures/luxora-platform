@@ -734,14 +734,6 @@ CREATE TABLE affiliate_payouts (
     paid_at TEXT, created_at TEXT DEFAULT (datetime('now')), uid TEXT );
 
 -- ── advertising · Advertising ────────────────────────────────────────────────────────────────────
-CREATE TABLE ads (
-  id INTEGER PRIMARY KEY AUTOINCREMENT, tenant_id INTEGER NOT NULL, seller_id INTEGER,
-  name TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active', bid_model TEXT NOT NULL DEFAULT 'cpc',
-  bid_amount REAL NOT NULL DEFAULT 0, budget REAL DEFAULT 0, spent REAL DEFAULT 0,
-  target TEXT DEFAULT '{}', start_at TEXT, end_at TEXT,
-  created_at TEXT NOT NULL DEFAULT (datetime('now'))
-);
-CREATE INDEX ix_ads ON ads(tenant_id, status, bid_model);
 CREATE TABLE ad_events (
   id INTEGER PRIMARY KEY AUTOINCREMENT, tenant_id INTEGER NOT NULL, ad_id INTEGER NOT NULL,
   kind TEXT NOT NULL DEFAULT 'impression', ref TEXT, cost REAL DEFAULT 0,
@@ -1920,6 +1912,14 @@ CREATE TABLE sellers (
   id INTEGER PRIMARY KEY AUTOINCREMENT, tenant_id INTEGER NOT NULL, name TEXT NOT NULL,
   role TEXT DEFAULT 'retailer', email TEXT, status TEXT DEFAULT 'active', commission_pct REAL DEFAULT 5
 , onboarding_status TEXT DEFAULT 'pending', verified INTEGER DEFAULT 0, rating REAL DEFAULT 0, tier TEXT DEFAULT 'standard', health_score REAL DEFAULT 0, deleted_at TEXT, owner TEXT);
+CREATE TABLE ads (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, tenant_id INTEGER NOT NULL, seller_id INTEGER,
+  name TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active', bid_model TEXT NOT NULL DEFAULT 'cpc',
+  bid_amount REAL NOT NULL DEFAULT 0, budget REAL DEFAULT 0, spent REAL DEFAULT 0,
+  target TEXT DEFAULT '{}', start_at TEXT, end_at TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX ix_ads ON ads(tenant_id, status, bid_model);
 CREATE TABLE seller_metrics (
   id INTEGER PRIMARY KEY AUTOINCREMENT, tenant_id INTEGER NOT NULL, seller_id INTEGER,
   period TEXT, orders INTEGER DEFAULT 0, revenue REAL DEFAULT 0, take_rate REAL DEFAULT 0,

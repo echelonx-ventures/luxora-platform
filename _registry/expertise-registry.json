@@ -1,0 +1,171 @@
+{
+  "$schema": "https://ucos.io/registry/expertise-registry.v1.json",
+  "registryId": "UCOS-REG-EXPERTISE",
+  "canonicalName": "Expertise Registry",
+  "version": "1",
+  "law": "Every expertise area is owned by exactly one canonical owner. Expertise bridges knowledge areas to domain implementation. No expertise is orphaned.",
+  "expertise": [
+    {
+      "id": "constitution",
+      "domain": "constitutional-authority",
+      "owner": "Constitutional Authority",
+      "areas": ["constitution", "laws", "amendments", "charter", "sovereignty", "jurisdiction"]
+    },
+    {
+      "id": "authority",
+      "domain": "constitutional-authority",
+      "owner": "Authority",
+      "areas": ["permissions", "access control", "authorization", "RBAC", "ABAC", "delegation", "ownership", "entitlements", "rights", "grants"]
+    },
+    {
+      "id": "temporal",
+      "domain": "universal-foundations",
+      "owner": "Time",
+      "areas": ["time", "dates", "timestamps", "calendars", "scheduling", "schedules"]
+    },
+    {
+      "id": "entity",
+      "domain": "universal-foundations",
+      "owner": "Entity",
+      "areas": ["entity", "entities", "things", "objects", "types", "type system"]
+    },
+    {
+      "id": "governance",
+      "domain": "universal-foundations",
+      "owner": "Governance",
+      "areas": ["governance", "policies", "policy"]
+    },
+    {
+      "id": "audit",
+      "domain": "security-assurance",
+      "owner": "Audit",
+      "areas": ["audit trails", "audit logs", "audit processes"]
+    },
+    {
+      "id": "compliance",
+      "domain": "security-assurance",
+      "owner": "Compliance",
+      "areas": ["compliance", "regulation", "consent", "privacy", "GDPR", "retention", "legal hold", "data subject", "residency", "sovereignty", "ethics"]
+    },
+    {
+      "id": "security",
+      "domain": "security-assurance",
+      "owner": "Security",
+      "areas": ["security", "encryption", "cryptography", "key management", "credentials", "authentication", "threats", "attacks", "vulnerabilities", "fraud", "zero trust", "intrusion", "malware", "passwords", "passkeys", "MFA", "SSO"]
+    },
+    {
+      "id": "evidence",
+      "domain": "security-assurance",
+      "owner": "Evidence",
+      "areas": ["evidence", "proof", "provenance", "attestation", "witness"]
+    },
+    {
+      "id": "identity",
+      "domain": "security-assurance",
+      "owner": "Identity",
+      "areas": ["identity", "authentication", "sign in", "accounts", "profiles", "users", "roles", "passkeys"]
+    },
+    {
+      "id": "trust",
+      "domain": "federation-ecosystem",
+      "owner": "Trust",
+      "areas": ["trust", "reputation", "credibility", "confidence scoring"]
+    },
+    {
+      "id": "federation",
+      "domain": "federation-ecosystem",
+      "owner": "Federation",
+      "areas": ["federation", "ecosystem", "partnerships", "alliances"]
+    },
+    {
+      "id": "ontology",
+      "domain": "reality-ontology",
+      "owner": "Ontology",
+      "areas": ["ontology", "reality", "existence", "ontology layers"]
+    },
+    {
+      "id": "knowledge",
+      "domain": "universal-knowledge",
+      "owner": "Knowledge",
+      "areas": ["knowledge", "classification", "taxonomy", "CKO"]
+    },
+    {
+      "id": "expertise",
+      "domain": "universal-knowledge",
+      "owner": "Expertise",
+      "areas": ["expertise", "domain expertise", "specialization"]
+    },
+    {
+      "id": "context",
+      "domain": "universal-context",
+      "owner": "Context",
+      "areas": ["context", "contextualization", "context management", "context dimensions"]
+    },
+    {
+      "id": "logic",
+      "domain": "logic-intelligence",
+      "owner": "Logic",
+      "areas": ["logic", "reasoning", "inference", "deduction", "multi-logic"]
+    },
+    {
+      "id": "capability",
+      "domain": "logic-intelligence",
+      "owner": "Capability",
+      "areas": ["capability", "capabilities", "skills"]
+    },
+    {
+      "id": "specification",
+      "domain": "specification-contract",
+      "owner": "Specification",
+      "areas": ["specification", "requirements", "standards", "SLAs"]
+    },
+    {
+      "id": "contract",
+      "domain": "specification-contract",
+      "owner": "Contract",
+      "areas": ["contracts", "agreements", "legal contracts"]
+    },
+    {
+      "id": "nuclei",
+      "domain": "nuclei-components",
+      "owner": "Nuclei",
+      "areas": ["nuclei", "nucleus", "building blocks", "certification"]
+    },
+    {
+      "id": "composition",
+      "domain": "universe-composition",
+      "owner": "Composition",
+      "areas": ["composition", "composition engine", "multi-composition"]
+    },
+    {
+      "id": "compiler",
+      "domain": "compiler-generation",
+      "owner": "Compiler",
+      "areas": ["compilation", "code generation", "factory", "spec-to-code"]
+    },
+    {
+      "id": "runtime",
+      "domain": "runtime-execution",
+      "owner": "Runtime",
+      "areas": ["runtime", "execution", "orchestration", "state management"]
+    },
+    {
+      "id": "infrastructure",
+      "domain": "infrastructure-fabric",
+      "owner": "Infrastructure",
+      "areas": ["infrastructure", "platform", "deployment", "config"]
+    },
+    {
+      "id": "evolution",
+      "domain": "operations-evolution",
+      "owner": "Evolution",
+      "areas": ["evolution", "self-evolution", "autonomous improvement"]
+    },
+    {
+      "id": "operations",
+      "domain": "operations-evolution",
+      "owner": "Operations",
+      "areas": ["operations", "monitoring", "observability", "recovery"]
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "$schema": "https://ucos.io/registry/architecture-domains.v1.json",
+  "version": 1,
+  "generated": "2026-12-02T00:00:00Z",
+  "domains": [
+    {
+      "id": "constitution",
+      "name": "Constitutional Authority",
+      "number": 1,
+      "status": "implemented",
+      "coverage": 80,
+      "owner": "UCOS Core",
+      "files": [
+        "lib/authz.js",
+        "docs/source/foundations/00-root-constitution.md",
+        "docs/source/foundations/01-universal-laws.md"
+      ],
+      "gaps": ["Laws hierarchy not complete"],
+      "effort": "low"
+    },
+    {
+      "id": "foundations",
+      "name": "Universal Foundations",
+      "number": 2,
+      "status": "implemented",
+      "coverage": 60,
+      "owner": "UCOS Core",
+      "files": [
+        "lib/time.js",
+        "lib/entity.js",
+        "lib/governance.js",
+        "docs/source/foundations/02-universal-foundations.md"
+      ],
+      "gaps": ["5 context domains to define"],
+      "effort": "medium"
+    },
+    {
+      "id": "reality",
+      "name": "Reality & Ontology",
+      "number": 3,
+      "status": "partial",
+      "coverage": 40,
+      "owner": "UCOS Core",
+      "files": [
+        "lib/ucos.js",
+        "lib/registry.js",
+        "docs/source/foundations/04-reality-ontology.md"
+      ],
+      "gaps": ["Formal ontology model", "Reality primitives"],
+      "effort": "medium"
+    },
+    {
+      "id": "knowledge",
+      "name": "Universal Knowledge",
+      "number": 4,
+      "status": "implemented",
+      "coverage": 70,
+      "owner": "UCOS Core",
+      "files": [
+        "lib/knowledge.js",
+        "engine/knowledge/cko.py",
+        "docs/source/knowledge/01-knowledge.md"
+      ],
+      "gaps": ["CKO bridge", "Knowledge evolution"],
+      "effort": "low"
+    },
+    {
+      "id": "expertise",
+      "name": "Domain & Expertise",
+      "number": 5,
+      "status": "implemented",
+      "coverage": 70,
+      "owner": "UCOS Core",
+      "files": [
+        "lib/domain.js",
+        "docs/source/domain/domain.md",
+        "docs/source/operations/01-operations.md"
+      ],
+      "gaps": ["Expertise model"],
+      "effort": "low"
+    },
+    {
+      "id": "context",
+      "name": "Universal Context",
+      "number": 6,
+      "status": "partial",
+      "coverage": 20,
+      "owner": "UCOS Core",
+      "files": [
+        "engine/context/context.py",
+        "docs/source/context/01-context.md"
+      ],
+      "gaps": ["5 of 8 context domains to implement"],
+      "effort": "high"
+    },
+    {
+      "id": "intelligence",
+      "name": "Logic & Intelligence",
+      "number": 7,
+      "status": "partial",
+      "coverage": 50,
+      "owner": "UCOS Core",
+      "files": [
+        "lib/logic.js",
+        "lib/capabilities.js",
+        "engine/reasoning/reasoning.py"
+      ],
+      "gaps": ["Causal reasoning", "Multi-logic reasoning"],
+      "effort": "medium"
+    },
+    {
+      "id": "specification",
+      "name": "Specification & Contract",
+      "number": 8,
+      "status": "implemented",
+      "coverage": 60,
+      "owner": "UCOS Core",
+      "files": [
+        "lib/contracts.js",
+        "docs/source/specs/01-specifications.md",
+        "docs/source/specs/02-contracts.md"
+      ],
+      "gaps": ["Formal specification language"],
+      "effort": "low"
+    },
+    {
+      "id": "nuclei",
+      "name": "Nuclei & Components",
+      "number": 9,
+      "status": "implemented",
+      "coverage": 75,
+      "owner": "UCOS Core",
+      "files": [
+        "lib/nuclei.js",
+        "engine/nucleus/certification.py",
+        "docs/source/nuclei/01-nuclei.md"
+      ],
+      "gaps": ["Binding to components", "Component ownership model"],
+      "effort": "low"
+    },
+    {
+      "id": "composition",
+      "name": "Universe & Composition",
+      "number": 10,
+      "status": "partial",
+      "coverage": 50,
+      "owner": "UCOS Core",
+      "files": [
+        "lib/compose.js",
+        "engine/composition/composition.py",
+        "docs/source/universe/01-universe.md"
+      ],
+      "gaps": ["Universe constitution", "Universe lifecycle"],
+      "effort": "medium"
+    },
+    {
+      "id": "compiler",
+      "name": "Universal Compiler and Generation",
+      "number": 11,
+      "status": "certified",
+      "coverage": 80,
+      "owner": "UCOS Core",
+      "files": [
+        "engine/compiler/EPIC-003-COMPLETION-REPORT.md",
+        "engine/compiler/generate.py",
+        "engine/compiler/interpret.py",
+        "engine/compiler/templates.py",
+        "engine/compiler/pipeline.py",
+        "engine/compiler/artifacts.py",
+        "engine/factory/EPIC-006-COMPLETION-REPORT.md"
+      ],
+      "gaps": ["Compiler-to-knowledge binding", "Technology mapping", "Generated code verification", "Multi-language generation"],
+      "effort": "low"
+    },
+    {
+      "id": "runtime",
+      "name": "Universal Runtime and Execution",
+      "number": 12,
+      "status": "certified",
+      "coverage": 70,
+      "owner": "UCOS Core",
+      "files": [
+        "server.js",
+        "lib/routes/",
+        "engine/runtime/EPIC-005-COMPLETION-REPORT.md",
+        "engine/runtime/execution/",
+        "engine/runtime/orchestration.py",
+        "engine/runtime/state.py",
+        "engine/runtime/messaging.py",
+        "engine/runtime/scheduling.py"
+      ],
+      "gaps": ["Distributed execution", "Context-aware execution", "Runtime-to-governance binding", "Resource management"],
+      "effort": "low"
+    },
+    {
+      "id": "infrastructure",
+      "name": "Universal Infrastructure and Fabric",
+      "number": 13,
+      "status": "implemented",
+      "coverage": 65,
+      "owner": "UCOS Core",
+      "files": [
+        "lib/db.js",
+        "lib/config.js",
+        "database/schema.sql",
+        "Dockerfile",
+        "docker-compose.yml",
+        "systemd/"
+      ],
+      "gaps": ["Infrastructure abstraction", "Multi-environment support", "Resource scheduling", "Hardware abstraction"],
+      "effort": "medium"
+    },
+    {
+      "id": "security",
+      "name": "Universal Security and Assurance",
+      "number": 14,
+      "status": "certified",
+      "coverage": 75,
+      "owner": "UCOS Core",
+      "files": [
+        "lib/authz.js",
+        "lib/audit.js",
+        "lib/compliance.js",
+        "engine/certification/EPIC-008-COMPLETION-REPORT.md",
+        "engine/certification/evidence.py",
+        "engine/validation/EPIC-007-COMPLETION-REPORT.md",
+        "engine/acceptance/EPIC-VAL-002-COMPLETION-REPORT.md",
+        "engine/determinism/"
+      ],
+      "gaps": ["Privacy framework", "Threat intelligence", "Safety engineering", "Security-to-constitution binding"],
+      "effort": "low"
+    },
+    {
+      "id": "federation",
+      "name": "Universal Federation and Ecosystem",
+      "number": 15,
+      "status": "planned",
+      "coverage": 10,
+      "owner": "UCOS Core",
+      "files": [
+        "docs/source/foundations/05-federation.md"
+      ],
+      "gaps": ["Federation implementation", "Cross-system communication protocol", "Trust negotiation framework", "Federation governance model"],
+      "effort": "high"
+    },
+    {
+      "id": "operations",
+      "name": "Universal Operations and Evolution",
+      "number": 16,
+      "status": "partial",
+      "coverage": 35,
+      "owner": "UCOS Core",
+      "files": [
+        "engine/runtime/monitoring.py",
+        "engine/runtime/observability.py",
+        "engine/runtime/recovery.py",
+        "engine/constitution/evolution.py",
+        "engine/runtime/simulation.py",
+        "intelligence/research/",
+        "docs/source/operations/",
+        ".github/workflows/ci.yml"
+      ],
+      "gaps": ["Digital twin framework", "Simulation completion", "Autonomous evolution", "Learning feedback loop", "Operations dashboard"],
+      "effort": "medium"
+    }
+  ],
+  "summary": {
+    "total": 16,
+    "by_status": {
+      "certified": 3,
+      "implemented": 6,
+      "partial": 5,
+      "planned": 1
+    },
+    "average_coverage": 54
+  }
+}

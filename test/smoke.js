@@ -5,7 +5,7 @@ const { spawn } = require("child_process");
 const { JSDOM, VirtualConsole } = require("jsdom");
 const path = require("path");
 
-const PORT = 8790;
+const PORT = require("./_port.js")(8790);
 const BASE = `http://localhost:${PORT}`;
 /* S11: /metrics is no longer anonymous — the scraper (or this test) presents a
    bearer token the operator sets. 32 hex chars so timingSafeEqual has room and

@@ -6,418 +6,2067 @@
   "status": "Constitutional Freeze",
   "ownerDomain": "Registry",
   "law": "LAW-002 Knowledge Once — every code module has exactly one owning domain; a module that mixes concerns is split into parts, each with one owner.",
-  "covers": ["server.js", "lib/*.js", "lib/seed/*.json", "lib/routes/*.js", "public/js/admin/*.js", "public/js/*.js", "public/js/seed/*.js", "public/docs/*", "scripts/*"],
+  "covers": [
+    "server.js",
+    "lib/*.js",
+    "lib/seed/*.json",
+    "lib/routes/*.js",
+    "public/js/admin/*.js",
+    "public/js/*.js",
+    "public/js/seed/*.js",
+    "public/docs/*",
+    "scripts/*"
+  ],
   "modules": [
-    {"path": "server.js", "owner": "Integration", "note": "the HTTP entry point"},
-    {"path": "lib/entity.js", "owner": "Registry"},
-    {"path": "lib/meta.js", "owner": "Registry"},
-    {"path": "lib/parity-registries.js", "owner": "Registry"},
-    {"path": "lib/registry.js", "parts": [{"owner": "Registry", "part": "registry lists: seed, read, save, delete, upgrade, defaults"}, {"owner": "Geo", "part": "countries and subdivisions: seed, repair, reconcile, profile, withdraw"}, {"owner": "Value", "part": "currencies and exchange rates"}, {"owner": "Integration", "part": "provider definitions, availability and exemptions"}, {"owner": "Rule", "part": "tax modes"}, {"owner": "Package", "part": "platform kinds"}, {"owner": "Relationship", "part": "link reconciliation"}]},
-    {"path": "lib/global.js", "parts": [{"owner": "Geo", "part": "countries and a store's country"}, {"owner": "Value", "part": "currencies and a store's currency"}, {"owner": "Integration", "part": "providers and their availability, a store's providers"}, {"owner": "Offering", "part": "plans and a store's plan"}, {"owner": "Context", "part": "global settings"}]},
-    {"path": "lib/canonical.js", "owner": "Registry"},
-    {"path": "lib/ucos.js", "owner": "Registry"},
-    {"path": "lib/ucos-registry.js", "owner": "Registry"},
-    {"path": "lib/ucos-foundations.js", "owner": "Registry"},
-    {"path": "lib/ucos-universes.js", "owner": "Registry"},
-    {"path": "lib/ucos-domain.js", "owner": "Registry"},
-    {"path": "lib/ucos-catalog.js", "owner": "Registry"},
-    {"path": "lib/ucos-completeness.js", "owner": "Registry"},
-    {"path": "lib/db.js", "parts": [{"owner": "Persistence", "part": "the SQLite connection, schema, migrations and first-boot seeding"}, {"owner": "Relationship", "part": "the links table and addLink"}]},
-    {"path": "lib/dbpool.js", "owner": "Persistence", "note": "storage adapter: the async data pool"},
-    {"path": "lib/sql.js", "owner": "Persistence", "note": "storage adapter: SQL dialect"},
-    {"path": "lib/pg.js", "owner": "Persistence", "note": "storage adapter: PostgreSQL wire client"},
-    {"path": "lib/pgbridge.js", "owner": "Persistence", "note": "storage adapter: PostgreSQL bridge"},
-    {"path": "lib/pgworker.js", "owner": "Persistence", "note": "storage adapter: PostgreSQL worker"},
-    {"path": "lib/migrate.js", "owner": "Persistence", "note": "storage adapter: SQLite to PostgreSQL migration"},
-    {"path": "lib/uid.js", "owner": "Identity"},
-    {"path": "lib/kernel.js", "parts": [{"owner": "Registry", "part": "kinds and typed attributes (K01, K06)"}, {"owner": "Identity", "part": "nodes and identifiers (K02, K04)"}, {"owner": "Relationship", "part": "hierarchies and placements (K03)"}, {"owner": "Evolution", "part": "bi-temporal versions (K07)"}, {"owner": "Runtime", "part": "the hash-chained event log (K08)"}]},
-    {"path": "lib/kernel-shape.js", "owner": "Geo", "note": "kernel part K05: coordinate systems and shapes"},
-    {"path": "lib/kernel-lifecycle.js", "owner": "Evolution", "note": "kernel part K09: changes and node states"},
-    {"path": "scripts/domain-map.js", "owner": "Guidance", "note": "every artifact's business domain, read from the code; unowned, doubly owned and stale claims"},
-    {"path": "scripts/domain-docs.js", "owner": "Guidance", "note": "each business domain's documentation and each user type's manual, generated from the catalogue and the code"},
-    {"path": "scripts/coverage-matrix.js", "owner": "Package", "note": "the coverage matrix: every type of platform configured from its setup answers, and what it still needs"},
-    {"path": "lib/trials.js", "owner": "Commerce", "note": "try and buy: a deposit now, keep or return within the window"},
-    {"path": "lib/media-sessions.js", "owner": "Communication", "note": "live audio and video sessions, the platform's own transport or a connector; charged by the minute where per_minute_billing is on"},
-    {"path": "lib/fees.js", "owner": "Commerce", "note": "service fees: a store's fee rules and when they apply"},
-    {"path": "lib/tips.js", "owner": "Commerce", "note": "tips: what a shopper adds for whoever serves them"},
-    {"path": "lib/deliverables.js", "owner": "Commerce", "note": "deliverables: licence keys, lab tests and course progress, each kind its own feature over one machinery"},
-    {"path": "lib/wallet.js", "owner": "Value", "note": "the Universal Wallet: versioned definitions, many named wallets per owner, the balanced immutable ledger, idempotency and holds"},
-    {"path": "lib/health-records.js", "owner": "Commerce", "note": "health records: the shopper's own vault, shared with a party for some days"},
-    {"path": "lib/cases.js", "owner": "Commerce", "note": "cases: what someone asks a store to decide, every kind a registry row (price match, prescriptions, credentials, enquiries, trade-ins)"},
-    {"path": "lib/store-attributes.js", "owner": "Registry", "note": "a store's attribute definitions as a read model of the platform master; the platform's attribute registry"},
-    {"path": "lib/store-taxonomy.js", "owner": "Semantic", "note": "a store's category tree as a read model of the platform master"},
-    {"path": "lib/platform-setup.js", "owner": "Package", "note": "configuring a platform by its setup steps: answers on the kernel to the minute, applied as they come due"},
-    {"path": "lib/platform-discovery.js", "owner": "Package", "note": "discovery: each capability a platform needs, from its setup answers, classed and explained"},
-    {"path": "lib/master-contributions.js", "owner": "Evolution", "note": "contributions to the platform master, their review and placement, addenda, and what a platform sees"},
-    {"path": "lib/master-permissions.js", "owner": "Authority", "note": "permissions on the platform master: scope, objects, actions, visible attributes, review; store access levels"},
-    {"path": "lib/platform-master.js", "parts": [{"owner": "Identity", "part": "items, their codes and identifier schemes"}, {"owner": "Semantic", "part": "the trade, tariff and scientific classifications"}, {"owner": "Registry", "part": "attribute definitions, attribute sets and vocabularies"}, {"owner": "Relationship", "part": "relationships between items"}, {"owner": "Measure", "part": "dimensions, units and conversion"}]},
-    {"path": "lib/kernel-context.js", "parts": [{"owner": "Context", "part": "scope and resolution (K11, K12)"}, {"owner": "Perspective", "part": "views (K10)"}]},
-    {"path": "lib/expression.js", "owner": "Expression", "note": "languages, the message catalogue, and the language a request is answered in (P12)"},
-    {"path": "lib/time.js", "owner": "Time", "note": "Time's registries and a place's time zone, resolved up the place tree (P11)"},
-    {"path": "lib/stores.js", "owner": "Party", "note": "stores on the kernel: the places each store serves (a Relationship hierarchy, time-windowed) and its jurisdiction (a Party setting) (P09)"},
-    {"path": "lib/places.js", "owner": "Geo", "note": "the place tree on the kernel; the write path for countries and subdivisions, and the import of rows it has never seen (P09)"},
-    {"path": "lib/events.js", "owner": "Runtime", "note": "the event log; its outbound webhooks are Integration's"},
-    {"path": "lib/governance.js", "owner": "Evolution", "note": "archive, restore, purge (K09)"},
-    {"path": "lib/defaults.js", "owner": "Context", "note": "resolver answers (K12)"},
-    {"path": "lib/settings.js", "owner": "Context", "note": "resolver answers (K12)"},
-    {"path": "lib/ucos-trace.js", "owner": "Audit"},
-    {"path": "lib/ucos-monitor.js", "owner": "Operations"},
-    {"path": "lib/subdivisions.js", "owner": "Geo"},
-    {"path": "lib/rules.js", "owner": "Rule"},
-    {"path": "lib/policies.js", "owner": "Policy"},
-    {"path": "lib/gates.js", "owner": "Rule"},
-    {"path": "lib/tax.js", "owner": "Rule"},
-    {"path": "lib/tenancy.js", "owner": "Party"},
-    {"path": "lib/providers.js", "owner": "Integration", "note": "provider connectors; providers as parties are Party's"},
-    {"path": "lib/security.js", "parts": [{"owner": "Security", "part": "keys, encryption, credentials, threat protection"}, {"owner": "Audit", "part": "the hash-chained audit log"}]},
-    {"path": "lib/identity.js", "owner": "Security"},
-    {"path": "lib/webauthn.js", "owner": "Security"},
-    {"path": "lib/authz.js", "owner": "Authority"},
-    {"path": "lib/rbac.js", "owner": "Authority"},
-    {"path": "lib/prbac.js", "owner": "Authority"},
-    {"path": "lib/risk.js", "owner": "Security", "note": "fraud screening"},
-    {"path": "lib/compliance.js", "owner": "Compliance"},
-    {"path": "lib/themes.js", "owner": "Experience"},
-    {"path": "lib/branding.js", "owner": "Experience"},
-    {"path": "lib/bundle.js", "owner": "Experience"},
-    {"path": "lib/sitemap.js", "owner": "Experience"},
-    {"path": "lib/mailer.js", "owner": "Communication"},
-    {"path": "lib/helpdesk.js", "owner": "Communication", "note": "conversations"},
-    {"path": "lib/search.js", "owner": "Search"},
-    {"path": "lib/recommendations.js", "owner": "Search"},
-    {"path": "lib/seed/recommendations.json", "owner": "Search"},
-    {"path": "lib/states.js", "owner": "Runtime"},
-    {"path": "lib/queue.js", "parts": [{"owner": "Runtime", "part": "job semantics"}, {"owner": "Operations", "part": "queue runtime adapter"}]},
-    {"path": "lib/ai.js", "owner": "Agent"},
-    {"path": "lib/api.js", "owner": "Integration"},
-    {"path": "lib/seed/store-routes.json", "owner": "Integration"},
-    {"path": "lib/spec.js", "owner": "Integration"},
-    {"path": "lib/connect.js", "owner": "Integration"},
-    {"path": "lib/idempotency.js", "owner": "Integration"},
-    {"path": "lib/dashboards.js", "owner": "Insight"},
-    {"path": "lib/experiments.js", "owner": "Insight"},
-    {"path": "lib/planning.js", "owner": "Insight", "note": "forecasts"},
-    {"path": "lib/billing.js", "parts": [{"owner": "Offering", "part": "platform subscriptions, metering, platform invoices"}, {"owner": "Commerce", "part": "customer invoices, credit notes, dunning"}]},
-    {"path": "lib/modules.js", "owner": "Offering"},
-    {"path": "lib/capabilities.js", "owner": "Offering"},
-    {"path": "lib/env.js", "owner": "Operations"},
-    {"path": "lib/config.js", "owner": "Operations"},
-    {"path": "lib/adapters.js", "owner": "Operations"},
-    {"path": "lib/enterprise.js", "owner": "Operations"},
-    {"path": "lib/logger.js", "owner": "Operations"},
-    {"path": "lib/metrics.js", "owner": "Operations"},
-    {"path": "lib/compose.js", "owner": "Package"},
-    {"path": "lib/routes/offer.js", "owner": "Commerce", "note": "the Offers domain's API routes and handlers"},
-    {"path": "public/js/admin/offer.js", "owner": "Experience", "note": "the Offers domain's store-console screens"},
-    {"path": "lib/offers.js", "owner": "Commerce"},
-    {"path": "lib/grants.js", "owner": "Commerce", "note": "the shared registry where each domain registers the writer for the thing it grants"},
-    {"path": "lib/coupons.js", "owner": "Commerce", "note": "the Coupon domain: the codes a shopper types at the cart, their kinds and the redemption ledger"},
-    {"path": "lib/vouchers.js", "owner": "Commerce", "note": "the Voucher domain: an instrument of value issued by someone other than the shop"},
-    {"path": "lib/giftcards.js", "owner": "Commerce", "note": "the Gift Card domain: a code with a value, on the kernel, redeemable into a wallet"},
-    {"path": "lib/goip.js", "owner": "Commerce", "note": "its spatial, temporal, value and context registries move to Geo, Time, Value and Context"},
-    {"path": "lib/shipping.js", "owner": "Commerce"},
-    {"path": "lib/carrier-easypost.js", "owner": "Integration", "note": "the EasyPost carrier adapter (rates, labels, signed tracker webhooks)"},
-    {"path": "lib/logistics.js", "owner": "Commerce"},
-    {"path": "lib/fin.js", "owner": "Commerce"},
-    {"path": "lib/fintech.js", "owner": "Commerce"},
-    {"path": "lib/marketplace.js", "owner": "Commerce"},
-    {"path": "lib/marketplace-ext.js", "owner": "Commerce"},
-    {"path": "lib/lists.js", "owner": "Commerce"},
-    {"path": "lib/alerts.js", "owner": "Commerce"},
-    {"path": "lib/pickup.js", "owner": "Commerce"},
-    {"path": "lib/richcontent.js", "owner": "Commerce"},
-    {"path": "lib/brandreg.js", "owner": "Commerce"},
-    {"path": "lib/lineterms.js", "owner": "Commerce"},
-    {"path": "lib/options.js", "owner": "Commerce"},
-    {"path": "lib/bookings.js", "owner": "Commerce"},
-    {"path": "public/js/astro.js", "owner": "Experience", "note": "the storefront astrology page: chart in the store's style, dasha, panchang, matching, the astrology guide"},
-    {"path": "lib/rag.js", "owner": "Agent", "note": "the knowledge base any app keeps: collections, modes (expert, AI-assisted, self-learning, auto-evolving), versions, proposals, feedback, retrieval"},
-    {"path": "lib/assistant.js", "owner": "Agent", "note": "the AI assistant: profiles per app, retrieval from the knowledge base, the platform's tools, Claude through the official SDK"},
-    {"path": "lib/mcp.js", "owner": "Agent", "note": "the platform's MCP server: declared tools, role-scoped, JSON-RPC at /api/mcp; MCP access keys"},
-    {"path": "lib/seed/rag.json", "owner": "Agent", "note": "the knowledge base's modes, statuses and defaults"},
-    {"path": "lib/seed/assistant.json", "owner": "Agent", "note": "the assistant's profile templates, rules and model"},
-    {"path": "lib/seed/mcp.json", "owner": "Agent", "note": "the platform's MCP tools as data"},
-    {"path": "lib/astro.js", "owner": "Commerce", "note": "the astrology engine: birth charts, Vimshottari dashas and the panchang, by the provider a store chooses (capability astro_engine)"},
-    {"path": "lib/seed/astro.json", "owner": "Commerce", "note": "the astrology engine's declared providers, zodiacs, ayanamsas, house systems, signs, nakshatras, dasha and panchang names"},
-    {"path": "lib/listings.js", "owner": "Commerce"},
-    {"path": "lib/negotiation.js", "owner": "Commerce"},
-    {"path": "lib/auctions.js", "owner": "Commerce"},
-    {"path": "lib/conversations.js", "owner": "Commerce"},
-    {"path": "lib/groupbuy.js", "owner": "Commerce"},
-    {"path": "lib/routes/groupbuy.js", "owner": "Commerce", "note": "group-buy campaigns and member settlement routes"},
-    {"path": "lib/routes/coupon.js", "owner": "Commerce", "note": "coupon issuance, redemption and analytics routes"},
-    {"path": "lib/routes/giftcard.js", "owner": "Commerce", "note": "gift-card redemption and issuance routes"},
-    {"path": "public/js/admin/access.js", "owner": "Experience", "note": "the Access and roles domain's store-console screens"},
-    {"path": "public/js/admin/affiliate.js", "owner": "Experience", "note": "the Affiliates and creators domain's store-console screens"},
-    {"path": "public/js/admin/ai.js", "owner": "Experience", "note": "the AI domain's store-console screens"},
-    {"path": "public/js/admin/analytics.js", "owner": "Experience", "note": "the Analytics and reports domain's store-console screens"},
-    {"path": "public/js/admin/audit.js", "owner": "Experience", "note": "the Audit domain's store-console screens"},
-    {"path": "public/js/admin/business_operations.js", "owner": "Experience", "note": "the Business operations domain's store-console screens"},
-    {"path": "public/js/admin/cart.js", "owner": "Experience", "note": "the Cart and checkout domain's store-console screens"},
-    {"path": "public/js/admin/catalog.js", "owner": "Experience", "note": "the Catalogue domain's store-console screens"},
-    {"path": "public/js/admin/communication.js", "owner": "Experience", "note": "the Messages and notifications domain's store-console screens"},
-    {"path": "public/js/admin/compliance.js", "owner": "Experience", "note": "the Compliance and privacy domain's store-console screens"},
-    {"path": "public/js/admin/digital_goods.js", "owner": "Experience", "note": "the Digital goods domain's store-console screens"},
-    {"path": "public/js/admin/experiments.js", "owner": "Experience", "note": "the Experiments domain's store-console screens"},
-    {"path": "public/js/admin/health.js", "owner": "Experience", "note": "the Health and pharmacy domain's store-console screens"},
-    {"path": "public/js/admin/identity.js", "owner": "Experience", "note": "the Identity domain's store-console screens"},
-    {"path": "public/js/admin/integration.js", "owner": "Experience", "note": "the Integrations and webhooks domain's store-console screens"},
-    {"path": "public/js/admin/inventory.js", "owner": "Experience", "note": "the Inventory domain's store-console screens"},
-    {"path": "public/js/admin/kernel.js", "owner": "Experience", "note": "the Kernel and registries domain's store-console screens"},
-    {"path": "public/js/admin/knowledge.js", "owner": "Experience", "note": "the Platform knowledge domain's store-console screens"},
-    {"path": "public/js/admin/localisation.js", "owner": "Experience", "note": "the Languages and localisation domain's store-console screens"},
-    {"path": "public/js/admin/made_to_order.js", "owner": "Experience", "note": "the Made to order domain's store-console screens"},
-    {"path": "public/js/admin/marketplace.js", "owner": "Experience", "note": "the Marketplace domain's store-console screens"},
-    {"path": "public/js/admin/mobility.js", "owner": "Experience", "note": "the Mobility domain's store-console screens"},
-    {"path": "public/js/admin/modules.js", "owner": "Experience", "note": "the Modules and capabilities domain's store-console screens"},
-    {"path": "public/js/admin/order.js", "owner": "Experience", "note": "the Orders domain's store-console screens"},
-    {"path": "public/js/admin/payments.js", "owner": "Experience", "note": "the Payment gateways domain's store-console screens"},
-    {"path": "public/js/admin/platform_billing.js", "owner": "Experience", "note": "the Platform billing domain's store-console screens"},
-    {"path": "public/js/admin/price_discovery.js", "owner": "Experience", "note": "the Negotiation and auctions domain's store-console screens"},
-    {"path": "public/js/admin/product_content.js", "owner": "Experience", "note": "the Product content domain's store-console screens"},
-    {"path": "public/js/admin/product_options.js", "owner": "Experience", "note": "the Product options domain's store-console screens"},
-    {"path": "public/js/admin/returns.js", "owner": "Experience", "note": "the Returns and refunds domain's store-console screens"},
-    {"path": "public/js/admin/reviews.js", "owner": "Experience", "note": "the Reviews and questions domain's store-console screens"},
-    {"path": "public/js/admin/risk.js", "owner": "Experience", "note": "the Risk and fraud domain's store-console screens"},
-    {"path": "public/js/admin/rules.js", "owner": "Experience", "note": "the Rules, states and settings domain's store-console screens"},
-    {"path": "public/js/admin/runtime.js", "owner": "Experience", "note": "the Runtime and operations domain's store-console screens"},
-    {"path": "public/js/admin/search.js", "owner": "Experience", "note": "the Search and discovery domain's store-console screens"},
-    {"path": "public/js/admin/seo.js", "owner": "Experience", "note": "the Search engine optimisation domain's store-console screens"},
-    {"path": "public/js/admin/services.js", "owner": "Experience", "note": "the Services and appointments domain's store-console screens"},
-    {"path": "public/js/admin/settlement.js", "owner": "Experience", "note": "the Settlements and payouts domain's store-console screens"},
-    {"path": "public/js/admin/shipping.js", "owner": "Experience", "note": "the Shipping and delivery domain's store-console screens"},
-    {"path": "public/js/admin/storefront.js", "owner": "Experience", "note": "the Storefront and content domain's store-console screens"},
-    {"path": "public/js/admin/subscriptions.js", "owner": "Experience", "note": "the Subscriptions and memberships domain's store-console screens"},
-    {"path": "public/js/admin/supply.js", "owner": "Experience", "note": "the Supply and planning domain's store-console screens"},
-    {"path": "public/js/admin/support.js", "owner": "Experience", "note": "the Customer support domain's store-console screens"},
-    {"path": "public/js/admin/trade.js", "owner": "Experience", "note": "the Business-to-business trade domain's store-console screens"},
-    {"path": "public/js/admin/wallet.js", "owner": "Experience", "note": "the Wallets domain's store-console screens"},
-    {"path": "lib/routes/access.js", "owner": "Authority", "note": "the Access and roles domain's API routes and handlers"},
-    {"path": "lib/routes/advertising.js", "owner": "Commerce", "note": "the Advertising domain's API routes and handlers"},
-    {"path": "lib/routes/affiliate.js", "owner": "Commerce", "note": "the Affiliates and creators domain's API routes and handlers"},
-    {"path": "lib/routes/ai.js", "owner": "Agent", "note": "the AI domain's API routes and handlers"},
-    {"path": "lib/routes/analytics.js", "owner": "Insight", "note": "the Analytics and reports domain's API routes and handlers"},
-    {"path": "lib/routes/audit.js", "owner": "Audit", "note": "the Audit domain's API routes and handlers"},
-    {"path": "lib/routes/business_operations.js", "owner": "Operations", "note": "the Business operations domain's API routes and handlers"},
-    {"path": "lib/routes/cart.js", "owner": "Commerce", "note": "the Cart and checkout domain's API routes and handlers"},
-    {"path": "lib/routes/catalog.js", "owner": "Offering", "note": "the Catalogue domain's API routes and handlers"},
-    {"path": "lib/routes/communication.js", "owner": "Communication", "note": "the Messages and notifications domain's API routes and handlers"},
-    {"path": "lib/routes/compliance.js", "owner": "Compliance", "note": "the Compliance and privacy domain's API routes and handlers"},
-    {"path": "lib/routes/currency.js", "owner": "Value", "note": "the Currencies and exchange domain's API routes and handlers"},
-    {"path": "lib/routes/customers.js", "owner": "Party", "note": "the Customers domain's API routes and handlers"},
-    {"path": "lib/routes/digital_goods.js", "owner": "Offering", "note": "the Digital goods domain's API routes and handlers"},
-    {"path": "lib/routes/engagement.js", "owner": "Experience", "note": "the Lists, alerts and history domain's API routes and handlers"},
-    {"path": "lib/routes/experiments.js", "owner": "Insight", "note": "the Experiments domain's API routes and handlers"},
-    {"path": "lib/routes/financial_services.js", "owner": "Value", "note": "the Financial services domain's API routes and handlers"},
-    {"path": "lib/routes/health.js", "owner": "Offering", "note": "the Health and pharmacy domain's API routes and handlers"},
-    {"path": "lib/routes/identity.js", "owner": "Identity", "note": "the Identity domain's API routes and handlers"},
-    {"path": "lib/routes/integration.js", "owner": "Integration", "note": "the Integrations and webhooks domain's API routes and handlers"},
-    {"path": "lib/routes/inventory.js", "owner": "Offering", "note": "the Inventory domain's API routes and handlers"},
-    {"path": "lib/routes/kernel.js", "owner": "Registry", "note": "the Kernel and registries domain's API routes and handlers"},
-    {"path": "lib/routes/knowledge.js", "owner": "Guidance", "note": "the Platform knowledge domain's API routes and handlers"},
-    {"path": "lib/routes/marketplace.js", "owner": "Commerce", "note": "the Marketplace domain's API routes and handlers"},
-    {"path": "lib/routes/mobility.js", "owner": "Operations", "note": "the Mobility domain's API routes and handlers"},
-    {"path": "lib/routes/modules.js", "owner": "Offering", "note": "the Modules and capabilities domain's API routes and handlers"},
-    {"path": "lib/routes/order.js", "owner": "Commerce", "note": "the Orders domain's API routes and handlers"},
-    {"path": "lib/routes/payments.js", "owner": "Integration", "note": "the Payment gateways domain's API routes and handlers"},
-    {"path": "lib/routes/platform_billing.js", "owner": "Value", "note": "the Platform billing domain's API routes and handlers"},
-    {"path": "lib/routes/price_discovery.js", "owner": "Commerce", "note": "the Negotiation and auctions domain's API routes and handlers"},
-    {"path": "lib/routes/product_content.js", "owner": "Content", "note": "the Product content domain's API routes and handlers"},
-    {"path": "lib/routes/product_options.js", "owner": "Offering", "note": "the Product options domain's API routes and handlers"},
-    {"path": "lib/routes/returns.js", "owner": "Commerce", "note": "the Returns and refunds domain's API routes and handlers"},
-    {"path": "lib/routes/reviews.js", "owner": "Experience", "note": "the Reviews and questions domain's API routes and handlers"},
-    {"path": "lib/routes/risk.js", "owner": "Security", "note": "the Risk and fraud domain's API routes and handlers"},
-    {"path": "lib/routes/rules.js", "owner": "Rule", "note": "the Rules, states and settings domain's API routes and handlers"},
-    {"path": "lib/routes/runtime.js", "owner": "Operations", "note": "the Runtime and operations domain's API routes and handlers"},
-    {"path": "lib/routes/search.js", "owner": "Search", "note": "the Search and discovery domain's API routes and handlers"},
-    {"path": "lib/routes/security.js", "owner": "Security", "note": "the Security domain's API routes and handlers"},
-    {"path": "lib/routes/seo.js", "owner": "Experience", "note": "the Search engine optimisation domain's API routes and handlers"},
-    {"path": "lib/routes/services.js", "owner": "Offering", "note": "the Services and appointments domain's API routes and handlers"},
-    {"path": "lib/routes/settlement.js", "owner": "Value", "note": "the Settlements and payouts domain's API routes and handlers"},
-    {"path": "lib/routes/shipping.js", "owner": "Commerce", "note": "the Shipping and delivery domain's API routes and handlers"},
-    {"path": "lib/routes/storefront.js", "owner": "Experience", "note": "the Storefront and content domain's API routes and handlers"},
-    {"path": "lib/routes/subscriptions.js", "owner": "Commerce", "note": "the Subscriptions and memberships domain's API routes and handlers"},
-    {"path": "lib/routes/supply.js", "owner": "Operations", "note": "the Supply and planning domain's API routes and handlers"},
-    {"path": "lib/routes/support.js", "owner": "Communication", "note": "the Customer support domain's API routes and handlers"},
-    {"path": "lib/routes/tax.js", "owner": "Rule", "note": "the Tax domain's API routes and handlers"},
-    {"path": "lib/routes/trade.js", "owner": "Commerce", "note": "the Business-to-business trade domain's API routes and handlers"},
-    {"path": "lib/routes/wallet.js", "owner": "Value", "note": "the Wallets domain's API routes and handlers"},
-    {"path": "public/js/admin/stores.js", "owner": "Experience", "note": "the Stores and organisation domain's store-console screens"},
-    {"path": "lib/routes/stores.js", "owner": "Party", "note": "the Stores and organisation domain's API routes and handlers"},
-    {"path": "lib/substitutions.js", "owner": "Commerce"},
-    {"path": "lib/tell.js", "owner": "Notification"},
-    {"path": "lib/affiliate.js", "owner": "Commerce"},
-    {"path": "lib/advertising.js", "owner": "Commerce"},
-    {"path": "lib/trade.js", "owner": "Commerce"},
-    {"path": "lib/qcommerce.js", "owner": "Commerce"},
-    {"path": "lib/mobility.js", "owner": "Commerce"},
-    {"path": "lib/operations.js", "owner": "Commerce"},
-    {"path": "lib/recurring.js", "owner": "Commerce"},
-    {"path": "lib/ugc.js", "parts": [{"owner": "Commerce", "part": "reviews and questions"}, {"owner": "Content", "part": "uploaded media"}]},
-    {"path": "lib/gcatalog.js", "owner": "Commerce"},
-    {"path": "lib/seed/authz.json", "owner": "Authority"},
-    {"path": "lib/seed/master.json", "owner": "Semantic", "note": "the platform master starter content (GLOBAL_MASTER.md)"},
-    {"path": "lib/seed/capabilities.json", "owner": "Offering"},
-    {"path": "lib/seed/compliance.json", "owner": "Compliance"},
-    {"path": "lib/seed/defaults.json", "owner": "Context"},
-    {"path": "lib/seed/entity.json", "owner": "Registry"},
-    {"path": "lib/seed/gates.json", "owner": "Rule"},
-    {"path": "lib/seed/kernel.json", "owner": "Registry", "note": "the kernel's namespaces, value types and event names"},
-    {"path": "lib/seed/stores.json", "owner": "Party", "note": "the store kind, the serves hierarchy and the jurisdiction setting"},
-    {"path": "lib/seed/demo.json", "owner": "Package", "note": "the demonstration fixtures: the demo stores' settings, shopper, catalogue, suppliers, compliance issuers and dark store"},
-    {"path": "lib/seed/expression.json", "owner": "Expression", "note": "the language registry and the storefront copy catalogues"},
-    {"path": "lib/seed/time.json", "owner": "Time", "note": "calendars, chronologies, temporal units, conversions and each seeded country's primary zone"},
-    {"path": "lib/seed/wallet.json", "owner": "Value", "note": "the wallet's system accounts, operations, machines and the definitions it ships"},
-    {"path": "lib/seed/value.json", "owner": "Value", "note": "the classes of units of value and the units shipped beyond the currency seed"},
-    {"path": "lib/seed/places.json", "owner": "Geo", "note": "the place kind, the place tree and their identifier schemes"},
-    {"path": "lib/seed/goip.json", "owner": "Commerce"},
-    {"path": "lib/seed/meta.json", "owner": "Registry"},
-    {"path": "lib/seed/modules.json", "owner": "Offering"},
-    {"path": "lib/seed/offers.json", "owner": "Commerce"},
-    {"path": "lib/seed/coupons.json", "owner": "Commerce", "note": "the Coupon domain's kinds"},
-    {"path": "lib/seed/vouchers.json", "owner": "Commerce", "note": "the Voucher domain's kinds"},
-    {"path": "lib/seed/giftcards.json", "owner": "Commerce", "note": "the gift card's kind, hierarchy, states, occasions and sources"},
-    {"path": "lib/seed/identity.json", "owner": "Identity", "note": "the identity provider types the platform ships"},
-    {"path": "lib/seed/parity-registries.json", "owner": "Registry"},
-    {"path": "lib/seed/providers.json", "owner": "Integration"},
-    {"path": "lib/seed/ai.json", "owner": "Agent"},
-    {"path": "lib/seed/rules.json", "owner": "Rule"},
-    {"path": "lib/seed/settings.json", "owner": "Context"},
-    {"path": "lib/seed/states.json", "owner": "Runtime"},
-    {"path": "lib/seed/subdivisions.json", "owner": "Geo"},
-    {"path": "lib/seed/tax.json", "owner": "Rule"},
-    {"path": "lib/seed/themes.json", "owner": "Experience"},
-    {"path": "lib/seed/ucos.json", "owner": "Registry"},
-    {"path": "public/js/admin.js", "owner": "Experience"},
-    {"path": "public/js/admin/groupbuy.js", "owner": "Experience", "note": "group buying and shared offer console screens"},
-    {"path": "public/js/admin/coupon.js", "owner": "Experience", "note": "coupon console screen"},
-    {"path": "public/js/admin/giftcard.js", "owner": "Experience", "note": "gift-card console screen"},
-    {"path": "public/js/app.js", "owner": "Experience"},
-    {"path": "public/js/console.js", "owner": "Experience"},
-    {"path": "public/js/platform.js", "owner": "Experience"},
-    {"path": "public/js/editors.js", "owner": "Experience"},
-    {"path": "public/js/provisioning.js", "owner": "Experience"},
-    {"path": "public/js/rules-ui.js", "owner": "Experience"},
-    {"path": "public/docs/architecture.html", "owner": "Guidance"},
-    {"path": "public/docs/e2e-flow.html", "owner": "Guidance"},
-    {"path": "public/docs/platform-reference.html", "owner": "Guidance"},
-    {"path": "public/docs/provisioning-guide.html", "owner": "Guidance"},
-    {"path": "public/docs/user-manual.html", "owner": "Guidance"},
-    {"path": "public/docs/user-manual.js", "owner": "Guidance"},
-    {"path": "scripts/audit-hardcoding.js", "owner": "Quality"},
-    {"path": "scripts/white-label.js", "owner": "Quality", "note": "the white-label guard: no other platform's name anywhere in the platform (related/ is the owner's other projects, kept as reference)"},
-    {"path": "scripts/retire-country-columns.js", "owner": "Geo", "note": "drops the retired country columns on an operator's --yes, after a copy and once the kernel holds every setting"},
-    {"path": "scripts/audit-baseline.json", "owner": "Quality"},
-    {"path": "scripts/browser-check.js", "owner": "Quality"},
-    {"path": "scripts/pg-check.js", "owner": "Quality", "note": "the platform on Postgres end to end: migrate, boot, kernel checks and the browser check"},
-    {"path": "scripts/backup.js", "owner": "Operations"},
-    {"path": "scripts/restore.js", "owner": "Operations"},
-    {"path": "scripts/schema-dump.js", "owner": "Persistence", "note": "dumps the storage schema"},
-    {"path": "scripts/size-guard.js", "owner": "Quality", "note": "no file of 50 MB or more is tracked or committed (npm test, the pre-commit hook in .githooks)"},
-  {"path":"lib/stock.js","owner":"Commerce"},
-  {"path":"lib/product-counts.js","owner":"Commerce"},
-  {"path":"lib/returns.js","owner":"Commerce"},
-  {"path":"lib/mfa.js","owner":"Security"},
-  {"path":"lib/consoles.js","owner":"Experience"},
-  {"path":"lib/parties.js","owner":"Party"},
-  {"path":"lib/offerings.js","owner":"Offering"},
-  {"path":"lib/order-records.js","owner":"Commerce"},
-  {"path":"lib/seed/order-records.json","owner":"Commerce"},
-  {"path":"lib/row-records.js","owner":"Commerce"},
-  {"path":"lib/seed/row-records.json","owner":"Commerce"},
-  {"path":"lib/seed/benchmarks.json","owner":"Registry"},
-  {"path":"lib/books.js","owner":"Value"},
-  {"path":"lib/seed/books.json","owner":"Value"},
-  {"path":"lib/routes/books.js","owner":"Value"},
-  {"path":"public/js/admin/books.js","owner":"Value"},
-  {"path":"lib/purchasing.js","owner":"Commerce"},
-  {"path":"lib/seed/purchasing.json","owner":"Commerce"},
-  {"path":"lib/routes/purchasing.js","owner":"Commerce"},
-  {"path":"public/js/admin/purchasing.js","owner":"Commerce"},
-  {"path":"lib/valuation.js","owner":"Value"},
-  {"path":"lib/seed/valuation.json","owner":"Value"},
-  {"path":"lib/crm.js","owner":"Party"},
-  {"path":"lib/seed/crm.json","owner":"Party"},
-  {"path":"lib/routes/crm.js","owner":"Party"},
-  {"path":"public/js/admin/crm.js","owner":"Party"},
-  {"path":"lib/seed/erasure.json","owner":"Compliance"},
-  {"path":"lib/campaigns.js","owner":"Communication"},
-  {"path":"lib/seed/campaigns.json","owner":"Communication"},
-  {"path":"lib/routes/campaigns.js","owner":"Communication"},
-  {"path":"public/js/admin/campaigns.js","owner":"Communication"},
-  {"path":"lib/journeys.js","owner":"Communication"},
-  {"path":"lib/seed/journeys.json","owner":"Communication"},
-  {"path":"lib/consulting.js","owner":"Operations"},
-  {"path":"lib/seed/consulting.json","owner":"Operations"},
-  {"path":"lib/routes/consulting.js","owner":"Operations"},
-  {"path":"public/js/admin/consulting.js","owner":"Operations"},
-  {"path":"public/js/proposal.js","owner":"Operations"},
-  {"path":"lib/trips.js","owner":"Operations"},
-  {"path":"lib/seed/trips.json","owner":"Operations"},
-  {"path":"public/js/rides.js","owner":"Operations"},
-  {"path":"public/js/trip.js","owner":"Operations"},
-  {"path":"lib/leave.js","owner":"Operations"},
-  {"path":"lib/seed/leave.json","owner":"Operations"},
-  {"path":"lib/routes/leave.js","owner":"Operations"},
-  {"path":"public/js/admin/leave.js","owner":"Operations"},
-  {"path":"lib/assets.js","owner":"Value"},
-  {"path":"lib/seed/assets.json","owner":"Value"},
-  {"path":"lib/routes/assets.js","owner":"Value"},
-  {"path":"public/js/admin/assets.js","owner":"Value"},
-  {"path":"lib/budgets.js","owner":"Value"},
-  {"path":"lib/seed/budgets.json","owner":"Value"},
-  {"path":"lib/routes/budgets.js","owner":"Value"},
-  {"path":"public/js/admin/budgets.js","owner":"Value"},
-  {"path":"lib/mrp.js","owner":"Commerce"},
-  {"path":"lib/seed/mrp.json","owner":"Commerce"},
-  {"path":"lib/routes/mrp.js","owner":"Commerce"},
-  {"path":"public/js/admin/mrp.js","owner":"Commerce"},
-  {"path":"scripts/benchmarks.js","owner":"Registry"},
-  {"path":"lib/seed/offerings.json","owner":"Offering"},
-  {"path":"lib/seed/parties.json","owner":"Party"},
-  {"path":"lib/seed/console-texts.json","owner":"Expression"},
-  {"path":"scripts/console-texts.js","owner":"Expression"},
-  {"path":"scripts/test-shard.js","owner":"Quality"},
-  {"path":"scripts/openapi.js","owner":"Integration"},
-  {"path":"lib/seed/openapi.json","owner":"Integration"},
-  {"path":"scripts/test-times.json","owner":"Quality"},
-  {"path":"public/js/words.js","owner":"Expression"},
-  {"path":"lib/seed/sample-catalogue.json","owner":"Commerce"},
-  {"path":"lib/seed/consoles.json","owner":"Experience"},
-  {"path":"lib/master-view.js","owner":"Perspective"},
-  {"path":"lib/seed/screens.json","owner":"Perspective"},
-  {"path":"lib/value-units.js","owner":"Value"},
-  {"path":"lib/local-currency.js","owner":"Value"},
-  {"path":"lib/seed/local-currency.json","owner":"Value"},
-  {"path":"lib/parcel-units.js","owner":"Measure"},
-  {"path":"lib/seed/parcel-units.json","owner":"Measure"},
-  {"path":"lib/price-book.js","owner":"Offering"},
-  {"path":"lib/seed/price-book.json","owner":"Offering"},
-  {"path":"lib/seed/pricing-models.json","owner":"Offering"},
-  {"path":"public/js/seed/pricing-models.js","owner":"Offering"},
-  {"path":"lib/letters.js","owner":"Expression"},
-  {"path":"lib/seed/letters.json","owner":"Expression"},
-  {"path":"lib/features.js","owner":"Commerce"},
-  {"path":"lib/seed/features.json","owner":"Commerce"},
-  {"path":"lib/seed/texts.json","owner":"Expression"},
-  {"path":"lib/delivery-windows.js","owner":"Commerce"},
-  {"path":"lib/serviceable-areas.js","owner":"Commerce"},
-  {"path":"lib/size-guides.js","owner":"Commerce"},
-  {"path":"lib/preorders.js","owner":"Commerce"},
-  {"path":"lib/readiness.js","owner":"Operations"},
-  {"path":"lib/cluster.js","owner":"Operations"},
-  {"path":"lib/seed/cluster.json","owner":"Operations"},
-  {"path":"lib/ops-alerts.js","owner":"Operations"},
-  {"path":"scripts/preflight.js","owner":"Operations"},
-  {"path":"scripts/sandbox.js","owner":"Quality"},
-  {"path":"scripts/demo.js","owner":"Quality"},
-  {"path":"scripts/demo-data.js","owner":"Quality"},
-  {"path":"lib/invoices.js","owner":"Commerce"},
-  {"path":"public/js/invoice.js","owner":"Experience"},
-  {"path":"lib/session-sweep.js","owner":"Security"},
-  {"path":"lib/store-domains.js","owner":"Integration"},
-  {"path":"lib/page-meta.js","owner":"Experience"},
-  {"path":"lib/refunds.js","owner":"Integration"},
-  {"path":"lib/orders.js","owner":"Commerce"}
+    {
+      "path": "server.js",
+      "owner": "Integration",
+      "note": "the HTTP entry point"
+    },
+    {
+      "path": "lib/entity.js",
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/meta.js",
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/parity-registries.js",
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/registry.js",
+      "parts": [
+        {
+          "owner": "Registry",
+          "part": "registry lists: seed, read, save, delete, upgrade, defaults"
+        },
+        {
+          "owner": "Geo",
+          "part": "countries and subdivisions: seed, repair, reconcile, profile, withdraw"
+        },
+        {
+          "owner": "Value",
+          "part": "currencies and exchange rates"
+        },
+        {
+          "owner": "Integration",
+          "part": "provider definitions, availability and exemptions"
+        },
+        {
+          "owner": "Rule",
+          "part": "tax modes"
+        },
+        {
+          "owner": "Package",
+          "part": "platform kinds"
+        },
+        {
+          "owner": "Relationship",
+          "part": "link reconciliation"
+        }
+      ],
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/global.js",
+      "parts": [
+        {
+          "owner": "Geo",
+          "part": "countries and a store's country"
+        },
+        {
+          "owner": "Value",
+          "part": "currencies and a store's currency"
+        },
+        {
+          "owner": "Integration",
+          "part": "providers and their availability, a store's providers"
+        },
+        {
+          "owner": "Offering",
+          "part": "plans and a store's plan"
+        },
+        {
+          "owner": "Context",
+          "part": "global settings"
+        }
+      ],
+      "owner": "Geo"
+    },
+    {
+      "path": "lib/canonical.js",
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/ucos.js",
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/ucos-registry.js",
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/ucos-foundations.js",
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/ucos-universes.js",
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/ucos-domain.js",
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/ucos-catalog.js",
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/ucos-completeness.js",
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/db.js",
+      "parts": [
+        {
+          "owner": "Persistence",
+          "part": "the SQLite connection, schema, migrations and first-boot seeding"
+        },
+        {
+          "owner": "Relationship",
+          "part": "the links table and addLink"
+        }
+      ],
+      "owner": "Persistence"
+    },
+    {
+      "path": "lib/dbpool.js",
+      "owner": "Persistence",
+      "note": "storage adapter: the async data pool"
+    },
+    {
+      "path": "lib/sql.js",
+      "owner": "Persistence",
+      "note": "storage adapter: SQL dialect"
+    },
+    {
+      "path": "lib/pg.js",
+      "owner": "Persistence",
+      "note": "storage adapter: PostgreSQL wire client"
+    },
+    {
+      "path": "lib/pgbridge.js",
+      "owner": "Persistence",
+      "note": "storage adapter: PostgreSQL bridge"
+    },
+    {
+      "path": "lib/pgworker.js",
+      "owner": "Persistence",
+      "note": "storage adapter: PostgreSQL worker"
+    },
+    {
+      "path": "lib/migrate.js",
+      "owner": "Persistence",
+      "note": "storage adapter: SQLite to PostgreSQL migration"
+    },
+    {
+      "path": "lib/uid.js",
+      "owner": "Identity"
+    },
+    {
+      "path": "lib/kernel.js",
+      "parts": [
+        {
+          "owner": "Registry",
+          "part": "kinds and typed attributes (K01, K06)"
+        },
+        {
+          "owner": "Identity",
+          "part": "nodes and identifiers (K02, K04)"
+        },
+        {
+          "owner": "Relationship",
+          "part": "hierarchies and placements (K03)"
+        },
+        {
+          "owner": "Evolution",
+          "part": "bi-temporal versions (K07)"
+        },
+        {
+          "owner": "Runtime",
+          "part": "the hash-chained event log (K08)"
+        }
+      ],
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/kernel-shape.js",
+      "owner": "Geo",
+      "note": "kernel part K05: coordinate systems and shapes"
+    },
+    {
+      "path": "lib/kernel-lifecycle.js",
+      "owner": "Evolution",
+      "note": "kernel part K09: changes and node states"
+    },
+    {
+      "path": "scripts/domain-map.js",
+      "owner": "Guidance",
+      "note": "every artifact's business domain, read from the code; unowned, doubly owned and stale claims"
+    },
+    {
+      "path": "scripts/domain-docs.js",
+      "owner": "Guidance",
+      "note": "each business domain's documentation and each user type's manual, generated from the catalogue and the code"
+    },
+    {
+      "path": "scripts/coverage-matrix.js",
+      "owner": "Package",
+      "note": "the coverage matrix: every type of platform configured from its setup answers, and what it still needs"
+    },
+    {
+      "path": "scripts/implementation-tracker.js",
+      "owner": "Package",
+      "note": "progress tracker: reads docs/IMPLEMENTATION-PLAN.md, counts tasks per phase, shows overall completion"
+    },
+    {
+      "path": "scripts/track-progress.js",
+      "owner": "Package",
+      "note": "progress tracker: reads docs/tracker.json, dependency gates, phase completion, critical path"
+    },
+    {
+      "path": "lib/trials.js",
+      "owner": "Commerce",
+      "note": "try and buy: a deposit now, keep or return within the window"
+    },
+    {
+      "path": "lib/media-sessions.js",
+      "owner": "Communication",
+      "note": "live audio and video sessions, the platform's own transport or a connector; charged by the minute where per_minute_billing is on"
+    },
+    {
+      "path": "lib/fees.js",
+      "owner": "Commerce",
+      "note": "service fees: a store's fee rules and when they apply"
+    },
+    {
+      "path": "lib/tips.js",
+      "owner": "Commerce",
+      "note": "tips: what a shopper adds for whoever serves them"
+    },
+    {
+      "path": "lib/deliverables.js",
+      "owner": "Commerce",
+      "note": "deliverables: licence keys, lab tests and course progress, each kind its own feature over one machinery"
+    },
+    {
+      "path": "lib/wallet.js",
+      "owner": "Value",
+      "note": "the Universal Wallet: versioned definitions, many named wallets per owner, the balanced immutable ledger, idempotency and holds"
+    },
+    {
+      "path": "lib/health-records.js",
+      "owner": "Commerce",
+      "note": "health records: the shopper's own vault, shared with a party for some days"
+    },
+    {
+      "path": "lib/cases.js",
+      "owner": "Commerce",
+      "note": "cases: what someone asks a store to decide, every kind a registry row (price match, prescriptions, credentials, enquiries, trade-ins)"
+    },
+    {
+      "path": "lib/store-attributes.js",
+      "owner": "Registry",
+      "note": "a store's attribute definitions as a read model of the platform master; the platform's attribute registry"
+    },
+    {
+      "path": "lib/store-taxonomy.js",
+      "owner": "Semantic",
+      "note": "a store's category tree as a read model of the platform master"
+    },
+    {
+      "path": "lib/platform-setup.js",
+      "owner": "Package",
+      "note": "configuring a platform by its setup steps: answers on the kernel to the minute, applied as they come due"
+    },
+    {
+      "path": "lib/platform-discovery.js",
+      "owner": "Package",
+      "note": "discovery: each capability a platform needs, from its setup answers, classed and explained"
+    },
+    {
+      "path": "lib/master-contributions.js",
+      "owner": "Evolution",
+      "note": "contributions to the platform master, their review and placement, addenda, and what a platform sees"
+    },
+    {
+      "path": "lib/master-permissions.js",
+      "owner": "Authority",
+      "note": "permissions on the platform master: scope, objects, actions, visible attributes, review; store access levels"
+    },
+    {
+      "path": "lib/platform-master.js",
+      "parts": [
+        {
+          "owner": "Identity",
+          "part": "items, their codes and identifier schemes"
+        },
+        {
+          "owner": "Semantic",
+          "part": "the trade, tariff and scientific classifications"
+        },
+        {
+          "owner": "Registry",
+          "part": "attribute definitions, attribute sets and vocabularies"
+        },
+        {
+          "owner": "Relationship",
+          "part": "relationships between items"
+        },
+        {
+          "owner": "Measure",
+          "part": "dimensions, units and conversion"
+        }
+      ],
+      "owner": "Identity"
+    },
+    {
+      "path": "lib/kernel-context.js",
+      "parts": [
+        {
+          "owner": "Context",
+          "part": "scope and resolution (K11, K12)"
+        },
+        {
+          "owner": "Perspective",
+          "part": "views (K10)"
+        }
+      ],
+      "owner": "Context"
+    },
+    {
+      "path": "lib/expression.js",
+      "owner": "Expression",
+      "note": "languages, the message catalogue, and the language a request is answered in (P12)"
+    },
+    {
+      "path": "lib/time.js",
+      "owner": "Time",
+      "note": "Time's registries and a place's time zone, resolved up the place tree (P11)"
+    },
+    {
+      "path": "lib/stores.js",
+      "owner": "Party",
+      "note": "stores on the kernel: the places each store serves (a Relationship hierarchy, time-windowed) and its jurisdiction (a Party setting) (P09)"
+    },
+    {
+      "path": "lib/places.js",
+      "owner": "Geo",
+      "note": "the place tree on the kernel; the write path for countries and subdivisions, and the import of rows it has never seen (P09)"
+    },
+    {
+      "path": "lib/events.js",
+      "owner": "Runtime",
+      "note": "the event log; its outbound webhooks are Integration's"
+    },
+    {
+      "path": "lib/governance.js",
+      "owner": "Evolution",
+      "note": "archive, restore, purge (K09)"
+    },
+    {
+      "path": "lib/defaults.js",
+      "owner": "Context",
+      "note": "resolver answers (K12)"
+    },
+    {
+      "path": "lib/settings.js",
+      "owner": "Context",
+      "note": "resolver answers (K12)"
+    },
+    {
+      "path": "lib/ucos-trace.js",
+      "owner": "Audit"
+    },
+    {
+      "path": "lib/ucos-monitor.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/subdivisions.js",
+      "owner": "Geo"
+    },
+    {
+      "path": "lib/rules.js",
+      "owner": "Rule"
+    },
+    {
+      "path": "lib/policies.js",
+      "owner": "Policy"
+    },
+    {
+      "path": "lib/gates.js",
+      "owner": "Rule"
+    },
+    {
+      "path": "lib/tax.js",
+      "owner": "Rule"
+    },
+    {
+      "path": "lib/tenancy.js",
+      "owner": "Party"
+    },
+    {
+      "path": "lib/providers.js",
+      "owner": "Integration",
+      "note": "provider connectors; providers as parties are Party's"
+    },
+    {
+      "path": "lib/security.js",
+      "parts": [
+        {
+          "owner": "Security",
+          "part": "keys, encryption, credentials, threat protection"
+        },
+        {
+          "owner": "Audit",
+          "part": "the hash-chained audit log"
+        }
+      ],
+      "owner": "Security"
+    },
+    {
+      "path": "lib/identity.js",
+      "owner": "Security"
+    },
+    {
+      "path": "lib/webauthn.js",
+      "owner": "Security"
+    },
+    {
+      "path": "lib/authz.js",
+      "owner": "Authority"
+    },
+    {
+      "path": "lib/rbac.js",
+      "owner": "Authority"
+    },
+    {
+      "path": "lib/prbac.js",
+      "owner": "Authority"
+    },
+    {
+      "path": "lib/risk.js",
+      "owner": "Security",
+      "note": "fraud screening"
+    },
+    {
+      "path": "lib/compliance.js",
+      "owner": "Compliance"
+    },
+    {
+      "path": "lib/themes.js",
+      "owner": "Experience"
+    },
+    {
+      "path": "lib/branding.js",
+      "owner": "Experience"
+    },
+    {
+      "path": "lib/bundle.js",
+      "owner": "Experience"
+    },
+    {
+      "path": "lib/sitemap.js",
+      "owner": "Experience"
+    },
+    {
+      "path": "lib/mailer.js",
+      "owner": "Communication"
+    },
+    {
+      "path": "lib/helpdesk.js",
+      "owner": "Communication",
+      "note": "conversations"
+    },
+    {
+      "path": "lib/search.js",
+      "owner": "Search"
+    },
+    {
+      "path": "lib/recommendations.js",
+      "owner": "Search"
+    },
+    {
+      "path": "lib/seed/recommendations.json",
+      "owner": "Search"
+    },
+    {
+      "path": "lib/states.js",
+      "owner": "Runtime"
+    },
+    {
+      "path": "lib/queue.js",
+      "parts": [
+        {
+          "owner": "Runtime",
+          "part": "job semantics"
+        },
+        {
+          "owner": "Operations",
+          "part": "queue runtime adapter"
+        }
+      ],
+      "owner": "Runtime"
+    },
+    {
+      "path": "lib/ai.js",
+      "owner": "Agent"
+    },
+    {
+      "path": "lib/api.js",
+      "owner": "Integration"
+    },
+    {
+      "path": "lib/seed/store-routes.json",
+      "owner": "Integration"
+    },
+    {
+      "path": "lib/spec.js",
+      "owner": "Integration"
+    },
+    {
+      "path": "lib/connect.js",
+      "owner": "Integration"
+    },
+    {
+      "path": "lib/idempotency.js",
+      "owner": "Integration"
+    },
+    {
+      "path": "lib/dashboards.js",
+      "owner": "Insight"
+    },
+    {
+      "path": "lib/experiments.js",
+      "owner": "Insight"
+    },
+    {
+      "path": "lib/planning.js",
+      "owner": "Insight",
+      "note": "forecasts"
+    },
+    {
+      "path": "lib/billing.js",
+      "parts": [
+        {
+          "owner": "Offering",
+          "part": "platform subscriptions, metering, platform invoices"
+        },
+        {
+          "owner": "Commerce",
+          "part": "customer invoices, credit notes, dunning"
+        }
+      ],
+      "owner": "Offering"
+    },
+    {
+      "path": "lib/modules.js",
+      "owner": "Offering"
+    },
+    {
+      "path": "lib/capabilities.js",
+      "owner": "Offering"
+    },
+    {
+      "path": "lib/env.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/config.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/adapters.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/enterprise.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/logger.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/metrics.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/compose.js",
+      "owner": "Package"
+    },
+    {
+      "path": "lib/routes/offer.js",
+      "owner": "Commerce",
+      "note": "the Offers domain's API routes and handlers"
+    },
+    {
+      "path": "public/js/admin/offer.js",
+      "owner": "Experience",
+      "note": "the Offers domain's store-console screens"
+    },
+    {
+      "path": "lib/offers.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/grants.js",
+      "owner": "Commerce",
+      "note": "the shared registry where each domain registers the writer for the thing it grants"
+    },
+    {
+      "path": "lib/coupons.js",
+      "owner": "Commerce",
+      "note": "the Coupon domain: the codes a shopper types at the cart, their kinds and the redemption ledger"
+    },
+    {
+      "path": "lib/vouchers.js",
+      "owner": "Commerce",
+      "note": "the Voucher domain: an instrument of value issued by someone other than the shop"
+    },
+    {
+      "path": "lib/giftcards.js",
+      "owner": "Commerce",
+      "note": "the Gift Card domain: a code with a value, on the kernel, redeemable into a wallet"
+    },
+    {
+      "path": "lib/goip.js",
+      "owner": "Commerce",
+      "note": "its spatial, temporal, value and context registries move to Geo, Time, Value and Context"
+    },
+    {
+      "path": "lib/shipping.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/carrier-easypost.js",
+      "owner": "Integration",
+      "note": "the EasyPost carrier adapter (rates, labels, signed tracker webhooks)"
+    },
+    {
+      "path": "lib/logistics.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/fin.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/fintech.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/marketplace.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/marketplace-ext.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/lists.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/alerts.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/pickup.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/richcontent.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/brandreg.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/lineterms.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/options.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/bookings.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "public/js/astro.js",
+      "owner": "Experience",
+      "note": "the storefront astrology page: chart in the store's style, dasha, panchang, matching, the astrology guide"
+    },
+    {
+      "path": "lib/rag.js",
+      "owner": "Agent",
+      "note": "the knowledge base any app keeps: collections, modes (expert, AI-assisted, self-learning, auto-evolving), versions, proposals, feedback, retrieval"
+    },
+    {
+      "path": "lib/assistant.js",
+      "owner": "Agent",
+      "note": "the AI assistant: profiles per app, retrieval from the knowledge base, the platform's tools, Claude through the official SDK"
+    },
+    {
+      "path": "lib/mcp.js",
+      "owner": "Agent",
+      "note": "the platform's MCP server: declared tools, role-scoped, JSON-RPC at /api/mcp; MCP access keys"
+    },
+    {
+      "path": "lib/seed/rag.json",
+      "owner": "Agent",
+      "note": "the knowledge base's modes, statuses and defaults"
+    },
+    {
+      "path": "lib/seed/assistant.json",
+      "owner": "Agent",
+      "note": "the assistant's profile templates, rules and model"
+    },
+    {
+      "path": "lib/seed/mcp.json",
+      "owner": "Agent",
+      "note": "the platform's MCP tools as data"
+    },
+    {
+      "path": "lib/astro.js",
+      "owner": "Commerce",
+      "note": "the astrology engine: birth charts, Vimshottari dashas and the panchang, by the provider a store chooses (capability astro_engine)"
+    },
+    {
+      "path": "lib/seed/astro.json",
+      "owner": "Commerce",
+      "note": "the astrology engine's declared providers, zodiacs, ayanamsas, house systems, signs, nakshatras, dasha and panchang names"
+    },
+    {
+      "path": "lib/listings.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/negotiation.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/auctions.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/conversations.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/groupbuy.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/routes/groupbuy.js",
+      "owner": "Commerce",
+      "note": "group-buy campaigns and member settlement routes"
+    },
+    {
+      "path": "lib/routes/coupon.js",
+      "owner": "Commerce",
+      "note": "coupon issuance, redemption and analytics routes"
+    },
+    {
+      "path": "lib/routes/giftcard.js",
+      "owner": "Commerce",
+      "note": "gift-card redemption and issuance routes"
+    },
+    {
+      "path": "public/js/admin/access.js",
+      "owner": "Experience",
+      "note": "the Access and roles domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/affiliate.js",
+      "owner": "Experience",
+      "note": "the Affiliates and creators domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/ai.js",
+      "owner": "Experience",
+      "note": "the AI domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/analytics.js",
+      "owner": "Experience",
+      "note": "the Analytics and reports domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/audit.js",
+      "owner": "Experience",
+      "note": "the Audit domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/business_operations.js",
+      "owner": "Experience",
+      "note": "the Business operations domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/cart.js",
+      "owner": "Experience",
+      "note": "the Cart and checkout domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/catalog.js",
+      "owner": "Experience",
+      "note": "the Catalogue domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/communication.js",
+      "owner": "Experience",
+      "note": "the Messages and notifications domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/compliance.js",
+      "owner": "Experience",
+      "note": "the Compliance and privacy domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/digital_goods.js",
+      "owner": "Experience",
+      "note": "the Digital goods domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/experiments.js",
+      "owner": "Experience",
+      "note": "the Experiments domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/health.js",
+      "owner": "Experience",
+      "note": "the Health and pharmacy domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/identity.js",
+      "owner": "Experience",
+      "note": "the Identity domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/integration.js",
+      "owner": "Experience",
+      "note": "the Integrations and webhooks domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/inventory.js",
+      "owner": "Experience",
+      "note": "the Inventory domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/kernel.js",
+      "owner": "Experience",
+      "note": "the Kernel and registries domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/knowledge.js",
+      "owner": "Experience",
+      "note": "the Platform knowledge domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/localisation.js",
+      "owner": "Experience",
+      "note": "the Languages and localisation domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/made_to_order.js",
+      "owner": "Experience",
+      "note": "the Made to order domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/marketplace.js",
+      "owner": "Experience",
+      "note": "the Marketplace domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/mobility.js",
+      "owner": "Experience",
+      "note": "the Mobility domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/modules.js",
+      "owner": "Experience",
+      "note": "the Modules and capabilities domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/order.js",
+      "owner": "Experience",
+      "note": "the Orders domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/payments.js",
+      "owner": "Experience",
+      "note": "the Payment gateways domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/platform_billing.js",
+      "owner": "Experience",
+      "note": "the Platform billing domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/price_discovery.js",
+      "owner": "Experience",
+      "note": "the Negotiation and auctions domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/product_content.js",
+      "owner": "Experience",
+      "note": "the Product content domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/product_options.js",
+      "owner": "Experience",
+      "note": "the Product options domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/returns.js",
+      "owner": "Experience",
+      "note": "the Returns and refunds domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/reviews.js",
+      "owner": "Experience",
+      "note": "the Reviews and questions domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/risk.js",
+      "owner": "Experience",
+      "note": "the Risk and fraud domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/rules.js",
+      "owner": "Experience",
+      "note": "the Rules, states and settings domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/runtime.js",
+      "owner": "Experience",
+      "note": "the Runtime and operations domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/search.js",
+      "owner": "Experience",
+      "note": "the Search and discovery domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/seo.js",
+      "owner": "Experience",
+      "note": "the Search engine optimisation domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/services.js",
+      "owner": "Experience",
+      "note": "the Services and appointments domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/settlement.js",
+      "owner": "Experience",
+      "note": "the Settlements and payouts domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/shipping.js",
+      "owner": "Experience",
+      "note": "the Shipping and delivery domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/storefront.js",
+      "owner": "Experience",
+      "note": "the Storefront and content domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/subscriptions.js",
+      "owner": "Experience",
+      "note": "the Subscriptions and memberships domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/supply.js",
+      "owner": "Experience",
+      "note": "the Supply and planning domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/support.js",
+      "owner": "Experience",
+      "note": "the Customer support domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/trade.js",
+      "owner": "Experience",
+      "note": "the Business-to-business trade domain's store-console screens"
+    },
+    {
+      "path": "public/js/admin/wallet.js",
+      "owner": "Experience",
+      "note": "the Wallets domain's store-console screens"
+    },
+    {
+      "path": "lib/routes/access.js",
+      "owner": "Authority",
+      "note": "the Access and roles domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/advertising.js",
+      "owner": "Commerce",
+      "note": "the Advertising domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/affiliate.js",
+      "owner": "Commerce",
+      "note": "the Affiliates and creators domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/ai.js",
+      "owner": "Agent",
+      "note": "the AI domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/analytics.js",
+      "owner": "Insight",
+      "note": "the Analytics and reports domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/audit.js",
+      "owner": "Audit",
+      "note": "the Audit domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/business_operations.js",
+      "owner": "Operations",
+      "note": "the Business operations domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/cart.js",
+      "owner": "Commerce",
+      "note": "the Cart and checkout domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/catalog.js",
+      "owner": "Offering",
+      "note": "the Catalogue domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/communication.js",
+      "owner": "Communication",
+      "note": "the Messages and notifications domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/compliance.js",
+      "owner": "Compliance",
+      "note": "the Compliance and privacy domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/currency.js",
+      "owner": "Value",
+      "note": "the Currencies and exchange domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/customers.js",
+      "owner": "Party",
+      "note": "the Customers domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/digital_goods.js",
+      "owner": "Offering",
+      "note": "the Digital goods domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/engagement.js",
+      "owner": "Experience",
+      "note": "the Lists, alerts and history domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/experiments.js",
+      "owner": "Insight",
+      "note": "the Experiments domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/financial_services.js",
+      "owner": "Value",
+      "note": "the Financial services domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/health.js",
+      "owner": "Offering",
+      "note": "the Health and pharmacy domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/identity.js",
+      "owner": "Identity",
+      "note": "the Identity domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/integration.js",
+      "owner": "Integration",
+      "note": "the Integrations and webhooks domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/inventory.js",
+      "owner": "Offering",
+      "note": "the Inventory domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/kernel.js",
+      "owner": "Registry",
+      "note": "the Kernel and registries domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/knowledge.js",
+      "owner": "Guidance",
+      "note": "the Platform knowledge domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/marketplace.js",
+      "owner": "Commerce",
+      "note": "the Marketplace domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/mobility.js",
+      "owner": "Operations",
+      "note": "the Mobility domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/modules.js",
+      "owner": "Offering",
+      "note": "the Modules and capabilities domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/order.js",
+      "owner": "Commerce",
+      "note": "the Orders domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/payments.js",
+      "owner": "Integration",
+      "note": "the Payment gateways domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/platform_billing.js",
+      "owner": "Value",
+      "note": "the Platform billing domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/price_discovery.js",
+      "owner": "Commerce",
+      "note": "the Negotiation and auctions domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/product_content.js",
+      "owner": "Content",
+      "note": "the Product content domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/product_options.js",
+      "owner": "Offering",
+      "note": "the Product options domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/returns.js",
+      "owner": "Commerce",
+      "note": "the Returns and refunds domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/reviews.js",
+      "owner": "Experience",
+      "note": "the Reviews and questions domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/risk.js",
+      "owner": "Security",
+      "note": "the Risk and fraud domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/rules.js",
+      "owner": "Rule",
+      "note": "the Rules, states and settings domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/runtime.js",
+      "owner": "Operations",
+      "note": "the Runtime and operations domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/search.js",
+      "owner": "Search",
+      "note": "the Search and discovery domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/security.js",
+      "owner": "Security",
+      "note": "the Security domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/seo.js",
+      "owner": "Experience",
+      "note": "the Search engine optimisation domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/services.js",
+      "owner": "Offering",
+      "note": "the Services and appointments domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/settlement.js",
+      "owner": "Value",
+      "note": "the Settlements and payouts domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/shipping.js",
+      "owner": "Commerce",
+      "note": "the Shipping and delivery domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/storefront.js",
+      "owner": "Experience",
+      "note": "the Storefront and content domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/subscriptions.js",
+      "owner": "Commerce",
+      "note": "the Subscriptions and memberships domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/supply.js",
+      "owner": "Operations",
+      "note": "the Supply and planning domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/support.js",
+      "owner": "Communication",
+      "note": "the Customer support domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/tax.js",
+      "owner": "Rule",
+      "note": "the Tax domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/trade.js",
+      "owner": "Commerce",
+      "note": "the Business-to-business trade domain's API routes and handlers"
+    },
+    {
+      "path": "lib/routes/wallet.js",
+      "owner": "Value",
+      "note": "the Wallets domain's API routes and handlers"
+    },
+    {
+      "path": "public/js/admin/stores.js",
+      "owner": "Experience",
+      "note": "the Stores and organisation domain's store-console screens"
+    },
+    {
+      "path": "lib/routes/stores.js",
+      "owner": "Party",
+      "note": "the Stores and organisation domain's API routes and handlers"
+    },
+    {
+      "path": "lib/substitutions.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/tell.js",
+      "owner": "Notification"
+    },
+    {
+      "path": "lib/affiliate.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/advertising.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/seed/advertising.json",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/trade.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/qcommerce.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/mobility.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/operations.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/recurring.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/ugc.js",
+      "parts": [
+        {
+          "owner": "Commerce",
+          "part": "reviews and questions"
+        },
+        {
+          "owner": "Content",
+          "part": "uploaded media"
+        }
+      ],
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/gcatalog.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/seed/authz.json",
+      "owner": "Authority"
+    },
+    {
+      "path": "lib/seed/master.json",
+      "owner": "Semantic",
+      "note": "the platform master starter content (GLOBAL_MASTER.md)"
+    },
+    {
+      "path": "lib/seed/capabilities.json",
+      "owner": "Offering"
+    },
+    {
+      "path": "lib/seed/compliance.json",
+      "owner": "Compliance"
+    },
+    {
+      "path": "lib/seed/defaults.json",
+      "owner": "Context"
+    },
+    {
+      "path": "lib/seed/entity.json",
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/seed/gates.json",
+      "owner": "Rule"
+    },
+    {
+      "path": "lib/seed/kernel.json",
+      "owner": "Registry",
+      "note": "the kernel's namespaces, value types and event names"
+    },
+    {
+      "path": "lib/seed/stores.json",
+      "owner": "Party",
+      "note": "the store kind, the serves hierarchy and the jurisdiction setting"
+    },
+    {
+      "path": "lib/seed/demo.json",
+      "owner": "Package",
+      "note": "the demonstration fixtures: the demo stores' settings, shopper, catalogue, suppliers, compliance issuers and dark store"
+    },
+    {
+      "path": "lib/seed/expression.json",
+      "owner": "Expression",
+      "note": "the language registry and the storefront copy catalogues"
+    },
+    {
+      "path": "lib/seed/time.json",
+      "owner": "Time",
+      "note": "calendars, chronologies, temporal units, conversions and each seeded country's primary zone"
+    },
+    {
+      "path": "lib/seed/wallet.json",
+      "owner": "Value",
+      "note": "the wallet's system accounts, operations, machines and the definitions it ships"
+    },
+    {
+      "path": "lib/seed/value.json",
+      "owner": "Value",
+      "note": "the classes of units of value and the units shipped beyond the currency seed"
+    },
+    {
+      "path": "lib/seed/places.json",
+      "owner": "Geo",
+      "note": "the place kind, the place tree and their identifier schemes"
+    },
+    {
+      "path": "lib/seed/goip.json",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/seed/meta.json",
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/seed/modules.json",
+      "owner": "Offering"
+    },
+    {
+      "path": "lib/seed/offers.json",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/seed/coupons.json",
+      "owner": "Commerce",
+      "note": "the Coupon domain's kinds"
+    },
+    {
+      "path": "lib/seed/vouchers.json",
+      "owner": "Commerce",
+      "note": "the Voucher domain's kinds"
+    },
+    {
+      "path": "lib/seed/giftcards.json",
+      "owner": "Commerce",
+      "note": "the gift card's kind, hierarchy, states, occasions and sources"
+    },
+    {
+      "path": "lib/seed/identity.json",
+      "owner": "Identity",
+      "note": "the identity provider types the platform ships"
+    },
+    {
+      "path": "lib/seed/parity-registries.json",
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/seed/providers.json",
+      "owner": "Integration"
+    },
+    {
+      "path": "lib/seed/ai.json",
+      "owner": "Agent"
+    },
+    {
+      "path": "lib/seed/rules.json",
+      "owner": "Rule"
+    },
+    {
+      "path": "lib/seed/settings.json",
+      "owner": "Context"
+    },
+    {
+      "path": "lib/seed/states.json",
+      "owner": "Runtime"
+    },
+    {
+      "path": "lib/seed/subdivisions.json",
+      "owner": "Geo"
+    },
+    {
+      "path": "lib/seed/tax.json",
+      "owner": "Rule"
+    },
+    {
+      "path": "lib/seed/themes.json",
+      "owner": "Experience"
+    },
+    {
+      "path": "lib/seed/ucos.json",
+      "owner": "Registry"
+    },
+    {
+      "path": "public/js/admin.js",
+      "owner": "Experience"
+    },
+    {
+      "path": "public/js/admin/groupbuy.js",
+      "owner": "Experience",
+      "note": "group buying and shared offer console screens"
+    },
+    {
+      "path": "public/js/admin/coupon.js",
+      "owner": "Experience",
+      "note": "coupon console screen"
+    },
+    {
+      "path": "public/js/admin/giftcard.js",
+      "owner": "Experience",
+      "note": "gift-card console screen"
+    },
+    {
+      "path": "public/js/app.js",
+      "owner": "Experience"
+    },
+    {
+      "path": "public/js/console.js",
+      "owner": "Experience"
+    },
+    {
+      "path": "public/js/platform.js",
+      "owner": "Experience"
+    },
+    {
+      "path": "public/js/editors.js",
+      "owner": "Experience"
+    },
+    {
+      "path": "public/js/provisioning.js",
+      "owner": "Experience"
+    },
+    {
+      "path": "public/js/rules-ui.js",
+      "owner": "Experience"
+    },
+    {
+      "path": "public/docs/architecture.html",
+      "owner": "Guidance"
+    },
+    {
+      "path": "public/docs/e2e-flow.html",
+      "owner": "Guidance"
+    },
+    {
+      "path": "public/docs/platform-reference.html",
+      "owner": "Guidance"
+    },
+    {
+      "path": "public/docs/provisioning-guide.html",
+      "owner": "Guidance"
+    },
+    {
+      "path": "public/docs/user-manual.html",
+      "owner": "Guidance"
+    },
+    {
+      "path": "public/docs/user-manual.js",
+      "owner": "Guidance"
+    },
+    {
+      "path": "scripts/audit-hardcoding.js",
+      "owner": "Quality"
+    },
+    {
+      "path": "scripts/white-label.js",
+      "owner": "Quality",
+      "note": "the white-label guard: no other platform's name anywhere in the platform (related/ is the owner's other projects, kept as reference)"
+    },
+    {
+      "path": "scripts/retire-country-columns.js",
+      "owner": "Geo",
+      "note": "drops the retired country columns on an operator's --yes, after a copy and once the kernel holds every setting"
+    },
+    {
+      "path": "scripts/audit-baseline.json",
+      "owner": "Quality"
+    },
+    {
+      "path": "scripts/browser-check.js",
+      "owner": "Quality"
+    },
+    {
+      "path": "scripts/pg-check.js",
+      "owner": "Quality",
+      "note": "the platform on Postgres end to end: migrate, boot, kernel checks and the browser check"
+    },
+    {
+      "path": "scripts/backup.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "scripts/restore.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "scripts/schema-dump.js",
+      "owner": "Persistence",
+      "note": "dumps the storage schema"
+    },
+    {
+      "path": "scripts/size-guard.js",
+      "owner": "Quality",
+      "note": "no file of 50 MB or more is tracked or committed (npm test, the pre-commit hook in .githooks)"
+    },
+    {
+      "path": "lib/stock.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/product-counts.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/returns.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/mfa.js",
+      "owner": "Security"
+    },
+    {
+      "path": "lib/consoles.js",
+      "owner": "Experience"
+    },
+    {
+      "path": "lib/parties.js",
+      "owner": "Party"
+    },
+    {
+      "path": "lib/offerings.js",
+      "owner": "Offering"
+    },
+    {
+      "path": "lib/order-records.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/seed/order-records.json",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/row-records.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/seed/row-records.json",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/seed/benchmarks.json",
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/seed/category-names.json",
+      "owner": "Runtime"
+    },
+    {
+      "path": "lib/books.js",
+      "owner": "Value"
+    },
+    {
+      "path": "lib/seed/books.json",
+      "owner": "Value"
+    },
+    {
+      "path": "lib/routes/books.js",
+      "owner": "Value"
+    },
+    {
+      "path": "public/js/admin/books.js",
+      "owner": "Value"
+    },
+    {
+      "path": "lib/purchasing.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/seed/purchasing.json",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/routes/purchasing.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "public/js/admin/purchasing.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/valuation.js",
+      "owner": "Value"
+    },
+    {
+      "path": "lib/seed/valuation.json",
+      "owner": "Value"
+    },
+    {
+      "path": "lib/crm.js",
+      "owner": "Party"
+    },
+    {
+      "path": "lib/seed/crm.json",
+      "owner": "Party"
+    },
+    {
+      "path": "lib/routes/crm.js",
+      "owner": "Party"
+    },
+    {
+      "path": "public/js/admin/crm.js",
+      "owner": "Party"
+    },
+    {
+      "path": "lib/seed/erasure.json",
+      "owner": "Compliance"
+    },
+    {
+      "path": "lib/campaigns.js",
+      "owner": "Communication"
+    },
+    {
+      "path": "lib/seed/campaigns.json",
+      "owner": "Communication"
+    },
+    {
+      "path": "lib/routes/campaigns.js",
+      "owner": "Communication"
+    },
+    {
+      "path": "public/js/admin/campaigns.js",
+      "owner": "Communication"
+    },
+    {
+      "path": "lib/journeys.js",
+      "owner": "Communication"
+    },
+    {
+      "path": "lib/seed/journeys.json",
+      "owner": "Communication"
+    },
+    {
+      "path": "lib/consulting.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/seed/consulting.json",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/routes/consulting.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "public/js/admin/consulting.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "public/js/proposal.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/trips.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/seed/trips.json",
+      "owner": "Operations"
+    },
+    {
+      "path": "public/js/rides.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "public/js/trip.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/leave.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/seed/leave.json",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/routes/leave.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "public/js/admin/leave.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/assets.js",
+      "owner": "Value"
+    },
+    {
+      "path": "lib/seed/assets.json",
+      "owner": "Value"
+    },
+    {
+      "path": "lib/routes/assets.js",
+      "owner": "Value"
+    },
+    {
+      "path": "public/js/admin/assets.js",
+      "owner": "Value"
+    },
+    {
+      "path": "lib/budgets.js",
+      "owner": "Value"
+    },
+    {
+      "path": "lib/seed/budgets.json",
+      "owner": "Value"
+    },
+    {
+      "path": "lib/routes/budgets.js",
+      "owner": "Value"
+    },
+    {
+      "path": "public/js/admin/budgets.js",
+      "owner": "Value"
+    },
+    {
+      "path": "lib/mrp.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/seed/mrp.json",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/routes/mrp.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "public/js/admin/mrp.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "scripts/benchmarks.js",
+      "owner": "Registry"
+    },
+    {
+      "path": "lib/seed/offerings.json",
+      "owner": "Offering"
+    },
+    {
+      "path": "lib/seed/parties.json",
+      "owner": "Party"
+    },
+    {
+      "path": "lib/seed/console-texts.json",
+      "owner": "Expression"
+    },
+    {
+      "path": "scripts/console-texts.js",
+      "owner": "Expression"
+    },
+    {
+      "path": "scripts/test-shard.js",
+      "owner": "Quality"
+    },
+    {
+      "path": "scripts/openapi.js",
+      "owner": "Integration"
+    },
+    {
+      "path": "lib/seed/openapi.json",
+      "owner": "Integration"
+    },
+    {
+      "path": "scripts/test-times.json",
+      "owner": "Quality"
+    },
+    {
+      "path": "public/js/words.js",
+      "owner": "Expression"
+    },
+    {
+      "path": "lib/seed/sample-catalogue.json",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/seed/consoles.json",
+      "owner": "Experience"
+    },
+    {
+      "path": "lib/master-view.js",
+      "owner": "Perspective"
+    },
+    {
+      "path": "lib/seed/screens.json",
+      "owner": "Perspective"
+    },
+    {
+      "path": "lib/value-units.js",
+      "owner": "Value"
+    },
+    {
+      "path": "lib/local-currency.js",
+      "owner": "Value"
+    },
+    {
+      "path": "lib/seed/local-currency.json",
+      "owner": "Value"
+    },
+    {
+      "path": "lib/parcel-units.js",
+      "owner": "Measure"
+    },
+    {
+      "path": "lib/seed/parcel-units.json",
+      "owner": "Measure"
+    },
+    {
+      "path": "lib/price-book.js",
+      "owner": "Offering"
+    },
+    {
+      "path": "lib/seed/price-book.json",
+      "owner": "Offering"
+    },
+    {
+      "path": "lib/seed/pricing-models.json",
+      "owner": "Offering"
+    },
+    {
+      "path": "public/js/seed/pricing-models.js",
+      "owner": "Offering"
+    },
+    {
+      "path": "lib/letters.js",
+      "owner": "Expression"
+    },
+    {
+      "path": "lib/seed/letters.json",
+      "owner": "Expression"
+    },
+    {
+      "path": "lib/features.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/seed/features.json",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/seed/texts.json",
+      "owner": "Expression"
+    },
+    {
+      "path": "lib/delivery-windows.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/serviceable-areas.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/size-guides.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/preorders.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/readiness.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/cluster.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/seed/cluster.json",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/ops-alerts.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "scripts/preflight.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "scripts/sandbox.js",
+      "owner": "Quality"
+    },
+    {
+      "path": "scripts/demo.js",
+      "owner": "Quality"
+    },
+    {
+      "path": "scripts/demo-data.js",
+      "owner": "Quality"
+    },
+    {
+      "path": "lib/invoices.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "public/js/invoice.js",
+      "owner": "Experience"
+    },
+    {
+      "path": "lib/session-sweep.js",
+      "owner": "Security"
+    },
+    {
+      "path": "lib/store-domains.js",
+      "owner": "Integration"
+    },
+    {
+      "path": "lib/page-meta.js",
+      "owner": "Experience"
+    },
+    {
+      "path": "lib/refunds.js",
+      "owner": "Integration"
+    },
+    {
+      "path": "lib/orders.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/pricing.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/cko-bridge.js",
+      "owner": "Integration"
+    },
+    {
+      "path": "lib/routes/cko.js",
+      "owner": "Integration"
+    },
+    {
+      "path": "lib/configurability.js",
+      "owner": "Runtime"
+    },
+    {
+      "path": "lib/governance-bridge.js",
+      "owner": "Compliance"
+    },
+    {
+      "path": "lib/routes/made_to_order.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/routes/pricing.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "lib/routes/voucher.js",
+      "owner": "Commerce"
+    },
+    {
+      "path": "scripts/add-domain.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "scripts/add-category.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "scripts/add-requirement.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "scripts/gate-check.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "scripts/generate-tracker.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "scripts/git-workflow.js",
+      "owner": "Operations"
+    }
   ]
 }

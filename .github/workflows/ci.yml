@@ -79,3 +79,59 @@ jobs:
         run: npm ci
       - name: The platform on Postgres
         run: CHROME_PATH=$(command -v google-chrome || command -v chromium) PG_CHECK_URL=postgres://postgres:ci-scram-password@127.0.0.1:5432/postgres npm run check:postgres
+
+  # ── the UCOS engine (related/ucos-consolidation), Python ───────────────
+  python-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: pip install pytest pytest-timeout
+      - name: Python unit tests
+        working-directory: related/ucos-consolidation
+        run: python3 -m pytest engine/tests/unit -q -p no:warnings --timeout=120
+
+  # ── tracker & progress ─────────────────────────────────────────────────
+  tracker-sync:
+    runs-on: ubuntu-24.04
+    needs: [test]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install
+        run: npm ci
+      - name: Sync tracker from plan
+        run: node scripts/generate-tracker.js
+      - name: Progress report
+        if: always()
+        run: node scripts/git-workflow.js progress
+
+  # ── gate check (run on ucos/phase-*/gate branches) ─────────────────────
+  gate-check:
+    runs-on: ubuntu-24.04
+    if: startsWith(github.ref, 'refs/heads/ucos/') && contains(github.ref, '/gate')
+    needs: [test, tracker-sync]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install
+        run: npm ci
+      - name: Extract gate ID from branch name
+        id: gate
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          GATE_ID=$(printf '%s' "$REF_NAME" | grep -oP 'G\d+' | head -1)
+          echo "gate_id=$GATE_ID" >> "$GITHUB_OUTPUT"
+      - name: Run gate check
+        env:
+          GATE_ID: ${{ steps.gate.outputs.gate_id }}
+        run: node scripts/gate-check.js "$GATE_ID"

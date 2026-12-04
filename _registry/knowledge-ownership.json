@@ -1,0 +1,241 @@
+{
+  "$schema": "https://ucos.io/registry/knowledge-ownership.v1.json",
+  "registryId": "UCOS-REG-KNOWLEDGE-OWNERSHIP",
+  "canonicalName": "Knowledge-to-Component Binding",
+  "version": "1",
+  "law": "Every knowledge area maps to exactly one owning component file. A component owns the knowledge for its domain. Nothing is owned twice and nothing is unowned.",
+  "bindings": [
+    {
+      "knowledge_area": "Constitutional Law",
+      "owner": "constitution",
+      "component": "lib/authz.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Universal Foundations",
+      "owner": "foundations",
+      "component": "lib/entity.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Time",
+      "owner": "foundations",
+      "component": "lib/time.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Geography",
+      "owner": "foundations",
+      "component": "lib/geo.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Identity",
+      "owner": "foundations",
+      "component": "lib/entity.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Value",
+      "owner": "foundations",
+      "component": "lib/pricing.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Reality Ontology",
+      "owner": "reality",
+      "component": "lib/ucos.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "CKO",
+      "owner": "knowledge",
+      "component": "engine/knowledge/cko.py",
+      "language": "python"
+    },
+    {
+      "knowledge_area": "Knowledge Store",
+      "owner": "knowledge",
+      "component": "engine/knowledge/store.py",
+      "language": "python"
+    },
+    {
+      "knowledge_area": "Knowledge Validation",
+      "owner": "knowledge",
+      "component": "engine/knowledge/validation.py",
+      "language": "python"
+    },
+    {
+      "knowledge_area": "Semantic Classification",
+      "owner": "knowledge",
+      "component": "_registry/classification.json",
+      "language": "json"
+    },
+    {
+      "knowledge_area": "Expertise",
+      "owner": "expertise",
+      "component": "lib/domain.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Context Domains",
+      "owner": "context",
+      "component": "engine/context/context.py",
+      "language": "python"
+    },
+    {
+      "knowledge_area": "Logic",
+      "owner": "intelligence",
+      "component": "lib/logic.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Capabilities",
+      "owner": "intelligence",
+      "component": "lib/capabilities.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Reasoning",
+      "owner": "intelligence",
+      "component": "engine/reasoning/reasoning.py",
+      "language": "python"
+    },
+    {
+      "knowledge_area": "Specifications",
+      "owner": "specification",
+      "component": "lib/contracts.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Nuclei",
+      "owner": "nuclei",
+      "component": "lib/nuclei.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Certification",
+      "owner": "nuclei",
+      "component": "engine/nucleus/certification.py",
+      "language": "python"
+    },
+    {
+      "knowledge_area": "Composition",
+      "owner": "composition",
+      "component": "lib/compose.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Compiler",
+      "owner": "compiler",
+      "component": "engine/compiler/generate.py",
+      "language": "python"
+    },
+    {
+      "knowledge_area": "Factory",
+      "owner": "compiler",
+      "component": "engine/factory/EPIC-006-COMPLETION-REPORT.md",
+      "language": "markdown"
+    },
+    {
+      "knowledge_area": "Runtime Execution",
+      "owner": "runtime",
+      "component": "server.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Runtime Orchestration",
+      "owner": "runtime",
+      "component": "engine/runtime/orchestration.py",
+      "language": "python"
+    },
+    {
+      "knowledge_area": "Infrastructure",
+      "owner": "infrastructure",
+      "component": "lib/db.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Security",
+      "owner": "security",
+      "component": "lib/authz.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Compliance",
+      "owner": "security",
+      "component": "lib/compliance.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Audit",
+      "owner": "security",
+      "component": "lib/audit.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Federation",
+      "owner": "federation",
+      "component": "docs/source/foundations/05-federation.md",
+      "language": "markdown"
+    },
+    {
+      "knowledge_area": "Operations",
+      "owner": "operations",
+      "component": "engine/runtime/monitoring.py",
+      "language": "python"
+    },
+    {
+      "knowledge_area": "Evolution",
+      "owner": "operations",
+      "component": "engine/constitution/evolution.py",
+      "language": "python"
+    },
+    {
+      "knowledge_area": "Commerce",
+      "owner": "commerce",
+      "component": "lib/billing.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "AI",
+      "owner": "intelligence",
+      "component": "lib/ai.js",
+      "language": "javascript"
+    },
+    {
+      "knowledge_area": "Assistant",
+      "owner": "intelligence",
+      "component": "lib/assistant.js",
+      "language": "javascript"
+    }
+  ],
+  "summary": {
+    "total": 33,
+    "by_language": {
+      "javascript": 14,
+      "python": 11,
+      "json": 1,
+      "markdown": 3
+    },
+    "by_owner": {
+      "constitution": 1,
+      "foundations": 5,
+      "reality": 1,
+      "knowledge": 4,
+      "expertise": 1,
+      "context": 1,
+      "intelligence": 5,
+      "specification": 1,
+      "nuclei": 2,
+      "composition": 1,
+      "compiler": 2,
+      "runtime": 2,
+      "infrastructure": 1,
+      "security": 3,
+      "federation": 1,
+      "operations": 2,
+      "commerce": 1
+    }
+  }
+}

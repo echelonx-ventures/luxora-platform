@@ -13,6 +13,9 @@ The platform describing itself: the constitution, its foundations, universes, ca
 | Module | What it is |
 |---|---|
 | `lib/canonical.js` | UCOS Ω∞ · the canonical registry — one compiled source of truth, sealed. -------------------------------------------------------------------------- The platform's Law 002 (Knowledge Once) is now enforced by construction: the corpora AUTHOR the constitution, this module COMPILES it into one artifact, and the runtime reads ONLY that artifact. Nothing else is a declaration source. |
+| `lib/cko-bridge.js` | * * CKO Bridge — JS ↔ Python Canonical Knowledge Object Bridge * * This module provides the bridge between the JS platform and the Python * Universal Knowledge & Decision Architecture (UKDA) for Canonical Knowledge * Objects (CKOs). * * The JS platform can: * 1. Create, read, update, delete CKOs via the Python engine * 2. Validate CKOs against the knowledge base * 3. Search and query the knowledge graph * 4. Track knowledge evolution and confidence/uncertainty * 5. Execute knowledge-to-execution traceability |
+| `lib/configurability.js` | Universal Configurability Engine. * * Implements the constitutional requirement: "Zero Hardcoding. Universal Configurability." * Every variable aspect must be discoverable, definable, configurable, composable, * replaceable, extensible and governable without modifying existing core implementation. * * This module provides: * - Capability declarations with configurability boundaries * - Configuration registry with schema validation * - Context-aware resolution across entity, geography, temporal, domain dimensions * - Provider/adapter registry with pluggable backends * - Conflict resolution and constitutional boundary enforcement * * Usage: * const config = require('./configurability'); * config.declare('payment', { ... }); // Register a capability * const res = config.resolve('payment', ctx); // Resolve for context * config.registerProvider('payment', 'stripe', adapter); // Register adapter |
+| `lib/governance-bridge.js` | Governance Bridge: JS ↔ Python Governance Engine. Connects the JS platform to the Python UCOS Governance Engine for constitutional governance evaluation, decision trees, and audit trails. |
 | `lib/governance.js` | governance: soft-delete (Trash), restore, retention purge. Works across ANY soft-deletable entity via the entity definition registry (table + pk + tenant scoping) — no per-entity code. A `deleted_at` timestamp is the only column added; reads filter it out, the Trash view lists + restores, and retention purges (hard-deletes) tombstoned rows older than a policy (data-driven per tenant + platform default). PII/GDPR: purge is the erasure path. |
 | `lib/ucos-catalog.js` | UCOS Ω∞ · catalog bridge — publish universe entities into the live storefront. -------------------------------------------------------------------------- The universe registry (lib/ucos-universes.js) made every declared universe OPERABLE as a data entity. This module makes it TRANSACTABLE: it publishes a universe record into a tenant's product catalog so a shopper can find it, open it, add it to cart and check out — through the exact same code path as a physical product, because the catalog is the platform's universal sellable. |
 | `lib/ucos-completeness.js` | UCOS Ω∞ — foundation completeness audit. -------------------------------------------------------------------------- Implements, as executable code, the FOUNDATION FREEZE CRITERIA the corpus defines as prose (Architecture2.txt 17AH.7): |
@@ -22,6 +25,7 @@ The platform describing itself: the constitution, its foundations, universes, ca
 | `lib/ucos-registry.js` | UCOS Ω∞ · the frozen registry as a first-class corpus source. -------------------------------------------------------------------------- `_registry/*.json` is the platform's constitutional source of truth: the frozen primitives, the canonical terminology, the domain-ownership matrix and the 93-artifact manifest. Before this module it was a PARALLEL source of truth — `_registry/project.js` projected 93 markdown artifacts from it while the runtime derived everything from the corpora, and neither world knew the other existed. That is a Law 002 (Knowledge Once) violation: the same concept was defined twice, in two registries that never met. |
 | `lib/ucos-universes.js` | UCOS Ω∞ · Universe instantiation — every declared universe becomes operable. -------------------------------------------------------------------------- The corpus declares 2,500+ universes, domains and capability meta-models (Engineering, Streaming, Cloud, Transportation, Insurance, Advisory, Service Robots, Quantitative Sciences…). Before this module they were REGISTERED — parsed, counted, graphed, health-checked — but not OPERABLE: you could read about "Insurance Product" in the console, but you could not create one. |
 | `lib/ucos.js` | UCOS Ω∞ · UPIP / UMQSOCR constitutional registry -------------------------------------------------------------------------- Architecture1.txt (UPIP Ω∞ — 2,884 numbered sections, ~100 parts), Architecture2.txt (UMQSOCR Ω∞ — 529 articles, 26 documents) and Architecture3.txt (UCOS Ω∞ — 65 articles, 11 documents) are treated as the CANONICAL SOURCE OF TRUTH. This module never re-declares a single concept from them in code (Knowledge-Once Principle, Configuration-Over-Code): it parses the documents themselves and registers every part, section, article, concept, registry list and meta-model into the platform's registry tables. |
+| `lib/routes/cko.js` |  |
 | `lib/routes/knowledge.js` | knowledge domain routes (moved from lib/api.js; _registry/business-domains.json). Each handler answers one route of the knowledge domain. What it needs from the shared HTTP kit (lib/api.js) is passed in as `kit`. |
 
 ## Data model
@@ -218,6 +222,15 @@ Every call is JSON over HTTPS; store calls carry the store (`?store=`) and the s
 
 | Method and path | Handler | What it does |
 |---|---|---|
+| `GET /api/cko` | `apiCkoList` | the knowledge objects, filtered by kind, authority, lifecycle, owner, universe or confidence (platform admins) |
+| `POST /api/cko/validate` | `apiCkoValidate` | checks a confidence and uncertainty pair against the knowledge rules (platform admins) |
+| `GET /api/cko/contradictions` | `apiCkoContradictions` | the knowledge objects that contradict each other (platform admins) |
+| `GET /api/cko/search` | `apiCkoSearch` | searches the knowledge objects by text (platform admins) |
+| `GET /api/cko/stats` | `apiCkoStats` | coverage and consistency counts for the knowledge base (platform admins) |
+| `GET /api/cko/certify` | `apiCkoCertify` | certifies the knowledge base, or says what blocks it (platform admins) |
+| `GET /api/cko/bootstrap` | `apiCkoBootstrap` | a short digest of the knowledge base for an agent or developer (platform admins) |
+| `GET /api/cko/capabilities` | `apiCkoCapabilities` | the capabilities discovered in the knowledge base (platform admins) |
+| `GET /api/cko/:cko_id` | `apiCkoGet` | one knowledge object by its id (platform admins) |
 | `GET /api/ucii/capabilities` | `apiCapabilityList` | — |
 | `POST /api/ucii/capabilities` | `apiCapabilityCreate` | — |
 | `PUT /api/ucii/capabilities/:key` | `apiCapabilityUpdate` | — |
@@ -310,8 +323,8 @@ Actions:
 ```mermaid
 flowchart LR
   U([Platform administrator / Developer]) --> UI[store console, platform console]
-  UI --> API[61 API routes]
-  API --> ENG[canonical.js, governance.js, ucos-catalog.js, ucos-completeness.js, ucos-domain.js, ucos-foundations.js, ucos-monitor.js, ucos-registry.js, ucos-universes.js, ucos.js, knowledge.js]
+  UI --> API[70 API routes]
+  API --> ENG[canonical.js, cko-bridge.js, configurability.js, governance-bridge.js, governance.js, ucos-catalog.js, ucos-completeness.js, ucos-domain.js, ucos-foundations.js, ucos-monitor.js, ucos-registry.js, ucos-universes.js, ucos.js, cko.js, knowledge.js]
   ENG --> DB[(domains, ucos_documents, ucos_parts, ucos_sections, ucos_concepts, ucos_registries, …)]
   ENG --> SM{{1 state machines}}
 ```

@@ -30,6 +30,7 @@ from typing import Any, ClassVar
 from engine.knowledge.intelligence import KnowledgeIntelligence
 from engine.knowledge.model import KnowledgeKind
 from engine.knowledge.store import KnowledgeBase
+from engine.knowledge.cko import CanonicalKnowledgeObject
 
 
 class Severity(str, Enum):
@@ -258,12 +259,60 @@ class IntegritySealedCheck(KnowledgeCheck):
         return self._passed()
 
 
+class KnowledgeToExecutionTraceCheck(KnowledgeCheck):
+    """KA.4 — Every canonical object of kind FACT, RULE, PRINCIPLE, DECISION, POLICY,
+    CONSTRAINT, STANDARD, or LAW must have a traceability link to execution
+    (implementation, code, test, or deployment artifact).
+
+    This enforces CEL-09 (Metadata is the licence to exist) and CEL-11 (Every cycle
+    elevates) by ensuring knowledge produces executable evidence.
+    """
+
+    check_id = "knowledge-to-execution-trace"
+    severity = Severity.ADVISORY  # Advisory for now; can be promoted to BLOCKING
+    description = ("Every actionable knowledge object (FACT, RULE, PRINCIPLE, DECISION, "
+                   "POLICY, CONSTRAINT, STANDARD, LAW) must declare traceability to "
+                   "execution via documentation_links, evidence, or decision_links.")
+
+    # Knowledge kinds that require execution traceability
+    TRACEABLE_KINDS: frozenset[KnowledgeKind] = frozenset({
+        KnowledgeKind.FACT,
+        KnowledgeKind.RULE,
+        KnowledgeKind.PRINCIPLE,
+        KnowledgeKind.DECISION,
+        KnowledgeKind.POLICY,
+        KnowledgeKind.CONSTRAINT,
+        KnowledgeKind.STANDARD,
+        KnowledgeKind.LAW,
+    })
+
+    def evaluate(self, intel: KnowledgeIntelligence) -> KnowledgeFinding:
+        offenders: list[str] = []
+        for obj in intel.base.objects():
+            if obj.kind in self.TRACEABLE_KINDS:
+                has_trace = bool(
+                    obj.documentation_links
+                    or obj.evidence
+                    or obj.decision_links
+                    or obj.knowledge_links
+                )
+                if not has_trace:
+                    offenders.append(obj.cko_id)
+        if offenders:
+            return self._failed(
+                "actionable knowledge objects missing execution traceability links",
+                offenders,
+            )
+        return self._passed()
+
+
 def default_checks() -> tuple[KnowledgeCheck, ...]:
     """Return the built-in knowledge validation suite in stable id order."""
     checks: tuple[KnowledgeCheck, ...] = (
         DocumentedExceptionCheck(),
         EveryDecisionDocumentedCheck(),
         IntegritySealedCheck(),
+        KnowledgeToExecutionTraceCheck(),
         NoBrokenReferenceCheck(),
         NoConflictingDecisionCheck(),
         NoDuplicateKnowledgeCheck(),

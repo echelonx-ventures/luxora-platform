@@ -62,13 +62,15 @@ Every call is JSON over HTTPS; store calls carry the store (`?store=`) and the s
 | `POST /api/platform/fx/rates` | `apiPlatformFxRates` | — |
 | `PUT /api/platform/fx/provider` | `apiPlatformFxProvider` | — |
 | `POST /api/platform/fx/sync` | `apiPlatformFxSync` | — |
+| `GET /api/platform/fx/anchor` | `apiPlatformAnchor` | ---------- FX Anchor Unit (Value's base for all rate math) ---------- |
+| `PUT /api/platform/fx/anchor` | `apiPlatformAnchorSet` | — |
 
 ## Data flow
 
 ```mermaid
 flowchart LR
   U([Store administrator / Platform administrator]) --> UI[platform console]
-  UI --> API[11 API routes]
+  UI --> API[13 API routes]
   API --> ENG[local-currency.js, value-units.js, currency.js]
   ENG --> DB[(currencies, fx_rates)]
 

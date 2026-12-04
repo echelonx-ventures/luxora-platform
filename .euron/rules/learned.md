@@ -3,8 +3,9 @@
 
 # Learned in this project
 
-- Tests: `npm run test 2>&1 | tail -10` works here (passed 3x, last 2026-12-01). Use it to verify changes.
-- Tests: `npm run test 2>&1 | grep "✓" | wc -l` works here (passed 2x, last 2026-12-01). Use it to verify changes.
+- Tests: `npm run test 2>&1 | tail -10` works here (passed 4x, last 2026-12-03). Use it to verify changes.
+- Tests: `cd /Users/bipin/Luxora/repo && npm run test 2>&1 | tail -20` works here (passed 3x, last 2026-12-03). Use it to verify changes.
+- Tests: `cd /Users/bipin/Luxora/repo && npm run test 2>&1` has failed 2x and never passed; check why before relying on it.
 
 ## Security (from .euron/security/assessment.md)
 - This code base has had: hard-coded password or secret (SEC004). Move the value to an environment variable or secret manager; never commit real credentials. Do not add more; fix the existing ones when you touch those files.

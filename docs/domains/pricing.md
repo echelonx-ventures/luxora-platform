@@ -44,9 +44,11 @@ Members of a tier pay less.
 
 | Module | What it is |
 |---|---|
+| `lib/pricing.js` | * * lib/pricing.js — JS ↔ Python Value Engine Bridge * Bridges the JS Commerce Platform pricing to the Python UCOS Value Engine * * This module provides a unified interface for pricing calculations, * delegating to the Python engine via subprocess for canonical computation. |
 | `lib/features/club_pricing.js` | club pricing: members of a tier pay less |
 | `lib/features/sale_events.js` | sale events: a lower price for a time, on everything, a department, a brand or an item |
 | `public/js/seed/pricing-models.js` | frontend pricing model constants. Mirrors lib/seed/pricing-models.json for the browser. Every hard-coded model string in console and admin screens reads from here. |
+| `lib/routes/pricing.js` | pricing domain routes. Port pending — see lib/routes/ai.js for the pattern. |
 
 **Registry lists** (editable in Data Studio): `b2bSegments`
 
@@ -124,7 +126,7 @@ Actions:
 flowchart LR
   U([Store administrator / Seller]) --> UI[API]
   UI --> API[0 API routes]
-  API --> ENG[club_pricing.js, sale_events.js, pricing-models.js]
+  API --> ENG[pricing.js, club_pricing.js, sale_events.js, pricing-models.js, pricing.js]
   ENG --> DB[(price_lists, price_list_items, surge_zones)]
   ENG --> SM{{1 state machines}}
 ```

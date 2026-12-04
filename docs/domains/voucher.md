@@ -13,6 +13,7 @@ An instrument of value that is not the shop's own discount and not a gift card: 
 | Module | What it is |
 |---|---|
 | `lib/vouchers.js` | vouchers (the Voucher domain): an instrument of value that is not money and not a gift card. |
+| `lib/routes/voucher.js` | voucher domain routes. Port pending — see lib/routes/ai.js for the pattern. |
 
 **Registry lists** (editable in Data Studio): `voucherKinds`
 
@@ -44,7 +45,7 @@ An instrument of value that is not the shop's own discount and not a gift card: 
 flowchart LR
   U([Shopper / Store administrator / Platform administrator / Partner or affiliate]) --> UI[API]
   UI --> API[0 API routes]
-  API --> ENG[vouchers.js]
+  API --> ENG[vouchers.js, voucher.js]
   ENG --> DB[(vouchers)]
 
 ```

@@ -65,11 +65,11 @@ A volume may reach 100 KB (`manifest.json` → `projection.maxVolumeBytes`). A c
 | [V07](volumes/V07-assurance.md) | C07 Assurance | 1 of 1 | 4 | 10 | 70 KB |
 | [V08](volumes/V08-interaction.md) | C08 Interaction | 1 of 1 | 4 | 4 | 31 KB |
 | [V09.1](volumes/V09.1-automation.md) | C09 Automation | 1 of 2 | 2 | 14 | 95 KB |
-| [V09.2](volumes/V09.2-automation.md) | C09 Automation | 2 of 2 | 1 | 1 | 8 KB |
+| [V09.2](volumes/V09.2-automation.md) | C09 Automation | 2 of 2 | 1 | 1 | 9 KB |
 | [V10](volumes/V10-intelligence.md) | C10 Intelligence | 1 of 1 | 1 | 1 | 7 KB |
 | [V11.1](volumes/V11.1-platform.md) | C11 Platform | 1 of 2 | 2 | 13 | 89 KB |
 | [V11.2](volumes/V11.2-platform.md) | C11 Platform | 2 of 2 | 3 | 6 | 40 KB |
-| [V12](volumes/V12-business.md) | C12 Business | 1 of 1 | 1 | 10 | 82 KB |
+| [V12](volumes/V12-business.md) | C12 Business | 1 of 1 | 1 | 10 | 83 KB |
 | [V13](volumes/V13-composition.md) | C13 Composition | 1 of 1 | 1 | 1 | 7 KB |
 
 <a id="index"></a>
@@ -1316,7 +1316,7 @@ Every primitive and term, once, with its single owner.
 <a id="code-map"></a>
 ## 8. Code and document map
 
-Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, `public/js/admin/*.js`, `public/js/*.js`, `public/js/seed/*.js`, `public/docs/*`, `scripts/*` and the single domain that owns it. A file that mixes concerns is split into parts, each with one owner. 410 files.
+Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, `public/js/admin/*.js`, `public/js/*.js`, `public/js/seed/*.js`, `public/docs/*`, `scripts/*` and the single domain that owns it. A file that mixes concerns is split into parts, each with one owner. 429 files.
 
 ### C02 · Meaning
 
@@ -1494,6 +1494,7 @@ Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, 
 | `lib/mfa.js` | [Security](volumes/V07-assurance.md#d-sec) |  |
 | `lib/seed/erasure.json` | [Compliance](volumes/V07-assurance.md#d-cmp) |  |
 | `lib/session-sweep.js` | [Security](volumes/V07-assurance.md#d-sec) |  |
+| `lib/governance-bridge.js` | [Compliance](volumes/V07-assurance.md#d-cmp) |  |
 
 ### C08 · Interaction
 
@@ -1618,10 +1619,14 @@ Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, 
 | `lib/seed/providers.json` | [Integration](volumes/V09.2-automation.md#d-int) |  |
 | `lib/seed/ai.json` | [Agent](volumes/V09.1-automation.md#d-agt) |  |
 | `lib/seed/states.json` | [Runtime](volumes/V09.1-automation.md#d-run) |  |
+| `lib/seed/category-names.json` | [Runtime](volumes/V09.1-automation.md#d-run) |  |
 | `scripts/openapi.js` | [Integration](volumes/V09.2-automation.md#d-int) |  |
 | `lib/seed/openapi.json` | [Integration](volumes/V09.2-automation.md#d-int) |  |
 | `lib/store-domains.js` | [Integration](volumes/V09.2-automation.md#d-int) |  |
 | `lib/refunds.js` | [Integration](volumes/V09.2-automation.md#d-int) |  |
+| `lib/cko-bridge.js` | [Integration](volumes/V09.2-automation.md#d-int) |  |
+| `lib/routes/cko.js` | [Integration](volumes/V09.2-automation.md#d-int) |  |
+| `lib/configurability.js` | [Runtime](volumes/V09.1-automation.md#d-run) |  |
 
 ### C10 · Intelligence
 
@@ -1709,6 +1714,12 @@ Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, 
 | `scripts/sandbox.js` | [Quality](volumes/V11.2-platform.md#d-qlt) |  |
 | `scripts/demo.js` | [Quality](volumes/V11.2-platform.md#d-qlt) |  |
 | `scripts/demo-data.js` | [Quality](volumes/V11.2-platform.md#d-qlt) |  |
+| `scripts/add-domain.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
+| `scripts/add-category.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
+| `scripts/add-requirement.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
+| `scripts/gate-check.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
+| `scripts/generate-tracker.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
+| `scripts/git-workflow.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
 
 ### C12 · Business
 
@@ -1764,6 +1775,8 @@ Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, 
 | `lib/routes/trade.js` | [Commerce](volumes/V12-business.md#d-biz) | the Business-to-business trade domain's API routes and handlers |
 | `lib/substitutions.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
 | `lib/affiliate.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
+| `lib/advertising.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
+| `lib/seed/advertising.json` | [Commerce](volumes/V12-business.md#d-biz) |  |
 | `lib/trade.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
 | `lib/qcommerce.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
 | `lib/mobility.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
@@ -1800,6 +1813,10 @@ Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, 
 | `lib/preorders.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
 | `lib/invoices.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
 | `lib/orders.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
+| `lib/pricing.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
+| `lib/routes/made_to_order.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
+| `lib/routes/pricing.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
+| `lib/routes/voucher.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
 
 ### C13 · Composition
 
@@ -1807,6 +1824,8 @@ Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, 
 |---|---|---|
 | `lib/registry.js` | [Package](volumes/V13-composition.md#d-pkg) | platform kinds |
 | `scripts/coverage-matrix.js` | [Package](volumes/V13-composition.md#d-pkg) | the coverage matrix: every type of platform configured from its setup answers, and what it still needs |
+| `scripts/implementation-tracker.js` | [Package](volumes/V13-composition.md#d-pkg) | progress tracker: reads docs/IMPLEMENTATION-PLAN.md, counts tasks per phase, shows overall completion |
+| `scripts/track-progress.js` | [Package](volumes/V13-composition.md#d-pkg) | progress tracker: reads docs/tracker.json, dependency gates, phase completion, critical path |
 | `lib/platform-setup.js` | [Package](volumes/V13-composition.md#d-pkg) | configuring a platform by its setup steps: answers on the kernel to the minute, applied as they come due |
 | `lib/platform-discovery.js` | [Package](volumes/V13-composition.md#d-pkg) | discovery: each capability a platform needs, from its setup answers, classed and explained |
 | `lib/compose.js` | [Package](volumes/V13-composition.md#d-pkg) |  |

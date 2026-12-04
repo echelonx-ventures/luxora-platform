@@ -663,7 +663,7 @@ stateDiagram-v2
 | **Code** | `lib/registry.js`, `lib/global.js`, `lib/wallet.js`, `lib/routes/currency.js`, `lib/routes/financial_services.js`, `lib/routes/platform_billing.js`, `lib/routes/settlement.js`, `lib/routes/wallet.js`, `lib/seed/wallet.json`, `lib/seed/value.json`, `lib/books.js`, `lib/seed/books.json`, `lib/routes/books.js`, `public/js/admin/books.js`, `lib/valuation.js`, `lib/seed/valuation.json`, `lib/assets.js`, `lib/seed/assets.json`, `lib/routes/assets.js`, `public/js/admin/assets.js`, `lib/budgets.js`, `lib/seed/budgets.json`, `lib/routes/budgets.js`, `public/js/admin/budgets.js`, `lib/value-units.js`, `lib/local-currency.js`, `lib/seed/local-currency.json` |
 | **Managed in** | `_registry/domains.json` → `D-VAL` |
 
-**Live routes (60)** — what the platform serves today for this domain:
+**Live routes (62)** — what the platform serves today for this domain:
 
 - `GET /api/admin/assets`
 - `POST /api/admin/assets`
@@ -704,6 +704,8 @@ stateDiagram-v2
 - `POST /api/platform/fx/rates`
 - `PUT /api/platform/fx/provider`
 - `POST /api/platform/fx/sync`
+- `GET /api/platform/fx/anchor`
+- `PUT /api/platform/fx/anchor`
 - `GET /api/platform/global/currencies`
 - `GET /api/platform/global/currency`
 - `POST /api/platform/global/currency`

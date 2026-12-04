@@ -16,6 +16,8 @@ const MP = require("../lib/master-permissions.js");
 const caps = require("../lib/capabilities.js");
 const stores = require("../lib/stores.js");
 const settings = require("../lib/settings.js");
+/* a store's currency is answered live on the kernel (lib/local-currency.js); settings keep no copy */
+const storeCurrency = tid => require("../lib/defaults.js").currency(tid);
 let passed = 0, failed = 0;
 const ok = (c, n, x) => { c ? (passed++, console.log("  ✓ " + n)) : (failed++, console.log("  ✗ " + n + (x !== undefined ? " → " + (typeof x === "string" ? x : JSON.stringify(x)) : ""))); };
 const throws = (fn, re, n) => { try { fn(); ok(false, n, "did not throw"); } catch (e) { ok(re.test(e.message), n, e.message); } };
@@ -36,7 +38,7 @@ console.log("platform setup — answers given now are applied now");
 const r = SU.answer(tid, { official: countries[1], working: [countries[2]], languages: [langs[1]], currencies: [curr[1]], sellingModel: opt("selling_model")[1], offerings: [industry.key], features: [], requests: ["a_feature_nobody_built"] }, {}, "platform");
 ok(r.applied && r.applied.changed.includes("official"), "the answers are applied", r.applied && r.applied.changed);
 ok(stores.country(tid) === countries[1] && stores.served(tid).includes(countries[2]), "the jurisdiction and the places served follow", [stores.country(tid), stores.served(tid)]);
-ok(settings.load(tid).commerce.currency === curr[1] && settings.load(tid).commerce.locale === langs[1], "and the currency and language", settings.load(tid).commerce);
+ok(storeCurrency(tid) === curr[1] && settings.load(tid).commerce.locale === langs[1], "and the currency and language", [storeCurrency(tid), settings.load(tid).commerce.locale]);
 ok(caps.on(Number(tid), need), "what the industry requires is switched on", need);
 ok(MP.allows(MP.storeHolder(tid), M.ROLES.selectAction, industry.key).ok, "the platform's permission on the master covers what it sells");
 const st = SU.state(tid);
@@ -54,7 +56,7 @@ if (rec) {
 console.log("platform setup — to the minute");
 const later = new Date(Date.now() + 3 * 60 * 1000).toISOString();
 const sched = SU.answer(tid, { currencies: [curr[2]] }, { at: later, partial: true }, "platform");
-ok(sched.applied === null && settings.load(tid).commerce.currency === curr[1], "an answer for a later minute is not applied before then");
+ok(sched.applied === null && storeCurrency(tid) === curr[1], "an answer for a later minute is not applied before then");
 ok(SU.answers(tid, { at: later }).currencies[0] === curr[2] && SU.answers(tid).currencies[0] === curr[1], "each answer is answerable at any minute");
 ok(new Date(sched.from).getSeconds() === 0, "times are held to the minute", sched.from);
 

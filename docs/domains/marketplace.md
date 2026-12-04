@@ -131,6 +131,24 @@ A signed-in reseller adds a margin; it is theirs once the order is delivered.
 | `deleted_at` | TEXT |
 | `owner` | TEXT |
 
+### `ads`
+
+| Column | Type |
+|---|---|
+| `id` | INTEGER PRIMARY KEY AUTOINCREMENT |
+| `tenant_id` | INTEGER NOT NULL |
+| `seller_id` | INTEGER |
+| `name` | TEXT NOT NULL |
+| `status` | TEXT NOT NULL DEFAULT 'active' |
+| `bid_model` | TEXT NOT NULL DEFAULT 'cpc' |
+| `bid_amount` | REAL NOT NULL DEFAULT 0 |
+| `budget` | REAL DEFAULT 0 |
+| `spent` | REAL DEFAULT 0 |
+| `target` | TEXT DEFAULT '{}' |
+| `start_at` | TEXT |
+| `end_at` | TEXT |
+| `created_at` | TEXT NOT NULL DEFAULT (datetime('now')) |
+
 ### `seller_metrics`
 
 | Column | Type |
@@ -391,7 +409,7 @@ Every call is JSON over HTTPS; store calls carry the store (`?store=`) and the s
 | `POST /api/listings/:id/action` | `apiListingAct` | — |
 | `GET /api/admin/listings` | `apiAdminListings` | — |
 | `POST /api/admin/listings/:id` | `apiAdminListingReview` | — |
-| `POST /api/admin/marketplace/ads` | `apiMktAdCreate` | — |
+| `POST /api/admin/marketplace/ads` | `apiMktAdCreate` | books a sponsored placement for a seller (staff) |
 | `GET /api/marketplace/rank` | `apiMktRank` | — |
 | `POST /api/admin/marketplace/attribute` | `apiMktAttribute` | — |
 | `GET /api/admin/marketplace/metrics` | `apiMktSellerMetrics` | — |
@@ -601,7 +619,7 @@ flowchart LR
   U([Seller / Shopper / Store staff / Store administrator / Platform administrator]) --> UI[sell.html, store console, platform console]
   UI --> API[31 API routes]
   API --> ENG[brandreg.js, listings.js, marketplace-ext.js, marketplace.js, reseller_margins.js, marketplace.js]
-  ENG --> DB[(sellers, seller_metrics, seller_onboarding, seller_offers, fba_inbound, seller_performance, …)]
+  ENG --> DB[(sellers, ads, seller_metrics, seller_onboarding, seller_offers, fba_inbound, …)]
   ENG --> SM{{9 state machines}}
 ```
 

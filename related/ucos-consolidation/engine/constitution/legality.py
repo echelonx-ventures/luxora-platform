@@ -222,6 +222,183 @@ def _evidence_complete(
     return True, ""
 
 
+def _hard_coding_forbidden(
+    record: ConstitutionalMetadata,
+    graph: DependencyGraph,
+    population: Population,
+) -> tuple[bool, str]:
+    """CEL-12: Hard coding is architecturally forbidden.
+
+    The artifact must declare via the hard_coding_check facet that it contains
+    no literal domain concepts not resolved from the registry.
+    """
+    ok, detail = _facet_closed(record, population, "hard_coding_check")
+    if not ok:
+        return ok, detail
+    # The facet is cardinality="one" so there should be exactly one entry
+    entries = record.entries("hard_coding_check")
+    if len(entries) != 1 or entries[0].lower() != "verified":
+        return False, "hard_coding_check must declare 'verified' to confirm no hard-coded domain literals"
+    return True, ""
+
+
+def _projection_only(
+    record: ConstitutionalMetadata,
+    graph: DependencyGraph,
+    population: Population,
+) -> tuple[bool, str]:
+    """CEL-13: Projection is the only derivation.
+
+    The artifact must declare via the projection_proof facet that it was
+    produced by the projection engine from the registry.
+    """
+    ok, detail = _facet_closed(record, population, "projection_proof")
+    if not ok:
+        return ok, detail
+    entries = record.entries("projection_proof")
+    if len(entries) != 1 or entries[0].lower() != "verified":
+        return False, "projection_proof must declare 'verified' to confirm artifact is a registry projection"
+    return True, ""
+
+
+def _explainability_precondition(
+    record: ConstitutionalMetadata,
+    graph: DependencyGraph,
+    population: Population,
+) -> tuple[bool, str]:
+    """CEL-14: Explainability is a precondition of execution.
+
+    The execution request must declare via the explainability facet what it does,
+    why it is permitted, which policy allows it, what evidence supports it,
+    what confidence exists, and what alternatives were evaluated.
+    """
+    ok, detail = _facet_closed(record, population, "explainability")
+    if not ok:
+        return ok, detail
+    entries = record.entries("explainability")
+    if len(entries) != 1 or entries[0].lower() != "verified":
+        return False, "explainability must declare 'verified' to confirm all mandated explainability facets are present"
+    return True, ""
+
+
+def _configuration_drives_behaviour(
+    record: ConstitutionalMetadata,
+    graph: DependencyGraph,
+    population: Population,
+) -> tuple[bool, str]:
+    """CEL-15: Configuration drives behaviour, code does not.
+
+    The artifact must declare via the configuration_binding facet that its
+    behaviour is driven by metadata, ontologies, policies, rules, registries
+    and configuration — not by product-specific code.
+    """
+    ok, detail = _facet_closed(record, population, "configuration_binding")
+    if not ok:
+        return ok, detail
+    entries = record.entries("configuration_binding")
+    if len(entries) != 1 or entries[0].lower() != "verified":
+        return False, "configuration_binding must declare 'verified' to confirm behaviour is configuration-driven"
+    return True, ""
+
+
+def _authorities_independent(
+    record: ConstitutionalMetadata,
+    graph: DependencyGraph,
+    population: Population,
+) -> tuple[bool, str]:
+    """CEL-16: Authorities are independent and non-embedding.
+
+    The artifact must declare via the independence_declaration facet that it
+    does not embed another domain's primitive or schema type.
+    """
+    ok, detail = _facet_closed(record, population, "independence_declaration")
+    if not ok:
+        return ok, detail
+    entries = record.entries("independence_declaration")
+    if len(entries) != 1 or entries[0].lower() != "verified":
+        return False, "independence_declaration must declare 'verified' to confirm no domain embedding"
+    return True, ""
+
+
+def _generated_artifacts_only(
+    record: ConstitutionalMetadata,
+    graph: DependencyGraph,
+    population: Population,
+) -> tuple[bool, str]:
+    """CEL-17: Generated artifacts are the only artifacts.
+
+    The artifact must declare via the generation_proof facet that it was
+    generated from declarations and is not a hand-written artifact for which
+    a generator exists and is current.
+    """
+    ok, detail = _facet_closed(record, population, "generation_proof")
+    if not ok:
+        return ok, detail
+    entries = record.entries("generation_proof")
+    if len(entries) != 1 or entries[0].lower() != "verified":
+        return False, "generation_proof must declare 'verified' to confirm artifact was generated, not hand-written"
+    return True, ""
+
+
+def _extensibility_by_registration(
+    record: ConstitutionalMetadata,
+    graph: DependencyGraph,
+    population: Population,
+) -> tuple[bool, str]:
+    """CEL-19: Extensibility is by registration, never redesign.
+
+    The artifact must declare via the extensibility_mode facet that new
+    kinds, places, categories and domains arrive by registration and
+    configuration only — no code change required.
+    """
+    ok, detail = _facet_closed(record, population, "extensibility_mode")
+    if not ok:
+        return ok, detail
+    entries = record.entries("extensibility_mode")
+    if len(entries) != 1 or entries[0].lower() != "verified":
+        return False, "extensibility_mode must declare 'verified' to confirm extensibility is by registration only"
+    return True, ""
+
+
+def _technology_is_adapter(
+    record: ConstitutionalMetadata,
+    graph: DependencyGraph,
+    population: Population,
+) -> tuple[bool, str]:
+    """CEL-20: Technology is an adapter, never a dependency.
+
+    The artifact must declare via the adapter_layer facet that it names no
+    vendor, database or driver outside the adapter layer.
+    """
+    ok, detail = _facet_closed(record, population, "adapter_layer")
+    if not ok:
+        return ok, detail
+    entries = record.entries("adapter_layer")
+    if len(entries) != 1 or entries[0].lower() != "verified":
+        return False, "adapter_layer must declare 'verified' to confirm no vendor dependencies outside adapter layer"
+    return True, ""
+
+
+def _context_resolves_down(
+    record: ConstitutionalMetadata,
+    graph: DependencyGraph,
+    population: Population,
+) -> tuple[bool, str]:
+    """CEL-21: Context resolves down, never up.
+
+    The artifact must declare via the context_resolution facet that context
+    resolution projects what applies down place hierarchies — a setting at
+    a subdivision applies there and below, never above.
+    """
+    ok, detail = _facet_closed(record, population, "context_resolution")
+    if not ok:
+        return ok, detail
+    entries = record.entries("context_resolution")
+    if len(entries) != 1 or entries[0].lower() != "verified":
+        return False, "context_resolution must declare 'verified' to confirm context resolves down, not up"
+    return True, ""
+
+
 #: The nine obligations (DATA — extend by appending, never edit).
 PROOFS: tuple[Obligation, ...] = (
     Obligation(
@@ -251,7 +428,7 @@ PROOFS: tuple[Obligation, ...] = (
     ),
     Obligation(
         "certification_complete",
-        "The subject is certified by declared subjects, and not in the end by itself.",
+        "The subject is certified by declared subjects, and not in the end, by itself.",
         _certification_complete,
     ),
     Obligation(
@@ -269,6 +446,60 @@ PROOFS: tuple[Obligation, ...] = (
         "The subject declares inputs, outputs, constraints and replay rules, so its run "
         "produces evidence rather than only results.",
         _evidence_complete,
+    ),
+    # CEL-12: Hard coding is architecturally forbidden
+    Obligation(
+        "hard_coding_forbidden",
+        "The artifact contains no literal domain concepts — country, currency, calendar, locale, text direction, category, brand, tenant, organisation, person, marketplace, store, industry, service, product, offering, subscription, contract — that are not resolved from the canonical registry.",
+        _hard_coding_forbidden,
+    ),
+    # CEL-13: Projection is the only derivation
+    Obligation(
+        "projection_only",
+        "Every document, business object and reality artifact is derived from the registry by the projection engine — no artifact is authored directly, and no derived artifact is stored as a second source.",
+        _projection_only,
+    ),
+    # CEL-14: Explainability is a precondition of execution
+    Obligation(
+        "explainability_precondition",
+        "Every execution request declares what it does, why it is permitted, which policy allows it, what evidence supports it, what confidence exists and what alternatives were evaluated.",
+        _explainability_precondition,
+    ),
+    # CEL-15: Configuration drives behaviour, code does not
+    Obligation(
+        "configuration_drives_behaviour",
+        "Behaviour is driven by metadata, ontologies, policies, rules, registries and configuration — product-specific code that encodes business behaviour refuses execution.",
+        _configuration_drives_behaviour,
+    ),
+    # CEL-16: Authorities are independent and non-embedding
+    Obligation(
+        "authorities_independent",
+        "No domain owns another domain's concern — identity, geography, time, value, security, knowledge, intelligence, analytics or governance. A domain relates to others through declared contracts; it does not embed their data or logic.",
+        _authorities_independent,
+    ),
+    # CEL-17: Generated artifacts are the only artifacts
+    Obligation(
+        "generated_artifacts_only",
+        "Everything is generated from declarations: data models, APIs, interfaces, workflows, state machines, reports, dashboards, permissions, integrations, documentation, SDKs and tests. A hand-written artifact for which a generator exists and is current refuses execution.",
+        _generated_artifacts_only,
+    ),
+    # CEL-19: Extensibility is by registration, never redesign
+    Obligation(
+        "extensibility_by_registration",
+        "Every domain is complete from zero to infinite and assumes no Earth, country, calendar, value unit, language or text direction. New kinds, places, categories and domains arrive by registration and configuration only. A concept that requires code change to exist refuses execution.",
+        _extensibility_by_registration,
+    ),
+    # CEL-20: Technology is an adapter, never a dependency
+    Obligation(
+        "technology_is_adapter",
+        "Nothing depends on a vendor, database, cloud or framework. Each is an adapter chosen by configuration, per domain or per tenant. An artifact that names a vendor, database or driver outside the adapter layer refuses execution.",
+        _technology_is_adapter,
+    ),
+    # CEL-21: Context resolves down, never up
+    Obligation(
+        "context_resolves_down",
+        "Configuring a place projects what applies there — expression, value units, tax, compliance, catalogue, pricing — inherited down the place hierarchies. A setting at a subdivision applies there and below, never above. A resolution that reaches upward in the hierarchy refuses execution.",
+        _context_resolves_down,
     ),
 )
 

@@ -595,7 +595,8 @@
     "files": [
      "lib/features/sale_events.js",
      "lib/features/club_pricing.js",
-     "public/js/seed/pricing-models.js"
+     "public/js/seed/pricing-models.js",
+     "lib/pricing.js"
     ],
     "tables": [
      "price_lists",
@@ -924,13 +925,15 @@
     "store_admin"
    ],
    "owns": {
-    "files": [],
+    "files": [
+     "lib/advertising.js"
+    ],
     "tables": [
-     "ads",
      "ad_events",
      "sponsored_creatives"
     ],
     "routes": [
+     "^/api/advertising(/|$)",
      "^/api/marketplace/(ads|sponsored)(/|$)"
     ],
     "machines": [
@@ -2238,7 +2241,8 @@
      "smart_fulfilment",
      "brand_claims",
      "brand_reports",
-     "gold_suppliers"
+     "gold_suppliers",
+     "ads"
     ],
     "routes": [
      "^/api/listings(/|$)",
@@ -3323,7 +3327,11 @@
      "lib/ucos-catalog.js",
      "lib/ucos-completeness.js",
      "lib/ucos-monitor.js",
-     "lib/governance.js"
+     "lib/governance.js",
+     "lib/cko-bridge.js",
+     "lib/governance-bridge.js",
+     "lib/configurability.js",
+     "lib/routes/cko.js"
     ],
     "tables": [
      "ucos_annotations",
@@ -3345,7 +3353,8 @@
     "routes": [
      "^/api/(ucos|ucii)(/|$)",
      "^/api/ucos/",
-     "^/api/ucii/"
+     "^/api/ucii/",
+     "^/api/cko(/|$)"
     ],
     "machines": [
      "foundation"

@@ -223,6 +223,108 @@ EXECUTION_CLAUSES: tuple[Clause, ...] = (
         refuses="a cycle whose capability reading regresses against its predecessor",
         realized_by="UCOS-UACE-000001",
     ),
+    Clause(
+        "CEL-12",
+        "Hard coding is architecturally forbidden",
+        "No executable artifact SHALL contain literal values for domain concepts — country, "
+        "currency, calendar, locale, text direction, category, brand, tenant, organisation, "
+        "person, marketplace, store, industry, service, product, offering, subscription, "
+        "contract — that are not derived from the canonical registry. A literal that encodes "
+        "a domain concept is a second truth and refuses execution.",
+        refuses="an artifact containing a literal domain concept not resolved from the registry",
+        realized_by="UCOS-HCG-000001",
+    ),
+    Clause(
+        "CEL-13",
+        "Projection is the only derivation",
+        "Every document, business object and reality artifact SHALL be derived from the "
+        "registry by the projection engine. No artifact SHALL be authored directly, and no "
+        "derived artifact SHALL be stored as a second source. A stored projection that "
+        "diverges from the current registry state refuses execution.",
+        refuses="a document or object not produced by the projection engine, or a stored "
+        "projection that has drifted from the registry",
+        realized_by="UCOS-PRJ-000001",
+    ),
+    Clause(
+        "CEL-14",
+        "Explainability is a precondition of execution",
+        "Every execution request SHALL declare what it does, why it is permitted, which "
+        "policy allows it, what evidence supports it, what confidence exists and what "
+        "alternatives were evaluated. An execution that cannot answer these questions "
+        "refuses to run.",
+        refuses="an execution request missing any mandated explainability facet",
+        realized_by="UCOS-EXP-000001",
+    ),
+    Clause(
+        "CEL-15",
+        "Configuration drives behaviour, code does not",
+        "Behaviour SHALL be driven by metadata, ontologies, policies, rules, registries and "
+        "configuration. Product-specific code that encodes business behaviour refuses "
+        "execution. Launching, extending or changing the platform is configuration performable "
+        "from the console or the API.",
+        refuses="an artifact whose behaviour is encoded in product-specific logic rather "
+        "than declared configuration",
+        realized_by="UCOS-COC-000001",
+    ),
+    Clause(
+        "CEL-16",
+        "Authorities are independent and non-embedding",
+        "No domain SHALL own another domain's concern — identity, geography, time, value, "
+        "security, knowledge, intelligence, analytics or governance. A domain relates to "
+        "others through declared contracts; it does not embed their data or logic. A place "
+        "stores no currency, a store stores no country, a calendar stores no locale.",
+        refuses="a domain artifact that embeds another domain's primitive or schema type",
+        realized_by="UCOS-IAU-000001",
+    ),
+    Clause(
+        "CEL-17",
+        "Generated artifacts are the only artifacts",
+        "Everything SHALL be generated from declarations: data models, APIs, interfaces, "
+        "workflows, state machines, reports, dashboards, permissions, integrations, "
+        "documentation, SDKs and tests. A hand-written artifact that could have been "
+        "generated refuses execution. One generated API serves everyone.",
+        refuses="a hand-written artifact for which a generator exists and is current",
+        realized_by="UCOS-GEN-000001",
+    ),
+    Clause(
+        "CEL-18",
+        "Registry is the licence to exist",
+        "Every executable artifact SHALL be registered, describable and searchable. If it "
+        "exists it is in the registry. An unregistered artifact refuses execution. "
+        "Discovery, description and search are not optional capabilities.",
+        refuses="an executable artifact not present in the canonical registry",
+        realized_by="UCOS-REG-000001",
+    ),
+    Clause(
+        "CEL-19",
+        "Extensibility is by registration, never redesign",
+        "Every domain SHALL be complete from zero to infinite and assume no Earth, country, "
+        "calendar, value unit, language or text direction. New kinds, places, categories "
+        "and domains arrive by registration and configuration only. A concept that requires "
+        "code change to exist refuses execution.",
+        refuses="a domain or concept that cannot be added solely through registration",
+        realized_by="UCOS-EXT-000001",
+    ),
+    Clause(
+        "CEL-20",
+        "Technology is an adapter, never a dependency",
+        "Nothing SHALL depend on a vendor, database, cloud or framework. Each is an adapter "
+        "chosen by configuration, per domain or per tenant. An artifact that names a "
+        "vendor, database or driver outside the adapter layer refuses execution.",
+        refuses="an artifact outside the adapter layer naming a vendor, database or driver",
+        realized_by="UCOS-TAD-000001",
+    ),
+    Clause(
+        "CEL-21",
+        "Context resolves down, never up",
+        "Configuring a place SHALL project what applies there — expression, value units, "
+        "tax, compliance, catalogue, pricing — inherited down the place hierarchies. "
+        "A setting at a subdivision applies there and below, never above. A resolution "
+        "that reaches upward in the hierarchy refuses execution.",
+        refuses="a context resolution that reads from a parent or ancestor instead of the "
+        "nearest applicable override",
+        realized_by="UCOS-CTX-000001",
+    ),
 )
 
 
@@ -299,6 +401,66 @@ EXECUTION_INVARIANTS: tuple[Invariant, ...] = (
         "subjects_without_identifier",
         "The count of subjects lacking a well-formed universal identifier is zero.",
         "CEL-03",
+    ),
+    Invariant(
+        "CEL-INV-13",
+        "hard_coded_literals",
+        "The count of artifacts containing literal domain concepts not resolved from the registry is zero.",
+        "CEL-12",
+    ),
+    Invariant(
+        "CEL-INV-14",
+        "unprojected_artifacts",
+        "The count of documents or objects not produced by the projection engine, or that have drifted from the registry, is zero.",
+        "CEL-13",
+    ),
+    Invariant(
+        "CEL-INV-15",
+        "unexplainable_executions",
+        "The count of execution requests missing any mandated explainability facet is zero.",
+        "CEL-14",
+    ),
+    Invariant(
+        "CEL-INV-16",
+        "behaviour_in_code",
+        "The count of artifacts whose behaviour is encoded in product-specific logic rather than declared configuration is zero.",
+        "CEL-15",
+    ),
+    Invariant(
+        "CEL-INV-17",
+        "embedded_authorities",
+        "The count of domain artifacts that embed another domain's primitive or schema type is zero.",
+        "CEL-16",
+    ),
+    Invariant(
+        "CEL-INV-18",
+        "hand_written_generatable",
+        "The count of hand-written artifacts for which a generator exists and is current is zero.",
+        "CEL-17",
+    ),
+    Invariant(
+        "CEL-INV-19",
+        "unregistered_executables",
+        "The count of executable artifacts not present in the canonical registry is zero.",
+        "CEL-18",
+    ),
+    Invariant(
+        "CEL-INV-20",
+        "code_change_required",
+        "The count of domains or concepts that cannot be added solely through registration is zero.",
+        "CEL-19",
+    ),
+    Invariant(
+        "CEL-INV-21",
+        "vendor_dependencies_outside_adapter",
+        "The count of artifacts outside the adapter layer naming a vendor, database or driver is zero.",
+        "CEL-20",
+    ),
+    Invariant(
+        "CEL-INV-22",
+        "upward_context_resolution",
+        "The count of context resolutions that read from a parent or ancestor instead of the nearest applicable override is zero.",
+        "CEL-21",
     ),
 )
 
@@ -385,6 +547,56 @@ ACCEPTANCE_CRITERIA: tuple[AcceptanceCriterion, ...] = (
         "AC-CEL-16",
         "A trust-based decision cannot be accepted.",
         "CEL-INV-07",
+    ),
+    AcceptanceCriterion(
+        "AC-CEL-17",
+        "A hard-coded domain literal cannot execute.",
+        "CEL-INV-13",
+    ),
+    AcceptanceCriterion(
+        "AC-CEL-18",
+        "An unprojected artifact cannot be treated as truth.",
+        "CEL-INV-14",
+    ),
+    AcceptanceCriterion(
+        "AC-CEL-19",
+        "An unexplainable execution cannot run.",
+        "CEL-INV-15",
+    ),
+    AcceptanceCriterion(
+        "AC-CEL-20",
+        "Behaviour encoded in code rather than configuration cannot execute.",
+        "CEL-INV-16",
+    ),
+    AcceptanceCriterion(
+        "AC-CEL-21",
+        "An artifact embedding another domain's primitive cannot execute.",
+        "CEL-INV-17",
+    ),
+    AcceptanceCriterion(
+        "AC-CEL-22",
+        "A hand-written artifact with a current generator cannot execute.",
+        "CEL-INV-18",
+    ),
+    AcceptanceCriterion(
+        "AC-CEL-23",
+        "An unregistered executable cannot run.",
+        "CEL-INV-19",
+    ),
+    AcceptanceCriterion(
+        "AC-CEL-24",
+        "A domain requiring code change to extend cannot be added.",
+        "CEL-INV-20",
+    ),
+    AcceptanceCriterion(
+        "AC-CEL-25",
+        "A vendor dependency outside the adapter layer cannot execute.",
+        "CEL-INV-21",
+    ),
+    AcceptanceCriterion(
+        "AC-CEL-26",
+        "A context resolution that reaches upward cannot execute.",
+        "CEL-INV-22",
     ),
 )
 

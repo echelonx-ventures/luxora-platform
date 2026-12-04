@@ -34,29 +34,12 @@ Sellers' ads compete in a second-price auction for slots in search results and o
 
 | Module | What it is |
 |---|---|
-| `lib/routes/advertising.js` | advertising domain routes (moved from lib/api.js; _registry/business-domains.json). Each handler answers one route of the advertising domain. What it needs from the shared HTTP kit (lib/api.js) is passed in as `kit`. |
+| `lib/advertising.js` | Advertising Engine Ads, campaigns, placements, impressions, clicks, conversions, and reporting. Built on the same multi-tenant model as affiliate.js; every row is scoped by store_id. |
+| `lib/routes/advertising.js` | advertising domain routes. Each handler answers one route of the advertising domain. What it needs from the shared HTTP kit (lib/api.js) is passed in as `kit`. |
 
 **Registry lists** (editable in Data Studio): `mktAdKinds`, `mktCreativeStatuses`
 
 ## Data model
-
-### `ads`
-
-| Column | Type |
-|---|---|
-| `id` | INTEGER PRIMARY KEY AUTOINCREMENT |
-| `tenant_id` | INTEGER NOT NULL |
-| `seller_id` | INTEGER |
-| `name` | TEXT NOT NULL |
-| `status` | TEXT NOT NULL DEFAULT 'active' |
-| `bid_model` | TEXT NOT NULL DEFAULT 'cpc' |
-| `bid_amount` | REAL NOT NULL DEFAULT 0 |
-| `budget` | REAL DEFAULT 0 |
-| `spent` | REAL DEFAULT 0 |
-| `target` | TEXT DEFAULT '{}' |
-| `start_at` | TEXT |
-| `end_at` | TEXT |
-| `created_at` | TEXT NOT NULL DEFAULT (datetime('now')) |
 
 ### `ad_events`
 
@@ -100,6 +83,19 @@ Every call is JSON over HTTPS; store calls carry the store (`?store=`) and the s
 | `GET /api/marketplace/sponsored` | `apiSponsored` | sponsored results: the auction's winners for a surface (and a search), as product cards |
 | `GET /api/marketplace/ads` | `apiMktAds` | the full ad book (bids, budgets, spend) is staff data; shoppers see ads through ranking |
 | `POST /api/marketplace/ads/:id/event` | `apiMktEvent` | — |
+| `GET /api/advertising/config` | `apiAdvertisingConfig` | ── Config ───────────────────────────────────────────── |
+| `PUT /api/advertising/config` | `apiAdvertisingConfigUpdate` | changes the store's advertising settings (admins) |
+| `GET /api/advertising/campaigns` | `apiAdvertisingCampaigns` | ── Campaigns ────────────────────────────────────────── |
+| `POST /api/advertising/campaigns` | `apiAdvertisingCampaignCreate` | starts an ad campaign (admins) |
+| `GET /api/advertising/campaigns/:id` | `apiAdvertisingCampaignGet` | one ad campaign (admins) |
+| `PUT /api/advertising/campaigns/:id` | `apiAdvertisingCampaignUpdate` | changes an ad campaign's budget, bid, dates or creative (admins) |
+| `POST /api/advertising/campaigns/:id/disable` | `apiAdvertisingCampaignsDisable` | stops an ad campaign from serving (admins) |
+| `GET /api/advertising/placements` | `apiAdvertisingPlacements` | ── Placements ───────────────────────────────────────── |
+| `POST /api/advertising/placements` | `apiAdvertisingPlacementCreate` | adds a place on the storefront where ads may show (admins) |
+| `POST /api/advertising/track/impression` | `apiAdvertisingTrackImpression` | ── Tracking (public pixels — scoped by resolved store) ── |
+| `POST /api/advertising/track/click` | `apiAdvertisingTrackClick` | records a shopper clicking an ad |
+| `GET /api/advertising/reports` | `apiAdvertisingReport` | ── Reports ──────────────────────────────────────────── |
+| `POST /api/advertising/conversions` | `apiAdvertisingConversionRecord` | ── Conversions ──────────────────────────────────────── |
 
 ## Process flows
 
@@ -132,9 +128,9 @@ Actions:
 ```mermaid
 flowchart LR
   U([Seller / Store administrator]) --> UI[API]
-  UI --> API[3 API routes]
-  API --> ENG[advertising.js]
-  ENG --> DB[(ads, ad_events, sponsored_creatives)]
+  UI --> API[16 API routes]
+  API --> ENG[advertising.js, advertising.js]
+  ENG --> DB[(ad_events, sponsored_creatives)]
   ENG --> SM{{1 state machines}}
 ```
 
