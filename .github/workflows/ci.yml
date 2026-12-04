@@ -89,8 +89,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install test dependencies
-        run: pip install pytest pytest-timeout
+      - name: Install test dependencies (the engine's own pinned dev toolchain, incl. coverage)
+        working-directory: related/ucos-consolidation
+        run: pip install -e '.[dev]' pytest-timeout
       - name: Python unit tests
         working-directory: related/ucos-consolidation
         run: python3 -m pytest engine/tests/unit -q -p no:warnings --timeout=120

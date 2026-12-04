@@ -56,7 +56,16 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       ok(!t.bad.length, "no script errors", t.bad);
     }
     console.log("▸ THE STORE OWNER");
-    const A = await open(); await A.go("/index.html?store=luxora"); await sleep(600); await A.call("/api/auth/login", "POST", { email: "admin@luxora.shop", password: "admin123" });
+    const A = await open(); await A.go("/index.html?store=luxora");
+    /* sign in only once the page holds its CSRF cookie — a fixed wait was too short on a slow CI runner,
+       and every console screen after it then showed the sign-in form */
+    let signed = null;
+    for (let i = 0; i < 2 && !(signed && signed.status === 200); i++) {
+      await A.until(`/(?:^|; )azc=/.test(document.cookie)`, 10000);
+      signed = await A.call("/api/auth/login", "POST", { email: "admin@luxora.shop", password: "admin123" });
+      if (signed.status !== 200) { await sleep(1000); await A.go("/index.html?store=luxora"); }
+    }
+    ok(signed && signed.status === 200, "the store owner signs in", signed && signed.status);
     const feats = require("../lib/seed/features.json").FEATURES, dead = [];
     for (const f of feats) { await A.go("/console.html?scope=store&store=luxora&view=" + f.key); if (!(await A.until(`document.body.textContent.includes(${JSON.stringify(f.help.slice(0, 30))})`, 9000))) dead.push(f.key + ": " + (await A.eval("document.body.textContent.slice(0,120)"))); }
     ok(!dead.length, "opens all " + feats.length + " feature screens", dead);
