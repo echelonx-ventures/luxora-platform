@@ -5,6 +5,26 @@
   "version": "Omega-1",
   "status": "Constitutional Freeze",
   "ownerDomain": "Constitutional Authority",
+  "authority": "AUTHORED REPOSITORY TRUTH, HELD SUBORDINATE UNDER UCKP-LAW-0001. The LUXORA Universe's law register: its laws are this Universe's invariants, derived from the root law, and confer no authority outside the platform.",
+  "constitutional_superior": {
+    "authority": "UCKP-LAW-0001",
+    "home": "related/ucos-consolidation/engine/uckp/law.py",
+    "role": "PROJECTION",
+    "relation": "PROJECTION",
+    "articles": [
+      "UCKP-ART-03",
+      "UCKP-ART-04",
+      "UCKP-ART-08",
+      "UCKP-ART-11",
+      "UCKP-ART-12",
+      "UCKP-ART-15",
+      "UCKP-ART-16",
+      "UCKP-ART-17"
+    ],
+    "binding": "related/ucos-consolidation/00-BOOK/DATA/constitutional-authority-alignment.json",
+    "scope": "luxora",
+    "effect": "This register holds the LUXORA platform's laws as the invariants of one Universe under UCKP-LAW-0001 (owner decision of 5 December 2026, option A). Each law refines an article it names: LAW-002 Knowledge Once is UCKP-ART-03; LAW-003 Projection Law and LAW-012 Generated Platform are UCKP-ART-04 and UCKP-ART-11; LAW-013 Registry First is UCKP-ART-08; LAW-024 Immutable Record is UCKP-ART-12; LAW-001, LAW-006, LAW-014 and LAW-015 are UCKP-ART-15 and UCKP-ART-17; LAW-004, LAW-005 and LAW-026 are UCKP-ART-16. It holds no authority outside the platform's scope and none over identity, which the one ledger allocates."
+  },
   "law": "No concept may exist without ownership. No overlap may exist between constitutional domains. No cross-domain ownership permitted.",
   "dependencyLaw": "Identity -> Knowledge -> Relationships -> Context -> Policy -> Trust -> Projection. Forbidden: circular dependencies, mutual ownership, cross-domain state mutation.",
   "communication": "All cross-domain communication occurs exclusively through explicit contracts. No domain may access another domain's internals.",
@@ -565,6 +585,17 @@
    "lib/routes/platform_billing.js GET /api/platform/billing/pricing, GET /api/platform/billing/pricing/stores/:id, PUT /api/platform/billing/pricing/price, PUT /api/platform/billing/pricing/settings, POST /api/platform/billing/pricing/run, GET /api/admin/billing/pricing, POST /api/admin/billing/addons, DELETE /api/admin/billing/addons/:key",
    "public/js/platform.js Plans → Price book; public/js/admin/platform_billing.js Billing → What you pay for, add-ons",
    "test/price-book.js 29 checks"
+  ]
+ },
+ {
+  "amendmentId": "AMD-0086",
+  "date": "2026-12-05",
+  "authorisedBy": "Platform owner",
+  "summary": "One supreme authority: the platform becomes a Universe under UCKP-LAW-0001. This register declares its standing (constitutional_superior, role PROJECTION) and the engine's alignment register binds it, admitting the platform as the governed scope 'luxora' so the one identity authority, the authority scan and ownership reach it. The platform's laws are unchanged; each now names the root-law article it refines.",
+  "changes": [
+   "_registry/domains.json: authority and constitutional_superior",
+   "related/ucos-consolidation/00-BOOK/DATA/constitutional-authority-alignment.json: governed_scopes (luxora) and the UCOS-REG-DOMAINS binding",
+   "related/ucos-consolidation/00-MASTER/UCOS-UGA-001: the identity authority reads declared scopes and recognises source in any declared language"
   ]
  }
   ],

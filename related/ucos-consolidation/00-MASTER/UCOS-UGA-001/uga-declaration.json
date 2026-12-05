@@ -78,19 +78,33 @@
       "id_category": null
     },
     "EXECUTABLE_OBJECT": {
-      "definition": "Version-controlled source that executes: a Python module or a shell script that is not a test.",
+      "definition": "Version-controlled source that executes, in any language, and is not a test.",
       "governed_by": "UCOS-UGA-001",
-      "id_category": "ENGINE"
+      "id_category": "ENGINE",
+      "recognition": {
+        "extensions": [".py", ".sh", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".html", ".css", ".sql"],
+        "$open": "An open list (UCKP-ART-17): source in a further language is recognised by appending its extension here, never by editing the classifier. Until 5 December 2026 it was .py and .sh only, so the platform's JavaScript would have been classed a document."
+      }
     },
     "TEST_OBJECT": {
-      "definition": "Version-controlled source whose purpose is to verify another object (tests/ directory, test_*.py or *_test.py).",
+      "definition": "Version-controlled source whose purpose is to verify another object: source under a test directory, or named as a test.",
       "governed_by": "UCOS-UGA-001",
-      "id_category": "TESTOBJ"
+      "id_category": "TESTOBJ",
+      "recognition": {
+        "directory_segments": ["tests", "test"],
+        "name_prefixes": ["test_"],
+        "name_suffixes": ["_test.py", ".test.js", ".spec.js", ".test.ts", ".spec.ts"],
+        "$applies_to": "Source recognised by EXECUTABLE_OBJECT that also matches here is a test. A name prefix 'test-' is deliberately absent: scripts/test-shard.js is CI tooling, not a test."
+      }
     },
     "CONFIGURATION_OBJECT": {
-      "definition": "Version-controlled declarative configuration that parameterises execution (.yml, .yaml, .toml, .cfg, .ini, .gitignore).",
+      "definition": "Version-controlled declarative configuration that parameterises execution or deployment.",
       "governed_by": "UCOS-UGA-001",
-      "id_category": "CONFIG"
+      "id_category": "CONFIG",
+      "recognition": {
+        "extensions": [".yml", ".yaml", ".toml", ".cfg", ".ini", ".gitignore", ".service", ".timer"],
+        "names": ["Dockerfile", "Caddyfile", ".dockerignore", ".env.example"]
+      }
     },
     "TOOLING_OBJECT": {
       "definition": "The governance machinery itself — the registration engine and its data home (00-BOOK/tools/, 00-BOOK/DATA/). Excluded from the corpus it registers, because a registry must not register itself; NOT therefore exempt from identity.",
@@ -98,9 +112,12 @@
       "id_category": "TOOLING"
     },
     "DATA_OBJECT": {
-      "definition": "A version-controlled .json that is neither a registered corpus artifact nor governance machinery.",
+      "definition": "Version-controlled structured data that is neither a registered corpus artifact nor governance machinery.",
       "governed_by": "UCOS-UGA-001",
-      "id_category": "DATAOBJ"
+      "id_category": "DATAOBJ",
+      "recognition": {
+        "extensions": [".json"]
+      }
     },
     "EXCLUDED_DOCUMENT": {
       "definition": "A readable version-controlled document the corpus registry does not carry — Operational Memory under 00-MASTER/ and the generated projections under 00-BOOK/CONTROL-TOWER, REGISTRIES, VOLUMES and PORTAL.",

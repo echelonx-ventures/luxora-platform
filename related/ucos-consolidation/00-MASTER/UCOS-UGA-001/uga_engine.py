@@ -53,6 +53,7 @@ from __future__ import annotations
 import argparse
 import ast
 import hashlib
+import functools
 import json
 import os
 import re
@@ -125,8 +126,118 @@ OBSERVATION_SIGNATURES: dict[str, str] = {
 CODE_ROOTS = ("engine", "platform", "service", "data", "application",
               "infrastructure", "intelligence", "realization", "scripts")
 
-CONFIG_EXT = (".yml", ".yaml", ".toml", ".cfg", ".ini", ".gitignore")
-EXEC_EXT = (".py", ".sh")
+# Which files are code, tests, configuration or data is DECLARED, per object class, in
+# uga-declaration.json `object_classes.<class>.recognition` (open lists, UCKP-ART-17). It was
+# hard-coded here as .py/.sh, so source in any other language was classed a document.
+@functools.lru_cache(maxsize=None)
+def _recognition_cached() -> dict:
+    return _recognition()
+
+
+def _recognition() -> dict:
+    classes = _load(DECLARATION)["object_classes"]
+    return {name: spec.get("recognition") or {} for name, spec in classes.items()}
+
+
+# ---------------------------------------------------------------------------
+# governed scopes (WP-G step 2)
+# ---------------------------------------------------------------------------
+# The constitutional repository is this project's directory plus every scope the alignment
+# register declares (constitutional-authority-alignment.json `governed_scopes`). An object in
+# a scope is keyed "<scope_id>:<path relative to the scope root>"; this project's own objects
+# keep the keys they have always had. No scope is named in code.
+SCOPE_SEP = ":"
+_SCOPE_ID = re.compile(r"^[a-z][a-z0-9-]*$")
+
+
+@functools.lru_cache(maxsize=None)
+def _top_level() -> str:
+    """The enclosing checkout's top level: the base every scope root is declared against."""
+    out = subprocess.run(  # noqa: S603 — fixed argv, no shell, no user input
+        ["git", "-C", REPO, "rev-parse", "--show-toplevel"],  # noqa: S607 — resolved from PATH, as CI does
+        capture_output=True, text=True, check=False)
+    top = out.stdout.strip()
+    return os.path.abspath(top) if out.returncode == 0 and top else REPO
+
+
+@functools.lru_cache(maxsize=None)
+def _scopes_cached() -> tuple:
+    return tuple(_scopes_uncached())
+
+
+def _scopes() -> list[dict]:
+    return list(_scopes_cached())
+
+
+def _scopes_uncached() -> list[dict]:
+    """The declared governed scopes, validated. A malformed declaration fails closed."""
+    declared = (_load(CAA_PATH).get("governed_scopes") or {}).get("scopes") or []
+    seen = set()
+    for scope in declared:
+        sid = scope.get("scope_id", "")
+        if not _SCOPE_ID.match(sid) or sid in seen:
+            raise SystemExit(f"UGA: governed scope id {sid!r} is malformed or repeated "
+                             "(fails closed).")
+        seen.add(sid)
+    return declared
+
+
+def _split_scoped(rel: str) -> tuple[str | None, str]:
+    """(scope_id, path within the scope) for a scoped key; (None, rel) for this project."""
+    head, sep, tail = rel.partition(SCOPE_SEP)
+    if sep and "/" not in head and _SCOPE_ID.match(head):
+        return head, tail
+    return None, rel
+
+
+def _scope_root(scope: dict) -> str:
+    return os.path.normpath(os.path.join(_top_level(), scope.get("root") or "."))
+
+
+def _abs(rel: str) -> str:
+    """Where an object key lives on disk: this project, or the declared scope it names."""
+    sid, inner = _split_scoped(rel)
+    if sid is None:
+        return os.path.join(REPO, rel)
+    scope = next((s for s in _scopes() if s["scope_id"] == sid), None)
+    if scope is None:
+        raise SystemExit(f"UGA: object {rel!r} names an undeclared scope (fails closed).")
+    return os.path.join(_scope_root(scope), inner)
+
+
+def _dotted(doc, dotted: str):
+    for part in dotted.split("."):
+        doc = doc.get(part) if isinstance(doc, dict) else None
+    return doc
+
+
+@functools.lru_cache(maxsize=None)
+def _register(abspath: str):
+    """A scope's ownership register, read once per run."""
+    return _load(abspath, {})
+
+
+def _scope_owner(scope: dict, inner: str) -> str:
+    """TOTAL ownership inside a scope: registers, exact rules, longest prefix, default."""
+    own = scope.get("ownership") or {}
+    root = _scope_root(scope)
+    for reg in own.get("registers") or []:
+        doc = _register(os.path.join(root, reg["path"]))
+        for item in (doc.get(reg["list"]) or []) if isinstance(doc, dict) else []:
+            if not isinstance(item, dict):
+                continue
+            if "files_field" in reg:
+                if inner in (_dotted(item, reg["files_field"]) or []):
+                    return str(item[reg["owner_field"]])
+            elif item.get(reg["path_field"]) == inner and item.get(reg["owner_field"]):
+                return str(item[reg["owner_field"]])
+    for rule in own.get("exact_rules") or []:
+        if rule["path"] == inner:
+            return rule["owner"]
+    prefixed = [r for r in own.get("prefix_rules") or [] if inner.startswith(r["prefix"])]
+    if prefixed:
+        return max(prefixed, key=lambda r: len(r["prefix"]))["owner"]
+    return own.get("default_owner") or f"scope:{scope['scope_id']}"
 
 
 # ---------------------------------------------------------------------------
@@ -193,7 +304,37 @@ def _git_ls():
     if out.returncode != 0:
         raise SystemExit("UGA: not a git work tree — the repository artifact boundary "
                          "is undefined. Refusing to guess (fails closed).")
-    return sorted(p for p in out.stdout.split("\0") if p)
+    paths = [p for p in out.stdout.split("\0") if p]
+    return sorted(paths + _scoped_ls())
+
+
+def _scoped_ls() -> list[str]:
+    """Every tracked file of every declared governed scope, keyed "<scope_id>:<path>".
+
+    The same boundary rule as this project's (`-z`, cached, standard excludes), applied at
+    each scope's root. This project's own directory is always left out of a scope, so no
+    object is governed twice under two keys.
+    """
+    keyed = []
+    own = os.path.realpath(REPO)
+    for scope in _scopes():
+        root = _scope_root(scope)
+        out = subprocess.run(  # noqa: S603 — fixed argv, no shell, no user input
+            ["git", "-C", root, "ls-files", "-z", "--cached",  # noqa: S607 — resolved from PATH, as CI does
+             "--exclude-standard"],
+            capture_output=True, text=True, check=False)
+        if out.returncode != 0:
+            raise SystemExit(f"UGA: governed scope {scope['scope_id']!r} is not a git work "
+                             "tree — its boundary is undefined (fails closed).")
+        excluded = tuple(scope.get("exclude_prefixes") or ())
+        for inner in out.stdout.split("\0"):
+            if not inner or inner.startswith(excluded):
+                continue
+            absolute = os.path.realpath(os.path.join(root, inner))
+            if absolute == own or absolute.startswith(own + os.sep):
+                continue
+            keyed.append(f"{scope['scope_id']}{SCOPE_SEP}{inner}")
+    return keyed
 
 
 # ---------------------------------------------------------------------------
@@ -213,14 +354,21 @@ def classify_object(rel: str, registered_docs: set, generated_paths: set) -> tup
         return "DOCUMENT_ARTIFACT", lifecycle
     if rel.startswith(("00-BOOK/tools/", "00-BOOK/DATA/")):
         return "TOOLING_OBJECT", lifecycle
-    if rel.endswith(".py") or rel.endswith(".sh"):
-        base = os.path.basename(rel)
-        is_test = ("/tests/" in f"/{rel}" or rel.startswith("tests/")
-                   or base.startswith("test_") or base.endswith("_test.py"))
+    _, inner = _split_scoped(rel)
+    base = os.path.basename(inner)
+    rec = _recognition_cached()
+    if base.endswith(tuple(rec["EXECUTABLE_OBJECT"].get("extensions") or ())):
+        test = rec["TEST_OBJECT"]
+        is_test = (any(seg in (test.get("directory_segments") or ())
+                       for seg in inner.split("/")[:-1])
+                   or base.startswith(tuple(test.get("name_prefixes") or ()))
+                   or base.endswith(tuple(test.get("name_suffixes") or ())))
         return ("TEST_OBJECT" if is_test else "EXECUTABLE_OBJECT"), lifecycle
-    if rel.endswith(CONFIG_EXT):
+    config = rec["CONFIGURATION_OBJECT"]
+    if (base.endswith(tuple(config.get("extensions") or ()))
+            or base in (config.get("names") or ())):
         return "CONFIGURATION_OBJECT", lifecycle
-    if rel.endswith(".json"):
+    if base.endswith(tuple(rec["DATA_OBJECT"].get("extensions") or ())):
         return "DATA_OBJECT", lifecycle
     # Unconditional terminal branch: a readable document that the corpus registry
     # does NOT carry — Operational Memory under 00-MASTER/ and the generated
@@ -231,7 +379,15 @@ def classify_object(rel: str, registered_docs: set, generated_paths: set) -> tup
 
 
 def derive_owner(rel: str) -> str:
-    """TOTAL ownership function. The last rule is unconditional."""
+    """TOTAL ownership function. The last rule is unconditional.
+
+    An object in a declared governed scope is owned by that scope's own declared resolution
+    (its registers, then its rules, then its default owner), never by this project's
+    path conventions.
+    """
+    sid, inner = _split_scoped(rel)
+    if sid is not None:
+        return _scope_owner(next(s for s in _scopes() if s["scope_id"] == sid), inner)
     parts = rel.split("/")
     if rel.startswith("00-BOOK/tools/") or rel.startswith("00-BOOK/DATA/"):
         return "UCOS-UKB-TOOLING"
@@ -520,7 +676,7 @@ def epoch2_registry(objects, index, producer_of, consumers_of, decl, tracked):
     entries = []
     for o in objects:
         rel = o["path"]
-        abspath = os.path.join(REPO, rel)
+        abspath = _abs(rel)
         deps = derive_edges(rel, abspath, index, tracked)
 
         governed = o["object_class"] != "DOCUMENT_ARTIFACT"
@@ -1023,7 +1179,7 @@ def scan_authority_claims(caa, paths):
     for rel in paths:
         if not rel.endswith(suffixes):
             continue
-        doc, error = _load_quiet(os.path.join(REPO, rel))
+        doc, error = _load_quiet(_abs(rel))
         if error is not None:
             unreadable.append(f"{rel}: {error}")
             continue
@@ -1061,7 +1217,7 @@ def alignment_state(caa, paths, ledger, rel_edges, evidence, obs_decl):
     for rel in sorted(bound):
         if bound[rel]["role"] == "ORTHOGONAL":
             continue
-        doc, error = _load_quiet(os.path.join(REPO, rel))
+        doc, error = _load_quiet(_abs(rel))
         if error is not None or not isinstance(doc, dict):
             missing.append(f"{rel}: bound instrument could not be read "
                            f"({error or 'not an object'})")
@@ -1108,7 +1264,7 @@ def alignment_state(caa, paths, ledger, rel_edges, evidence, obs_decl):
     for rel in paths:
         if rel == mint_home or not rel.endswith(".json"):
             continue
-        doc, error = _load_quiet(os.path.join(REPO, rel))
+        doc, error = _load_quiet(_abs(rel))
         if error is not None or not isinstance(doc, dict):
             continue
         found = markers & set(doc)
@@ -1255,7 +1411,7 @@ def _direct_ledger_writes(entries):
             continue
         if rel == LEDGER_AUTHORITY_REL:
             continue                    # the authority is the sanctioned write path
-        abspath = os.path.join(REPO, rel)
+        abspath = _abs(rel)
         try:
             with open(abspath, encoding="utf-8") as fh:
                 text = fh.read()
