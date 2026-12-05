@@ -1316,7 +1316,7 @@ Every primitive and term, once, with its single owner.
 <a id="code-map"></a>
 ## 8. Code and document map
 
-Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, `public/js/admin/*.js`, `public/js/*.js`, `public/js/seed/*.js`, `public/docs/*`, `scripts/*` and the single domain that owns it. A file that mixes concerns is split into parts, each with one owner. 429 files.
+Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, `public/js/admin/*.js`, `public/js/*.js`, `public/js/seed/*.js`, `public/docs/*`, `scripts/*` and the single domain that owns it. A file that mixes concerns is split into parts, each with one owner. 430 files.
 
 ### C02 · Meaning
 
@@ -1701,6 +1701,7 @@ Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, 
 | `public/js/admin/leave.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
 | `lib/seed/offerings.json` | [Offering](volumes/V11.2-platform.md#d-ofg) |  |
 | `scripts/test-shard.js` | [Quality](volumes/V11.2-platform.md#d-qlt) |  |
+| `scripts/engine-workflows.js` | [Quality](volumes/V11.2-platform.md#d-qlt) | projects the UCOS engine's own gate workflows to the root .github/workflows (ucos-*.yml), its files the one source (WP-G step 1) |
 | `scripts/test-times.json` | [Quality](volumes/V11.2-platform.md#d-qlt) |  |
 | `lib/price-book.js` | [Offering](volumes/V11.2-platform.md#d-ofg) |  |
 | `lib/seed/price-book.json` | [Offering](volumes/V11.2-platform.md#d-ofg) |  |

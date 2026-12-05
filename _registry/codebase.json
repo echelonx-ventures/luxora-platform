@@ -1849,6 +1849,11 @@
       "owner": "Quality"
     },
     {
+      "path": "scripts/engine-workflows.js",
+      "owner": "Quality",
+      "note": "projects the UCOS engine's own gate workflows to the root .github/workflows (ucos-*.yml), its files the one source (WP-G step 1)"
+    },
+    {
       "path": "scripts/openapi.js",
       "owner": "Integration"
     },
