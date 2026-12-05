@@ -1317,7 +1317,7 @@ Every primitive and term, once, with its single owner.
 <a id="code-map"></a>
 ## 8. Code and document map
 
-Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, `public/js/admin/*.js`, `public/js/*.js`, `public/js/seed/*.js`, `public/docs/*`, `scripts/*` and the single domain that owns it. A file that mixes concerns is split into parts, each with one owner. 430 files.
+Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, `public/js/admin/*.js`, `public/js/*.js`, `public/js/seed/*.js`, `public/docs/*`, `scripts/*` and the single domain that owns it. A file that mixes concerns is split into parts, each with one owner. 427 files.
 
 ### C02 · Meaning
 
@@ -1495,7 +1495,6 @@ Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, 
 | `lib/mfa.js` | [Security](volumes/V07-assurance.md#d-sec) |  |
 | `lib/seed/erasure.json` | [Compliance](volumes/V07-assurance.md#d-cmp) |  |
 | `lib/session-sweep.js` | [Security](volumes/V07-assurance.md#d-sec) |  |
-| `lib/governance-bridge.js` | [Compliance](volumes/V07-assurance.md#d-cmp) |  |
 
 ### C08 · Interaction
 
@@ -1627,7 +1626,6 @@ Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, 
 | `lib/refunds.js` | [Integration](volumes/V09.2-automation.md#d-int) |  |
 | `lib/cko-bridge.js` | [Integration](volumes/V09.2-automation.md#d-int) |  |
 | `lib/routes/cko.js` | [Integration](volumes/V09.2-automation.md#d-int) |  |
-| `lib/configurability.js` | [Runtime](volumes/V09.1-automation.md#d-run) |  |
 
 ### C10 · Intelligence
 
@@ -1815,7 +1813,6 @@ Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, 
 | `lib/preorders.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
 | `lib/invoices.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
 | `lib/orders.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
-| `lib/pricing.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
 | `lib/routes/made_to_order.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
 | `lib/routes/pricing.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
 | `lib/routes/voucher.js` | [Commerce](volumes/V12-business.md#d-biz) |  |

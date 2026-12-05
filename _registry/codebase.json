@@ -2018,24 +2018,12 @@
       "owner": "Commerce"
     },
     {
-      "path": "lib/pricing.js",
-      "owner": "Commerce"
-    },
-    {
       "path": "lib/cko-bridge.js",
       "owner": "Integration"
     },
     {
       "path": "lib/routes/cko.js",
       "owner": "Integration"
-    },
-    {
-      "path": "lib/configurability.js",
-      "owner": "Runtime"
-    },
-    {
-      "path": "lib/governance-bridge.js",
-      "owner": "Compliance"
     },
     {
       "path": "lib/routes/made_to_order.js",

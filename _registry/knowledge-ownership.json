@@ -38,7 +38,7 @@
     {
       "knowledge_area": "Value",
       "owner": "foundations",
-      "component": "lib/pricing.js",
+      "component": "lib/value-units.js",
       "language": "javascript"
     },
     {

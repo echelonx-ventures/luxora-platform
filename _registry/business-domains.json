@@ -595,8 +595,7 @@
     "files": [
      "lib/features/sale_events.js",
      "lib/features/club_pricing.js",
-     "public/js/seed/pricing-models.js",
-     "lib/pricing.js"
+     "public/js/seed/pricing-models.js"
     ],
     "tables": [
      "price_lists",
@@ -3329,8 +3328,6 @@
      "lib/ucos-monitor.js",
      "lib/governance.js",
      "lib/cko-bridge.js",
-     "lib/governance-bridge.js",
-     "lib/configurability.js",
      "lib/routes/cko.js"
     ],
     "tables": [

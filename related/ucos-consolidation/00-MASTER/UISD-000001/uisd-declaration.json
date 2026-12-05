@@ -1146,8 +1146,9 @@
     "future regression can occupy in silence, exactly as UEC-L-11 holds its five counters."
   ],
   "closure_detection": {
-    "undisclosed_ceiling": 888,
+    "undisclosed_ceiling": 886,
     "$ceiling_basis": "Measured at the commit that introduced this section. It may fall and may never rise; both directions are refused by check_scope_expansion_capacity.",
+    "$ceiling_history": "888 → 886 on 5 December 2026 (WP-G step 2 / WP-1): CONFIG_EXT and EXEC_EXT in 00-MASTER/UCOS-UGA-001/uga_engine.py were repaid by moving object-class recognition into uga-declaration.json as declared data; the ceiling follows the debt down.",
     "roots": [
       "engine",
       "platform",

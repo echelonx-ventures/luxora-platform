@@ -46,7 +46,6 @@ from engine.knowledge.portal import KnowledgePortal
 from engine.knowledge.seed import build_seed_base
 from engine.knowledge.store import KnowledgeBase, KnowledgeStore
 from engine.knowledge.validation import validate_base
-from engine.knowledge.knowledge import EvolutionType, KnowledgeEvolution
 
 
 def _emit(payload: Any) -> None:
