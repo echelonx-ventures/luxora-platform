@@ -1317,7 +1317,7 @@ Every primitive and term, once, with its single owner.
 <a id="code-map"></a>
 ## 8. Code and document map
 
-Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, `public/js/admin/*.js`, `public/js/*.js`, `public/js/seed/*.js`, `public/docs/*`, `scripts/*` and the single domain that owns it. A file that mixes concerns is split into parts, each with one owner. 427 files.
+Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, `public/js/admin/*.js`, `public/js/*.js`, `public/js/seed/*.js`, `public/docs/*`, `scripts/*` and the single domain that owns it. A file that mixes concerns is split into parts, each with one owner. 416 files.
 
 ### C02 · Meaning
 
@@ -1714,12 +1714,6 @@ Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, 
 | `scripts/sandbox.js` | [Quality](volumes/V11.2-platform.md#d-qlt) |  |
 | `scripts/demo.js` | [Quality](volumes/V11.2-platform.md#d-qlt) |  |
 | `scripts/demo-data.js` | [Quality](volumes/V11.2-platform.md#d-qlt) |  |
-| `scripts/add-domain.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
-| `scripts/add-category.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
-| `scripts/add-requirement.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
-| `scripts/gate-check.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
-| `scripts/generate-tracker.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
-| `scripts/git-workflow.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
 
 ### C12 · Business
 
@@ -1813,9 +1807,6 @@ Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, 
 | `lib/preorders.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
 | `lib/invoices.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
 | `lib/orders.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
-| `lib/routes/made_to_order.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
-| `lib/routes/pricing.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
-| `lib/routes/voucher.js` | [Commerce](volumes/V12-business.md#d-biz) |  |
 
 ### C13 · Composition
 
@@ -1823,8 +1814,6 @@ Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, 
 |---|---|---|
 | `lib/registry.js` | [Package](volumes/V13-composition.md#d-pkg) | platform kinds |
 | `scripts/coverage-matrix.js` | [Package](volumes/V13-composition.md#d-pkg) | the coverage matrix: every type of platform configured from its setup answers, and what it still needs |
-| `scripts/implementation-tracker.js` | [Package](volumes/V13-composition.md#d-pkg) | progress tracker: reads docs/IMPLEMENTATION-PLAN.md, counts tasks per phase, shows overall completion |
-| `scripts/track-progress.js` | [Package](volumes/V13-composition.md#d-pkg) | progress tracker: reads docs/tracker.json, dependency gates, phase completion, critical path |
 | `lib/platform-setup.js` | [Package](volumes/V13-composition.md#d-pkg) | configuring a platform by its setup steps: answers on the kernel to the minute, applied as they come due |
 | `lib/platform-discovery.js` | [Package](volumes/V13-composition.md#d-pkg) | discovery: each capability a platform needs, from its setup answers, classed and explained |
 | `lib/compose.js` | [Package](volumes/V13-composition.md#d-pkg) |  |

@@ -64,12 +64,6 @@ class RelationshipError(KnowledgeError):
     code = "UKDA-RELATION-001"
 
 
-class ContradictionError(KnowledgeError):
-    """A contradiction was detected between canonical knowledge objects."""
-
-    code = "UKDA-CONTRADICTION-001"
-
-
 __all__ = [
     "KnowledgeError",
     "KnowledgeValidationError",
@@ -79,5 +73,4 @@ __all__ = [
     "DuplicateKnowledgeError",
     "LifecycleTransitionError",
     "RelationshipError",
-    "ContradictionError",
 ]

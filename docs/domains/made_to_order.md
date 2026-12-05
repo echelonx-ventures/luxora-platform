@@ -30,10 +30,6 @@ A sample of an item sold as an option at its own price, with a cap on how many a
 
 ## Architecture
 
-| Module | What it is |
-|---|---|
-| `lib/routes/made_to_order.js` | made_to_order domain routes. Port pending — see lib/routes/ai.js for the pattern. |
-
 **Registry lists** (editable in Data Studio): `artworkProofStatuses`
 
 ## Process flows
@@ -71,7 +67,7 @@ Actions: `send_proof` → proof_sent · `approve` → approved · `request_chang
 flowchart LR
   U([Shopper / Store administrator]) --> UI[store console]
   UI --> API[0 API routes]
-  API --> ENG[made_to_order.js]
+  API --> ENG[engines]
   ENG --> DB[(kernel)]
   ENG --> SM{{1 state machines}}
 ```

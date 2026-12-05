@@ -227,16 +227,6 @@
       "note": "the coverage matrix: every type of platform configured from its setup answers, and what it still needs"
     },
     {
-      "path": "scripts/implementation-tracker.js",
-      "owner": "Package",
-      "note": "progress tracker: reads docs/IMPLEMENTATION-PLAN.md, counts tasks per phase, shows overall completion"
-    },
-    {
-      "path": "scripts/track-progress.js",
-      "owner": "Package",
-      "note": "progress tracker: reads docs/tracker.json, dependency gates, phase completion, critical path"
-    },
-    {
       "path": "lib/trials.js",
       "owner": "Commerce",
       "note": "try and buy: a deposit now, keep or return within the window"
@@ -2024,42 +2014,6 @@
     {
       "path": "lib/routes/cko.js",
       "owner": "Integration"
-    },
-    {
-      "path": "lib/routes/made_to_order.js",
-      "owner": "Commerce"
-    },
-    {
-      "path": "lib/routes/pricing.js",
-      "owner": "Commerce"
-    },
-    {
-      "path": "lib/routes/voucher.js",
-      "owner": "Commerce"
-    },
-    {
-      "path": "scripts/add-domain.js",
-      "owner": "Operations"
-    },
-    {
-      "path": "scripts/add-category.js",
-      "owner": "Operations"
-    },
-    {
-      "path": "scripts/add-requirement.js",
-      "owner": "Operations"
-    },
-    {
-      "path": "scripts/gate-check.js",
-      "owner": "Operations"
-    },
-    {
-      "path": "scripts/generate-tracker.js",
-      "owner": "Operations"
-    },
-    {
-      "path": "scripts/git-workflow.js",
-      "owner": "Operations"
     }
   ]
 }

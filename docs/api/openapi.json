@@ -24965,7 +24965,7 @@
   "/api/cko": {
    "get": {
     "operationId": "apiCkoList",
-    "summary": "The knowledge objects, filtered by kind, authority, lifecycle, owner, universe or confidence (platform admins)",
+    "summary": "The canonical knowledge registry, filtered by kind, authority or universe (platform admins)",
     "tags": [
      "Integration"
     ],
@@ -24998,7 +24998,7 @@
   "/api/cko/{cko_id}": {
    "get": {
     "operationId": "apiCkoGet",
-    "summary": "One knowledge object by its id (platform admins)",
+    "summary": "One canonical knowledge record with its provenance (platform admins)",
     "tags": [
      "Integration"
     ],
@@ -25041,7 +25041,7 @@
   "/api/cko/bootstrap": {
    "get": {
     "operationId": "apiCkoBootstrap",
-    "summary": "A short digest of the knowledge base for an agent or developer (platform admins)",
+    "summary": "The digest of canonical knowledge for an agent or developer, as json or md (platform admins)",
     "tags": [
      "Integration"
     ],
@@ -25074,7 +25074,7 @@
   "/api/cko/capabilities": {
    "get": {
     "operationId": "apiCkoCapabilities",
-    "summary": "The capabilities discovered in the knowledge base (platform admins)",
+    "summary": "Whether the canonical layer is current with the capability catalogue;",
     "tags": [
      "Integration"
     ],
@@ -25107,7 +25107,7 @@
   "/api/cko/certify": {
    "get": {
     "operationId": "apiCkoCertify",
-    "summary": "Certifies the knowledge base, or says what blocks it (platform admins)",
+    "summary": "Certifies canonical knowledge, or says what blocks it (platform admins)",
     "tags": [
      "Integration"
     ],
@@ -25140,7 +25140,7 @@
   "/api/cko/contradictions": {
    "get": {
     "operationId": "apiCkoContradictions",
-    "summary": "The knowledge objects that contradict each other (platform admins)",
+    "summary": "The knowledge declared in conflict, from the knowledge graph's own relationships (platform admins)",
     "tags": [
      "Integration"
     ],
@@ -25173,7 +25173,7 @@
   "/api/cko/search": {
    "get": {
     "operationId": "apiCkoSearch",
-    "summary": "Searches the knowledge objects by text (platform admins)",
+    "summary": "Full-text search of canonical knowledge (platform admins)",
     "tags": [
      "Integration"
     ],
@@ -25206,53 +25206,10 @@
   "/api/cko/stats": {
    "get": {
     "operationId": "apiCkoStats",
-    "summary": "Coverage and consistency counts for the knowledge base (platform admins)",
+    "summary": "Coverage and consistency counts for canonical knowledge (platform admins)",
     "tags": [
      "Integration"
     ],
-    "responses": {
-     "200": {
-      "description": "Done; the answer as JSON"
-     },
-     "400": {
-      "description": "The request cannot be done as asked; the reason is in error"
-     },
-     "401": {
-      "description": "Not signed in, or the key is invalid or revoked"
-     },
-     "403": {
-      "description": "The caller's role does not reach this"
-     },
-     "404": {
-      "description": "Not found"
-     }
-    },
-    "security": [
-     {},
-     {
-      "session": []
-     }
-    ],
-    "x-audience": "shopper"
-   }
-  },
-  "/api/cko/validate": {
-   "post": {
-    "operationId": "apiCkoValidate",
-    "summary": "Checks a confidence and uncertainty pair against the knowledge rules (platform admins)",
-    "tags": [
-     "Integration"
-    ],
-    "requestBody": {
-     "required": false,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object"
-       }
-      }
-     }
-    },
     "responses": {
      "200": {
       "description": "Done; the answer as JSON"

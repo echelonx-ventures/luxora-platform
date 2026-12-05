@@ -67,24 +67,6 @@ def _as_opt_str(value: Any, *, field_name: str, at: str) -> str | None:
     return value
 
 
-def _as_float(value: Any, *, field_name: str, at: str) -> float:
-    if value is None:
-        raise KnowledgeValidationError("expected a float", field=field_name, at=at)
-    try:
-        result = float(value)
-    except (TypeError, ValueError) as exc:
-        raise KnowledgeValidationError("expected a float", field=field_name, at=at) from exc
-    if not 0.0 <= result <= 1.0:
-        raise KnowledgeValidationError("float must be in range [0.0, 1.0]", field=field_name, at=at)
-    return result
-
-
-def _as_opt_float(value: Any, *, field_name: str, at: str) -> float | None:
-    if value is None:
-        return None
-    return _as_float(value, field_name=field_name, at=at)
-
-
 def _as_str_list(value: Any, *, field_name: str, at: str) -> tuple[str, ...]:
     if value is None:
         return ()
@@ -144,10 +126,6 @@ class CanonicalKnowledgeObject:
     created: str | None = None
     updated: str | None = None
     content_sha256: str = ""
-    # Confidence / uncertainty quantification (KA.1)
-    confidence: float = 1.0
-    confidence_basis: str = ""
-    uncertainty: float = 0.0
 
     # -- construction ----------------------------------------------------------
 
@@ -219,9 +197,6 @@ class CanonicalKnowledgeObject:
             created=_as_opt_str(record.get("created"), field_name="created", at=cko_id),
             updated=_as_opt_str(record.get("updated"), field_name="updated", at=cko_id),
             content_sha256=record.get("content_sha256") or "",
-            confidence=_as_float(record.get("confidence", 1.0), field_name="confidence", at=cko_id),
-            confidence_basis=record.get("confidence_basis") or "",
-            uncertainty=_as_float(record.get("uncertainty", 0.0), field_name="uncertainty", at=cko_id),
         )
         # A stored record with a hash must verify; a record without one is sealed.
         if obj.content_sha256:
@@ -260,9 +235,6 @@ class CanonicalKnowledgeObject:
             "validation": self.validation,
             "created": self.created,
             "updated": self.updated,
-            "confidence": self.confidence,
-            "confidence_basis": self.confidence_basis,
-            "uncertainty": self.uncertainty,
         }
 
     def _recompute(self) -> str:

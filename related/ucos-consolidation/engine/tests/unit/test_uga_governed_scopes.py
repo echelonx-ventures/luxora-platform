@@ -6,11 +6,8 @@ UCKP-LAW-0001 governed only this project's directory, because the one identity a
 and data are recognised, so source in any language is code rather than a document.
 """
 
-from __future__ import annotations
-
 import importlib.util
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -110,9 +107,8 @@ def test_an_undeclared_scope_fails_closed(uga):
 
 
 def test_no_scope_lists_this_projects_own_files(uga):
-    own = str(REPO)
     for key in uga._scoped_ls():
-        assert not str(Path(uga._abs(key)).resolve()).startswith(own + os.sep), key
+        assert REPO not in Path(uga._abs(key)).resolve().parents, key
 
 
 def test_every_declared_exclusion_holds(uga):

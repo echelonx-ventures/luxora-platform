@@ -1,5 +1,7 @@
 # UCOS Ω∞ — Universal Hardcoding Elimination → Universal Configurability
 
+> **Standing:** the platform owner's requirement text, kept as source knowledge. It is not an authority: rules hold under UCKP-LAW-0001 and are enforced by the gates. To be registered into the engine's source corpus through REG-AUTO-001 under the owner's permit (WP-G step 3). Reconciliation of 5 December 2026, WP-1b.
+
 **Constitutional Requirement — Zero Hardcoding. Universal Configurability.**
 
 Every variable aspect of a digital reality must be discoverable, definable, configurable, composable, replaceable, extensible and governable without modifying existing core implementation.

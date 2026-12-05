@@ -47,7 +47,11 @@ UCON_DECLARATION = "00-MASTER/UCON-000001/ucon-declaration.json"
 #:                     `.endswith` anywhere in a module rather than one standing alone. Setting a
 #:                     ceiling above the measurement leaves room a later regression could occupy
 #:                     silently, which is the opposite of what a ratchet is for.
-TYPE_DECISION_CEILING = 51
+#:   (5 Dec 2026)  49  The identity authority (00-MASTER/UCOS-UGA-001/uga_engine.py) stopped
+#:                     typing objects by hard-coded suffixes (.py/.sh and CONFIG_EXT); recognition
+#:                     is declared data in uga-declaration.json (WP-G step 2). Its full remedy is
+#:                     to ask engine/omega_infinite/classification.py, recorded as a follow-up.
+TYPE_DECISION_CEILING = 49
 
 
 def roots(base: pathlib.Path) -> tuple[str, ...]:
