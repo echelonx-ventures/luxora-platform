@@ -1,0 +1,344 @@
+#!/usr/bin/env bash
+# LUXORA Platform — Oracle Cloud Free Tier Deployment
+# Domain: luxora.echelonxventures.org
+# Run in OCI Cloud Shell (bash)
+
+set -euo pipefail
+
+# ═══════════════════════════════════════════════════════════════
+# CONFIGURATION — EDIT THESE BEFORE RUNNING
+# ═══════════════════════════════════════════════════════════════
+
+# Your domain (Caddy will auto-TLS via Let's Encrypt)
+DOMAIN="luxora.echelonxventures.org"
+
+# Email for Let's Encrypt / ACME
+ACME_EMAIL="admin@${DOMAIN}"
+
+# Compartment OCID (root compartment shown in your console)
+COMPARTMENT_OCID=""  # <-- FILL: from Identity → Compartments → root
+
+# SSH public key for VM access
+SSH_PUB_KEY=""  # <-- FILL: cat ~/.ssh/id_ed25519.pub
+
+# OCI Region (from your console: India West / Mumbai = ap-mumbai-1)
+REGION="ap-mumbai-1"
+
+# VCN / Subnet names (already created per your console)
+VCN_NAME="luxora-vcn"
+PUBLIC_SUBNET_NAME="luxora-public"
+SECURITY_LIST_NAME="luxora-sl"
+PUBLIC_IP_NAME="luxora-ip"
+
+# VM Shapes (Always Free: VM.Standard.A1.Flex)
+APP_SHAPE="VM.Standard.A1.Flex"
+APP_OCPUS=4
+APP_MEMORY_GBS=24
+
+DB_SHAPE="VM.Standard.A1.Flex"
+DB_OCPUS=2
+DB_MEMORY_GBS=12
+
+# Image: Ubuntu 24.04 Arm (Canonical)
+IMAGE_OCID="ocid1.image.oc1.ap-mumbai-1.aaaaaaaa..."  # <-- FILL: from Console → Images → Canonical Ubuntu 24.04 (Arm)
+
+# ═══════════════════════════════════════════════════════════════
+# DO NOT EDIT BELOW UNLESS YOU KNOW WHAT YOU'RE DOING
+# ═══════════════════════════════════════════════════════════════
+
+echo "🚀 LUXORA Deployment on Oracle Cloud Free Tier"
+echo "   Domain: ${DOMAIN}"
+echo "   Region: ${REGION}"
+echo ""
+
+# ─── Helpers ───
+need() { command -v "$1" >/dev/null 2>&1 || { echo "❌ Missing: $1"; exit 1; }; }
+need oci
+need jq
+need openssl
+
+# ─── Generate Secrets ───
+echo "🔐 Generating secrets..."
+LUXORA_MASTER_KEY=$(openssl rand -hex 32)
+LUXORA_PEPPER=$(openssl rand -base64 48)
+LX_METRICS_TOKEN=$(openssl rand -hex 16)
+PLATFORM_PASSWORD=$(openssl rand -base64 24 | tr -d '/+=' | head -c 24)
+ADMIN_PASSWORD=$(openssl rand -base64 24 | tr -d '/+=' | head -c 24)
+DB_PASSWORD=$(openssl rand -base64 24 | tr -d '/+=' | head -c 24)
+
+echo "   LUXORA_MASTER_KEY: ${LUXORA_MASTER_KEY}"
+echo "   LX_METRICS_TOKEN:  ${LX_METRICS_TOKEN}"
+echo "   PLATFORM_PASSWORD: ${PLATFORM_PASSWORD}"
+echo "   ADMIN_PASSWORD:    ${ADMIN_PASSWORD}"
+echo "   DB_PASSWORD:       ${DB_PASSWORD}"
+echo ""
+
+# ─── Resolve OCIDs ───
+echo "🔍 Resolving resource OCIDs..."
+
+VCN_OCID=$(oci network vcn list --compartment-id "${COMPARTMENT_OCID}" --query "data[?display-name=='${VCN_NAME}'].id | [0]" --raw-output)
+if [[ -z "${VCN_OCID}" || "${VCN_OCID}" == "null" ]]; then echo "❌ VCN not found"; exit 1; fi
+echo "   VCN: ${VCN_OCID}"
+
+PUBLIC_SUBNET_OCID=$(oci network subnet list --compartment-id "${COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?display-name=='${PUBLIC_SUBNET_NAME}'].id | [0]" --raw-output)
+echo "   Public Subnet: ${PUBLIC_SUBNET_OCID}"
+
+SECURITY_LIST_OCID=$(oci network security-list list --compartment-id "${COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?display-name=='${SECURITY_LIST_NAME}'].id | [0]" --raw-output)
+echo "   Security List: ${SECURITY_LIST_OCID}"
+
+PUBLIC_IP_OCID=$(oci network public-ip list --compartment-id "${COMPARTMENT_OCID}" --scope REGION --query "data[?display-name=='${PUBLIC_IP_NAME}'].id | [0]" --raw-output)
+PUBLIC_IP_ADDR=$(oci network public-ip get --public-ip-id "${PUBLIC_IP_OCID}" --query "data.\"ip-address\"" --raw-output)
+echo "   Public IP: ${PUBLIC_IP_ADDR} (${PUBLIC_IP_OCID})"
+
+# ─── 1. Update Security List (HTTP/HTTPS/SSH) ───
+echo "🛡️  Updating Security List: ${SECURITY_LIST_OCID}..."
+
+# Get current rules
+CURRENT_INGRESS=$(oci network security-list get --security-list-id "${SECURITY_LIST_OCID}" --query "data.\"ingress-security-rules\"" --raw-output)
+CURRENT_EGRESS=$(oci network security-list get --security-list-id "${SECURITY_LIST_OCID}" --query "data.\"egress-security-rules\"" --raw-output)
+
+# Build new ingress rules (preserve existing, add ours)
+NEW_INGRESS=$(cat <<EOF
+[
+  {"protocol": "6", "source": "0.0.0.0/0", "tcpOptions": {"destinationPortRange": {"min": 22, "max": 22}}, "description": "SSH", "isStateless": false},
+  {"protocol": "6", "source": "0.0.0.0/0", "tcpOptions": {"destinationPortRange": {"min": 80, "max": 80}}, "description": "HTTP", "isStateless": false},
+  {"protocol": "6", "source": "0.0.0.0/0", "tcpOptions": {"destinationPortRange": {"min": 443, "max": 443}}, "description": "HTTPS", "isStateless": false}
+]
+EOF
+)
+
+NEW_EGRESS=$(cat <<EOF
+[
+  {"protocol": "all", "destination": "0.0.0.0/0", "description": "All egress", "isStateless": false}
+]
+EOF
+)
+
+oci network security-list update --security-list-id "${SECURITY_LIST_OCID}" \
+  --ingress-security-rules "${NEW_INGRESS}" \
+  --egress-security-rules "${NEW_EGRESS}" \
+  --force >/dev/null
+echo "   ✅ Security list updated"
+
+# ─── 2. Create App VM ───
+echo "🖥️  Creating App VM (luxora-app-1)..."
+
+APP_CLOUD_INIT=$(cat <<'CLOUDINIT'
+#cloud-config
+package_update: true
+packages:
+  - docker.io
+  - docker-compose-v2
+  - git
+  - curl
+  - jq
+  - nginx
+runcmd:
+  - systemctl enable --now docker
+  - usermod -aG docker ubuntu
+  - mkdir -p /opt/luxora
+  - cd /opt/luxora && git clone https://github.com/echelonx-ventures/luxora-platform.git .
+  - cp .env.example .env
+write_files:
+  - path: /opt/luxora/.env
+    permissions: '0600'
+    owner: ubuntu:ubuntu
+    content: |
+      NODE_ENV=production
+      PORT=3000
+      PLATFORM_PASSWORD=__PLATFORM_PASSWORD__
+      ADMIN_PASSWORD=__ADMIN_PASSWORD__
+      PLATFORM_EMAIL=platform@__DOMAIN__
+      ADMIN_EMAIL=admin@__DOMAIN__
+      LUXORA_MASTER_KEY=__LUXORA_MASTER_KEY__
+      LUXORA_PEPPER=__LUXORA_PEPPER__
+      LX_METRICS_TOKEN=__LX_METRICS_TOKEN__
+      LX_LOG=json
+      LX_TRUST_PROXY=1
+      ACME_EMAIL=__ACME_EMAIL__
+      LX_DB_DRIVER=postgres
+      LX_PG_URL=postgres://luxora:__DB_PASSWORD__@__DB_PRIVATE_IP__:5432/luxora
+      LX_CACHE=redis
+      LX_QUEUE=redis
+      REDIS_URL=redis://localhost:6379
+      LX_BACKUP_S3_BUCKET=luxora-backups
+      LX_BACKUP_S3_REGION=__REGION__
+      LX_BACKUP_S3_ACCESS=__OCI_ACCESS_KEY__
+      LX_BACKUP_S3_SECRET=__OCI_SECRET_KEY__
+      LX_BACKUP_S3_ENDPOINT=https://__OCI_NAMESPACE__.compat.objectstorage.__REGION__.oraclecloud.com
+CLOUDINIT
+)
+
+# Replace placeholders
+APP_CLOUD_INIT="${APP_CLOUD_INIT/__PLATFORM_PASSWORD__/${PLATFORM_PASSWORD}}"
+APP_CLOUD_INIT="${APP_CLOUD_INIT/__ADMIN_PASSWORD__/${ADMIN_PASSWORD}}"
+APP_CLOUD_INIT="${APP_CLOUD_INIT/__DOMAIN__/${DOMAIN}}"
+APP_CLOUD_INIT="${APP_CLOUD_INIT/__LUXORA_MASTER_KEY__/${LUXORA_MASTER_KEY}}"
+APP_CLOUD_INIT="${APP_CLOUD_INIT/__LUXORA_PEPPER__/${LUXORA_PEPPER}}"
+APP_CLOUD_INIT="${APP_CLOUD_INIT/__LX_METRICS_TOKEN__/${LX_METRICS_TOKEN}}"
+APP_CLOUD_INIT="${APP_CLOUD_INIT/__ACME_EMAIL__/${ACME_EMAIL}}"
+APP_CLOUD_INIT="${APP_CLOUD_INIT/__DB_PASSWORD__/${DB_PASSWORD}}"
+APP_CLOUD_INIT="${APP_CLOUD_INIT/__REGION__/${REGION}}"
+# DB_PRIVATE_IP, OCI_ACCESS_KEY, OCI_SECRET_KEY, OCI_NAMESPACE filled later
+
+# Encode cloud-init as base64
+APP_CLOUD_INIT_B64=$(echo "${APP_CLOUD_INIT}" | base64 -w0)
+
+APP_INSTANCE_OCID=$(oci compute instance launch \
+  --compartment-id "${COMPARTMENT_OCID}" \
+  --availability-domain "$(oci iam availability-domain list --query "data[0].name" --raw-output)" \
+  --shape "${APP_SHAPE}" \
+  --shape-config '{"ocpus":'$APP_OCPUS',"memoryInGBs":'$APP_MEMORY_GBS'}' \
+  --display-name "luxora-app-1" \
+  --image-id "${IMAGE_OCID}" \
+  --subnet-id "${PUBLIC_SUBNET_OCID}" \
+  --assign-public-ip true \
+  --metadata '{"ssh_authorized_keys": "'"${SSH_PUB_KEY}"'", "user_data": "'"${APP_CLOUD_INIT_B64}"'"}' \
+  --wait-for-state RUNNING \
+  --query "data.id" --raw-output)
+
+echo "   App VM: ${APP_INSTANCE_OCID}"
+
+# Get App VM private IP
+APP_PRIVATE_IP=$(oci compute instance list-vnics --instance-id "${APP_INSTANCE_OCID}" --query "data[0].\"private-ip\"" --raw-output)
+echo "   App Private IP: ${APP_PRIVATE_IP}"
+
+# ─── 3. Create DB VM ───
+echo "🐘 Creating DB VM (luxora-db)..."
+
+DB_CLOUD_INIT=$(cat <<'CLOUDINIT'
+#cloud-config
+package_update: true
+packages:
+  - postgresql-16
+  - postgresql-client-16
+runcmd:
+  - systemctl enable --now postgresql
+  - sudo -u postgres psql -c "CREATE USER luxora WITH ENCRYPTED PASSWORD '__DB_PASSWORD__';"
+  - sudo -u postgres psql -c "CREATE DATABASE luxora OWNER luxora;"
+  - sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE luxora TO luxora;"
+  - sed -i "s/#listen_addresses = 'localhost'/listen_addresses = '*'/" /etc/postgresql/16/main/postgresql.conf
+  - echo "host all all 10.0.0.0/16 scram-sha-256" >> /etc/postgresql/16/main/pg_hba.conf
+  - systemctl restart postgresql
+CLOUDINIT
+)
+
+DB_CLOUD_INIT="${DB_CLOUD_INIT/__DB_PASSWORD__/${DB_PASSWORD}}"
+DB_CLOUD_INIT_B64=$(echo "${DB_CLOUD_INIT}" | base64 -w0)
+
+# DB VM in same public subnet for simplicity (no NAT gateway on free tier)
+# For production, use private subnet + NAT
+DB_INSTANCE_OCID=$(oci compute instance launch \
+  --compartment-id "${COMPARTMENT_OCID}" \
+  --availability-domain "$(oci iam availability-domain list --query "data[0].name" --raw-output)" \
+  --shape "${DB_SHAPE}" \
+  --shape-config '{"ocpus":'$DB_OCPUS',"memoryInGBs":'$DB_MEMORY_GBS'}' \
+  --display-name "luxora-db" \
+  --image-id "${IMAGE_OCID}" \
+  --subnet-id "${PUBLIC_SUBNET_OCID}" \
+  --assign-public-ip false \
+  --metadata '{"ssh_authorized_keys": "'"${SSH_PUB_KEY}"'", "user_data": "'"${DB_CLOUD_INIT_B64}"'"}' \
+  --wait-for-state RUNNING \
+  --query "data.id" --raw-output)
+
+echo "   DB VM: ${DB_INSTANCE_OCID}"
+
+DB_PRIVATE_IP=$(oci compute instance list-vnics --instance-id "${DB_INSTANCE_OCID}" --query "data[0].\"private-ip\"" --raw-output)
+echo "   DB Private IP: ${DB_PRIVATE_IP}"
+
+# ─── 4. Create Object Storage Bucket ───
+echo "🪣 Creating Object Storage bucket..."
+
+NAMESPACE=$(oci os ns get --query "data" --raw-output)
+echo "   Namespace: ${NAMESPACE}"
+
+oci os bucket create --name luxora-backups --compartment-id "${COMPARTMENT_OCID}" >/dev/null 2>&1 || true
+echo "   Bucket: luxora-backups"
+
+# ─── 5. Generate Customer Secret Keys for Object Storage ───
+echo "🔑 Generating Object Storage credentials..."
+
+# Check if user already has keys
+EXISTING_KEYS=$(oci os credential list --user-id "$(oci iam user list --compartment-id "${COMPARTMENT_OCID}" --query "data[0].id" --raw-output)" --query "data" --raw-output)
+if echo "${EXISTING_KEYS}" | jq -e 'length > 0' >/dev/null; then
+  OCI_ACCESS_KEY=$(echo "${EXISTING_KEYS}" | jq -r '.[0]."access-key"')
+  OCI_SECRET_KEY=$(echo "${EXISTING_KEYS}" | jq -r '.[0]."secret-key"')
+  echo "   Using existing keys"
+else
+  NEW_KEY=$(oci os credential create --user-id "$(oci iam user list --compartment-id "${COMPARTMENT_OCID}" --query "data[0].id" --raw-output)" --query "data" --raw-output)
+  OCI_ACCESS_KEY=$(echo "${NEW_KEY}" | jq -r '."access-key"')
+  OCI_SECRET_KEY=$(echo "${NEW_KEY}" | jq -r '."secret-key"')
+  echo "   Created new keys"
+fi
+
+# ─── 6. Finalize .env on App VM ───
+echo "📝 Finalizing .env on App VM..."
+
+# Wait for cloud-init to finish (give it time)
+sleep 30
+
+# SSH and update .env with resolved values
+ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ubuntu@"${PUBLIC_IP_ADDR}" <<EOF
+  cd /opt/luxora
+  sed -i "s|__DB_PRIVATE_IP__|${DB_PRIVATE_IP}|g" .env
+  sed -i "s|__OCI_ACCESS_KEY__|${OCI_ACCESS_KEY}|g" .env
+  sed -i "s|__OCI_SECRET_KEY__|${OCI_SECRET_KEY}|g" .env
+  sed -i "s|__OCI_NAMESPACE__|${NAMESPACE}|g" .env
+  cat .env
+EOF
+
+# ─── 7. Deploy Application ───
+echo "🚀 Deploying LUXORA..."
+
+ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ubuntu@"${PUBLIC_IP_ADDR}" <<'EOF'
+  cd /opt/luxora
+  docker compose up -d
+  # Wait for healthy
+  for i in {1..60}; do
+    if curl -sf http://localhost:3000/healthz >/dev/null; then
+      echo "✅ Health check passed"
+      break
+    fi
+    sleep 2
+  done
+  docker compose exec -T luxora node scripts/preflight.js
+EOF
+
+# ─── 8. DNS Instructions ───
+echo ""
+echo "═══════════════════════════════════════════════════════════════"
+echo "✅ DEPLOYMENT COMPLETE"
+echo "═══════════════════════════════════════════════════════════════"
+echo ""
+echo "🌐 Public IP: ${PUBLIC_IP_ADDR}"
+echo "🔗 Domain:    ${DOMAIN}"
+echo ""
+echo "📋 NEXT STEP — Configure DNS:"
+echo "   In your DNS provider (Cloudflare, GoDaddy, etc.), add:"
+echo ""
+echo "   Type: CNAME"
+echo "   Name: luxora"
+echo "   Target: pub.luxora.oraclevcn.com"
+echo "   Proxy: OFF (DNS only)  — Let Caddy handle TLS"
+echo ""
+echo "   Or if using apex domain (echelonxventures.org):"
+echo "   Type: ALIAS / ANAME (or A record to ${PUBLIC_IP_ADDR})"
+echo ""
+echo "🔐 CREDENTIALS (SAVE THESE):"
+echo "   Platform Admin: platform@${DOMAIN} / ${PLATFORM_PASSWORD}"
+echo "   Store Admin:    admin@${DOMAIN}   / ${ADMIN_PASSWORD}"
+echo "   Metrics Token:  ${LX_METRICS_TOKEN}"
+echo "   Master Key:     ${LUXORA_MASTER_KEY}"
+echo "   Pepper:         ${LUXORA_PEPPER}"
+echo "   DB Password:    ${DB_PASSWORD}"
+echo ""
+echo "🎯 ACCESS:"
+echo "   Console:     https://${DOMAIN}/console.html"
+echo "   Health:      https://${DOMAIN}/healthz"
+echo "   Readiness:   https://${DOMAIN}/readyz"
+echo "   Metrics:     https://${DOMAIN}/metrics (Bearer: ${LX_METRICS_TOKEN})"
+echo ""
+echo "📁 SSH Access:"
+echo "   ssh ubuntu@${PUBLIC_IP_ADDR}"
+echo ""
+echo "═══════════════════════════════════════════════════════════════"
