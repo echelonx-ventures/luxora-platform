@@ -101,7 +101,7 @@ echo ""
 echo "🌐 Setting up network resources..."
 
 # 1. VCN
-VCN_OCID=$(oci network vcn list --compartment-id "${ROOT_COMPARTMENT_OCID}" --query "data[?display-name=='${VCN_NAME}'].id | [0]" --raw-output)
+VCN_OCID=$(oci network vcn list --compartment-id "${ROOT_COMPARTMENT_OCID}" --query "data[?\"display-name\"=='${VCN_NAME}'].id | [0]" --raw-output)
 if [[ -z "${VCN_OCID}" || "${VCN_OCID}" == "null" ]]; then
   echo "   Creating VCN: ${VCN_NAME}..."
   VCN_OCID=$(oci network vcn create --compartment-id "${ROOT_COMPARTMENT_OCID}" --cidr-block "10.0.0.0/16" --display-name "${VCN_NAME}" --query "data.id" --raw-output --wait-for-state AVAILABLE)
@@ -109,7 +109,7 @@ fi
 echo "   VCN: ${VCN_OCID}"
 
 # 2. Internet Gateway
-IGW_OCID=$(oci network internet-gateway list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?display-name=='${VCN_NAME}-igw'].id | [0]" --raw-output)
+IGW_OCID=$(oci network internet-gateway list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?\"display-name\"=='${VCN_NAME}-igw'].id | [0]" --raw-output)
 if [[ -z "${IGW_OCID}" || "${IGW_OCID}" == "null" ]]; then
   echo "   Creating Internet Gateway..."
   IGW_OCID=$(oci network internet-gateway create --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --display-name "${VCN_NAME}-igw" --is-enabled true --query "data.id" --raw-output --wait-for-state AVAILABLE)
@@ -117,7 +117,7 @@ fi
 echo "   Internet Gateway: ${IGW_OCID}"
 
 # 3. Route Table (with default route to IGW)
-RT_OCID=$(oci network route-table list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?display-name=='${VCN_NAME}-rt'].id | [0]" --raw-output)
+RT_OCID=$(oci network route-table list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?\"display-name\"=='${VCN_NAME}-rt'].id | [0]" --raw-output)
 if [[ -z "${RT_OCID}" || "${RT_OCID}" == "null" ]]; then
   echo "   Creating Route Table..."
   RT_OCID=$(oci network route-table create --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --display-name "${VCN_NAME}-rt" --route-rules '[{"cidrBlock":"0.0.0.0/0","networkEntityId":"'"${IGW_OCID}"'"}]' --query "data.id" --raw-output --wait-for-state AVAILABLE)
@@ -125,7 +125,7 @@ fi
 echo "   Route Table: ${RT_OCID}"
 
 # 4. Security List
-SECURITY_LIST_OCID=$(oci network security-list list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?display-name=='${SECURITY_LIST_NAME}'].id | [0]" --raw-output)
+SECURITY_LIST_OCID=$(oci network security-list list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?\"display-name\"=='${SECURITY_LIST_NAME}'].id | [0]" --raw-output)
 if [[ -z "${SECURITY_LIST_OCID}" || "${SECURITY_LIST_OCID}" == "null" ]]; then
   echo "   Creating Security List..."
   SECURITY_LIST_OCID=$(oci network security-list create --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --display-name "${SECURITY_LIST_NAME}" --ingress-security-rules '[{"protocol":"6","source":"0.0.0.0/0","tcpOptions":{"destinationPortRange":{"min":22,"max":22}},"description":"SSH","isStateless":false},{"protocol":"6","source":"0.0.0.0/0","tcpOptions":{"destinationPortRange":{"min":80,"max":80}},"description":"HTTP","isStateless":false},{"protocol":"6","source":"0.0.0.0/0","tcpOptions":{"destinationPortRange":{"min":443,"max":443}},"description":"HTTPS","isStateless":false}]' --egress-security-rules '[{"protocol":"all","destination":"0.0.0.0/0","description":"All egress","isStateless":false}]' --query "data.id" --raw-output --wait-for-state AVAILABLE)
@@ -136,7 +136,7 @@ fi
 echo "   Security List: ${SECURITY_LIST_OCID}"
 
 # 5. Public Subnet
-PUBLIC_SUBNET_OCID=$(oci network subnet list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?display-name=='${PUBLIC_SUBNET_NAME}'].id | [0]" --raw-output)
+PUBLIC_SUBNET_OCID=$(oci network subnet list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?\"display-name\"=='${PUBLIC_SUBNET_NAME}'].id | [0]" --raw-output)
 if [[ -z "${PUBLIC_SUBNET_OCID}" || "${PUBLIC_SUBNET_OCID}" == "null" ]]; then
   echo "   Creating Public Subnet..."
   PUBLIC_SUBNET_OCID=$(oci network subnet create --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --cidr-block "10.0.0.0/24" --display-name "${PUBLIC_SUBNET_NAME}" --route-table-id "${RT_OCID}" --security-list-ids "[\"${SECURITY_LIST_OCID}\"]" --query "data.id" --raw-output --wait-for-state AVAILABLE)
@@ -144,7 +144,7 @@ fi
 echo "   Public Subnet: ${PUBLIC_SUBNET_OCID}"
 
 # 6. Reserved Public IP
-PUBLIC_IP_OCID=$(oci network public-ip list --compartment-id "${ROOT_COMPARTMENT_OCID}" --scope REGION --query "data[?display-name=='${PUBLIC_IP_NAME}'].id | [0]" --raw-output)
+PUBLIC_IP_OCID=$(oci network public-ip list --compartment-id "${ROOT_COMPARTMENT_OCID}" --scope REGION --query "data[?\"display-name\"=='${PUBLIC_IP_NAME}'].id | [0]" --raw-output)
 if [[ -z "${PUBLIC_IP_OCID}" || "${PUBLIC_IP_OCID}" == "null" ]]; then
   echo "   Creating Reserved Public IP..."
   PUBLIC_IP_OCID=$(oci network public-ip create --compartment-id "${ROOT_COMPARTMENT_OCID}" --display-name "${PUBLIC_IP_NAME}" --lifetime RESERVED --scope REGION --query "data.id" --raw-output --wait-for-state AVAILABLE)
@@ -154,7 +154,7 @@ echo "   Public IP: ${PUBLIC_IP_ADDR} (${PUBLIC_IP_OCID})"
 
 # ─── 1. Ensure Luxora compartment exists ───
 echo "📦 Ensuring Luxora compartment exists..."
-COMPARTMENT_OCID=$(oci iam compartment list --compartment-id "${ROOT_COMPARTMENT_OCID}" --all --query "data[?name=='Luxora'].id | [0]" --raw-output)
+COMPARTMENT_OCID=$(oci iam compartment list --compartment-id "${ROOT_COMPARTMENT_OCID}" --all --query "data[?\"name\"=='Luxora'].id | [0]" --raw-output)
 if [[ -z "${COMPARTMENT_OCID}" || "${COMPARTMENT_OCID}" == "null" ]]; then
   echo "   Creating Luxora compartment..."
   COMPARTMENT_OCID=$(oci iam compartment create --compartment-id "${ROOT_COMPARTMENT_OCID}" --name "Luxora" --description "LUXORA Platform resources" --query "data.id" --raw-output --wait-for-state ACTIVE)
