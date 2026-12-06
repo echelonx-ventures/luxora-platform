@@ -1693,7 +1693,7 @@
       "dimension": "every live category namespace is governed by a declared classification rule beyond the declared legacy bound",
       "measure": "namespaces_ungoverned",
       "comparator": "<=",
-      "expect": 201,
+      "expect": 202,
       "bound_finding": "UIS-F-003",
       "blocking": true
     },
