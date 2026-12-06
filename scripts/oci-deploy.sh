@@ -31,8 +31,8 @@ SSH_PUB_KEY="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIXxjZfTO/9YVcz10Z9BzJQfDyJb4oL
 REGION="ap-mumbai-1"
 
 # VCN / Subnet names (already created per your console)
-VCN_NAME="luxora-vcn"
-PUBLIC_SUBNET_NAME="luxora-public"
+VCN_NAME="VCN-Astro"
+PUBLIC_SUBNET_NAME="luxora-public-subnet"
 SECURITY_LIST_NAME="luxora-sl"
 PUBLIC_IP_NAME="luxora-ip"
 
