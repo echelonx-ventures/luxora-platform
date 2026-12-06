@@ -131,9 +131,22 @@ echo "   Public Subnet: ${PUBLIC_SUBNET_OCID}"
 PUBLIC_IP_OCID=$(oci network public-ip list --compartment-id "${ROOT_COMPARTMENT_OCID}" --scope REGION --query "data[?\"display-name\"=='${PUBLIC_IP_NAME}'].id | [0]" --raw-output)
 if [[ -z "${PUBLIC_IP_OCID}" || "${PUBLIC_IP_OCID}" == "null" ]]; then
   echo "   Creating Reserved Public IP..."
-  PUBLIC_IP_OCID=$(oci network public-ip create --compartment-id "${ROOT_COMPARTMENT_OCID}" --display-name "${PUBLIC_IP_NAME}" --lifetime RESERVED --scope REGION --query "data.id" --raw-output --wait-for-state AVAILABLE)
+  PUBLIC_IP_OCID=$(oci network public-ip create --compartment-id "${ROOT_COMPARTMENT_OCID}" --display-name "${PUBLIC_IP_NAME}" --lifetime RESERVED --scope REGION --query "data.id" --raw-output)
+  # Wait for it to become available (poll)
+  for i in {1..30}; do
+    PUBLIC_IP_ADDR=$(oci network public-ip get --public-ip-id "${PUBLIC_IP_OCID}" --query "data.\"ip-address\"" --raw-output 2>/dev/null)
+    if [[ -n "${PUBLIC_IP_ADDR}" && "${PUBLIC_IP_ADDR}" != "null" ]]; then
+      break
+    fi
+    sleep 2
+  done
+else
+  PUBLIC_IP_ADDR=$(oci network public-ip get --public-ip-id "${PUBLIC_IP_OCID}" --query "data.\"ip-address\"" --raw-output)
 fi
-PUBLIC_IP_ADDR=$(oci network public-ip get --public-ip-id "${PUBLIC_IP_OCID}" --query "data.\"ip-address\"" --raw-output)
+if [[ -z "${PUBLIC_IP_ADDR}" || "${PUBLIC_IP_ADDR}" == "null" ]]; then
+  echo "❌ Failed to get Public IP address"
+  exit 1
+fi
 echo "   Public IP: ${PUBLIC_IP_ADDR} (${PUBLIC_IP_OCID})"
 
 # ─── 1. Ensure Luxora compartment exists ───
@@ -141,7 +154,7 @@ echo "📦 Ensuring Luxora compartment exists..."
 COMPARTMENT_OCID=$(oci iam compartment list --compartment-id "${ROOT_COMPARTMENT_OCID}" --all --query "data[?\"name\"=='Luxora'].id | [0]" --raw-output)
 if [[ -z "${COMPARTMENT_OCID}" || "${COMPARTMENT_OCID}" == "null" ]]; then
   echo "   Creating Luxora compartment..."
-  COMPARTMENT_OCID=$(oci iam compartment create --compartment-id "${ROOT_COMPARTMENT_OCID}" --name "Luxora" --description "LUXORA Platform resources" --query "data.id" --raw-output --wait-for-state ACTIVE)
+  COMPARTMENT_OCID=$(oci iam compartment create --compartment-id "${ROOT_COMPARTMENT_OCID}" --name "Luxora" --description "LUXORA Platform resources" --query "data.id" --raw-output)
 fi
 echo "   Luxora Compartment: ${COMPARTMENT_OCID}"
 
