@@ -3,7 +3,7 @@
 FROM node:22-alpine
 
 # pg_dump / pg_restore, for backups of an install on Postgres
-RUN apk add --no-cache postgresql16-client
+RUN apk add --no-cache postgresql-client
 
 WORKDIR /app
 
