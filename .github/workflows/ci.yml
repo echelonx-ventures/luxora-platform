@@ -83,12 +83,17 @@ jobs:
   # ── the UCOS engine (related/ucos-consolidation), Python ───────────────
   python-tests:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # pyproject.toml requires-python >=3.12; test the floor and the next release
+        python-version: ['3.12', '3.13']
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: ${{ matrix.python-version }}
       # the engine's own canonical path (ENVIRONMENT-SETUP.md): its pinned .ec1-venv, then the
       # generated inputs its gates read (git-ignored, so a fresh checkout never has them)
       - name: Bootstrap the engine's environment (.ec1-venv, pinned dev toolchain)
