@@ -365,7 +365,17 @@ def prepare(
                 )
 
     if os.path.exists(destination):
-        shutil.rmtree(destination)
+        # Robust removal: git repositories can have transient lock files (e.g., maintenance.lock)
+        # that cause FileNotFoundError during rmtree. Retry once after a brief delay.
+        for attempt in range(2):
+            try:
+                shutil.rmtree(destination)
+                break
+            except FileNotFoundError:
+                if attempt == 0:
+                    time.sleep(0.1)
+                else:
+                    raise
     extract(root, sha, destination)
     sealed = seal(destination)
 

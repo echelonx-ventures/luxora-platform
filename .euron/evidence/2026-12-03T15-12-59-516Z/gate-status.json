@@ -1,0 +1,89 @@
+{
+  "gateId": "G0",
+  "phaseId": "P0",
+  "checks": [
+    {
+      "name": "Tasks completed",
+      "pass": false,
+      "detail": "0/17 tasks completed or skipped",
+      "tasks": {
+        "total": 17,
+        "completed": 0,
+        "skipped": 0,
+        "pending": 17
+      },
+      "incomplete": [
+        "P0.1.1",
+        "P0.1.2",
+        "P0.1.3",
+        "P0.1.4",
+        "P0.1.5",
+        "P0.1.6",
+        "P0.1.7",
+        "P0.2.1",
+        "P0.2.2",
+        "P0.2.3",
+        "P0.2.4",
+        "P0.2.5",
+        "P0.2.6",
+        "P0.3.1",
+        "P0.3.2",
+        "P0.3.3",
+        "P0.3.4"
+      ],
+      "dynamicIncomplete": [],
+      "criticalDynamic": []
+    },
+    {
+      "name": "Gate tests",
+      "pass": true,
+      "detail": "All gate tests passed",
+      "raw": "▸ §A THE GATE — the five criteria over the compiled registry\n  the gate checked 40 properties (40 passed):\n  ✓ the compiled registry passes all five criteria\n  ✓ the compiled registry declares the constitutional universes (2914 + the 18 contract artifacts)\n  ✓ and the full concept layer\n\n▸ §A1 THE REGISTER — one categorised owner for every declaration\n  ✓ the register reports its categories and domains\n  ✓ ownership is declared once — primitives and terms carry no owner of their own\n  ✓ search r"
+    },
+    {
+      "name": "Python tests",
+      "pass": true,
+      "detail": "Python test environment not available — skipped",
+      "skipped": true
+    },
+    {
+      "name": "Acceptance criteria",
+      "pass": false,
+      "detail": "0/6 criteria met",
+      "criteria": [
+        {
+          "met": false,
+          "text": "`npm run test` passes 100% (all 119+ tests, 0 failures)"
+        },
+        {
+          "met": false,
+          "text": "Python test suite passes 100% (all 839+ tests, 0 failures)"
+        },
+        {
+          "met": false,
+          "text": "CI pipeline runs green on every push"
+        },
+        {
+          "met": false,
+          "text": "Docker build succeeds, server boots, `/api/system/health` returns 200"
+        },
+        {
+          "met": false,
+          "text": "All security findings in `.euron/security/assessment.md` are fixed"
+        },
+        {
+          "met": false,
+          "text": "Module inventory is complete and accurate"
+        }
+      ]
+    },
+    {
+      "name": "No open failures",
+      "pass": true,
+      "detail": "No critical failures detected",
+      "failures": []
+    }
+  ],
+  "passed": false,
+  "timestamp": "2026-12-03T15:12:59.516Z"
+}
