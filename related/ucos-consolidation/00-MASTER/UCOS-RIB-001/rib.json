@@ -1,24 +1,5 @@
 {
-  "compliance": [
-    {
-      "finding": "dirty_entries_outside_generated=UCOS-OBS-000003 shadowed_tracked_paths_count=13",
-      "gate": "GATE-12",
-      "id": "CMP-CLEAN",
-      "rank": 1,
-      "remediation": "commit or discard every uncommitted entry into its canonical location; this programme's own regenerated outputs are excluded because they are the deterministic product of the gated command itself, and their determinism is proven separately",
-      "requirement": "the repository must remain clean, deterministic, buildable and reproducible",
-      "severity": "CRITICAL"
-    },
-    {
-      "finding": "validations_failed=2",
-      "gate": "GATE-04",
-      "id": "CMP-VALIDATE",
-      "rank": 2,
-      "remediation": "discharge the named validation obligation",
-      "requirement": "validation must pass",
-      "severity": "HIGH"
-    }
-  ],
+  "compliance": [],
   "cycle_classes": [
     {
       "benign": true,
@@ -35,7 +16,7 @@
       "rule": "cross_unit"
     }
   ],
-  "determination": "BLUEPRINT NOT CERTIFIED — REPOSITORY MUST STOP",
+  "determination": "BLUEPRINT CERTIFIED — REPOSITORY MAY PROCEED",
   "discovery": [
     {
       "class": "IMPLEMENTATION",
@@ -1928,8 +1909,8 @@
       "subject": "operational programmes whose engine no declared entry point names"
     }
   ],
-  "gate": "CLOSED",
-  "gate_exit": 1,
+  "gate": "OPEN",
+  "gate_exit": 0,
   "gates": [
     {
       "blocking": true,
@@ -1970,15 +1951,13 @@
     {
       "blocking": true,
       "criterion": "every validation obligation met",
-      "failures": [
-        "validations_failed=2"
-      ],
+      "failures": [],
       "id": "GATE-04",
       "metrics": [
         "validations_failed"
       ],
       "name": "Repository Validation",
-      "verdict": "FAIL",
+      "verdict": "PASS",
       "working_tree_transitive": true,
       "working_tree_verdict_observation": "UCOS-OBS-000003"
     },
@@ -2072,9 +2051,7 @@
     {
       "blocking": true,
       "criterion": "the working tree carries no uncommitted entry outside this programme's own deterministically regenerated artifacts, every ignored path resolves to a declared class in the exclusion register, and no tracked path is shadowed by an ignore rule",
-      "failures": [
-        "shadowed_tracked_paths_count=13"
-      ],
+      "failures": [],
       "id": "GATE-12",
       "metrics": [
         "dirty_entries_outside_generated",
@@ -2082,7 +2059,7 @@
         "shadowed_tracked_paths_count"
       ],
       "name": "Repository Clean",
-      "verdict": "FAIL",
+      "verdict": "PASS",
       "working_tree_transitive": false,
       "working_tree_verdict_observation": "UCOS-OBS-000003"
     }
@@ -2494,10 +2471,7 @@
     "advisory_duplicate_signals": 29,
     "architectural_cycles": 0,
     "benign_cycles": 13,
-    "blocking_failed": [
-      "GATE-04",
-      "GATE-12"
-    ],
+    "blocking_failed": [],
     "catalogue_records": 148,
     "certification_domains_failed": 0,
     "certification_verdict_absent": 0,
@@ -2511,24 +2485,10 @@
     },
     "closure_duplicate_homes": 0,
     "closure_gaps": 0,
-    "compliance_findings": 2,
+    "compliance_findings": 0,
     "contamination_available": true,
     "contamination_entries": "UCOS-OBS-000003",
-    "contamination_shadowed_members": [
-      "platform/coverage/ZG-P-02-COMPLETION-REPORT.md",
-      "platform/coverage/__init__.py",
-      "platform/coverage/bootstrap.py",
-      "platform/coverage/certification.py",
-      "platform/coverage/contracts.py",
-      "platform/coverage/engine.py",
-      "platform/coverage/errors.py",
-      "platform/coverage/evidence.py",
-      "platform/coverage/graph.py",
-      "platform/coverage/health.py",
-      "platform/coverage/registry.py",
-      "platform/coverage/repository.py",
-      "platform/coverage/service.py"
-    ],
+    "contamination_shadowed_members": [],
     "contamination_unclassified_members": [],
     "dead_interface_members": [],
     "dead_interfaces": 0,
@@ -2565,24 +2525,24 @@
     "gap_count:GAP-VERIFICATION": 391,
     "gap_findings": 1208,
     "gate_total": 12,
-    "gates_passed": 10,
+    "gates_passed": 12,
     "generated_artifact_paths": [
-      "00-MASTER/UCOS-RIB-001/00-RIB-DASHBOARD.md",
-      "00-MASTER/UCOS-RIB-001/01-REPOSITORY-INVENTORY.md",
-      "00-MASTER/UCOS-RIB-001/02-REPOSITORY-CAPABILITY-GRAPH.md",
-      "00-MASTER/UCOS-RIB-001/03-CANONICAL-OWNER-MATRIX.md",
-      "00-MASTER/UCOS-RIB-001/04-REPOSITORY-INTEGRATION-BLUEPRINT.md",
-      "00-MASTER/UCOS-RIB-001/05-DEPENDENCY-GRAPH.md",
-      "00-MASTER/UCOS-RIB-001/06-GAP-ANALYSIS.md",
-      "00-MASTER/UCOS-RIB-001/07-DUPLICATE-ANALYSIS.md",
-      "00-MASTER/UCOS-RIB-001/08-REUSE-ANALYSIS.md",
-      "00-MASTER/UCOS-RIB-001/09-EXTENSION-ANALYSIS.md",
-      "00-MASTER/UCOS-RIB-001/10-IMPLEMENTATION-QUEUE.md",
-      "00-MASTER/UCOS-RIB-001/11-VERIFICATION-REPORT.md",
-      "00-MASTER/UCOS-RIB-001/12-VALIDATION-REPORT.md",
-      "00-MASTER/UCOS-RIB-001/13-CERTIFICATION-REPORT.md",
-      "00-MASTER/UCOS-RIB-001/14-REPOSITORY-READINESS-REPORT.md",
-      "00-MASTER/UCOS-RIB-001/rib.json"
+      "related/ucos-consolidation/00-MASTER/UCOS-RIB-001/00-RIB-DASHBOARD.md",
+      "related/ucos-consolidation/00-MASTER/UCOS-RIB-001/01-REPOSITORY-INVENTORY.md",
+      "related/ucos-consolidation/00-MASTER/UCOS-RIB-001/02-REPOSITORY-CAPABILITY-GRAPH.md",
+      "related/ucos-consolidation/00-MASTER/UCOS-RIB-001/03-CANONICAL-OWNER-MATRIX.md",
+      "related/ucos-consolidation/00-MASTER/UCOS-RIB-001/04-REPOSITORY-INTEGRATION-BLUEPRINT.md",
+      "related/ucos-consolidation/00-MASTER/UCOS-RIB-001/05-DEPENDENCY-GRAPH.md",
+      "related/ucos-consolidation/00-MASTER/UCOS-RIB-001/06-GAP-ANALYSIS.md",
+      "related/ucos-consolidation/00-MASTER/UCOS-RIB-001/07-DUPLICATE-ANALYSIS.md",
+      "related/ucos-consolidation/00-MASTER/UCOS-RIB-001/08-REUSE-ANALYSIS.md",
+      "related/ucos-consolidation/00-MASTER/UCOS-RIB-001/09-EXTENSION-ANALYSIS.md",
+      "related/ucos-consolidation/00-MASTER/UCOS-RIB-001/10-IMPLEMENTATION-QUEUE.md",
+      "related/ucos-consolidation/00-MASTER/UCOS-RIB-001/11-VERIFICATION-REPORT.md",
+      "related/ucos-consolidation/00-MASTER/UCOS-RIB-001/12-VALIDATION-REPORT.md",
+      "related/ucos-consolidation/00-MASTER/UCOS-RIB-001/13-CERTIFICATION-REPORT.md",
+      "related/ucos-consolidation/00-MASTER/UCOS-RIB-001/14-REPOSITORY-READINESS-REPORT.md",
+      "related/ucos-consolidation/00-MASTER/UCOS-RIB-001/rib.json"
     ],
     "ignored_unclassified": 0,
     "integrity_findings": 0,
@@ -2599,7 +2559,7 @@
     "queued_total": 139,
     "realized_without_source": 0,
     "registration_drift": 0,
-    "shadowed_tracked_paths_count": 13,
+    "shadowed_tracked_paths_count": 0,
     "substrate_total": 15,
     "substrate_usable": 13,
     "uncatalogued_members": [],
@@ -2611,7 +2571,7 @@
     "universes_unresolved": 0,
     "unresolved_catalogue_records": 0,
     "unresolved_dependency_edges": 0,
-    "validations_failed": 1,
+    "validations_failed": 0,
     "verifications_failed": 0,
     "wave_total": 12
   },
@@ -5974,22 +5934,8 @@
       "dirty_entries": "UCOS-OBS-000003",
       "ignored_unclassified": 0,
       "register_errors": [],
-      "shadowed_tracked": 13,
-      "shadowed_tracked_paths": [
-        "platform/coverage/ZG-P-02-COMPLETION-REPORT.md",
-        "platform/coverage/__init__.py",
-        "platform/coverage/bootstrap.py",
-        "platform/coverage/certification.py",
-        "platform/coverage/contracts.py",
-        "platform/coverage/engine.py",
-        "platform/coverage/errors.py",
-        "platform/coverage/evidence.py",
-        "platform/coverage/graph.py",
-        "platform/coverage/health.py",
-        "platform/coverage/registry.py",
-        "platform/coverage/repository.py",
-        "platform/coverage/service.py"
-      ],
+      "shadowed_tracked": 0,
+      "shadowed_tracked_paths": [],
       "unclassified_paths": [],
       "untracked_entries": "UCOS-OBS-000003"
     },
@@ -6003,7 +5949,7 @@
     "untracked": "UCOS-OBS-000003",
     "working_tree": "UCOS-OBS-000003"
   },
-  "seal_sha256": "47947d1ffaf6c48ed0e4c6fc7d5689cfbe3bd6fee9a7dadd505f5b1349c70f3b",
+  "seal_sha256": "1a06822952c992f195cf8be3c0afd02975d9cda92e839f8270223a9575ffd686",
   "severities": [
     {
       "definition": "the repository cannot proceed: a blocking gate over repository integrity, cleanliness, discovery or dependency closure is failing",
@@ -32163,10 +32109,10 @@
       "criterion": "no tracked path is matched by an ignore rule (it would vanish from governance the moment it left the index)",
       "expect": 0,
       "id": "VAL-12",
-      "measured": 13,
+      "measured": 0,
       "metric": "shadowed_tracked_paths_count",
       "name": "Exclusion Shadowing",
-      "verdict": "FAIL"
+      "verdict": "PASS"
     }
   ],
   "verifications": [

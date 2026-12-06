@@ -98,7 +98,7 @@ _registry/canonical.lxr
 _registry/canonical *.json
 _registry/canonical *.lxr
 # ───────────────────────── build & coverage output ─────────────────────────
-coverage/
+/coverage/
 out/
 *.tsbuildinfo
 .nyc_output/

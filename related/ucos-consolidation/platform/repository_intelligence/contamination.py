@@ -175,11 +175,14 @@ def _git(repo: Path, *args: str) -> str:
     return proc.stdout
 
 
-def load_register(repo: Path) -> tuple[dict[str, str], tuple[str, ...]]:
+def load_register(repo: Path, register_path: Path | None = None) -> tuple[dict[str, str], tuple[str, ...]]:
     """Read the exclusion register into ``rule -> class``, plus any structural errors."""
-    path = repo / EXCLUSION_REGISTER
+    if register_path is not None:
+        path = register_path
+    else:
+        path = repo / EXCLUSION_REGISTER
     if not path.exists():
-        return {}, (f"exclusion register missing: {EXCLUSION_REGISTER}",)
+        return {}, (f"exclusion register missing: {path}",)
     try:
         doc = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
@@ -256,16 +259,19 @@ def _classify(rule: str, register: Mapping[str, str]) -> str | None:
     return None
 
 
-def measure(repo: Path, *, generated: Iterable[str] = ()) -> ContaminationReport:
+def measure(repo: Path, *, generated: Iterable[str] = (), register_path: Path | None = None) -> ContaminationReport:
     """Measure contamination over the ignored-inclusive filesystem.
 
     ``generated`` names paths a producer legitimately rewrites on every run — a programme's
     own regenerated outputs. They are subtracted from the dirty set for the same reason
     UCOS-RIB-001 already subtracts them: an artifact that dirties itself by being produced
     would make its own gate un-satisfiable.
+
+    ``register_path`` allows specifying a custom path to the exclusion register, for cases
+    where the register is not at the default location relative to the git root.
     """
     repo = Path(repo)
-    register, register_errors = load_register(repo)
+    register, register_errors = load_register(repo, register_path)
     exempt = set(generated)
 
     porcelain = _git(

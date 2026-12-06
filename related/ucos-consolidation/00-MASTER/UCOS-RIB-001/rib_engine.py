@@ -423,8 +423,34 @@ def contamination_state(decl: dict) -> dict:
         from platform.repository_intelligence.contamination import measure
     except ImportError as exc:  # pragma: no cover - the capability ships with the repo
         return {"available": False, "reason": f"contamination capability unavailable: {exc}"}
+
+    # The contamination measure runs git commands that return paths relative to the git
+    # root, not the current working directory. On macOS, /tmp is a symlink to /private/tmp,
+    # so REPO (which may be /tmp/...) and git_root (which is /private/tmp/...) differ as
+    # Path objects even though they're the same filesystem location. Resolve both to compare.
     try:
-        report = measure(REPO, generated=own_generated_paths(decl))
+        git_root = Path(
+            subprocess.run(
+                ["git", "rev-parse", "--show-toplevel"],
+                cwd=REPO,
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout.strip()
+        ).resolve()
+    except (subprocess.CalledProcessError, OSError):
+        git_root = REPO.resolve()
+
+    repo_resolved = REPO.resolve()
+
+    # own_generated_paths now returns git-root-relative paths directly
+    generated_git_rel = own_generated_paths(decl)
+
+    # The exclusion register is in the consolidation directory, not at the git root
+    register_path = git_root / "related" / "ucos-consolidation" / "00-BOOK" / "DATA" / "exclusion-register.json"
+
+    try:
+        report = measure(git_root, generated=generated_git_rel, register_path=register_path)
     except (OSError, RuntimeError) as exc:
         # Fail closed: an unmeasurable repository is not a clean one.
         return {"available": False, "reason": str(exc)}
@@ -1850,8 +1876,35 @@ def own_generated_paths(decl: dict) -> set[str]:
     registry is unreachable. When both are available they must agree, and
     ``reconcile_owner_view`` proves it — a disagreement is a finding, never a silent
     preference for one of the two.
+
+    IMPORTANT: The paths returned are relative to the GIT ROOT (not the consolidation
+    directory), because `git status --porcelain` returns git-root-relative paths even when
+    run from a subdirectory. The contamination measure and observed_state both operate on
+    git-root-relative paths.
     """
-    home = Path(HERE.relative_to(REPO))
+    # Compute the git root to generate correct relative paths
+    try:
+        git_root = Path(
+            subprocess.run(
+                ["git", "rev-parse", "--show-toplevel"],
+                cwd=REPO,
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout.strip()
+        ).resolve()
+    except (subprocess.CalledProcessError, OSError):
+        git_root = REPO.resolve()
+
+    repo_resolved = REPO.resolve()
+    # HERE is the engine directory; compute its path relative to git root
+    here_resolved = HERE.resolve()
+    try:
+        home = here_resolved.relative_to(git_root)
+    except ValueError:
+        # Fallback: engine is outside git root (should not happen)
+        home = HERE.relative_to(REPO)
+
     declared = {str(home / str(entry.get("file"))) for entry in section(decl, "outputs")}
     declared.add(str(home / MODEL_FILE))
 
@@ -1863,7 +1916,14 @@ def own_generated_paths(decl: dict) -> set[str]:
     except ImportError:
         return declared
     try:
+        # The registry also expects REPO-relative paths; convert to git-root-relative
         registry = paths_for_owner(REPO, "UCOS-RIB-001")
+        if git_root != repo_resolved:
+            try:
+                prefix = repo_resolved.relative_to(git_root)
+                registry = {str(prefix / p) for p in registry}
+            except ValueError:
+                pass
     except (OSError, ValueError, KeyError):
         return declared
     # The registry is upstream and authoritative; the union keeps the engine safe if the
