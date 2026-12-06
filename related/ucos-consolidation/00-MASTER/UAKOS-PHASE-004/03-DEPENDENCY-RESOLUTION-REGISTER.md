@@ -8,7 +8,7 @@
 
 ### Resolution basis (disclosed)
 
-The 431 certified concept ids are disjoint from the knowledge dependency graph (1689 nodes / 13811 edges), so unit ordering is resolved by the certified **constitutional layering**: CRITICAL (laws/foundation/governance/metaclass) resolve before HIGH (arch/platform/runtime/data/service/application/infrastructure) before MEDIUM. Within a tier, the gap lifecycle resolves specification → implementation → certification. No unit is scheduled before its tier+lifecycle prerequisites.
+The 431 certified concept ids are disjoint from the knowledge dependency graph (1691 nodes / 13815 edges), so unit ordering is resolved by the certified **constitutional layering**: CRITICAL (laws/foundation/governance/metaclass) resolve before HIGH (arch/platform/runtime/data/service/application/infrastructure) before MEDIUM. Within a tier, the gap lifecycle resolves specification → implementation → certification. No unit is scheduled before its tier+lifecycle prerequisites.
 
 ### Dependencies to resolve first (Wave 1)
 

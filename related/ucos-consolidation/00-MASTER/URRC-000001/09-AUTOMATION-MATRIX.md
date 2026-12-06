@@ -52,7 +52,7 @@ Automation presence per gate and per deliverable.
 **`DV-45`** — Executable governance engines and gate scripts present in version control.
 
 - **Primitive** — `tracked_glob_census`
-- **Result** — 43 tracked path(s)
+- **Result** — 44 tracked path(s)
 - **Substrate evidence** — none (probe over the repository)
 
 | Key | Value |
@@ -62,6 +62,7 @@ Automation presence per gate and per deliverable.
 | `00-CMG/tools/cmg-gate.sh` | TRACKED |
 | `00-MASTER/ACEE-000001/acee_engine.py` | TRACKED |
 | `00-MASTER/BASELINE-001/baseline_engine.py` | TRACKED |
+| `00-MASTER/CAEM-001/caem_engine.py` | TRACKED |
 | `00-MASTER/MCOS-000001/mcos_engine.py` | TRACKED |
 | `00-MASTER/P0-FINAL-CLOSURE-002/final_closure_engine.py` | TRACKED |
 | `00-MASTER/P0-LIFECYCLE-CLOSURE-001/lifecycle_closure_engine.py` | TRACKED |
@@ -104,7 +105,7 @@ Automation presence per gate and per deliverable.
 **`DV-46`** — Automation presence: each located engine joined to its developer entry point, continuous-integration workflow and session-start hook.
 
 - **Primitive** — `text_presence`
-- **Result** — 37/43 located engine(s) bound to at least one entry point, workflow or hook (over 46 tracked binding file(s))
+- **Result** — 38/44 located engine(s) bound to at least one entry point, workflow or hook (over 46 tracked binding file(s))
 - **Substrate evidence** — none (probe over the repository)
 
 | Key | Value | Detail |
@@ -114,6 +115,7 @@ Automation presence per gate and per deliverable.
 | `00-CMG/tools/cmg-gate.sh` | 1 | `Makefile` |
 | `00-MASTER/ACEE-000001/acee_engine.py` | 2 | `.github/workflows/acee-gate.yml`, `Makefile` |
 | `00-MASTER/BASELINE-001/baseline_engine.py` | 2 | `.github/workflows/baseline-gate.yml`, `Makefile` |
+| `00-MASTER/CAEM-001/caem_engine.py` | 1 | `Makefile` |
 | `00-MASTER/MCOS-000001/mcos_engine.py` | 2 | `.github/workflows/mcos-gate.yml`, `Makefile` |
 | `00-MASTER/P0-FINAL-CLOSURE-002/final_closure_engine.py` | 1 | `Makefile` |
 | `00-MASTER/P0-LIFECYCLE-CLOSURE-001/lifecycle_closure_engine.py` | 1 | `Makefile` |

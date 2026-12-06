@@ -157,7 +157,7 @@
 | IU-0134 | UCOS-EXEC-011 | Governance/Constitutions | PARTIALLY_READY |
 | IU-0135 | UCOS-RAT-000 | Governance/Constitutions | WAITING_GOVERNANCE |
 
-### Wave 6 — HIGH / Certification (18 units)
+### Wave 6 — HIGH / Certification (19 units)
 
 | Unit | Knowledge object | Capability | Readiness |
 |---|---|---|---|
@@ -173,27 +173,28 @@
 | IU-0145 | PLATFORM-001 | Platform | WAITING_CERTIFICATION |
 | IU-0146 | PLATFORM-008 | Platform | WAITING_CERTIFICATION |
 | IU-0147 | PLATFORM-011 | Platform | WAITING_CERTIFICATION |
-| IU-0148 | RUNTIME-013 | Runtime | WAITING_CERTIFICATION |
-| IU-0149 | SERVICE-002 | Services | WAITING_CERTIFICATION |
-| IU-0150 | SERVICE-016 | Services | WAITING_CERTIFICATION |
-| IU-0151 | SERVICE-018 | Services | WAITING_CERTIFICATION |
-| IU-0152 | UCOS-EXEC-001 | Governance/Constitutions | WAITING_CERTIFICATION |
-| IU-0153 | UCOS-EXEC-002 | Governance/Constitutions | WAITING_CERTIFICATION |
+| IU-0148 | RUNTIME-001 | Runtime | WAITING_CERTIFICATION |
+| IU-0149 | RUNTIME-013 | Runtime | WAITING_CERTIFICATION |
+| IU-0150 | SERVICE-002 | Services | WAITING_CERTIFICATION |
+| IU-0151 | SERVICE-016 | Services | WAITING_CERTIFICATION |
+| IU-0152 | SERVICE-018 | Services | WAITING_CERTIFICATION |
+| IU-0153 | UCOS-EXEC-001 | Governance/Constitutions | WAITING_CERTIFICATION |
+| IU-0154 | UCOS-EXEC-002 | Governance/Constitutions | WAITING_CERTIFICATION |
 
 ### Wave 8 — MEDIUM / Realization (11 units)
 
 | Unit | Knowledge object | Capability | Readiness |
 |---|---|---|---|
-| IU-0154 | MCP-000 | Governance/Constitutions | WAITING_GOVERNANCE |
-| IU-0155 | MCP-001 | Operational-Memory | WAITING_DEPENDENCY |
-| IU-0156 | MCP-005 | Operational-Memory | WAITING_DEPENDENCY |
-| IU-0157 | MCP-008 | Governance/Constitutions | WAITING_GOVERNANCE |
-| IU-0158 | MEP-00 | Governance/Constitutions | WAITING_GOVERNANCE |
-| IU-0159 | MEP-06 | Governance/Constitutions | WAITING_GOVERNANCE |
-| IU-0160 | MEP-08 | Governance/Constitutions | WAITING_GOVERNANCE |
-| IU-0161 | MEP-09 | Governance/Constitutions | WAITING_GOVERNANCE |
-| IU-0162 | UCKO-OTHER-0001 | Governance/Constitutions | WAITING_GOVERNANCE |
-| IU-0163 | UCKO-XXX-000 | Governance/Constitutions | WAITING_GOVERNANCE |
-| IU-0164 | UKDA-DEC-000 | Governance/Constitutions | WAITING_GOVERNANCE |
+| IU-0155 | MCP-000 | Governance/Constitutions | WAITING_GOVERNANCE |
+| IU-0156 | MCP-001 | Operational-Memory | WAITING_DEPENDENCY |
+| IU-0157 | MCP-005 | Operational-Memory | WAITING_DEPENDENCY |
+| IU-0158 | MCP-008 | Governance/Constitutions | WAITING_GOVERNANCE |
+| IU-0159 | MEP-00 | Governance/Constitutions | WAITING_GOVERNANCE |
+| IU-0160 | MEP-06 | Governance/Constitutions | WAITING_GOVERNANCE |
+| IU-0161 | MEP-08 | Governance/Constitutions | WAITING_GOVERNANCE |
+| IU-0162 | MEP-09 | Governance/Constitutions | WAITING_GOVERNANCE |
+| IU-0163 | UCKO-OTHER-0001 | Governance/Constitutions | WAITING_GOVERNANCE |
+| IU-0164 | UCKO-XXX-000 | Governance/Constitutions | WAITING_GOVERNANCE |
+| IU-0165 | UKDA-DEC-000 | Governance/Constitutions | WAITING_GOVERNANCE |
 
 _Gate between waves: all units in wave N reach certification-plan completion before wave N+1 starts. Governance-held (WAITING_GOVERNANCE) units do not block their wave's gate; they are released by a governance determination._

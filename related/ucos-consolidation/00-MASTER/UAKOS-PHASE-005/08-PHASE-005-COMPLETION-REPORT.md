@@ -10,27 +10,27 @@
 
 | Dimension | Value |
 |---|---|
-| Implementation units (FREEZE D) | 164 |
-| Execution authorizations | 164 (1:1) |
+| Implementation units (FREEZE D) | 165 |
+| Execution authorizations | 165 (1:1) |
 | Execution packages | 16 |
 | Execution waves | 5 |
 | Authorized executor roles | 4 |
 | Governance-release-gated (deferred) | 133 |
-| CERTIFY dual-sign-off units | 21 |
-| FREEZE E seal (sha256) | `e449ab3c1a71b77d30fc29c30be45013fd42a65e1ff598e1eb65ba4f0f3fa253` |
+| CERTIFY dual-sign-off units | 22 |
+| FREEZE E seal (sha256) | `344e6b9dca399f63b544da8b90ff44570a4a5abe5ba4de43b1a9e5cf65fd28fb` |
 
 ### Authorized executors
 
 | Authorized executor | Units |
 |---|---|
 | Certified Implementation Engine (EC-1) | 127 |
-| Constitutional Completeness Engine (CCE) + Certification Authority | 21 |
+| Constitutional Completeness Engine (CCE) + Certification Authority | 22 |
 | Constitutional Governance Authority | 10 |
 | Knowledge Authority | 6 |
 
 ## Method
 
-Reproduced the 164 FREEZE-D units from the PHASE-003R realization model (FREEZE C2), issued one Execution Authorization per unit (executor role, prerequisites, approval/validation/certification gates, rollback), grouped units into immutable Execution Packages by wave × capability, and attached validation, certification, rollback, and risk governance. WHO/WHAT/WHEN/evidence/gates/rollback are all determined from certified evidence only. Nothing implemented; nothing modified.
+Reproduced the 165 FREEZE-D units from the PHASE-003R realization model (FREEZE C2), issued one Execution Authorization per unit (executor role, prerequisites, approval/validation/certification gates, rollback), grouped units into immutable Execution Packages by wave × capability, and attached validation, certification, rollback, and risk governance. WHO/WHAT/WHEN/evidence/gates/rollback are all determined from certified evidence only. Nothing implemented; nothing modified.
 
 ## Outputs (8)
 
@@ -59,6 +59,6 @@ Reproduced the 164 FREEZE-D units from the PHASE-003R realization model (FREEZE 
 
 ## FREEZE E — Implementation Execution Governance
 
-**FREEZE E is CERTIFIED and IMMUTABLE at seal `e449ab3c1a71b77d30fc29c30be45013fd42a65e1ff598e1eb65ba4f0f3fa253`.** The governed execution model (execution authorizations, execution packages, validation/certification/rollback governance, execution readiness) is established. Implementation SHALL NOT begin until FREEZE A+B+C2+D+E are all certified — now satisfied. Every implementation commit SHALL reference its Implementation Unit, Execution Authorization, Execution Package, Validation Evidence, and Certification Evidence, and no implementation may bypass an Execution Authorization. **Controlled implementation execution may now begin.**
+**FREEZE E is CERTIFIED and IMMUTABLE at seal `344e6b9dca399f63b544da8b90ff44570a4a5abe5ba4de43b1a9e5cf65fd28fb`.** The governed execution model (execution authorizations, execution packages, validation/certification/rollback governance, execution readiness) is established. Implementation SHALL NOT begin until FREEZE A+B+C2+D+E are all certified — now satisfied. Every implementation commit SHALL reference its Implementation Unit, Execution Authorization, Execution Package, Validation Evidence, and Certification Evidence, and no implementation may bypass an Execution Authorization. **Controlled implementation execution may now begin.**
 
 _READ-ONLY: no implementation, code generation, repository modification, refactor, constitution change, or new knowledge objects were produced._

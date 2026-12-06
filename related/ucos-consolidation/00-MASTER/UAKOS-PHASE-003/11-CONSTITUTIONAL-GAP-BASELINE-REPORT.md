@@ -11,18 +11,18 @@
 | Dimension | Value |
 |---|---|
 | Certified knowledge objects | 550 |
-| NO_GAP (complete / governance-terminal) | 282 |
-| Open gaps | 268 |
+| NO_GAP (complete / governance-terminal) | 281 |
+| Open gaps | 269 |
 | IMPLEMENTATION_GAP | 154 |
-| CERTIFICATION_GAP | 114 |
+| CERTIFICATION_GAP | 115 |
 | READY | 233 |
-| PARTIALLY_READY | 114 |
+| PARTIALLY_READY | 115 |
 | NOT_READY | 0 |
 | DEFERRED | 154 |
 | SUPERSEDED | 8 |
-| REJECTED | 41 |
+| REJECTED | 40 |
 | CRITICAL open gaps | 144 |
-| HIGH open gaps | 72 |
+| HIGH open gaps | 73 |
 | Dependency closure | CLOSED |
 
 The gap baseline is derived deterministically from FREEZE A + FREEZE B; every object carries exactly one evidence-backed gap status. This is the immutable FREEZE C content.

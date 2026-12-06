@@ -16,7 +16,8 @@
     "UFEP-SUB-05": "169a912c8313cef063b63168110d20721e44c02359f4b1e353e43cccefabf360"
   },
   "blocking_failures": [
-    "UFEP-VAL-11"
+    "UFEP-VAL-11",
+    "UFEP-VAL-14"
   ],
   "clauses": [
     {
@@ -80,8 +81,8 @@
       "blocking": true,
       "criterion": "no engineering blocker — the aggregate constitutional certifier reports a passing gate",
       "id": "UFEP-CC-01",
-      "observed": 0,
-      "outcome": "SATISFIED",
+      "observed": 1,
+      "outcome": "UNSATISFIED",
       "owner": "00-MASTER/UCCEP-000000/uccep.json",
       "source": "UFEP-SRC-CERTIFICATION"
     },
@@ -89,8 +90,8 @@
       "blocking": true,
       "criterion": "no certification blocker — the aggregate certifier reports no blocking failure",
       "id": "UFEP-CC-02",
-      "observed": 0,
-      "outcome": "SATISFIED",
+      "observed": 2,
+      "outcome": "UNSATISFIED",
       "owner": "00-MASTER/UCCEP-000000/uccep.json",
       "source": "UFEP-SRC-CERTIFICATION-BLOCKING"
     },
@@ -98,7 +99,7 @@
       "blocking": true,
       "criterion": "an active certification standing is recorded",
       "id": "UFEP-CC-03",
-      "observed": "CERTIFIED-PROVISIONAL",
+      "observed": "NOT-CERTIFIED",
       "outcome": "SATISFIED",
       "owner": "00-MASTER/UCCEP-000000/uccep.json",
       "source": "UFEP-SRC-CERTIFICATION-STANDING"
@@ -170,8 +171,8 @@
       "blocking": true,
       "criterion": "the certification standing this determination rests on was produced by a full-tier certifier run, not a tier-limited one",
       "id": "UFEP-CC-11",
-      "observed": "full",
-      "outcome": "SATISFIED",
+      "observed": "standard",
+      "outcome": "UNSATISFIED",
       "owner": "00-MASTER/UCCEP-000000/uccep.json",
       "source": "UFEP-SRC-CERTIFICATION-TIER"
     }
@@ -181,7 +182,7 @@
     "clauses": 11,
     "clauses_bound": 11,
     "completion_criteria": 11,
-    "completion_satisfied": 11,
+    "completion_satisfied": 8,
     "eligible": 5,
     "frozen_drifted": 0,
     "frozen_entries": 13,
@@ -358,7 +359,7 @@
     "operational_home": "00-MASTER/UCOS-UFEP-001/",
     "version": "1.0"
   },
-  "seal_sha256": "9624de01e161334eab2c81fde3a7e4f297d074a30cc7b83524715bff76f5a6de",
+  "seal_sha256": "4e342eb5d3a6ec0df2defd3c228d37ba9c0184a52393c6d74fe7e71f20ff7d1e",
   "sources": [
     {
       "id": "UFEP-SRC-AUTHORITY",
@@ -378,19 +379,19 @@
     },
     {
       "id": "UFEP-SRC-CERTIFICATION",
-      "observed": 0,
-      "outcome": "SATISFIED",
+      "observed": 1,
+      "outcome": "UNSATISFIED",
       "owner": "00-MASTER/UCCEP-000000/uccep.json",
       "readable": true,
-      "reason": null
+      "reason": "the observed value does not meet the declared expectation"
     },
     {
       "id": "UFEP-SRC-CERTIFICATION-BLOCKING",
-      "observed": 0,
-      "outcome": "SATISFIED",
+      "observed": 2,
+      "outcome": "UNSATISFIED",
       "owner": "00-MASTER/UCCEP-000000/uccep.json",
       "readable": true,
-      "reason": null
+      "reason": "the observed value does not meet the declared expectation"
     },
     {
       "id": "UFEP-SRC-CERTIFICATION-CEILING",
@@ -402,7 +403,7 @@
     },
     {
       "id": "UFEP-SRC-CERTIFICATION-STANDING",
-      "observed": "CERTIFIED-PROVISIONAL",
+      "observed": "NOT-CERTIFIED",
       "outcome": "SATISFIED",
       "owner": "00-MASTER/UCCEP-000000/uccep.json",
       "readable": true,
@@ -410,11 +411,11 @@
     },
     {
       "id": "UFEP-SRC-CERTIFICATION-TIER",
-      "observed": "full",
-      "outcome": "SATISFIED",
+      "observed": "standard",
+      "outcome": "UNSATISFIED",
       "owner": "00-MASTER/UCCEP-000000/uccep.json",
       "readable": true,
-      "reason": null
+      "reason": "the observed value does not meet the declared expectation"
     },
     {
       "id": "UFEP-SRC-DETERMINISM",
@@ -896,12 +897,16 @@
     {
       "blocking": true,
       "dimension": "CONSTITUTIONAL-COMPLETION",
-      "failure_count": 0,
-      "failures": [],
+      "failure_count": 3,
+      "failures": [
+        "UFEP-CC-01: unsatisfied",
+        "UFEP-CC-02: unsatisfied",
+        "UFEP-CC-11: unsatisfied"
+      ],
       "id": "UFEP-VAL-14",
       "measured": true,
       "obligation": "every blocking completion criterion is satisfied",
-      "satisfied": true
+      "satisfied": false
     }
   ]
 }

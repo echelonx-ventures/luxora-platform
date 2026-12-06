@@ -6,11 +6,11 @@
 >
 > Reproduce: `python3 00-MASTER/UAKOS-PHASE-004/phase4_plan.py`.
 
-## WHAT — 164 implementation units
+## WHAT — 165 implementation units
 
 | Unit type | Units |
 |---|---|
-| CERTIFY | 21 |
+| CERTIFY | 22 |
 | IMPLEMENT | 127 |
 | POPULATE | 6 |
 | RATIFY | 10 |
@@ -20,7 +20,7 @@
 | Criticality | Units |
 |---|---|
 | CRITICAL | 101 |
-| HIGH | 52 |
+| HIGH | 53 |
 | MEDIUM | 11 |
 | LOW | 0 |
 
@@ -31,7 +31,7 @@
 | 2 | CRITICAL / Realization | 98 |
 | 3 | CRITICAL / Certification | 3 |
 | 5 | HIGH / Realization | 34 |
-| 6 | HIGH / Certification | 18 |
+| 6 | HIGH / Certification | 19 |
 | 8 | MEDIUM / Realization | 11 |
 
 ## WHERE — by capability
@@ -44,8 +44,8 @@
 | Infrastructure | 4 | CERTIFY:3; IMPLEMENT:1 |
 | Services | 4 | CERTIFY:3; IMPLEMENT:1 |
 | Data | 4 | CERTIFY:4 |
+| Runtime | 2 | CERTIFY:2 |
 | Operational-Memory | 2 | POPULATE:2 |
-| Runtime | 1 | CERTIFY:1 |
 
 ## HOW — per-unit validation + certification plans
 

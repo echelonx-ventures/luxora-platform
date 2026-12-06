@@ -6,7 +6,7 @@
 >
 > Reproduce: `python3 00-MASTER/UAKOS-PHASE-005/phase5_gov.py`.
 
-- Execution authorizations issued: **164** (1:1 with implementation units)
+- Execution authorizations issued: **165** (1:1 with implementation units)
 - Authorizations gated by GOVERNANCE-RELEASE (deferred): **133**
 
 | Auth | Unit | Knowledge object | Wave | Authorized executor | Approval gates | Cert gates |
@@ -158,20 +158,21 @@
 | EA-0145 | IU-0145 | PLATFORM-001 | 6 | Constitutional Completeness Engine (CCE) + Certification Authority | EVIDENCE-APPROVAL+CERTIFICATION-AP | G5+G6+G8 |
 | EA-0146 | IU-0146 | PLATFORM-008 | 6 | Constitutional Completeness Engine (CCE) + Certification Authority | EVIDENCE-APPROVAL+CERTIFICATION-AP | G5+G6+G8 |
 | EA-0147 | IU-0147 | PLATFORM-011 | 6 | Constitutional Completeness Engine (CCE) + Certification Authority | EVIDENCE-APPROVAL+CERTIFICATION-AP | G5+G6+G8 |
-| EA-0148 | IU-0148 | RUNTIME-013 | 6 | Constitutional Completeness Engine (CCE) + Certification Authority | EVIDENCE-APPROVAL+CERTIFICATION-AP | G5+G6+G8 |
-| EA-0149 | IU-0149 | SERVICE-002 | 6 | Constitutional Completeness Engine (CCE) + Certification Authority | EVIDENCE-APPROVAL+CERTIFICATION-AP | G5+G6+G8 |
-| EA-0150 | IU-0150 | SERVICE-016 | 6 | Constitutional Completeness Engine (CCE) + Certification Authority | EVIDENCE-APPROVAL+CERTIFICATION-AP | G5+G6+G8 |
-| EA-0151 | IU-0151 | SERVICE-018 | 6 | Constitutional Completeness Engine (CCE) + Certification Authority | EVIDENCE-APPROVAL+CERTIFICATION-AP | G5+G6+G8 |
-| EA-0152 | IU-0152 | UCOS-EXEC-001 | 6 | Constitutional Completeness Engine (CCE) + Certification Authority | EVIDENCE-APPROVAL+CERTIFICATION-AP | G5+G6+G8 |
-| EA-0153 | IU-0153 | UCOS-EXEC-002 | 6 | Constitutional Completeness Engine (CCE) + Certification Authority | EVIDENCE-APPROVAL+CERTIFICATION-AP | G5+G6+G8 |
-| EA-0154 | IU-0154 | MCP-000 | 8 | Knowledge Authority | GOVERNANCE-RELEASE+REGISTRY-APPROV | G5+G6 |
-| EA-0155 | IU-0155 | MCP-001 | 8 | Knowledge Authority | REGISTRY-APPROVAL+POPULATION-APPRO | G5+G6 |
-| EA-0156 | IU-0156 | MCP-005 | 8 | Knowledge Authority | REGISTRY-APPROVAL+POPULATION-APPRO | G5+G6 |
-| EA-0157 | IU-0157 | MCP-008 | 8 | Knowledge Authority | GOVERNANCE-RELEASE+REGISTRY-APPROV | G5+G6 |
-| EA-0158 | IU-0158 | MEP-00 | 8 | Constitutional Governance Authority | GOVERNANCE-RELEASE+RATIFICATION-AP | G1+G5 |
-| EA-0159 | IU-0159 | MEP-06 | 8 | Constitutional Governance Authority | GOVERNANCE-RELEASE+RATIFICATION-AP | G1+G5 |
-| EA-0160 | IU-0160 | MEP-08 | 8 | Constitutional Governance Authority | GOVERNANCE-RELEASE+RATIFICATION-AP | G1+G5 |
-| EA-0161 | IU-0161 | MEP-09 | 8 | Constitutional Governance Authority | GOVERNANCE-RELEASE+RATIFICATION-AP | G1+G5 |
-| EA-0162 | IU-0162 | UCKO-OTHER-0001 | 8 | Knowledge Authority | GOVERNANCE-RELEASE+REGISTRY-APPROV | G5+G6 |
-| EA-0163 | IU-0163 | UCKO-XXX-000 | 8 | Knowledge Authority | GOVERNANCE-RELEASE+REGISTRY-APPROV | G5+G6 |
-| EA-0164 | IU-0164 | UKDA-DEC-000 | 8 | Constitutional Governance Authority | GOVERNANCE-RELEASE+RATIFICATION-AP | G1+G5 |
+| EA-0148 | IU-0148 | RUNTIME-001 | 6 | Constitutional Completeness Engine (CCE) + Certification Authority | EVIDENCE-APPROVAL+CERTIFICATION-AP | G5+G6+G8 |
+| EA-0149 | IU-0149 | RUNTIME-013 | 6 | Constitutional Completeness Engine (CCE) + Certification Authority | EVIDENCE-APPROVAL+CERTIFICATION-AP | G5+G6+G8 |
+| EA-0150 | IU-0150 | SERVICE-002 | 6 | Constitutional Completeness Engine (CCE) + Certification Authority | EVIDENCE-APPROVAL+CERTIFICATION-AP | G5+G6+G8 |
+| EA-0151 | IU-0151 | SERVICE-016 | 6 | Constitutional Completeness Engine (CCE) + Certification Authority | EVIDENCE-APPROVAL+CERTIFICATION-AP | G5+G6+G8 |
+| EA-0152 | IU-0152 | SERVICE-018 | 6 | Constitutional Completeness Engine (CCE) + Certification Authority | EVIDENCE-APPROVAL+CERTIFICATION-AP | G5+G6+G8 |
+| EA-0153 | IU-0153 | UCOS-EXEC-001 | 6 | Constitutional Completeness Engine (CCE) + Certification Authority | EVIDENCE-APPROVAL+CERTIFICATION-AP | G5+G6+G8 |
+| EA-0154 | IU-0154 | UCOS-EXEC-002 | 6 | Constitutional Completeness Engine (CCE) + Certification Authority | EVIDENCE-APPROVAL+CERTIFICATION-AP | G5+G6+G8 |
+| EA-0155 | IU-0155 | MCP-000 | 8 | Knowledge Authority | GOVERNANCE-RELEASE+REGISTRY-APPROV | G5+G6 |
+| EA-0156 | IU-0156 | MCP-001 | 8 | Knowledge Authority | REGISTRY-APPROVAL+POPULATION-APPRO | G5+G6 |
+| EA-0157 | IU-0157 | MCP-005 | 8 | Knowledge Authority | REGISTRY-APPROVAL+POPULATION-APPRO | G5+G6 |
+| EA-0158 | IU-0158 | MCP-008 | 8 | Knowledge Authority | GOVERNANCE-RELEASE+REGISTRY-APPROV | G5+G6 |
+| EA-0159 | IU-0159 | MEP-00 | 8 | Constitutional Governance Authority | GOVERNANCE-RELEASE+RATIFICATION-AP | G1+G5 |
+| EA-0160 | IU-0160 | MEP-06 | 8 | Constitutional Governance Authority | GOVERNANCE-RELEASE+RATIFICATION-AP | G1+G5 |
+| EA-0161 | IU-0161 | MEP-08 | 8 | Constitutional Governance Authority | GOVERNANCE-RELEASE+RATIFICATION-AP | G1+G5 |
+| EA-0162 | IU-0162 | MEP-09 | 8 | Constitutional Governance Authority | GOVERNANCE-RELEASE+RATIFICATION-AP | G1+G5 |
+| EA-0163 | IU-0163 | UCKO-OTHER-0001 | 8 | Knowledge Authority | GOVERNANCE-RELEASE+REGISTRY-APPROV | G5+G6 |
+| EA-0164 | IU-0164 | UCKO-XXX-000 | 8 | Knowledge Authority | GOVERNANCE-RELEASE+REGISTRY-APPROV | G5+G6 |
+| EA-0165 | IU-0165 | UKDA-DEC-000 | 8 | Constitutional Governance Authority | GOVERNANCE-RELEASE+RATIFICATION-AP | G1+G5 |

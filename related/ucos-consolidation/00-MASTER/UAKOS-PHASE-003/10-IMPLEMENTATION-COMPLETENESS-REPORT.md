@@ -13,6 +13,6 @@
 | Validation Completeness | 100.0% | 550/550 carry validation evidence |
 | Certification Completeness | 43.8% | 241/550 certified |
 | Evidence Completeness | 100.0% | every object has repo evidence |
-| Dependency Completeness | CLOSED | 13811 edges, 0 missing targets |
+| Dependency Completeness | CLOSED | 13815 edges, 0 missing targets |
 | Repository Completeness | PROVEN | closure structural closure PROVEN; gap_total=0 |
-| Gap Completeness | 100.0% | 550/550 objects carry exactly one gap status; 282 NO_GAP |
+| Gap Completeness | 100.0% | 550/550 objects carry exactly one gap status; 281 NO_GAP |

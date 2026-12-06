@@ -13,7 +13,7 @@
 | 2 | CRITICAL / Realization | 98 |
 | 3 | CRITICAL / Certification | 3 |
 | 5 | HIGH / Realization | 34 |
-| 6 | HIGH / Certification | 18 |
+| 6 | HIGH / Certification | 19 |
 | 8 | MEDIUM / Realization | 11 |
 
 ### Precedence edges (each wave gates the next)

@@ -109,14 +109,14 @@
 
 | Substrate | Path | Kind | Tracked | Parses | Pointers | Records |
 |---|---|---|---|---|---|---|
-| `S-01` | `00-BOOK/DATA/artifacts.json` | registration projection | YES | YES | 2/2 | 3378 |
-| `S-02` | `00-BOOK/DATA/relationships.json` | graph projection | YES | YES | 2/2 | 27622 |
-| `S-03` | `00-BOOK/DATA/control-tower.json` | portfolio projection | YES | YES | 3/3 | 201 |
+| `S-01` | `00-BOOK/DATA/artifacts.json` | registration projection | YES | YES | 2/2 | 3382 |
+| `S-02` | `00-BOOK/DATA/relationships.json` | graph projection | YES | YES | 2/2 | 27630 |
+| `S-03` | `00-BOOK/DATA/control-tower.json` | portfolio projection | YES | YES | 3/3 | 202 |
 | `S-04` | `00-BOOK/DATA/certification.json` | certification projection | YES | YES | 5/5 | 45 |
-| `S-05` | `00-BOOK/DATA/id-ledger.json` | identity ledger | YES | YES | 2/2 | 1957 |
+| `S-05` | `00-BOOK/DATA/id-ledger.json` | identity ledger | YES | YES | 2/2 | 1960 |
 | `S-06` | `00-CMG/CMG-REGISTRY.json` | meta-constitutional registry | YES | YES | 9/9 | 167 |
-| `S-07` | `00-MASTER/UCCEP-000000/uccep-bindings.json` | aggregate gate declaration | YES | YES | 5/5 | 112 |
-| `S-08` | `00-MASTER/UCCEP-000000/uccep.json` | aggregate gate determination | YES | YES | 6/6 | 137 |
+| `S-07` | `00-MASTER/UCCEP-000000/uccep-bindings.json` | aggregate gate declaration | YES | YES | 5/5 | 128 |
+| `S-08` | `00-MASTER/UCCEP-000000/uccep.json` | aggregate gate determination | YES | YES | 6/6 | 133 |
 | `S-09` | `00-MASTER/UCDA-000001/ucda-decisions.json` | decision register declaration | YES | YES | 4/4 | 197 |
 | `S-10` | `00-MASTER/UCDA-000001/ucda.json` | decision determination | YES | YES | 6/6 | 748 |
 | `S-11` | `00-MASTER/UER-000001/uer.json` | resilience determination | YES | YES | 6/6 | 113 |

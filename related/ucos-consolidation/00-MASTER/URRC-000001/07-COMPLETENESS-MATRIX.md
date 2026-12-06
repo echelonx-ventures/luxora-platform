@@ -76,32 +76,32 @@ Per-dimension completeness, declared as a lower bound.
 **`DV-11`** — Traceability completeness across the thirteen traceability dimensions of every registered artifact.
 
 - **Primitive** — `subdict_fill_ratio`
-- **Result** — 1800/21957 dimension slots populated (8.19%) · 1688/1689 record(s) carry at least one trace (99.94%) · 0 record(s) fully traced · 1 with none
+- **Result** — 1802/21983 dimension slots populated (8.19%) · 1690/1691 record(s) carry at least one trace (99.94%) · 0 record(s) fully traced · 1 with none
 - **Substrate evidence** — `S-01`
 
 | Key | Value |
 |---|---|
-| records measured | 1689 |
-| dimension slots | 21957 |
-| slots populated | 1800 |
+| records measured | 1691 |
+| dimension slots | 21983 |
+| slots populated | 1802 |
 | populated share (%) | 8.19 |
 | records fully traced | 0 |
 | records with no trace | 1 |
-| records with at least one trace | 1688 |
+| records with at least one trace | 1690 |
 | traced-record share (%) | 99.94 |
-| dimension `architecture` | 1688/1689 |
-| dimension `certification` | 0/1689 |
-| dimension `deployment` | 0/1689 |
-| dimension `design` | 0/1689 |
-| dimension `functional_test` | 0/1689 |
-| dimension `implementation` | 17/1689 |
-| dimension `integration_test` | 0/1689 |
-| dimension `operations` | 0/1689 |
-| dimension `production` | 0/1689 |
-| dimension `requirement` | 95/1689 |
-| dimension `security_test` | 0/1689 |
-| dimension `source_code` | 0/1689 |
-| dimension `unit_test` | 0/1689 |
+| dimension `architecture` | 1690/1691 |
+| dimension `certification` | 0/1691 |
+| dimension `deployment` | 0/1691 |
+| dimension `design` | 0/1691 |
+| dimension `functional_test` | 0/1691 |
+| dimension `implementation` | 17/1691 |
+| dimension `integration_test` | 0/1691 |
+| dimension `operations` | 0/1691 |
+| dimension `production` | 0/1691 |
+| dimension `requirement` | 95/1691 |
+| dimension `security_test` | 0/1691 |
+| dimension `source_code` | 0/1691 |
+| dimension `unit_test` | 0/1691 |
 
 **`DV-20`** — Certification domains passed against domains declared.
 

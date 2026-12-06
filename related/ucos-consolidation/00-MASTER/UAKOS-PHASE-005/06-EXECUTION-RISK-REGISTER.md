@@ -12,7 +12,7 @@
 | Dependency | LOW | dependency closure CLOSED; wave-gated ordering | no wave starts before prior waves certified | CCE |
 | Operational | MEDIUM | 127 IMPLEMENT units touch code roots | package-atomic execution + rollback governance | Implementation Engine |
 | Validation | MEDIUM | 127 units require new test evidence | pre/in/post validation gates (Register 03) | CCE |
-| Certification | HIGH | 21 CERTIFY units + dual sign-off | gates G5/G6/G8 (Register 04) | Certification Authority |
+| Certification | HIGH | 22 CERTIFY units + dual sign-off | gates G5/G6/G8 (Register 04) | Certification Authority |
 | Repository | LOW | read-only baseline; no state change before FREEZE E | no bypass of Execution Authorization | Governance Authority |
 | Rollback | MEDIUM | partial-package failure risk | package-atomic rollback (Register 05) | Governance Authority |
 | Governance | MEDIUM | 133 governance-deferred units | GOVERNANCE-RELEASE approval gate | Governance Authority |

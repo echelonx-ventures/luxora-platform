@@ -17,8 +17,8 @@
 | Realization types | 24 → **29** (+1 +4 sub-types) |
 | Realization lifecycles | 6 → **7** (+1: SCIENCE_INTELLIGENCE) |
 | Objects reclassified into 7th stream | 0 (none — stream purity preserved) |
-| C2 object-distribution (recomputed, byte-identical basis) | `6897a87a4926c2197a5458fadbaee66737e94f473d26e595929c61b4f2b4b898` |
-| **FREEZE C4 seal (sha256)** | **`12d3b204cafcafdefce6ca8c7a60c3d7b593b7f183e83418aaf624450a527a23`** |
+| C2 object-distribution (recomputed, byte-identical basis) | `7296b29d48e57d381420a372ce1dd31909c0313d494c2e29a92e55946300c8ee` |
+| **FREEZE C4 seal (sha256)** | **`3c9d128ecb1b9c07de508b87ded957910d4d2cc74da1f1f90bd0f90600208439`** |
 
 ### Method
 
@@ -40,6 +40,6 @@ Imported the certified FREEZE C2 model **verbatim** from `phase3r_engine.py` (no
 
 ## FREEZE C4 — Constitutional Execution-Stream Model (7 streams)
 
-**FREEZE C4 is CERTIFIED and IMMUTABLE at seal `12d3b204cafcafdefce6ca8c7a60c3d7b593b7f183e83418aaf624450a527a23`.** It is the constitutional successor to FREEZE C2 (adds the 7th Universal Science & Intelligence stream, the SCIENCE_INTELLIGENCE_CAPABILITY type + sub-types, and the SCIENCE_INTELLIGENCE lifecycle + gap vocabulary). FREEZE C2/C3 remain immutable and unmodified. The 7-stream model is now the governing execution model for classifying USIS capabilities as they register in Wave 1+.
+**FREEZE C4 is CERTIFIED and IMMUTABLE at seal `3c9d128ecb1b9c07de508b87ded957910d4d2cc74da1f1f90bd0f90600208439`.** It is the constitutional successor to FREEZE C2 (adds the 7th Universal Science & Intelligence stream, the SCIENCE_INTELLIGENCE_CAPABILITY type + sub-types, and the SCIENCE_INTELLIGENCE lifecycle + gap vocabulary). FREEZE C2/C3 remain immutable and unmodified. The 7-stream model is now the governing execution model for classifying USIS capabilities as they register in Wave 1+.
 
 _READ-ONLY: no repository corpus/governed/frozen artifact modified; FREEZE C2/C3 untouched; no implementation performed; C4 register package is operational memory._

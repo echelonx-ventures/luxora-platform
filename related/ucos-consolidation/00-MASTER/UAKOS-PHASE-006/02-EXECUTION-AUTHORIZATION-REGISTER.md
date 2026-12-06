@@ -6,15 +6,15 @@
 >
 > Reproduce: `python3 00-MASTER/UAKOS-PHASE-006/phase6_certify.py`.
 
-- Implementation units (FREEZE D): **268**
-- Execution authorizations (FREEZE E, 1:1): **268**
-- Authorizations verified valid: **268**
+- Implementation units (FREEZE D): **269**
+- Execution authorizations (FREEZE E, 1:1): **269**
+- Authorizations verified valid: **269**
 - Authorized executor roles: **3**
 
 | Authorized executor | Units |
 |---|---|
 | Certified Implementation Engine (EC-1) | 16 |
-| Constitutional Completeness Engine (CCE) + Certification Authority | 114 |
+| Constitutional Completeness Engine (CCE) + Certification Authority | 115 |
 | Constitutional Governance Authority | 138 |
 
 Every unit maps to exactly one authorization; no unit is unauthorized → **VERIFIED**.

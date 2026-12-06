@@ -9,15 +9,15 @@
 | Criticality | Objects | Share |
 |---|---|---|
 | CRITICAL | 144 | 26.2% |
-| HIGH | 72 | 13.1% |
+| HIGH | 73 | 13.3% |
 | MEDIUM | 52 | 9.5% |
 | LOW | 0 | 0.0% |
-| INFORMATIONAL | 282 | 51.3% |
+| INFORMATIONAL | 281 | 51.1% |
 
 ### Criticality of OPEN gaps only
 
 | Criticality | Open gaps | By gap type |
 |---|---|---|
 | CRITICAL | 144 | CERTIFICATION_GAP:46; IMPLEMENTATION_GAP:98 |
-| HIGH | 72 | CERTIFICATION_GAP:32; IMPLEMENTATION_GAP:40 |
+| HIGH | 73 | CERTIFICATION_GAP:33; IMPLEMENTATION_GAP:40 |
 | MEDIUM | 52 | CERTIFICATION_GAP:36; IMPLEMENTATION_GAP:16 |

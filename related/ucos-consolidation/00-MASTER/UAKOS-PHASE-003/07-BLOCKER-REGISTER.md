@@ -10,9 +10,9 @@
 |---|---|
 | Architectural Blockers | 138 |
 | Dependency Blockers | 0 |
-| Governance Blockers | 315 |
+| Governance Blockers | 316 |
 | Validation Blockers | 0 |
-| Certification Blockers | 114 |
+| Certification Blockers | 115 |
 | Repository Blockers | 0 |
 | Runtime Blockers | 0 |
 | Security Blockers | 0 |
@@ -65,6 +65,7 @@
 | PLATFORM-001 |
 | PLATFORM-008 |
 | PLATFORM-011 |
+| RUNTIME-001 |
 | RUNTIME-013 |
 | SERVICE-002 |
 | SERVICE-016 |

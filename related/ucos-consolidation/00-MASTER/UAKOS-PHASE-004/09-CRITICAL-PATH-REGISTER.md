@@ -14,7 +14,7 @@
 | 2 | CRITICAL / Realization | 98 | SERIAL-GATE |
 | 3 | CRITICAL / Certification | 3 | SERIAL-GATE |
 | 5 | HIGH / Realization | 34 | SERIAL-GATE |
-| 6 | HIGH / Certification | 18 | SERIAL-GATE |
+| 6 | HIGH / Certification | 19 | SERIAL-GATE |
 | 8 | MEDIUM / Realization | 11 | TERMINAL |
 
 ### Critical foundation units (must complete first)

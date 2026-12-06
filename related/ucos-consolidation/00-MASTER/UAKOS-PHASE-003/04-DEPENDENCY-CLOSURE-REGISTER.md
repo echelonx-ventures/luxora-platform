@@ -6,12 +6,12 @@
 >
 > Reproduce: `python3 00-MASTER/UAKOS-PHASE-003/phase3_gap.py`.
 
-- Dependency graph nodes: **1689** · edges: **13811**
+- Dependency graph nodes: **1691** · edges: **13815**
 - Depends-On edges: **4776** · nodes with dependencies: **298**
 
 | Dependency dimension | Value |
 |---|---|
-| Satisfied dependencies (edge target present) | 13811 |
+| Satisfied dependencies (edge target present) | 13815 |
 | Unsatisfied / missing dependency targets | 0 |
 | Blocked dependencies | 0 |
 | Circular dependency nodes (Depends-On cycles) | 0 |
@@ -24,8 +24,8 @@
 |---|---|
 | Depends-On | 4776 |
 | Required-By | 4699 |
-| Parent | 1688 |
-| Child | 1688 |
+| Parent | 1690 |
+| Child | 1690 |
 | Consumes | 316 |
 | Consumed-By | 316 |
 | Authorized-By | 100 |
@@ -41,4 +41,4 @@
 
 ### Concept-level dependency evidence
 
-The 431 certified concept ids are disjoint from the 1689-node knowledge-artifact graph (separate id space). Concept-level dependency satisfaction is therefore evidenced by certified traceability rootedness: orphan concepts = **0**, in-repo-unhomed = **0**, not-homed = **0** → every concept's dependency chain is rooted (no unsatisfied concept-level dependency).
+The 431 certified concept ids are disjoint from the 1691-node knowledge-artifact graph (separate id space). Concept-level dependency satisfaction is therefore evidenced by certified traceability rootedness: orphan concepts = **0**, in-repo-unhomed = **0**, not-homed = **0** → every concept's dependency chain is rooted (no unsatisfied concept-level dependency).

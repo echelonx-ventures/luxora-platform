@@ -9,9 +9,9 @@
 | Freeze | Baseline | Recorded seal | Recomputed seal | Integrity |
 |---|---|---|---|---|
 | A | Constitutional Knowledge Baseline | 7f881aa65545be8b… | ef95fe81fcb6f04b… | **INVALID** |
-| B | Repository Implementation Baseline | 9c25a0754dc1179a… | 9c25a0754dc1179a… | VALID ✓ |
-| C | Implementation Gap Baseline | fa4ea82d01bbe9f4… | fa4ea82d01bbe9f4… | VALID ✓ |
-| D | Implementation Execution Blueprint | 116417c41dda0a69… | b16b0b1c37c12bab… | **INVALID** |
-| E | Implementation Execution Governance | e449ab3c1a71b77d… | 5f318c0b3d0c8f6f… | **INVALID** |
+| B | Repository Implementation Baseline | 9c25a0754dc1179a… | 9be3d7b6d745604a… | **INVALID** |
+| C | Implementation Gap Baseline | d0c29369be3b1472… | d0c29369be3b1472… | VALID ✓ |
+| D | Implementation Execution Blueprint | f9ba2b7bb76929c0… | 534d589d23b3fcdd… | **INVALID** |
+| E | Implementation Execution Governance | 344e6b9dca399f63… | 21b9fea46ca0ba14… | **INVALID** |
 
 All freeze seals recompute-match recorded: **NO**. Each match proves the freeze is deterministically reproducible and unmodified since certification.

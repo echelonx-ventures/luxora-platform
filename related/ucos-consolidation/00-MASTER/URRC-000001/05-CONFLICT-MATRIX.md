@@ -54,12 +54,8 @@ Declared conflicts, status-vocabulary conflict, live dependency on superseded tr
 **`DV-30`** — Blocking findings on the assimilation register.
 
 - **Primitive** — `filtered_record_count`
-- **Result** — 1 matching record(s)
+- **Result** — 0 matching record(s)
 - **Substrate evidence** — `S-07`
-
-| Key | Value |
-|---|---|
-| `UCCEP-F-004` | Constitutional finality is reserved to an out-of-corpus authority, so e… |
 
 **`DV-34`** — Findings composing the certification ceiling.
 
@@ -91,30 +87,32 @@ Declared conflicts, status-vocabulary conflict, live dependency on superseded tr
 **`DV-09`** — Registered status vocabulary in use.
 
 - **Primitive** — `field_histogram`
-- **Result** — 6 distinct value(s)
+- **Result** — 7 distinct value(s)
 - **Substrate evidence** — `S-01`
 
 | Key | Value |
 |---|---|
-| `ACTIVE` | 1568 |
+| `ACTIVE` | 1569 |
 | `COMPLETE` | 63 |
 | `FROZEN` | 27 |
 | `UNDER_REVIEW` | 15 |
 | `FINAL` | 9 |
 | `CERTIFIED` | 7 |
+| `IMPLEMENTED` | 1 |
 
 **`DV-10`** — Status-vocabulary conflict: registered status values absent from the meta-constitutional state set.
 
 - **Primitive** — `field_value_not_in_reference`
-- **Result** — 4 value(s) absent from the reference set of 14
+- **Result** — 5 value(s) absent from the reference set of 14
 - **Substrate evidence** — `S-01`, `S-06`
 
 | Key | Value |
 |---|---|
-| `ACTIVE` | 1568 |
+| `ACTIVE` | 1569 |
 | `COMPLETE` | 63 |
 | `UNDER_REVIEW` | 15 |
 | `FINAL` | 9 |
+| `IMPLEMENTED` | 1 |
 
 #### D-11 — Conflict — live dependency on superseded truth
 
@@ -126,12 +124,12 @@ Declared conflicts, status-vocabulary conflict, live dependency on superseded tr
 **`DV-16`** — Live dependency on superseded truth: an edge whose target is superseded and whose source is not.
 
 - **Primitive** — `edge_status_join`
-- **Result** — 0 live dependency/dependencies on a superseded target (over 13811 edge(s); 0 endpoint(s) not registered)
+- **Result** — 0 live dependency/dependencies on a superseded target (over 13815 edge(s); 0 endpoint(s) not registered)
 - **Substrate evidence** — `S-01`, `S-02`
 
 | Key | Value |
 |---|---|
-| edges examined | 13811 |
+| edges examined | 13815 |
 | endpoints not registered | 0 |
 | live dependencies on superseded targets | 0 |
 
@@ -145,24 +143,29 @@ Declared conflicts, status-vocabulary conflict, live dependency on superseded tr
 **`DV-32`** — Computed gate verdicts.
 
 - **Primitive** — `field_histogram`
-- **Result** — 2 distinct value(s)
+- **Result** — 4 distinct value(s)
 - **Substrate evidence** — `S-08`
 
 | Key | Value |
 |---|---|
-| `PASS` | 25 |
-| `PASS-WITH-ADVISORY` | 1 |
+| `PASS` | 18 |
+| `NOT-EXECUTED` | 4 |
+| `FAIL` | 2 |
+| `PARTIAL` | 2 |
 
 **`DV-33`** — Computed programme verdicts.
 
 - **Primitive** — `field_histogram`
-- **Result** — 2 distinct value(s)
+- **Result** — 5 distinct value(s)
 - **Substrate evidence** — `S-08`
 
 | Key | Value |
 |---|---|
-| `PASS` | 17 |
-| `PASS-WITH-ADVISORY` | 4 |
+| `PASS` | 10 |
+| `PARTIAL` | 4 |
+| `NOT-EXECUTED` | 3 |
+| `PASS-WITH-ADVISORY` | 3 |
+| `FAIL` | 1 |
 
 **`DV-23`** — Meta-constitutional gap disposition distribution.
 

@@ -21,4 +21,4 @@
 - **Failure criteria:** any gate FAIL → unit halts, package pauses, rollback triggered.
 - **Rollback criteria:** see Register 05; state reverts to the prior certified lifecycle state.
 
-CERTIFY authorizations (dual sign-off): **21**.
+CERTIFY authorizations (dual sign-off): **22**.

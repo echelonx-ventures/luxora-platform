@@ -11,21 +11,21 @@
 | Field | Value |
 |---|---|
 | Knowledge objects (FREEZE A) | 550 |
-| Implementation units (FREEZE D) | 268 |
-| Execution authorizations (FREEZE E) | 268 |
+| Implementation units (FREEZE D) | 269 |
+| Execution authorizations (FREEZE E) | 269 |
 | Execution packages | 22 |
 | Execution waves | 6 |
-| Dependency closure | CLOSED (1689 nodes / 13811 edges) |
-| Freeze seals A–E valid | 2/5 |
+| Dependency closure | CLOSED (1691 nodes / 13815 edges) |
+| Freeze seals A–E valid | 1/5 |
 | Execution Authorization | **NOT_AUTHORIZED** |
-| FREEZE F seal (sha256) | `84d904b3e3e5d1a486eaeb8af89fad05bc54a4e3e0176d9256ffec5b6e922086` |
+| FREEZE F seal (sha256) | `dca93e34276f2822c9c8c39817565367ec991832ddc1e6479c98f417400ce360` |
 
 ## Evidence
 
 | Freeze | Baseline | Integrity |
 |---|---|---|
 | A | Constitutional Knowledge Baseline | INVALID |
-| B | Repository Implementation Baseline | VALID ✓ |
+| B | Repository Implementation Baseline | INVALID |
 | C | Implementation Gap Baseline | VALID ✓ |
 | D | Implementation Execution Blueprint | INVALID |
 | E | Implementation Execution Governance | INVALID |

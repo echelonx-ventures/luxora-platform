@@ -28,9 +28,9 @@
 
 | Gap category | Objects |
 |---|---|
-| CERTIFICATION_GAP | 21 |
+| CERTIFICATION_GAP | 22 |
 | IMPLEMENTATION_GAP | 127 |
-| NO_GAP | 386 |
+| NO_GAP | 385 |
 | POPULATION_GAP | 6 |
 | RATIFICATION_GAP | 10 |
 

@@ -62,7 +62,7 @@ Evolution and master-roadmap owners; executable-owner delta.
 **`DV-45`** — Executable governance engines and gate scripts present in version control.
 
 - **Primitive** — `tracked_glob_census`
-- **Result** — 43 tracked path(s)
+- **Result** — 44 tracked path(s)
 - **Substrate evidence** — none (probe over the repository)
 
 | Key | Value |
@@ -72,6 +72,7 @@ Evolution and master-roadmap owners; executable-owner delta.
 | `00-CMG/tools/cmg-gate.sh` | TRACKED |
 | `00-MASTER/ACEE-000001/acee_engine.py` | TRACKED |
 | `00-MASTER/BASELINE-001/baseline_engine.py` | TRACKED |
+| `00-MASTER/CAEM-001/caem_engine.py` | TRACKED |
 | `00-MASTER/MCOS-000001/mcos_engine.py` | TRACKED |
 | `00-MASTER/P0-FINAL-CLOSURE-002/final_closure_engine.py` | TRACKED |
 | `00-MASTER/P0-LIFECYCLE-CLOSURE-001/lifecycle_closure_engine.py` | TRACKED |
@@ -124,12 +125,12 @@ Evolution and master-roadmap owners; executable-owner delta.
 **`DV-18`** — Programmes carrying a portfolio rollup.
 
 - **Primitive** — `record_count`
-- **Result** — 180 records
+- **Result** — 181 records
 - **Substrate evidence** — `S-03`
 
 | Key | Value |
 |---|---|
-| records | 180 |
+| records | 181 |
 
 
 ---

@@ -24,11 +24,11 @@
         "test_functions": 932
       },
       "engine": {
-        "loc": 154666,
+        "loc": 155245,
         "root": "engine",
         "source_files": 525,
-        "test_files": 349,
-        "test_functions": 7438
+        "test_files": 357,
+        "test_functions": 7833
       },
       "infrastructure": {
         "loc": 22603,
@@ -38,18 +38,18 @@
         "test_functions": 876
       },
       "intelligence": {
-        "loc": 16247,
+        "loc": 16373,
         "root": "intelligence",
         "source_files": 65,
         "test_files": 7,
-        "test_functions": 344
+        "test_functions": 349
       },
       "platform": {
-        "loc": 126331,
+        "loc": 126577,
         "root": "platform",
-        "source_files": 449,
-        "test_files": 351,
-        "test_functions": 6158
+        "source_files": 450,
+        "test_files": 352,
+        "test_functions": 6179
       },
       "service": {
         "loc": 20464,
@@ -59,39 +59,40 @@
         "test_functions": 1038
       }
     },
-    "total_loc": 387629,
-    "total_tests": 17868
+    "total_loc": 388580,
+    "total_tests": 18289
   },
-  "content_hash": "618de512441135803ff4424f40b6ea950d705e982adff0f629bca479216721db",
+  "content_hash": "469d3c93b789525a01ef0bb3af9a4e73b375f4826cf66c062f92686ccdd85285",
   "corpus": {
-    "artifacts": 1689,
-    "edges": 13811,
-    "pages": 13187,
+    "artifacts": 1691,
+    "edges": 13815,
+    "pages": 13197,
     "status_histogram": {
-      "ACTIVE": 1568,
+      "ACTIVE": 1569,
       "CERTIFIED": 7,
       "COMPLETE": 63,
       "FINAL": 9,
       "FROZEN": 27,
+      "IMPLEMENTED": 1,
       "UNDER_REVIEW": 15
     },
     "volumes": 25
   },
   "evidence_state": {
     "evidence_files": {
-      "00-BOOK/DATA/artifacts.json": "aa096e10c9cc0b9ff0a04da62746892dea54153893b3f9633783072584fb4abe",
-      "00-BOOK/DATA/certification.json": "493c11ef1c1a084a7afad786296384857d8333160458e019fcfe3a3d132261a1",
-      "00-BOOK/DATA/control-tower.json": "3afbb9b010911fad12eaca81793e7039935140f58930fefb00784a04d48fdaec",
+      "00-BOOK/DATA/artifacts.json": "adda1529adb2ad4c621c6cd867da651139b4ca9183c2933c8bfa15202da55d55",
+      "00-BOOK/DATA/certification.json": "fe47848b75d5e7bc0affd821412439e7410946f2ff91647a45a3bb09548540c7",
+      "00-BOOK/DATA/control-tower.json": "2fd9f2fab365c407d7d8174690bda3ffb886472b6bec86a27c02034a7509f6ef",
       "00-BOOK/DATA/twin.json": "c50247cea005c7c40ce60e45bbcceca231cc9836efa24f263da03c2312da4128",
-      "00-BOOK/DATA/volumes.json": "bca13cfe0aaf66f50d10637463be8ab952bc2acdbecac66894c21018b6a897b5"
+      "00-BOOK/DATA/volumes.json": "f0f55aed5eb6b13efe5c816cf5ad6aafd6dbb72625faa72136da495488f64976"
     }
   },
-  "evidence_timestamp": "2026-09-13T23:56:07+00:00",
+  "evidence_timestamp": "2026-09-24T11:49:18+00:00",
   "generation": {
     "anchor": "the containing commit — owned by version control, never restated here (UCOS-RFP-001 RFP-2)",
     "generator": "UCOS-RIE-001 Repository Intelligence Engine",
     "generator_version": "1.0.0",
-    "input_hash": "e90d065033a34cc1c4ef51c91909bef4a7edc840cdae3ce21a42ad2e453ad402",
+    "input_hash": "5d6d3622e16505dae7371411ff37cfc92e2053486132409f4c09741054616d00",
     "input_hash_basis": "sha256 over the canonical evidence fingerprint — every 00-BOOK/DATA evidence file hash, which together pin the tracked state these outputs derive from. Coverage measurement (TEST_EXECUTION_STATE) is excluded per UCOS-P0-FCL-002-FIX-001 — it is not canonical identity input.",
     "output_hash_field": "content_hash"
   },

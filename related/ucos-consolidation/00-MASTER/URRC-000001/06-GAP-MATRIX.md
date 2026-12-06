@@ -75,12 +75,12 @@ Deliverable, executability, dimension, traceability and open-work gaps.
 **`DV-27`** — Located executable checks bound by the aggregate gate.
 
 - **Primitive** — `record_count`
-- **Result** — 48 records
+- **Result** — 64 records
 - **Substrate evidence** — `S-07`
 
 | Key | Value |
 |---|---|
-| records | 48 |
+| records | 64 |
 
 **`DV-28`** — Constitutional gates declared by the aggregate gate.
 
@@ -95,7 +95,7 @@ Deliverable, executability, dimension, traceability and open-work gaps.
 **`DV-46`** — Automation presence: each located engine joined to its developer entry point, continuous-integration workflow and session-start hook.
 
 - **Primitive** — `text_presence`
-- **Result** — 37/43 located engine(s) bound to at least one entry point, workflow or hook (over 46 tracked binding file(s))
+- **Result** — 38/44 located engine(s) bound to at least one entry point, workflow or hook (over 46 tracked binding file(s))
 - **Substrate evidence** — none (probe over the repository)
 
 | Key | Value | Detail |
@@ -105,6 +105,7 @@ Deliverable, executability, dimension, traceability and open-work gaps.
 | `00-CMG/tools/cmg-gate.sh` | 1 | `Makefile` |
 | `00-MASTER/ACEE-000001/acee_engine.py` | 2 | `.github/workflows/acee-gate.yml`, `Makefile` |
 | `00-MASTER/BASELINE-001/baseline_engine.py` | 2 | `.github/workflows/baseline-gate.yml`, `Makefile` |
+| `00-MASTER/CAEM-001/caem_engine.py` | 1 | `Makefile` |
 | `00-MASTER/MCOS-000001/mcos_engine.py` | 2 | `.github/workflows/mcos-gate.yml`, `Makefile` |
 | `00-MASTER/P0-FINAL-CLOSURE-002/final_closure_engine.py` | 1 | `Makefile` |
 | `00-MASTER/P0-LIFECYCLE-CLOSURE-001/lifecycle_closure_engine.py` | 1 | `Makefile` |
@@ -183,7 +184,7 @@ Deliverable, executability, dimension, traceability and open-work gaps.
 
 | Key | Value |
 |---|---|
-| `ACTIVE` | 174 |
+| `ACTIVE` | 175 |
 | `COMPLETE` | 3 |
 | `UNDER_REVIEW` | 2 |
 | `FROZEN` | 1 |
@@ -198,32 +199,32 @@ Deliverable, executability, dimension, traceability and open-work gaps.
 **`DV-11`** — Traceability completeness across the thirteen traceability dimensions of every registered artifact.
 
 - **Primitive** — `subdict_fill_ratio`
-- **Result** — 1800/21957 dimension slots populated (8.19%) · 1688/1689 record(s) carry at least one trace (99.94%) · 0 record(s) fully traced · 1 with none
+- **Result** — 1802/21983 dimension slots populated (8.19%) · 1690/1691 record(s) carry at least one trace (99.94%) · 0 record(s) fully traced · 1 with none
 - **Substrate evidence** — `S-01`
 
 | Key | Value |
 |---|---|
-| records measured | 1689 |
-| dimension slots | 21957 |
-| slots populated | 1800 |
+| records measured | 1691 |
+| dimension slots | 21983 |
+| slots populated | 1802 |
 | populated share (%) | 8.19 |
 | records fully traced | 0 |
 | records with no trace | 1 |
-| records with at least one trace | 1688 |
+| records with at least one trace | 1690 |
 | traced-record share (%) | 99.94 |
-| dimension `architecture` | 1688/1689 |
-| dimension `certification` | 0/1689 |
-| dimension `deployment` | 0/1689 |
-| dimension `design` | 0/1689 |
-| dimension `functional_test` | 0/1689 |
-| dimension `implementation` | 17/1689 |
-| dimension `integration_test` | 0/1689 |
-| dimension `operations` | 0/1689 |
-| dimension `production` | 0/1689 |
-| dimension `requirement` | 95/1689 |
-| dimension `security_test` | 0/1689 |
-| dimension `source_code` | 0/1689 |
-| dimension `unit_test` | 0/1689 |
+| dimension `architecture` | 1690/1691 |
+| dimension `certification` | 0/1691 |
+| dimension `deployment` | 0/1691 |
+| dimension `design` | 0/1691 |
+| dimension `functional_test` | 0/1691 |
+| dimension `implementation` | 17/1691 |
+| dimension `integration_test` | 0/1691 |
+| dimension `operations` | 0/1691 |
+| dimension `production` | 0/1691 |
+| dimension `requirement` | 95/1691 |
+| dimension `security_test` | 0/1691 |
+| dimension `source_code` | 0/1691 |
+| dimension `unit_test` | 0/1691 |
 
 #### D-17 — Gap — open-work gaps
 

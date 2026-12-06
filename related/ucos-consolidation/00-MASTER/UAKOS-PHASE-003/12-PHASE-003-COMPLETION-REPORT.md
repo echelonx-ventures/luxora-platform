@@ -12,11 +12,11 @@
 |---|---|
 | Certified knowledge objects | 550 |
 | Objects with exactly one gap status | 550 |
-| Open gaps | 268 · NO_GAP: 282 |
-| Dependency closure | CLOSED (1689 nodes / 13811 edges) |
+| Open gaps | 269 · NO_GAP: 281 |
+| Dependency closure | CLOSED (1691 nodes / 13815 edges) |
 | Circular dependencies | 0 node(s) |
-| CRITICAL/HIGH open gaps | 216 |
-| FREEZE C seal (sha256) | `fa4ea82d01bbe9f45bf12155c84d60da8c59f4c44e9ea94d9b769cf9421c4b8d` |
+| CRITICAL/HIGH open gaps | 217 |
+| FREEZE C seal (sha256) | `d0c29369be3b1472f40e771a6d263077b51c1fc734749aa6fd6100201a7d3970` |
 
 ## Method
 
@@ -56,6 +56,6 @@ Consumed FREEZE A (certified `closure.json`) + FREEZE B (Phase-002 status) + the
 
 ## FREEZE C — Implementation Gap Baseline
 
-**FREEZE C is CERTIFIED and IMMUTABLE at seal `fa4ea82d01bbe9f45bf12155c84d60da8c59f4c44e9ea94d9b769cf9421c4b8d`.** The complete Constitutional Implementation Gap Baseline (gap register, classification, dependency closure, readiness, criticality, blockers, completeness, capability + repository gap matrices) is established. Implementation planning (Phase-004) SHALL consume FREEZE A + FREEZE B + FREEZE C as authoritative governance inputs. **Phase-004 Implementation Planning may begin.**
+**FREEZE C is CERTIFIED and IMMUTABLE at seal `d0c29369be3b1472f40e771a6d263077b51c1fc734749aa6fd6100201a7d3970`.** The complete Constitutional Implementation Gap Baseline (gap register, classification, dependency closure, readiness, criticality, blockers, completeness, capability + repository gap matrices) is established. Implementation planning (Phase-004) SHALL consume FREEZE A + FREEZE B + FREEZE C as authoritative governance inputs. **Phase-004 Implementation Planning may begin.**
 
 _READ-ONLY: no implementation, repository modification, task generation, implementation plan, refactor, constitution change, or new knowledge objects were produced._

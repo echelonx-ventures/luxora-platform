@@ -22,7 +22,7 @@
 | EP-010 | 6 | HIGH / Certification | Governance/Constitutions | 2 | CERTIFY:2 | waves<6 | Constitutional Completeness En |
 | EP-011 | 6 | HIGH / Certification | Infrastructure | 3 | CERTIFY:3 | waves<6 | Constitutional Completeness En |
 | EP-012 | 6 | HIGH / Certification | Platform | 3 | CERTIFY:3 | waves<6 | Constitutional Completeness En |
-| EP-013 | 6 | HIGH / Certification | Runtime | 1 | CERTIFY:1 | waves<6 | Constitutional Completeness En |
+| EP-013 | 6 | HIGH / Certification | Runtime | 2 | CERTIFY:2 | waves<6 | Constitutional Completeness En |
 | EP-014 | 6 | HIGH / Certification | Services | 3 | CERTIFY:3 | waves<6 | Constitutional Completeness En |
 | EP-015 | 8 | MEDIUM / Realization | Governance/Constitutions | 9 | POPULATE:4; RATIFY:5 | waves<8 | Knowledge Authority |
 | EP-016 | 8 | MEDIUM / Realization | Operational-Memory | 2 | POPULATE:2 | waves<8 | Knowledge Authority |
@@ -163,7 +163,7 @@
 
 **EP-013 — Runtime · Wave 6 (HIGH / Certification)**
 
-- Scope: 1 units (CERTIFY×1) in `08-RUNTIME`
+- Scope: 2 units (CERTIFY×2) in `08-RUNTIME`
 - Inputs: certified FREEZE A–E; outputs of all packages in waves < 6
 - Outputs: Runtime objects advanced to next lifecycle state
 - Dependencies: all wave<6 packages certified

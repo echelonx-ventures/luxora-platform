@@ -111,12 +111,8 @@ Readiness bound to its owners, plus the blocked-by set.
 **`DV-30`** — Blocking findings on the assimilation register.
 
 - **Primitive** — `filtered_record_count`
-- **Result** — 1 matching record(s)
+- **Result** — 0 matching record(s)
 - **Substrate evidence** — `S-07`
-
-| Key | Value |
-|---|---|
-| `UCCEP-F-004` | Constitutional finality is reserved to an out-of-corpus authority, so e… |
 
 **`DV-50`** — Recorded execution blockers in operational state.
 

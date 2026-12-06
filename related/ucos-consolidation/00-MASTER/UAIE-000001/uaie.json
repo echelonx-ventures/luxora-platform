@@ -439,7 +439,7 @@
     "ontology_anchors": 3,
     "ontology_anchors_present": 3,
     "owners": 10,
-    "register_references": 1952,
+    "register_references": 1954,
     "register_references_unresolved": 0,
     "registers": 20,
     "registers_resolved": 20,
@@ -808,7 +808,7 @@
       "owner": "00-BOOK/tools/ukb.py",
       "path": "00-BOOK/DATA/artifacts.json",
       "problem": "",
-      "references": 1689,
+      "references": 1691,
       "references_unresolved": 0,
       "resolves": true,
       "role": "artifact-registry",
@@ -1104,7 +1104,7 @@
       "subject": "every baseline"
     }
   ],
-  "seal_sha256": "536a400ed87491c8acb60c4dc231a711d24aa0fa48a165460f453b2b275da280",
+  "seal_sha256": "7be7a32b3961286d21b0d3c7402671e2c98a4793360690b39b615248bf8c86f7",
   "validations": [
     {
       "blocking": true,

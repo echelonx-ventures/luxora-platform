@@ -11,7 +11,7 @@
 | 2 | CRITICAL / Realization | 98 | Governance/Constitutions |
 | 3 | CRITICAL / Certification | 3 | Governance/Constitutions |
 | 5 | HIGH / Realization | 34 | Governance/Constitutions; Applications; Infrastructure; Plat |
-| 6 | HIGH / Certification | 18 | Applications; Data; Infrastructure; Platform; Runtime; Servi |
+| 6 | HIGH / Certification | 19 | Applications; Data; Infrastructure; Platform; Runtime; Servi |
 | 8 | MEDIUM / Realization | 11 | Governance/Constitutions; Operational-Memory |
 
 ### Global execution order (unit sequence)
@@ -165,20 +165,21 @@
 | 145 | IU-0145 | 6 | PLATFORM-001 | CERTIFY | HIGH |
 | 146 | IU-0146 | 6 | PLATFORM-008 | CERTIFY | HIGH |
 | 147 | IU-0147 | 6 | PLATFORM-011 | CERTIFY | HIGH |
-| 148 | IU-0148 | 6 | RUNTIME-013 | CERTIFY | HIGH |
-| 149 | IU-0149 | 6 | SERVICE-002 | CERTIFY | HIGH |
-| 150 | IU-0150 | 6 | SERVICE-016 | CERTIFY | HIGH |
-| 151 | IU-0151 | 6 | SERVICE-018 | CERTIFY | HIGH |
-| 152 | IU-0152 | 6 | UCOS-EXEC-001 | CERTIFY | HIGH |
-| 153 | IU-0153 | 6 | UCOS-EXEC-002 | CERTIFY | HIGH |
-| 154 | IU-0154 | 8 | MCP-000 | POPULATE | MEDIUM |
-| 155 | IU-0155 | 8 | MCP-001 | POPULATE | MEDIUM |
-| 156 | IU-0156 | 8 | MCP-005 | POPULATE | MEDIUM |
-| 157 | IU-0157 | 8 | MCP-008 | POPULATE | MEDIUM |
-| 158 | IU-0158 | 8 | MEP-00 | RATIFY | MEDIUM |
-| 159 | IU-0159 | 8 | MEP-06 | RATIFY | MEDIUM |
-| 160 | IU-0160 | 8 | MEP-08 | RATIFY | MEDIUM |
-| 161 | IU-0161 | 8 | MEP-09 | RATIFY | MEDIUM |
-| 162 | IU-0162 | 8 | UCKO-OTHER-0001 | POPULATE | MEDIUM |
-| 163 | IU-0163 | 8 | UCKO-XXX-000 | POPULATE | MEDIUM |
-| 164 | IU-0164 | 8 | UKDA-DEC-000 | RATIFY | MEDIUM |
+| 148 | IU-0148 | 6 | RUNTIME-001 | CERTIFY | HIGH |
+| 149 | IU-0149 | 6 | RUNTIME-013 | CERTIFY | HIGH |
+| 150 | IU-0150 | 6 | SERVICE-002 | CERTIFY | HIGH |
+| 151 | IU-0151 | 6 | SERVICE-016 | CERTIFY | HIGH |
+| 152 | IU-0152 | 6 | SERVICE-018 | CERTIFY | HIGH |
+| 153 | IU-0153 | 6 | UCOS-EXEC-001 | CERTIFY | HIGH |
+| 154 | IU-0154 | 6 | UCOS-EXEC-002 | CERTIFY | HIGH |
+| 155 | IU-0155 | 8 | MCP-000 | POPULATE | MEDIUM |
+| 156 | IU-0156 | 8 | MCP-001 | POPULATE | MEDIUM |
+| 157 | IU-0157 | 8 | MCP-005 | POPULATE | MEDIUM |
+| 158 | IU-0158 | 8 | MCP-008 | POPULATE | MEDIUM |
+| 159 | IU-0159 | 8 | MEP-00 | RATIFY | MEDIUM |
+| 160 | IU-0160 | 8 | MEP-06 | RATIFY | MEDIUM |
+| 161 | IU-0161 | 8 | MEP-08 | RATIFY | MEDIUM |
+| 162 | IU-0162 | 8 | MEP-09 | RATIFY | MEDIUM |
+| 163 | IU-0163 | 8 | UCKO-OTHER-0001 | POPULATE | MEDIUM |
+| 164 | IU-0164 | 8 | UCKO-XXX-000 | POPULATE | MEDIUM |
+| 165 | IU-0165 | 8 | UKDA-DEC-000 | RATIFY | MEDIUM |

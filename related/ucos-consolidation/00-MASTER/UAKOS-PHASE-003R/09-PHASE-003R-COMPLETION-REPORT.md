@@ -17,15 +17,15 @@
 | Software-eligible objects | 224 |
 | Corrected IMPLEMENTATION_GAP | 127 (was 154) |
 | Objects reclassified (gap changed) | 138 |
-| FREEZE C2 seal (sha256) | `6897a87a4926c2197a5458fadbaee66737e94f473d26e595929c61b4f2b4b898` |
+| FREEZE C2 seal (sha256) | `7296b29d48e57d381420a372ce1dd31909c0313d494c2e29a92e55946300c8ee` |
 
 ### Corrected gap distribution
 
 | Gap | Objects |
 |---|---|
-| CERTIFICATION_GAP | 21 |
+| CERTIFICATION_GAP | 22 |
 | IMPLEMENTATION_GAP | 127 |
-| NO_GAP | 386 |
+| NO_GAP | 385 |
 | POPULATION_GAP | 6 |
 | RATIFICATION_GAP | 10 |
 

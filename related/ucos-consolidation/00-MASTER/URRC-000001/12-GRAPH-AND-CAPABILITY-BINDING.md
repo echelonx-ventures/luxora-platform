@@ -52,35 +52,35 @@ Graph owners, edge-count reconciliation, capability edge census.
 **`DV-12`** — Graph edges present in the graph projection.
 
 - **Primitive** — `record_count`
-- **Result** — 13811 records
+- **Result** — 13815 records
 - **Substrate evidence** — `S-02`
 
 | Key | Value |
 |---|---|
-| records | 13811 |
+| records | 13815 |
 
 **`DV-13`** — Edge census against the portfolio rollup.
 
 - **Primitive** — `cross_count_delta`
-- **Result** — 13811 vs 13811 · delta 0
+- **Result** — 13815 vs 13815 · delta 0
 - **Substrate evidence** — `S-02`, `S-03`
 
 | Key | Value |
 |---|---|
-| `S-02` count | 13811 |
-| `S-03` portfolio.total_edges | 13811 |
+| `S-02` count | 13815 |
+| `S-03` portfolio.total_edges | 13815 |
 | delta | 0 |
 
 **`DV-14`** — Edge census against the certified scope.
 
 - **Primitive** — `cross_count_delta`
-- **Result** — 13811 vs 13811 · delta 0
+- **Result** — 13815 vs 13815 · delta 0
 - **Substrate evidence** — `S-02`, `S-04`
 
 | Key | Value |
 |---|---|
-| `S-02` count | 13811 |
-| `S-04` scope.edges | 13811 |
+| `S-02` count | 13815 |
+| `S-04` scope.edges | 13815 |
 | delta | 0 |
 
 #### D-29 — Capability edge census
@@ -100,8 +100,8 @@ Graph owners, edge-count reconciliation, capability edge census.
 |---|---|
 | `Depends-On` | 4776 |
 | `Required-By` | 4699 |
-| `Child` | 1688 |
-| `Parent` | 1688 |
+| `Child` | 1690 |
+| `Parent` | 1690 |
 | `Consumed-By` | 316 |
 | `Consumes` | 316 |
 | `Authorized-By` | 100 |

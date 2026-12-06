@@ -686,18 +686,18 @@
   ],
   "derivations": [
     {
-      "count": 1689,
+      "count": 1691,
       "evidence": [
         "S-01"
       ],
-      "headline": "1689 records",
+      "headline": "1691 records",
       "id": "DV-01",
       "primitive": "record_count",
       "purpose": "Registered artifact records present in the registration projection.",
       "rows": [
         [
           "records",
-          "1689"
+          "1691"
         ]
       ],
       "unknown": false
@@ -707,18 +707,18 @@
       "evidence": [
         "S-01"
       ],
-      "headline": "declared 1689 · present 1689 · delta 0",
+      "headline": "declared 1691 · present 1691 · delta 0",
       "id": "DV-02",
       "primitive": "declared_vs_actual",
       "purpose": "Declared registration count against the records actually present.",
       "rows": [
         [
           "declared",
-          "1689"
+          "1691"
         ],
         [
           "present",
-          "1689"
+          "1691"
         ],
         [
           "delta",
@@ -733,18 +733,18 @@
         "S-01",
         "S-03"
       ],
-      "headline": "1689 vs 1689 · delta 0",
+      "headline": "1691 vs 1691 · delta 0",
       "id": "DV-03",
       "primitive": "cross_count_delta",
       "purpose": "Registration census against the portfolio rollup.",
       "rows": [
         [
           "`S-01` count",
-          "1689"
+          "1691"
         ],
         [
           "`S-03` portfolio.total_artifacts",
-          "1689"
+          "1691"
         ],
         [
           "delta",
@@ -759,18 +759,18 @@
         "S-01",
         "S-04"
       ],
-      "headline": "1689 vs 1689 · delta 0",
+      "headline": "1691 vs 1691 · delta 0",
       "id": "DV-04",
       "primitive": "cross_count_delta",
       "purpose": "Registration census against the certified scope.",
       "rows": [
         [
           "`S-01` count",
-          "1689"
+          "1691"
         ],
         [
           "`S-04` scope.artifacts",
-          "1689"
+          "1691"
         ],
         [
           "delta",
@@ -784,7 +784,7 @@
       "evidence": [
         "S-01"
       ],
-      "headline": "2 value(s) shared by more than one record (over 1687 distinct value(s))",
+      "headline": "2 value(s) shared by more than one record (over 1689 distinct value(s))",
       "id": "DV-05",
       "primitive": "duplicate_field_values",
       "purpose": "Content identity: distinct artifacts sharing one content hash.",
@@ -805,7 +805,7 @@
       "evidence": [
         "S-01"
       ],
-      "headline": "23 value(s) shared by more than one record (over 1218 distinct value(s))",
+      "headline": "23 value(s) shared by more than one record (over 1220 distinct value(s))",
       "id": "DV-06",
       "primitive": "duplicate_field_values",
       "purpose": "Name identity: distinct artifacts sharing one name.",
@@ -902,7 +902,7 @@
       "evidence": [
         "S-01"
       ],
-      "headline": "0 value(s) shared by more than one record (over 1689 distinct value(s))",
+      "headline": "0 value(s) shared by more than one record (over 1691 distinct value(s))",
       "id": "DV-07",
       "primitive": "duplicate_field_values",
       "purpose": "Identity collision: one universal identifier claimed by more than one record.",
@@ -914,7 +914,7 @@
       "evidence": [
         "S-01"
       ],
-      "headline": "0 value(s) shared by more than one record (over 1689 distinct value(s))",
+      "headline": "0 value(s) shared by more than one record (over 1691 distinct value(s))",
       "id": "DV-08",
       "primitive": "duplicate_field_values",
       "purpose": "Multi-home concepts: one path registered more than once.",
@@ -922,18 +922,18 @@
       "unknown": false
     },
     {
-      "count": 6,
+      "count": 7,
       "evidence": [
         "S-01"
       ],
-      "headline": "6 distinct value(s)",
+      "headline": "7 distinct value(s)",
       "id": "DV-09",
       "primitive": "field_histogram",
       "purpose": "Registered status vocabulary in use.",
       "rows": [
         [
           "`ACTIVE`",
-          "1568"
+          "1569"
         ],
         [
           "`COMPLETE`",
@@ -954,24 +954,28 @@
         [
           "`CERTIFIED`",
           "7"
+        ],
+        [
+          "`IMPLEMENTED`",
+          "1"
         ]
       ],
       "unknown": false
     },
     {
-      "count": 4,
+      "count": 5,
       "evidence": [
         "S-01",
         "S-06"
       ],
-      "headline": "4 value(s) absent from the reference set of 14",
+      "headline": "5 value(s) absent from the reference set of 14",
       "id": "DV-10",
       "primitive": "field_value_not_in_reference",
       "purpose": "Status-vocabulary conflict: registered status values absent from the meta-constitutional state set.",
       "rows": [
         [
           "`ACTIVE`",
-          "1568"
+          "1569"
         ],
         [
           "`COMPLETE`",
@@ -984,31 +988,35 @@
         [
           "`FINAL`",
           "9"
+        ],
+        [
+          "`IMPLEMENTED`",
+          "1"
         ]
       ],
       "unknown": false
     },
     {
-      "count": 20157,
+      "count": 20181,
       "evidence": [
         "S-01"
       ],
-      "headline": "1800/21957 dimension slots populated (8.19%) · 1688/1689 record(s) carry at least one trace (99.94%) · 0 record(s) fully traced · 1 with none",
+      "headline": "1802/21983 dimension slots populated (8.19%) · 1690/1691 record(s) carry at least one trace (99.94%) · 0 record(s) fully traced · 1 with none",
       "id": "DV-11",
       "primitive": "subdict_fill_ratio",
       "purpose": "Traceability completeness across the thirteen traceability dimensions of every registered artifact.",
       "rows": [
         [
           "records measured",
-          "1689"
+          "1691"
         ],
         [
           "dimension slots",
-          "21957"
+          "21983"
         ],
         [
           "slots populated",
-          "1800"
+          "1802"
         ],
         [
           "populated share (%)",
@@ -1024,7 +1032,7 @@
         ],
         [
           "records with at least one trace",
-          "1688"
+          "1690"
         ],
         [
           "traced-record share (%)",
@@ -1032,72 +1040,72 @@
         ],
         [
           "dimension `architecture`",
-          "1688/1689"
+          "1690/1691"
         ],
         [
           "dimension `certification`",
-          "0/1689"
+          "0/1691"
         ],
         [
           "dimension `deployment`",
-          "0/1689"
+          "0/1691"
         ],
         [
           "dimension `design`",
-          "0/1689"
+          "0/1691"
         ],
         [
           "dimension `functional_test`",
-          "0/1689"
+          "0/1691"
         ],
         [
           "dimension `implementation`",
-          "17/1689"
+          "17/1691"
         ],
         [
           "dimension `integration_test`",
-          "0/1689"
+          "0/1691"
         ],
         [
           "dimension `operations`",
-          "0/1689"
+          "0/1691"
         ],
         [
           "dimension `production`",
-          "0/1689"
+          "0/1691"
         ],
         [
           "dimension `requirement`",
-          "95/1689"
+          "95/1691"
         ],
         [
           "dimension `security_test`",
-          "0/1689"
+          "0/1691"
         ],
         [
           "dimension `source_code`",
-          "0/1689"
+          "0/1691"
         ],
         [
           "dimension `unit_test`",
-          "0/1689"
+          "0/1691"
         ]
       ],
       "unknown": false
     },
     {
-      "count": 13811,
+      "count": 13815,
       "evidence": [
         "S-02"
       ],
-      "headline": "13811 records",
+      "headline": "13815 records",
       "id": "DV-12",
       "primitive": "record_count",
       "purpose": "Graph edges present in the graph projection.",
       "rows": [
         [
           "records",
-          "13811"
+          "13815"
         ]
       ],
       "unknown": false
@@ -1108,18 +1116,18 @@
         "S-02",
         "S-03"
       ],
-      "headline": "13811 vs 13811 · delta 0",
+      "headline": "13815 vs 13815 · delta 0",
       "id": "DV-13",
       "primitive": "cross_count_delta",
       "purpose": "Edge census against the portfolio rollup.",
       "rows": [
         [
           "`S-02` count",
-          "13811"
+          "13815"
         ],
         [
           "`S-03` portfolio.total_edges",
-          "13811"
+          "13815"
         ],
         [
           "delta",
@@ -1134,18 +1142,18 @@
         "S-02",
         "S-04"
       ],
-      "headline": "13811 vs 13811 · delta 0",
+      "headline": "13815 vs 13815 · delta 0",
       "id": "DV-14",
       "primitive": "cross_count_delta",
       "purpose": "Edge census against the certified scope.",
       "rows": [
         [
           "`S-02` count",
-          "13811"
+          "13815"
         ],
         [
           "`S-04` scope.edges",
-          "13811"
+          "13815"
         ],
         [
           "delta",
@@ -1174,11 +1182,11 @@
         ],
         [
           "`Child`",
-          "1688"
+          "1690"
         ],
         [
           "`Parent`",
-          "1688"
+          "1690"
         ],
         [
           "`Consumed-By`",
@@ -1237,14 +1245,14 @@
         "S-01",
         "S-02"
       ],
-      "headline": "0 live dependency/dependencies on a superseded target (over 13811 edge(s); 0 endpoint(s) not registered)",
+      "headline": "0 live dependency/dependencies on a superseded target (over 13815 edge(s); 0 endpoint(s) not registered)",
       "id": "DV-16",
       "primitive": "edge_status_join",
       "purpose": "Live dependency on superseded truth: an edge whose target is superseded and whose source is not.",
       "rows": [
         [
           "edges examined",
-          "13811"
+          "13815"
         ],
         [
           "endpoints not registered",
@@ -1331,18 +1339,18 @@
       "unknown": false
     },
     {
-      "count": 180,
+      "count": 181,
       "evidence": [
         "S-03"
       ],
-      "headline": "180 records",
+      "headline": "181 records",
       "id": "DV-18",
       "primitive": "record_count",
       "purpose": "Programmes carrying a portfolio rollup.",
       "rows": [
         [
           "records",
-          "180"
+          "181"
         ]
       ],
       "unknown": false
@@ -1359,7 +1367,7 @@
       "rows": [
         [
           "`ACTIVE`",
-          "174"
+          "175"
         ],
         [
           "`COMPLETE`",
@@ -1516,18 +1524,18 @@
       "unknown": false
     },
     {
-      "count": 48,
+      "count": 64,
       "evidence": [
         "S-07"
       ],
-      "headline": "48 records",
+      "headline": "64 records",
       "id": "DV-27",
       "primitive": "record_count",
       "purpose": "Located executable checks bound by the aggregate gate.",
       "rows": [
         [
           "records",
-          "48"
+          "64"
         ]
       ],
       "unknown": false
@@ -1567,20 +1575,15 @@
       "unknown": false
     },
     {
-      "count": 1,
+      "count": 0,
       "evidence": [
         "S-07"
       ],
-      "headline": "1 matching record(s)",
+      "headline": "0 matching record(s)",
       "id": "DV-30",
       "primitive": "filtered_record_count",
       "purpose": "Blocking findings on the assimilation register.",
-      "rows": [
-        [
-          "`UCCEP-F-004`",
-          "Constitutional finality is reserved to an out-of-corpus authority, so e…"
-        ]
-      ],
+      "rows": [],
       "unknown": false
     },
     {
@@ -1601,43 +1604,63 @@
       "unknown": false
     },
     {
-      "count": 2,
+      "count": 4,
       "evidence": [
         "S-08"
       ],
-      "headline": "2 distinct value(s)",
+      "headline": "4 distinct value(s)",
       "id": "DV-32",
       "primitive": "field_histogram",
       "purpose": "Computed gate verdicts.",
       "rows": [
         [
           "`PASS`",
-          "25"
+          "18"
         ],
         [
-          "`PASS-WITH-ADVISORY`",
-          "1"
+          "`NOT-EXECUTED`",
+          "4"
+        ],
+        [
+          "`FAIL`",
+          "2"
+        ],
+        [
+          "`PARTIAL`",
+          "2"
         ]
       ],
       "unknown": false
     },
     {
-      "count": 2,
+      "count": 5,
       "evidence": [
         "S-08"
       ],
-      "headline": "2 distinct value(s)",
+      "headline": "5 distinct value(s)",
       "id": "DV-33",
       "primitive": "field_histogram",
       "purpose": "Computed programme verdicts.",
       "rows": [
         [
           "`PASS`",
-          "17"
+          "10"
+        ],
+        [
+          "`PARTIAL`",
+          "4"
+        ],
+        [
+          "`NOT-EXECUTED`",
+          "3"
         ],
         [
           "`PASS-WITH-ADVISORY`",
-          "4"
+          "3"
+        ],
+        [
+          "`FAIL`",
+          "1"
         ]
       ],
       "unknown": false
@@ -1886,9 +1909,9 @@
       "unknown": false
     },
     {
-      "count": 43,
+      "count": 44,
       "evidence": [],
-      "headline": "43 tracked path(s)",
+      "headline": "44 tracked path(s)",
       "id": "DV-45",
       "primitive": "tracked_glob_census",
       "purpose": "Executable governance engines and gate scripts present in version control.",
@@ -1911,6 +1934,10 @@
         ],
         [
           "`00-MASTER/BASELINE-001/baseline_engine.py`",
+          "TRACKED"
+        ],
+        [
+          "`00-MASTER/CAEM-001/caem_engine.py`",
           "TRACKED"
         ],
         [
@@ -2071,7 +2098,7 @@
     {
       "count": 6,
       "evidence": [],
-      "headline": "37/43 located engine(s) bound to at least one entry point, workflow or hook (over 46 tracked binding file(s))",
+      "headline": "38/44 located engine(s) bound to at least one entry point, workflow or hook (over 46 tracked binding file(s))",
       "id": "DV-46",
       "primitive": "text_presence",
       "purpose": "Automation presence: each located engine joined to its developer entry point, continuous-integration workflow and session-start hook.",
@@ -2100,6 +2127,11 @@
           "`00-MASTER/BASELINE-001/baseline_engine.py`",
           "2",
           "`.github/workflows/baseline-gate.yml`, `Makefile`"
+        ],
+        [
+          "`00-MASTER/CAEM-001/caem_engine.py`",
+          "1",
+          "`Makefile`"
         ],
         [
           "`00-MASTER/MCOS-000001/mcos_engine.py`",
@@ -2324,8 +2356,8 @@
           "YES",
           "YES",
           "2/2",
-          "3378",
-          "`aa096e10c9cc`"
+          "3382",
+          "`adda1529adb2`"
         ],
         [
           "`S-02`",
@@ -2334,8 +2366,8 @@
           "YES",
           "YES",
           "2/2",
-          "27622",
-          "`0786e2944fff`"
+          "27630",
+          "`3a07f04ff710`"
         ],
         [
           "`S-03`",
@@ -2344,8 +2376,8 @@
           "YES",
           "YES",
           "3/3",
-          "201",
-          "`3afbb9b01091`"
+          "202",
+          "`2fd9f2fab365`"
         ],
         [
           "`S-04`",
@@ -2355,7 +2387,7 @@
           "YES",
           "5/5",
           "45",
-          "`493c11ef1c1a`"
+          "`fe47848b75d5`"
         ],
         [
           "`S-05`",
@@ -2364,8 +2396,8 @@
           "YES",
           "YES",
           "2/2",
-          "1957",
-          "`7f6b11760cc3`"
+          "1960",
+          "`68a296f36615`"
         ],
         [
           "`S-06`",
@@ -2384,8 +2416,8 @@
           "YES",
           "YES",
           "5/5",
-          "112",
-          "`4d4417804ca0`"
+          "128",
+          "`b8155b29746e`"
         ],
         [
           "`S-08`",
@@ -2394,8 +2426,8 @@
           "YES",
           "YES",
           "6/6",
-          "137",
-          "`2a9f45b2ddfb`"
+          "133",
+          "`96536b3fce1f`"
         ],
         [
           "`S-09`",
@@ -3372,7 +3404,7 @@
   "seal_sha256": "8432609e10e719c6c2fef582f8f352a29e027e3ffe816e9eeed636f7c51eef40",
   "substrate": [
     {
-      "content_sha256": "aa096e10c9cc0b9ff0a04da62746892dea54153893b3f9633783072584fb4abe",
+      "content_sha256": "adda1529adb2ad4c621c6cd867da651139b4ca9183c2933c8bfa15202da55d55",
       "exists": true,
       "id": "S-01",
       "kind": "registration projection",
@@ -3388,12 +3420,12 @@
       ],
       "pointers_unresolved": [],
       "purpose": "The registered artifact census: identity, status, content hash, traceability.",
-      "records": 3378,
+      "records": 3382,
       "required": true,
       "tracked": true
     },
     {
-      "content_sha256": "0786e2944fff5eb13c03542340b055c22fe6b57dbf736ab353bf0ac4bea7233c",
+      "content_sha256": "3a07f04ff7108484b3361e51962472547af6b6afefd373e03374bba45cecd540",
       "exists": true,
       "id": "S-02",
       "kind": "graph projection",
@@ -3409,12 +3441,12 @@
       ],
       "pointers_unresolved": [],
       "purpose": "The knowledge-graph edge set.",
-      "records": 27622,
+      "records": 27630,
       "required": true,
       "tracked": true
     },
     {
-      "content_sha256": "3afbb9b010911fad12eaca81793e7039935140f58930fefb00784a04d48fdaec",
+      "content_sha256": "2fd9f2fab365c407d7d8174690bda3ffb886472b6bec86a27c02034a7509f6ef",
       "exists": true,
       "id": "S-03",
       "kind": "portfolio projection",
@@ -3432,12 +3464,12 @@
       ],
       "pointers_unresolved": [],
       "purpose": "Portfolio rollup, per-programme status and the twelve execution dimensions.",
-      "records": 201,
+      "records": 202,
       "required": true,
       "tracked": true
     },
     {
-      "content_sha256": "493c11ef1c1a084a7afad786296384857d8333160458e019fcfe3a3d132261a1",
+      "content_sha256": "fe47848b75d5e7bc0affd821412439e7410946f2ff91647a45a3bb09548540c7",
       "exists": true,
       "id": "S-04",
       "kind": "certification projection",
@@ -3464,7 +3496,7 @@
       "tracked": true
     },
     {
-      "content_sha256": "7f6b11760cc367228b90d1fad73704c9bbde963e449e4383ccabf40bfdddb638",
+      "content_sha256": "68a296f366159bba24689dfdecf02c7f35f92ab03707f59eaab3bc00ac9eb150",
       "exists": true,
       "id": "S-05",
       "kind": "identity ledger",
@@ -3480,7 +3512,7 @@
       ],
       "pointers_unresolved": [],
       "purpose": "Forward-only identity allocation ledger.",
-      "records": 1957,
+      "records": 1960,
       "required": true,
       "tracked": true
     },
@@ -3520,7 +3552,7 @@
       "tracked": true
     },
     {
-      "content_sha256": "4d4417804ca007fe039d948d0e858f280d83347a59be3e26d04d6c02c5dc5193",
+      "content_sha256": "b8155b29746e573e103f233c6f58628bac670d7bc00f22899f632709996b4885",
       "exists": true,
       "id": "S-07",
       "kind": "aggregate gate declaration",
@@ -3542,12 +3574,12 @@
       ],
       "pointers_unresolved": [],
       "purpose": "The aggregate constitutional gate: located checks, gates, programme roster, findings.",
-      "records": 112,
+      "records": 128,
       "required": true,
       "tracked": true
     },
     {
-      "content_sha256": "2a9f45b2ddfb81da125955868e9e77f289d19dff17591c8dc99aa387f707d3e3",
+      "content_sha256": "96536b3fce1f43445cacfddd59498d3cafa0f4d9f1bd727180836be4092d7607",
       "exists": true,
       "id": "S-08",
       "kind": "aggregate gate determination",
@@ -3571,7 +3603,7 @@
       ],
       "pointers_unresolved": [],
       "purpose": "The computed aggregate verdicts and the certification ceiling.",
-      "records": 137,
+      "records": 133,
       "required": true,
       "tracked": true
     },

@@ -161,14 +161,15 @@
 | IU-0151 | CERTIFY | Certification-evidence validation | Regression of existing implementation tests | Runtime smoke of implemented component | UCOS-CERT evidence token produced | Certification gate PASS; evidence recorded |
 | IU-0152 | CERTIFY | Certification-evidence validation | Regression of existing implementation tests | Runtime smoke of implemented component | UCOS-CERT evidence token produced | Certification gate PASS; evidence recorded |
 | IU-0153 | CERTIFY | Certification-evidence validation | Regression of existing implementation tests | Runtime smoke of implemented component | UCOS-CERT evidence token produced | Certification gate PASS; evidence recorded |
-| IU-0154 | POPULATE | Implementation validation for Governance/Constitutions | Unit + integration tests | n/a | Code-root artifact + passing tests + evidence | Implemented, validated, evidence-complete |
-| IU-0155 | POPULATE | Implementation validation for Operational-Memory | Unit + integration tests | n/a | Code-root artifact + passing tests + evidence | Implemented, validated, evidence-complete |
+| IU-0154 | CERTIFY | Certification-evidence validation | Regression of existing implementation tests | Runtime smoke of implemented component | UCOS-CERT evidence token produced | Certification gate PASS; evidence recorded |
+| IU-0155 | POPULATE | Implementation validation for Governance/Constitutions | Unit + integration tests | n/a | Code-root artifact + passing tests + evidence | Implemented, validated, evidence-complete |
 | IU-0156 | POPULATE | Implementation validation for Operational-Memory | Unit + integration tests | n/a | Code-root artifact + passing tests + evidence | Implemented, validated, evidence-complete |
-| IU-0157 | POPULATE | Implementation validation for Governance/Constitutions | Unit + integration tests | n/a | Code-root artifact + passing tests + evidence | Implemented, validated, evidence-complete |
-| IU-0158 | RATIFY | Implementation validation for Governance/Constitutions | Unit + integration tests | n/a | Code-root artifact + passing tests + evidence | Implemented, validated, evidence-complete |
+| IU-0157 | POPULATE | Implementation validation for Operational-Memory | Unit + integration tests | n/a | Code-root artifact + passing tests + evidence | Implemented, validated, evidence-complete |
+| IU-0158 | POPULATE | Implementation validation for Governance/Constitutions | Unit + integration tests | n/a | Code-root artifact + passing tests + evidence | Implemented, validated, evidence-complete |
 | IU-0159 | RATIFY | Implementation validation for Governance/Constitutions | Unit + integration tests | n/a | Code-root artifact + passing tests + evidence | Implemented, validated, evidence-complete |
 | IU-0160 | RATIFY | Implementation validation for Governance/Constitutions | Unit + integration tests | n/a | Code-root artifact + passing tests + evidence | Implemented, validated, evidence-complete |
 | IU-0161 | RATIFY | Implementation validation for Governance/Constitutions | Unit + integration tests | n/a | Code-root artifact + passing tests + evidence | Implemented, validated, evidence-complete |
-| IU-0162 | POPULATE | Implementation validation for Governance/Constitutions | Unit + integration tests | n/a | Code-root artifact + passing tests + evidence | Implemented, validated, evidence-complete |
+| IU-0162 | RATIFY | Implementation validation for Governance/Constitutions | Unit + integration tests | n/a | Code-root artifact + passing tests + evidence | Implemented, validated, evidence-complete |
 | IU-0163 | POPULATE | Implementation validation for Governance/Constitutions | Unit + integration tests | n/a | Code-root artifact + passing tests + evidence | Implemented, validated, evidence-complete |
-| IU-0164 | RATIFY | Implementation validation for Governance/Constitutions | Unit + integration tests | n/a | Code-root artifact + passing tests + evidence | Implemented, validated, evidence-complete |
+| IU-0164 | POPULATE | Implementation validation for Governance/Constitutions | Unit + integration tests | n/a | Code-root artifact + passing tests + evidence | Implemented, validated, evidence-complete |
+| IU-0165 | RATIFY | Implementation validation for Governance/Constitutions | Unit + integration tests | n/a | Code-root artifact + passing tests + evidence | Implemented, validated, evidence-complete |

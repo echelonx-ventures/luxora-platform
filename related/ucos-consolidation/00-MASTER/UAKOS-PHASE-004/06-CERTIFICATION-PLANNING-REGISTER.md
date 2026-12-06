@@ -24,4 +24,4 @@
 | IMPLEMENT | code-root artifact + passing validation | G1+G2+G5+G6 pass | unit remains SPECIFIED; no partial merge |
 | CERTIFY | UCOS-CERT evidence token issued | G5+G6+G8 pass | revert to PARTIALLY_IMPLEMENTED; evidence quarantined |
 
-Certification units in plan (WAITING_CERTIFICATION): **21**.
+Certification units in plan (WAITING_CERTIFICATION): **22**.
