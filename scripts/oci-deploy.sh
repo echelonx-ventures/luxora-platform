@@ -18,14 +18,14 @@ ACME_EMAIL="admin@${DOMAIN}"
 # Compartment OCIDs
 # Root compartment (tenancy) - for VCN, subnet, security list, public IP lookups
 # Get from Console → Tenancy Details → Tenancy OCID (format: ocid1.tenancy.oc1..)
-ROOT_COMPARTMENT_OCID=""  # <-- FILL: Tenancy OCID from Console → Tenancy Details
+ROOT_COMPARTMENT_OCID="ocid1.tenancy.oc1..aaaaaaaax5lt4da2p6clfqqkyyvnfmye2ccovmc3bwjxdyyzyruanvdfjgea"  # <-- FILL: Tenancy OCID from Console → Tenancy Details
 
 # Luxora child compartment - for compute instances, Object Storage, IAM user credentials
 # Get from Console → Identity → Compartments → Luxora
-COMPARTMENT_OCID=""  # <-- FILL: Luxora compartment OCID
+COMPARTMENT_OCID="ocid1.compartment.oc1..aaaaaaaaotvb2vckwovvtk64fcapaxgg6m76bxmzcntv4zwvrpnqnx7pneqa"  # <-- FILL: Luxora compartment OCID
 
 # SSH public key for VM access
-SSH_PUB_KEY=""  # <-- FILL: cat ~/.ssh/id_ed25519.pub
+SSH_PUB_KEY="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIXxjZfTO/9YVcz10Z9BzJQfDyJb4oLzQoHFxqvEy10A bipin@1234s-MacBook-Pro-8"  # <-- FILL: cat ~/.ssh/id_ed25519.pub
 
 # OCI Region (from your console: India West / Mumbai = ap-mumbai-1)
 REGION="ap-mumbai-1"
@@ -46,7 +46,7 @@ DB_OCPUS=2
 DB_MEMORY_GBS=12
 
 # Image: Ubuntu 24.04 Arm (Canonical)
-IMAGE_OCID="ocid1.image.oc1.ap-mumbai-1.aaaaaaaa..."  # <-- FILL: from Console → Images → Canonical Ubuntu 24.04 (Arm)
+IMAGE_OCID="ocid1.image.oc1.ap-mumbai-1.aaaaaaaa4sogqgbnshyvaejsymmzrq424rjlxzp2rdmmi3dftvd4tiqvoifq"  # <-- FILL: from Console → Images → Canonical Ubuntu 24.04 (Arm)
 
 # ═══════════════════════════════════════════════════════════════
 # DO NOT EDIT BELOW UNLESS YOU KNOW WHAT YOU'RE DOING
@@ -97,52 +97,69 @@ echo "   ADMIN_PASSWORD:    ${ADMIN_PASSWORD}"
 echo "   DB_PASSWORD:       ${DB_PASSWORD}"
 echo ""
 
-# ─── Resolve OCIDs ───
-echo "🔍 Resolving resource OCIDs..."
+# ─── Create or Get Network Resources ───
+echo "🌐 Setting up network resources..."
 
+# 1. VCN
 VCN_OCID=$(oci network vcn list --compartment-id "${ROOT_COMPARTMENT_OCID}" --query "data[?display-name=='${VCN_NAME}'].id | [0]" --raw-output)
-if [[ -z "${VCN_OCID}" || "${VCN_OCID}" == "null" ]]; then echo "❌ VCN not found"; exit 1; fi
+if [[ -z "${VCN_OCID}" || "${VCN_OCID}" == "null" ]]; then
+  echo "   Creating VCN: ${VCN_NAME}..."
+  VCN_OCID=$(oci network vcn create --compartment-id "${ROOT_COMPARTMENT_OCID}" --cidr-block "10.0.0.0/16" --display-name "${VCN_NAME}" --query "data.id" --raw-output --wait-for-state AVAILABLE)
+fi
 echo "   VCN: ${VCN_OCID}"
 
-PUBLIC_SUBNET_OCID=$(oci network subnet list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?display-name=='${PUBLIC_SUBNET_NAME}'].id | [0]" --raw-output)
-echo "   Public Subnet: ${PUBLIC_SUBNET_OCID}"
+# 2. Internet Gateway
+IGW_OCID=$(oci network internet-gateway list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?display-name=='${VCN_NAME}-igw'].id | [0]" --raw-output)
+if [[ -z "${IGW_OCID}" || "${IGW_OCID}" == "null" ]]; then
+  echo "   Creating Internet Gateway..."
+  IGW_OCID=$(oci network internet-gateway create --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --display-name "${VCN_NAME}-igw" --is-enabled true --query "data.id" --raw-output --wait-for-state AVAILABLE)
+fi
+echo "   Internet Gateway: ${IGW_OCID}"
 
+# 3. Route Table (with default route to IGW)
+RT_OCID=$(oci network route-table list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?display-name=='${VCN_NAME}-rt'].id | [0]" --raw-output)
+if [[ -z "${RT_OCID}" || "${RT_OCID}" == "null" ]]; then
+  echo "   Creating Route Table..."
+  RT_OCID=$(oci network route-table create --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --display-name "${VCN_NAME}-rt" --route-rules '[{"cidrBlock":"0.0.0.0/0","networkEntityId":"'"${IGW_OCID}"'"}]' --query "data.id" --raw-output --wait-for-state AVAILABLE)
+fi
+echo "   Route Table: ${RT_OCID}"
+
+# 4. Security List
 SECURITY_LIST_OCID=$(oci network security-list list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?display-name=='${SECURITY_LIST_NAME}'].id | [0]" --raw-output)
+if [[ -z "${SECURITY_LIST_OCID}" || "${SECURITY_LIST_OCID}" == "null" ]]; then
+  echo "   Creating Security List..."
+  SECURITY_LIST_OCID=$(oci network security-list create --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --display-name "${SECURITY_LIST_NAME}" --ingress-security-rules '[{"protocol":"6","source":"0.0.0.0/0","tcpOptions":{"destinationPortRange":{"min":22,"max":22}},"description":"SSH","isStateless":false},{"protocol":"6","source":"0.0.0.0/0","tcpOptions":{"destinationPortRange":{"min":80,"max":80}},"description":"HTTP","isStateless":false},{"protocol":"6","source":"0.0.0.0/0","tcpOptions":{"destinationPortRange":{"min":443,"max":443}},"description":"HTTPS","isStateless":false}]' --egress-security-rules '[{"protocol":"all","destination":"0.0.0.0/0","description":"All egress","isStateless":false}]' --query "data.id" --raw-output --wait-for-state AVAILABLE)
+else
+  echo "   Updating Security List..."
+  oci network security-list update --security-list-id "${SECURITY_LIST_OCID}" --ingress-security-rules '[{"protocol":"6","source":"0.0.0.0/0","tcpOptions":{"destinationPortRange":{"min":22,"max":22}},"description":"SSH","isStateless":false},{"protocol":"6","source":"0.0.0.0/0","tcpOptions":{"destinationPortRange":{"min":80,"max":80}},"description":"HTTP","isStateless":false},{"protocol":"6","source":"0.0.0.0/0","tcpOptions":{"destinationPortRange":{"min":443,"max":443}},"description":"HTTPS","isStateless":false}]' --egress-security-rules '[{"protocol":"all","destination":"0.0.0.0/0","description":"All egress","isStateless":false}]' --force >/dev/null
+fi
 echo "   Security List: ${SECURITY_LIST_OCID}"
 
+# 5. Public Subnet
+PUBLIC_SUBNET_OCID=$(oci network subnet list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?display-name=='${PUBLIC_SUBNET_NAME}'].id | [0]" --raw-output)
+if [[ -z "${PUBLIC_SUBNET_OCID}" || "${PUBLIC_SUBNET_OCID}" == "null" ]]; then
+  echo "   Creating Public Subnet..."
+  PUBLIC_SUBNET_OCID=$(oci network subnet create --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --cidr-block "10.0.0.0/24" --display-name "${PUBLIC_SUBNET_NAME}" --route-table-id "${RT_OCID}" --security-list-ids "[\"${SECURITY_LIST_OCID}\"]" --query "data.id" --raw-output --wait-for-state AVAILABLE)
+fi
+echo "   Public Subnet: ${PUBLIC_SUBNET_OCID}"
+
+# 6. Reserved Public IP
 PUBLIC_IP_OCID=$(oci network public-ip list --compartment-id "${ROOT_COMPARTMENT_OCID}" --scope REGION --query "data[?display-name=='${PUBLIC_IP_NAME}'].id | [0]" --raw-output)
+if [[ -z "${PUBLIC_IP_OCID}" || "${PUBLIC_IP_OCID}" == "null" ]]; then
+  echo "   Creating Reserved Public IP..."
+  PUBLIC_IP_OCID=$(oci network public-ip create --compartment-id "${ROOT_COMPARTMENT_OCID}" --display-name "${PUBLIC_IP_NAME}" --lifetime RESERVED --scope REGION --query "data.id" --raw-output --wait-for-state AVAILABLE)
+fi
 PUBLIC_IP_ADDR=$(oci network public-ip get --public-ip-id "${PUBLIC_IP_OCID}" --query "data.\"ip-address\"" --raw-output)
 echo "   Public IP: ${PUBLIC_IP_ADDR} (${PUBLIC_IP_OCID})"
 
-# ─── 1. Update Security List (HTTP/HTTPS/SSH) ───
-echo "🛡️  Updating Security List: ${SECURITY_LIST_OCID}..."
-
-# Get current rules
-CURRENT_INGRESS=$(oci network security-list get --security-list-id "${SECURITY_LIST_OCID}" --query "data.\"ingress-security-rules\"" --raw-output)
-CURRENT_EGRESS=$(oci network security-list get --security-list-id "${SECURITY_LIST_OCID}" --query "data.\"egress-security-rules\"" --raw-output)
-
-# Build new ingress rules (preserve existing, add ours)
-NEW_INGRESS=$(cat <<EOF
-[
-  {"protocol": "6", "source": "0.0.0.0/0", "tcpOptions": {"destinationPortRange": {"min": 22, "max": 22}}, "description": "SSH", "isStateless": false},
-  {"protocol": "6", "source": "0.0.0.0/0", "tcpOptions": {"destinationPortRange": {"min": 80, "max": 80}}, "description": "HTTP", "isStateless": false},
-  {"protocol": "6", "source": "0.0.0.0/0", "tcpOptions": {"destinationPortRange": {"min": 443, "max": 443}}, "description": "HTTPS", "isStateless": false}
-]
-EOF
-)
-
-NEW_EGRESS=$(cat <<EOF
-[
-  {"protocol": "all", "destination": "0.0.0.0/0", "description": "All egress", "isStateless": false}
-]
-EOF
-)
-
-oci network security-list update --security-list-id "${SECURITY_LIST_OCID}" \
-  --ingress-security-rules "${NEW_INGRESS}" \
-  --egress-security-rules "${NEW_EGRESS}" \
-  --force >/dev/null
-echo "   ✅ Security list updated"
+# ─── 1. Ensure Luxora compartment exists ───
+echo "📦 Ensuring Luxora compartment exists..."
+COMPARTMENT_OCID=$(oci iam compartment list --compartment-id "${ROOT_COMPARTMENT_OCID}" --all --query "data[?name=='Luxora'].id | [0]" --raw-output)
+if [[ -z "${COMPARTMENT_OCID}" || "${COMPARTMENT_OCID}" == "null" ]]; then
+  echo "   Creating Luxora compartment..."
+  COMPARTMENT_OCID=$(oci iam compartment create --compartment-id "${ROOT_COMPARTMENT_OCID}" --name "Luxora" --description "LUXORA Platform resources" --query "data.id" --raw-output --wait-for-state ACTIVE)
+fi
+echo "   Luxora Compartment: ${COMPARTMENT_OCID}"
 
 # ─── 2. Create App VM ───
 echo "🖥️  Creating App VM (luxora-app-1)..."
