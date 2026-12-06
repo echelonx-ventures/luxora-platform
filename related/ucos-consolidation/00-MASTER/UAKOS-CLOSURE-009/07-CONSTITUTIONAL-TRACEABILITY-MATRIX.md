@@ -13,12 +13,12 @@
 | 3 | constitution | 463 | 84.18% | INCOMPLETE |
 | 4 | capability | 79 | 14.36% | INCOMPLETE |
 | 5 | requirement | 550 | 100.0% | COMPLETE |
-| 6 | implementation | 339 | 61.64% | INCOMPLETE |
-| 7 | test | 226 | 41.09% | INCOMPLETE |
+| 6 | implementation | 340 | 61.82% | INCOMPLETE |
+| 7 | test | 230 | 41.82% | INCOMPLETE |
 | 8 | evidence | 255 | 46.36% | INCOMPLETE |
 | 9 | certification | 241 | 43.82% | INCOMPLETE |
 
-Rule inherited from the canonical owner: a missing edge means NOT-DONE. Full constitution→requirement→implementation→test→evidence→certification chain: **120/550**.
+Rule inherited from the canonical owner: a missing edge means NOT-DONE. Full constitution→requirement→implementation→test→evidence→certification chain: **122/550**.
 
 ## 2. Per-requirement traceability
 
@@ -97,11 +97,11 @@ Rule inherited from the canonical owner: a missing edge means NOT-DONE. Full con
 | RR-ARCH-WORKFLOW-001 | ARCH-WORKFLOW-001 | · | ✓ | ✓ | · | ✓ | · | · | · | · | 3/9 |
 | RR-ARCH-XXX-000 | ARCH-XXX-000 | · | ✓ | ✓ | · | ✓ | · | · | · | · | 3/9 |
 | RR-CEP-000 | CEP-000 | · | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | ✓ | 6/9 |
-| RR-CEP-001 | CEP-001 | · | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ | 7/9 |
+| RR-CEP-001 | CEP-001 | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 8/9 |
 | RR-CEP-002 | CEP-002 | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 8/9 |
 | RR-CEP-003 | CEP-003 | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | 7/9 |
-| RR-CEP-004 | CEP-004 | · | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | 6/9 |
-| RR-CEP-005 | CEP-005 | · | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ | 7/9 |
+| RR-CEP-004 | CEP-004 | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | 7/9 |
+| RR-CEP-005 | CEP-005 | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 8/9 |
 | RR-CEP-006 | CEP-006 | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | 7/9 |
 | RR-CEP-007 | CEP-007 | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | 7/9 |
 | RR-CEP-008 | CEP-008 | · | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | 6/9 |
@@ -332,7 +332,7 @@ Rule inherited from the canonical owner: a missing edge means NOT-DONE. Full con
 | RR-Phase-040 | Phase-040 | · | ✓ | ✓ | · | ✓ | · | · | · | · | 3/9 |
 | RR-RL-F2 | RL-F2 | · | ✓ | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | 7/9 |
 | RR-RUNTIME-000 | RUNTIME-000 | · | ✓ | ✓ | · | ✓ | · | · | · | · | 3/9 |
-| RR-RUNTIME-001 | RUNTIME-001 | · | ✓ | ✓ | · | ✓ | · | · | · | · | 3/9 |
+| RR-RUNTIME-001 | RUNTIME-001 | · | ✓ | ✓ | · | ✓ | ✓ | ✓ | · | · | 5/9 |
 | RR-RUNTIME-002 | RUNTIME-002 | · | · | · | · | ✓ | · | · | · | · | 1/9 |
 | RR-RUNTIME-003 | RUNTIME-003 | · | ✓ | ✓ | · | ✓ | · | · | · | · | 3/9 |
 | RR-RUNTIME-004 | RUNTIME-004 | · | · | · | · | ✓ | · | · | · | · | 1/9 |
@@ -575,4 +575,4 @@ Rule inherited from the canonical owner: a missing edge means NOT-DONE. Full con
 | RR-Ω∞-019 | Ω∞-019 | ✓ | ✓ | ✓ | · | ✓ | ✓ | · | · | · | 5/9 |
 | RR-Ω∞-020 | Ω∞-020 | ✓ | ✓ | ✓ | · | ✓ | ✓ | ✓ | · | · | 6/9 |
 
-*Seal `84140fa64e5f3749` · END 07 · AUTHORITY = NONE (DERIVED TRUTH).*
+*Seal `d5adfc13ba7d4ea9` · END 07 · AUTHORITY = NONE (DERIVED TRUTH).*

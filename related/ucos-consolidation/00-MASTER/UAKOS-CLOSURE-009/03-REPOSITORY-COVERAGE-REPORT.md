@@ -36,18 +36,18 @@
 
 | Value | Requirements | Share |
 |---|---|---|
-| PRESENT-IN-CODE | 339 | 61.64% |
+| PRESENT-IN-CODE | 340 | 61.82% |
 | DEFERRED | 154 | 28.0% |
-| REJECTED | 41 | 7.45% |
+| REJECTED | 40 | 7.27% |
 | ABSENT | 16 | 2.91% |
 
 ### Validation
 
 | Value | Requirements | Share |
 |---|---|---|
-| NOT-EVIDENCED | 315 | 57.27% |
+| NOT-EVIDENCED | 311 | 56.55% |
 | EVIDENCED | 139 | 25.27% |
-| TEST-ONLY | 96 | 17.45% |
+| TEST-ONLY | 100 | 18.18% |
 
 ### Verification
 
@@ -98,7 +98,7 @@
 | METACLASS | 91 | 89 | 91 | 84 | 97.8% |
 | PHASE | 12 | 8 | 0 | 0 | 66.7% |
 | PLATFORM | 19 | 19 | 7 | 4 | 100.0% |
-| RUNTIME | 17 | 17 | 6 | 5 | 100.0% |
+| RUNTIME | 17 | 17 | 7 | 5 | 100.0% |
 | SERVICE | 19 | 19 | 17 | 14 | 100.0% |
 | UCKO | 33 | 33 | 31 | 0 | 100.0% |
 | UCOS-COMP | 97 | 96 | 3 | 0 | 99.0% |
@@ -110,4 +110,4 @@
 
 No family receives privileged treatment; an unrecognized family would appear here automatically with the same axes.
 
-*Seal `84140fa64e5f3749` · END 03 · AUTHORITY = NONE (DERIVED TRUTH).*
+*Seal `d5adfc13ba7d4ea9` · END 03 · AUTHORITY = NONE (DERIVED TRUTH).*

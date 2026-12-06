@@ -35,12 +35,12 @@
 
 | # | Precondition | Verdict | Measured |
 |---|---|---|---|
-| BC-01 | 100% implementation | FAIL | 339/550 present in code; 16 absent, 154 deferred, 41 rejected |
-| BC-02 | 100% validation | FAIL | 104 implemented requirements without validation evidence |
-| BC-03 | 100% verification | FAIL | 86 implemented requirements without verification evidence |
-| BC-04 | 100% certification | FAIL | 114 code-without-certification, 16 certified-without-located-code |
+| BC-01 | 100% implementation | FAIL | 340/550 present in code; 16 absent, 154 deferred, 40 rejected |
+| BC-02 | 100% validation | FAIL | 101 implemented requirements without validation evidence |
+| BC-03 | 100% verification | FAIL | 87 implemented requirements without verification evidence |
+| BC-04 | 100% certification | FAIL | 115 code-without-certification, 16 certified-without-located-code |
 | BC-05 | 100% audit | FAIL | 6 of 6 systemic audit findings open: RG-S01, RG-S02, RG-S03, RG-S04, RG-S05, RG-S06 |
-| BC-06 | 100% deterministic replay | FAIL | 47 of 339 implemented requirements carry determinism evidence; 1 blueprint result(s) recorded |
+| BC-06 | 100% deterministic replay | FAIL | 47 of 340 implemented requirements carry determinism evidence; 1 blueprint result(s) recorded |
 | BC-07 | 100% fixed point | FAIL | planning fixed point reached; assimilation fixed point 488/550 |
 | BC-08 | 100% dependency closure | FAIL | 62 requirements whose canonical home carries no universal identity and therefore no graph participation |
 | BC-09 | 100% lineage closure | FAIL | lineage_with_predecessor=0 of lineage_population=45 |
@@ -78,7 +78,7 @@
 | Determination | **ASSIMILATION-INCOMPLETE** |
 | Implementation continuation | **BARRED** until assimilation reaches 100% |
 | Certified baseline | **WITHHELD** |
-| Seal | `84140fa64e5f3749431f4f6ba7e2bdece098ba9a13e5b04bc663da013fa83422` |
+| Seal | `d5adfc13ba7d4ea9366f7d89146ffac4684bec069149efae057976077ade8dce` |
 
 ## 6. Regeneration
 

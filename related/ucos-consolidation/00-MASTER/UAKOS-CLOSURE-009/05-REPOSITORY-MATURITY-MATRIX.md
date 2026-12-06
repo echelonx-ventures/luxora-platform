@@ -8,13 +8,13 @@
 
 | Level | Label | Predicate | Requirements | Share | Cumulative |
 |---|---|---|---|---|---|
-| M0 | REJECTED | rejected | 41 | 7.45% | 41 |
-| M1 | DEFERRED | deferred | 154 | 28.0% | 195 |
-| M2 | SPECIFIED | specified | 16 | 2.91% | 211 |
-| M3 | IMPLEMENTED | implemented | 113 | 20.55% | 324 |
-| M4 | TEST-EVIDENCED | tested | 46 | 8.36% | 370 |
-| M5 | VALIDATED-OR-VERIFIED | checked | 17 | 3.09% | 387 |
-| M6 | CERTIFIED-PROVISIONAL | certified | 163 | 29.64% | 550 |
+| M0 | REJECTED | rejected | 40 | 7.27% | 40 |
+| M1 | DEFERRED | deferred | 154 | 28.0% | 194 |
+| M2 | SPECIFIED | specified | 16 | 2.91% | 210 |
+| M3 | IMPLEMENTED | implemented | 110 | 20.0% | 320 |
+| M4 | TEST-EVIDENCED | tested | 47 | 8.55% | 367 |
+| M5 | VALIDATED-OR-VERIFIED | checked | 18 | 3.27% | 385 |
+| M6 | CERTIFIED-PROVISIONAL | certified | 165 | 30.0% | 550 |
 | M7 | RUNTIME-PROVEN | runtime | 0 | 0.0% | 550 |
 
 The population is monotone by construction: a requirement occupies the highest level whose predicate and all predecessors hold. `M7 RUNTIME-PROVEN` is empty because the execution ledger is empty — an evidential ceiling, not a modelled one.
@@ -26,7 +26,7 @@ The population is monotone by construction: a requirement occupies the highest l
 | APPLICATION | 21 | 1 | 5 | 0 | 7 | 0 | 0 | 8 | 0 |
 | ARCH | 25 | 10 | 9 | 0 | 4 | 1 | 0 | 1 | 0 |
 | BAND-UNIT | 53 | 0 | 0 | 4 | 2 | 0 | 0 | 47 | 0 |
-| CEP | 12 | 0 | 1 | 1 | 5 | 0 | 4 | 1 | 0 |
+| CEP | 12 | 0 | 1 | 1 | 2 | 0 | 5 | 3 | 0 |
 | DATA | 20 | 1 | 2 | 0 | 10 | 0 | 0 | 7 | 0 |
 | EC3-GATE | 5 | 1 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | EPIC | 16 | 1 | 5 | 0 | 0 | 9 | 1 | 0 | 0 |
@@ -40,7 +40,7 @@ The population is monotone by construction: a requirement occupies the highest l
 | METACLASS | 91 | 0 | 0 | 0 | 6 | 2 | 5 | 78 | 0 |
 | PHASE | 12 | 5 | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PLATFORM | 19 | 2 | 10 | 0 | 6 | 0 | 0 | 1 | 0 |
-| RUNTIME | 17 | 8 | 3 | 0 | 1 | 0 | 1 | 4 | 0 |
+| RUNTIME | 17 | 7 | 3 | 0 | 1 | 1 | 1 | 4 | 0 |
 | SERVICE | 19 | 0 | 2 | 0 | 14 | 0 | 0 | 3 | 0 |
 | UCKO | 33 | 0 | 2 | 0 | 6 | 25 | 0 | 0 | 0 |
 | UCOS-COMP | 97 | 0 | 94 | 0 | 0 | 3 | 0 | 0 | 0 |
@@ -55,11 +55,11 @@ The population is monotone by construction: a requirement occupies the highest l
 | Canonical owner | Total | M0 | M1 | M2 | M3 | M4 | M5 | M6 | M7 |
 |---|---|---|---|---|---|---|---|---|---|
 | 00-BOOK | 41 | 12 | 5 | 4 | 8 | 1 | 5 | 6 | 0 |
-| 00-CEP | 15 | 0 | 1 | 1 | 8 | 0 | 4 | 1 | 0 |
+| 00-CEP | 15 | 0 | 1 | 1 | 5 | 0 | 5 | 3 | 0 |
 | 00-MASTER | 27 | 4 | 9 | 4 | 9 | 0 | 1 | 0 | 0 |
 | 02-MASTER | 268 | 12 | 126 | 7 | 32 | 42 | 1 | 48 | 0 |
 | 07-ENGINEERING | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| 08-RUNTIME | 14 | 8 | 0 | 0 | 1 | 0 | 1 | 4 | 0 |
+| 08-RUNTIME | 14 | 7 | 0 | 0 | 1 | 1 | 1 | 4 | 0 |
 | 09-PLATFORM | 18 | 2 | 9 | 0 | 6 | 0 | 0 | 1 | 0 |
 | 10-DATA | 40 | 1 | 0 | 0 | 10 | 0 | 2 | 27 | 0 |
 | 11-SERVICE | 41 | 0 | 1 | 0 | 16 | 0 | 0 | 24 | 0 |
@@ -72,9 +72,9 @@ The population is monotone by construction: a requirement occupies the highest l
 | Check | Measured | Verdict |
 |---|---|---|
 | Requirements certified without located implementation | 16 | FINDING — certification asserts a realization the repository does not locate |
-| Requirements implemented without certification | 114 | FINDING — realization outruns certification |
-| Requirements at the certification ceiling | 163 | bounded by the repository's declared disclosure token |
-| Requirements carrying certification but seated below M6 | 78 | FINDING — certification precedes the test or validation evidence the lattice requires beneath it |
+| Requirements implemented without certification | 115 | FINDING — realization outruns certification |
+| Requirements at the certification ceiling | 165 | bounded by the repository's declared disclosure token |
+| Requirements carrying certification but seated below M6 | 76 | FINDING — certification precedes the test or validation evidence the lattice requires beneath it |
 | Requirements above the certification ceiling | 0 | CLEAN — none, as required |
 
-*Seal `84140fa64e5f3749` · END 05 · AUTHORITY = NONE (DERIVED TRUTH).*
+*Seal `d5adfc13ba7d4ea9` · END 05 · AUTHORITY = NONE (DERIVED TRUTH).*

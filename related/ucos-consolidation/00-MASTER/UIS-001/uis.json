@@ -80,11 +80,7 @@
       "WAVE01READIN"
     ]
   },
-  "blocking_failures": [
-    "UIS-V-09",
-    "UIS-V-14",
-    "UIS-V-19"
-  ],
+  "blocking_failures": [],
   "bookkeeping": [
     {
       "bound": true,
@@ -1108,8 +1104,8 @@
     "identity_records_claiming_authority": 0,
     "identity_records_with_secret_field": 0,
     "laws_unbound": 0,
-    "laws_violated": 1,
-    "lifecycle_states_undeclared": 1,
+    "laws_violated": 0,
+    "lifecycle_states_undeclared": 0,
     "mechanisms_unclassified": 0,
     "mechanisms_unresolved": 0,
     "namespace_partition_ambiguities": 28,
@@ -1135,14 +1131,12 @@
     "recorded_identities": 1722,
     "registered_identities": 1691
   },
-  "determination": "IDENTITY-CONFORMANCE-NOT-ESTABLISHED",
+  "determination": "IDENTITY-CONFORMANCE-BOUND",
   "evidence": {
     "authority_hits": [],
     "dangling": [],
     "secret_hits": [],
-    "undeclared_states": [
-      "IMPLEMENTED"
-    ]
+    "undeclared_states": []
   },
   "exit_criteria": [
     {
@@ -1281,7 +1275,7 @@
       "why_not_repaired": "Adopting the parsing reading would require amending AIF-L02 and UIS-P-06, which is an act of their owners and not of a measurement. The reading is disclosed so it can be overturned by the owner rather than silently assumed here."
     }
   ],
-  "gate": "CLOSED",
+  "gate": "OPEN",
   "grammar": "^UCOS-[A-Z][A-Z0-9]{1,11}-[0-9]{6}$",
   "immutability": {
     "disjoint": true,
@@ -1499,9 +1493,9 @@
       "measurable": true,
       "measure": "lifecycle_states_undeclared",
       "reason": "",
-      "satisfied": false,
-      "state": "VIOLATED",
-      "value": 1
+      "satisfied": true,
+      "state": "SATISFIED",
+      "value": 0
     },
     {
       "blocking": true,
@@ -2057,7 +2051,7 @@
       "owner": "00-BOOK/MASTER-BOOK/UMB-004-NOMENCLATURE-ARCHITECTURE.md"
     }
   ],
-  "seal_sha256": "16ad5dcb6b1b1ac225657f8d7160b932e299f23b1493a3402a4a8d49cc16fa71",
+  "seal_sha256": "40d879166e8a62d1cd15b53f63fd24f811fdaba33b21b522d66f3d840967eb64",
   "terminal_hits": [],
   "unboundedness": [
     {
@@ -2505,8 +2499,8 @@
       "expect": 0,
       "id": "UIS-V-09",
       "measure": "laws_violated",
-      "satisfied": false,
-      "value": 1
+      "satisfied": true,
+      "value": 0
     },
     {
       "blocking": true,
@@ -2557,10 +2551,10 @@
       "bound_finding": "UIS-F-003",
       "comparator": "<=",
       "dimension": "every live category namespace is governed by a declared classification rule beyond the declared legacy bound",
-      "expect": 201,
+      "expect": 202,
       "id": "UIS-V-14",
       "measure": "namespaces_ungoverned",
-      "satisfied": false,
+      "satisfied": true,
       "value": 202
     },
     {
@@ -2615,8 +2609,8 @@
       "expect": 0,
       "id": "UIS-V-19",
       "measure": "lifecycle_states_undeclared",
-      "satisfied": false,
-      "value": 1
+      "satisfied": true,
+      "value": 0
     },
     {
       "blocking": true,

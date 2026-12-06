@@ -11,7 +11,7 @@
 | RD-01 | Assimilation | 488/550 fully assimilated | FAIL |
 | RD-02 | Canonical ownership | 488/550 declared, 0 competing | FAIL |
 | RD-03 | Authority declaration | 275/550 declared at the canonical home | FAIL |
-| RD-04 | Implementation | 339/550 in code | FAIL |
+| RD-04 | Implementation | 340/550 in code | FAIL |
 | RD-05 | Validation | 139/550 evidenced | FAIL |
 | RD-06 | Verification | 255/550 evidenced | FAIL |
 | RD-07 | Certification | 241/550 carry the declared disclosure token | FAIL |
@@ -52,8 +52,8 @@
 | constitution | 463 | 84.18% | INCOMPLETE |
 | capability | 79 | 14.36% | INCOMPLETE |
 | requirement | 550 | 100.0% | COMPLETE |
-| implementation | 339 | 61.64% | INCOMPLETE |
-| test | 226 | 41.09% | INCOMPLETE |
+| implementation | 340 | 61.82% | INCOMPLETE |
+| test | 230 | 41.82% | INCOMPLETE |
 | evidence | 255 | 46.36% | INCOMPLETE |
 | certification | 241 | 43.82% | INCOMPLETE |
 
@@ -64,4 +64,4 @@ Repository readiness is **NOT ESTABLISHED**. 12 of
 (488/550), which the mission makes a
 precondition for continuing implementation at all.
 
-*Seal `84140fa64e5f3749` · END 06 · AUTHORITY = NONE (DERIVED TRUTH).*
+*Seal `d5adfc13ba7d4ea9` · END 06 · AUTHORITY = NONE (DERIVED TRUTH).*

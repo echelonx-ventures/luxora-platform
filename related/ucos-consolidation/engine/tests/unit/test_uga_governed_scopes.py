@@ -114,7 +114,8 @@ def test_no_scope_lists_this_projects_own_files(uga):
 def test_every_declared_exclusion_holds(uga):
     for scope in uga._scopes():
         excluded = tuple(scope.get("exclude_prefixes") or ())
-        listed = [k.split(":", 1)[1] for k in uga._scoped_ls() if k.startswith(scope["scope_id"] + ":")]
+        prefix = scope["scope_id"] + ":"
+        listed = [k.split(":", 1)[1] for k in uga._scoped_ls() if k.startswith(prefix)]
         assert listed, f"scope {scope['scope_id']} lists nothing"
         assert not [p for p in listed if p.startswith(excluded)]
 
@@ -124,9 +125,12 @@ def test_the_scoped_boundary_is_what_git_tracks(uga):
         root = uga._scope_root(scope)
         tracked = subprocess.run(  # noqa: S603
             ["git", "-C", root, "ls-files", "-z", "--cached", "--exclude-standard"],  # noqa: S607
-            capture_output=True, text=True, check=True,
+            capture_output=True,
+            text=True,
+            check=True,
         ).stdout.split("\0")
-        listed = {k.split(":", 1)[1] for k in uga._scoped_ls() if k.startswith(scope["scope_id"] + ":")}
+        prefix = scope["scope_id"] + ":"
+        listed = {k.split(":", 1)[1] for k in uga._scoped_ls() if k.startswith(prefix)}
         assert listed <= set(tracked)
 
 
@@ -141,7 +145,8 @@ def test_every_scoped_object_has_a_declared_owner(uga):
 def test_a_register_outranks_a_rule(uga):
     """lib/price-book.js is in the platform's code register; no prefix rule may override it."""
     scope = next(s for s in uga._scopes() if s["scope_id"] == "luxora")
-    assert uga._scope_owner(scope, "lib/price-book.js") not in ("", scope["ownership"]["default_owner"])
+    result = uga._scope_owner(scope, "lib/price-book.js")
+    assert result not in ("", scope["ownership"]["default_owner"])
 
 
 def test_the_longest_prefix_wins_and_the_default_is_last(uga):
@@ -151,7 +156,10 @@ def test_the_longest_prefix_wins_and_the_default_is_last(uga):
         "ownership": {
             "registers": [],
             "exact_rules": [{"path": "a/b/exact.txt", "owner": "Exact"}],
-            "prefix_rules": [{"prefix": "a/", "owner": "Short"}, {"prefix": "a/b/", "owner": "Long"}],
+            "prefix_rules": [
+                {"prefix": "a/", "owner": "Short"},
+                {"prefix": "a/b/", "owner": "Long"},
+            ],
             "default_owner": "Default",
         },
     }

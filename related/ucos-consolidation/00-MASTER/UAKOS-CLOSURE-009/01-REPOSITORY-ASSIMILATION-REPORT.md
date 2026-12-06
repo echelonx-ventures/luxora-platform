@@ -138,4 +138,4 @@ No object type receives privileged treatment: the same eight participations are 
 | Hard-coded limits / object types / zones / dimensions | CLEAN | families, zones, dimensions and lattice levels are all read or configured, never enumerated as a closed set in the engine |
 | Silent repair | CLEAN | absent optional inputs are recorded as ABSENT and degrade the measurement visibly |
 
-*Seal `84140fa64e5f3749` · END 01 · AUTHORITY = NONE (DERIVED TRUTH).*
+*Seal `d5adfc13ba7d4ea9` · END 01 · AUTHORITY = NONE (DERIVED TRUTH).*
