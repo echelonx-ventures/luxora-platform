@@ -15,8 +15,14 @@ DOMAIN="luxora.echelonxventures.org"
 # Email for Let's Encrypt / ACME
 ACME_EMAIL="admin@${DOMAIN}"
 
-# Compartment OCID (root compartment shown in your console)
-COMPARTMENT_OCID=""  # <-- FILL: from Identity → Compartments → root
+# Compartment OCIDs
+# Root compartment (tenancy) - for VCN, subnet, security list, public IP lookups
+# Get from Console → Tenancy Details → Tenancy OCID (format: ocid1.tenancy.oc1..)
+ROOT_COMPARTMENT_OCID=""  # <-- FILL: Tenancy OCID from Console → Tenancy Details
+
+# Luxora child compartment - for compute instances, Object Storage, IAM user credentials
+# Get from Console → Identity → Compartments → Luxora
+COMPARTMENT_OCID=""  # <-- FILL: Luxora compartment OCID
 
 # SSH public key for VM access
 SSH_PUB_KEY=""  # <-- FILL: cat ~/.ssh/id_ed25519.pub
@@ -57,6 +63,24 @@ need oci
 need jq
 need openssl
 
+# ─── Validate Required Config ───
+if [[ -z "${ROOT_COMPARTMENT_OCID}" ]]; then
+  echo "❌ ROOT_COMPARTMENT_OCID not set — get Tenancy OCID from Console → Tenancy Details"
+  exit 1
+fi
+if [[ -z "${COMPARTMENT_OCID}" ]]; then
+  echo "❌ COMPARTMENT_OCID not set — get Luxora compartment OCID from Console → Identity → Compartments"
+  exit 1
+fi
+if [[ -z "${SSH_PUB_KEY}" ]]; then
+  echo "❌ SSH_PUB_KEY not set — run: cat ~/.ssh/id_ed25519.pub"
+  exit 1
+fi
+if [[ -z "${IMAGE_OCID}" || "${IMAGE_OCID}" == *"..."* ]]; then
+  echo "❌ IMAGE_OCID not set — get Ubuntu 24.04 Arm image OCID from Console → Images → Canonical"
+  exit 1
+fi
+
 # ─── Generate Secrets ───
 echo "🔐 Generating secrets..."
 LUXORA_MASTER_KEY=$(openssl rand -hex 32)
@@ -76,17 +100,17 @@ echo ""
 # ─── Resolve OCIDs ───
 echo "🔍 Resolving resource OCIDs..."
 
-VCN_OCID=$(oci network vcn list --compartment-id "${COMPARTMENT_OCID}" --query "data[?display-name=='${VCN_NAME}'].id | [0]" --raw-output)
+VCN_OCID=$(oci network vcn list --compartment-id "${ROOT_COMPARTMENT_OCID}" --query "data[?display-name=='${VCN_NAME}'].id | [0]" --raw-output)
 if [[ -z "${VCN_OCID}" || "${VCN_OCID}" == "null" ]]; then echo "❌ VCN not found"; exit 1; fi
 echo "   VCN: ${VCN_OCID}"
 
-PUBLIC_SUBNET_OCID=$(oci network subnet list --compartment-id "${COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?display-name=='${PUBLIC_SUBNET_NAME}'].id | [0]" --raw-output)
+PUBLIC_SUBNET_OCID=$(oci network subnet list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?display-name=='${PUBLIC_SUBNET_NAME}'].id | [0]" --raw-output)
 echo "   Public Subnet: ${PUBLIC_SUBNET_OCID}"
 
-SECURITY_LIST_OCID=$(oci network security-list list --compartment-id "${COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?display-name=='${SECURITY_LIST_NAME}'].id | [0]" --raw-output)
+SECURITY_LIST_OCID=$(oci network security-list list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?display-name=='${SECURITY_LIST_NAME}'].id | [0]" --raw-output)
 echo "   Security List: ${SECURITY_LIST_OCID}"
 
-PUBLIC_IP_OCID=$(oci network public-ip list --compartment-id "${COMPARTMENT_OCID}" --scope REGION --query "data[?display-name=='${PUBLIC_IP_NAME}'].id | [0]" --raw-output)
+PUBLIC_IP_OCID=$(oci network public-ip list --compartment-id "${ROOT_COMPARTMENT_OCID}" --scope REGION --query "data[?display-name=='${PUBLIC_IP_NAME}'].id | [0]" --raw-output)
 PUBLIC_IP_ADDR=$(oci network public-ip get --public-ip-id "${PUBLIC_IP_OCID}" --query "data.\"ip-address\"" --raw-output)
 echo "   Public IP: ${PUBLIC_IP_ADDR} (${PUBLIC_IP_OCID})"
 
