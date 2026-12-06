@@ -22,6 +22,6 @@
 | Corpus class | Exports | Canonical | Currency |
 |---|---|---|---|
 | EXPORT-ARCHIVE | 2 | `ac1451ac4015cf8b` | CURRENT |
-| EXPORT-DOCUMENT | 2 | `04-REFERENCE/ChatGPT Chat-1.docx` | CURRENT |
+| EXPORT-DOCUMENT | 2 | `04-REFERENCE/ChatGPT Chat.docx` | CURRENT |
 
 **CORPUS CURRENT** — `UKAP-001` D-1: COMPLETE.

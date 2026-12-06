@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-24T11:49:18+00:00",
+  "generated_at": "2026-12-06T08:36:54+00:00",
   "generator_version": "1.0.0",
   "count": 1691,
   "artifacts": [
@@ -48534,7 +48534,7 @@
       ],
       "path": "03-CONSTITUTIONAL-UNBOUNDEDNESS-CERTIFICATION.md",
       "return_link": "00-BOOK/UCOS-BOOK-000000-UNIVERSAL-MASTER-KNOWLEDGE-BOOK.md",
-      "content_hash": "d2a507a76814fd22b9a18379c7cc6a2a40cd97ccd1e239eaf14f85eff142d9f0",
+      "content_hash": "3e66e1b5dd5236d03d355d7924e546b81637f42e72fbffcee4d6a4126ff67d25",
       "traceability": {
         "requirement": [],
         "architecture": [
@@ -55037,7 +55037,7 @@
       ],
       "path": "platform/universal_ownership/catalog/ucos-ownership-declarations.json",
       "return_link": "00-BOOK/UCOS-BOOK-000000-UNIVERSAL-MASTER-KNOWLEDGE-BOOK.md",
-      "content_hash": "5e6f1f7c06b8c8357184419b5a729fb66508b40c8e97ecf3dbb1d87271c948a3",
+      "content_hash": "92d50ec6cba1a65fd1fd2990e4284bdd8d7c0077b7cc4fc753ff6cc0ad12d5bc",
       "traceability": {
         "requirement": [],
         "architecture": [
@@ -67807,7 +67807,7 @@
       ],
       "path": "UCOS-OMEGA-INFINITY-BLOCKER-CLOSURE-STATUS-REGISTER.md",
       "return_link": "00-BOOK/UCOS-BOOK-000000-UNIVERSAL-MASTER-KNOWLEDGE-BOOK.md",
-      "content_hash": "8f676567b408e6db8497f96eba5a869f1ab502f75154063228a48153d7032b74",
+      "content_hash": "68b8c9c3fa927cfa5d43eced67b849e0aa9d56d13eaa00ca91f9d59f55aa1aaa",
       "traceability": {
         "requirement": [],
         "architecture": [

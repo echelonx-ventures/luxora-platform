@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-09-24T11:49:18+00:00",
+  "generated_at": "2026-12-06T08:36:54+00:00",
   "generator_version": "1.0.0",
   "counts": {
-    "change_events": 1837,
+    "change_events": 1840,
     "versioned_artifacts": 1691,
     "lineage_nodes": 1691,
     "artifacts_with_predecessors": 5,
@@ -10,7 +10,7 @@
   },
   "change_event_histogram": {
     "Created": 1691,
-    "Modified": 139,
+    "Modified": 142,
     "Version-Incremented": 7
   },
   "evolution_timeline": [
@@ -11035,6 +11035,24 @@
       "at": "2026-09-24T11:49:18+00:00",
       "subject": "UCOS-UCOSOM-000019",
       "kind": "Modified"
+    },
+    {
+      "change_id": "UCHG-000001838",
+      "at": "2026-12-06T08:36:54+00:00",
+      "subject": "UCOS-CON-000046",
+      "kind": "Modified"
+    },
+    {
+      "change_id": "UCHG-000001839",
+      "at": "2026-12-06T08:36:54+00:00",
+      "subject": "UCOS-PLT-000063",
+      "kind": "Modified"
+    },
+    {
+      "change_id": "UCHG-000001840",
+      "at": "2026-12-06T08:36:54+00:00",
+      "subject": "UCOS-UCOSOM-000019",
+      "kind": "Modified"
     }
   ],
   "change_events": [
@@ -21896,7 +21914,12 @@
       "snapshot_seq": 1,
       "from": null,
       "to": "ACTIVE",
-      "commit": null
+      "commit": {
+        "commit": "0515e654d2e5",
+        "date": "2026-11-21T09:10:57+05:30",
+        "author": "Echelon Ventures",
+        "subject": "merge(related): UCOS-CONSOLIDATION into related/ucos-consolidation with its history (880 commits, branch integration/consolidation-trunk)"
+      }
     },
     {
       "change_id": "UCHG-000001087",
@@ -24196,7 +24219,12 @@
       "snapshot_seq": 1,
       "from": null,
       "to": "ACTIVE",
-      "commit": null
+      "commit": {
+        "commit": "0515e654d2e5",
+        "date": "2026-11-21T09:10:57+05:30",
+        "author": "Echelon Ventures",
+        "subject": "merge(related): UCOS-CONSOLIDATION into related/ucos-consolidation with its history (880 commits, branch integration/consolidation-trunk)"
+      }
     },
     {
       "change_id": "UCHG-000001317",
@@ -27437,10 +27465,10 @@
       "from": null,
       "to": "ACTIVE",
       "commit": {
-        "commit": "37eac815597f",
-        "date": "2026-09-24T08:40:27+05:30",
+        "commit": "0515e654d2e5",
+        "date": "2026-11-21T09:10:57+05:30",
         "author": "Echelon Ventures",
-        "subject": "A6-5 was recorded as holding on a run that never produced a verdict"
+        "subject": "merge(related): UCOS-CONSOLIDATION into related/ucos-consolidation with its history (880 commits, branch integration/consolidation-trunk)"
       }
     },
     {
@@ -29291,7 +29319,12 @@
       "snapshot_seq": 2,
       "from": "96aa2be26454f7d618ddebb00281bb195f8576f3dbc9521cc1081c40b95146cd",
       "to": "369dc75b0fad2747e469b983ce5e92914af9ddd0a0d78dc02549458561ecec23",
-      "commit": null
+      "commit": {
+        "commit": "0515e654d2e5",
+        "date": "2026-11-21T09:10:57+05:30",
+        "author": "Echelon Ventures",
+        "subject": "merge(related): UCOS-CONSOLIDATION into related/ucos-consolidation with its history (880 commits, branch integration/consolidation-trunk)"
+      }
     },
     {
       "change_id": "UCHG-000001826",
@@ -29351,7 +29384,12 @@
       "snapshot_seq": 3,
       "from": "369dc75b0fad2747e469b983ce5e92914af9ddd0a0d78dc02549458561ecec23",
       "to": "5e6f1f7c06b8c8357184419b5a729fb66508b40c8e97ecf3dbb1d87271c948a3",
-      "commit": null
+      "commit": {
+        "commit": "0515e654d2e5",
+        "date": "2026-11-21T09:10:57+05:30",
+        "author": "Echelon Ventures",
+        "subject": "merge(related): UCOS-CONSOLIDATION into related/ucos-consolidation with its history (880 commits, branch integration/consolidation-trunk)"
+      }
     },
     {
       "change_id": "UCHG-000001832",
@@ -29391,12 +29429,7 @@
       "snapshot_seq": 1,
       "from": null,
       "to": "ACTIVE",
-      "commit": {
-        "commit": "0e13b5257d02",
-        "date": "2026-09-24T16:25:21+05:30",
-        "author": "Echelon Ventures",
-        "subject": "Complete blocker resolution work"
-      }
+      "commit": null
     },
     {
       "change_id": "UCHG-000001836",
@@ -29406,12 +29439,7 @@
       "snapshot_seq": 1,
       "from": null,
       "to": "IMPLEMENTED",
-      "commit": {
-        "commit": "0e13b5257d02",
-        "date": "2026-09-24T16:25:21+05:30",
-        "author": "Echelon Ventures",
-        "subject": "Complete blocker resolution work"
-      }
+      "commit": null
     },
     {
       "change_id": "UCHG-000001837",
@@ -29422,10 +29450,55 @@
       "from": "34672b5b89fcec54788a87ff491ef2197cf24d51d141dcb94fe5b9bcda66e507",
       "to": "8f676567b408e6db8497f96eba5a869f1ab502f75154063228a48153d7032b74",
       "commit": {
-        "commit": "37eac815597f",
-        "date": "2026-09-24T08:40:27+05:30",
+        "commit": "0515e654d2e5",
+        "date": "2026-11-21T09:10:57+05:30",
         "author": "Echelon Ventures",
-        "subject": "A6-5 was recorded as holding on a run that never produced a verdict"
+        "subject": "merge(related): UCOS-CONSOLIDATION into related/ucos-consolidation with its history (880 commits, branch integration/consolidation-trunk)"
+      }
+    },
+    {
+      "change_id": "UCHG-000001838",
+      "subject": "UCOS-CON-000046",
+      "kind": "Modified",
+      "at": "2026-12-06T08:36:54+00:00",
+      "snapshot_seq": 2,
+      "from": "d2a507a76814fd22b9a18379c7cc6a2a40cd97ccd1e239eaf14f85eff142d9f0",
+      "to": "3e66e1b5dd5236d03d355d7924e546b81637f42e72fbffcee4d6a4126ff67d25",
+      "commit": {
+        "commit": "0515e654d2e5",
+        "date": "2026-11-21T09:10:57+05:30",
+        "author": "Echelon Ventures",
+        "subject": "merge(related): UCOS-CONSOLIDATION into related/ucos-consolidation with its history (880 commits, branch integration/consolidation-trunk)"
+      }
+    },
+    {
+      "change_id": "UCHG-000001839",
+      "subject": "UCOS-PLT-000063",
+      "kind": "Modified",
+      "at": "2026-12-06T08:36:54+00:00",
+      "snapshot_seq": 4,
+      "from": "5e6f1f7c06b8c8357184419b5a729fb66508b40c8e97ecf3dbb1d87271c948a3",
+      "to": "92d50ec6cba1a65fd1fd2990e4284bdd8d7c0077b7cc4fc753ff6cc0ad12d5bc",
+      "commit": {
+        "commit": "0515e654d2e5",
+        "date": "2026-11-21T09:10:57+05:30",
+        "author": "Echelon Ventures",
+        "subject": "merge(related): UCOS-CONSOLIDATION into related/ucos-consolidation with its history (880 commits, branch integration/consolidation-trunk)"
+      }
+    },
+    {
+      "change_id": "UCHG-000001840",
+      "subject": "UCOS-UCOSOM-000019",
+      "kind": "Modified",
+      "at": "2026-12-06T08:36:54+00:00",
+      "snapshot_seq": 3,
+      "from": "8f676567b408e6db8497f96eba5a869f1ab502f75154063228a48153d7032b74",
+      "to": "68b8c9c3fa927cfa5d43eced67b849e0aa9d56d13eaa00ca91f9d59f55aa1aaa",
+      "commit": {
+        "commit": "0515e654d2e5",
+        "date": "2026-11-21T09:10:57+05:30",
+        "author": "Echelon Ventures",
+        "subject": "merge(related): UCOS-CONSOLIDATION into related/ucos-consolidation with its history (880 commits, branch integration/consolidation-trunk)"
       }
     }
   ],
@@ -44158,7 +44231,7 @@
       "current_version": "1.0.0",
       "first_version": "1.0.0",
       "version_depth": 1,
-      "content_baseline": "d2a507a76814fd22b9a18379c7cc6a2a40cd97ccd1e239eaf14f85eff142d9f0",
+      "content_baseline": "3e66e1b5dd5236d03d355d7924e546b81637f42e72fbffcee4d6a4126ff67d25",
       "history": [
         {
           "version": "1.0.0",
@@ -46262,7 +46335,7 @@
       "current_version": "1.0.0",
       "first_version": "1.0.0",
       "version_depth": 1,
-      "content_baseline": "5e6f1f7c06b8c8357184419b5a729fb66508b40c8e97ecf3dbb1d87271c948a3",
+      "content_baseline": "92d50ec6cba1a65fd1fd2990e4284bdd8d7c0077b7cc4fc753ff6cc0ad12d5bc",
       "history": [
         {
           "version": "1.0.0",
@@ -50616,7 +50689,7 @@
       "current_version": "1.0.0",
       "first_version": "1.0.0",
       "version_depth": 1,
-      "content_baseline": "8f676567b408e6db8497f96eba5a869f1ab502f75154063228a48153d7032b74",
+      "content_baseline": "68b8c9c3fa927cfa5d43eced67b849e0aa9d56d13eaa00ca91f9d59f55aa1aaa",
       "history": [
         {
           "version": "1.0.0",

@@ -1,5 +1,5 @@
 {
-  "assessment_digest": "e44c2801380c4e4d37d11ae269eed5ee4a3c7837e45764e043fc476d6063511e",
+  "assessment_digest": "3b40ade29d56272513b9e6bad9ff936b40b23fbdff4a5d7863df1e29619b1649",
   "counts": {
     "construct_classes": 33,
     "criteria": 16,
@@ -559,7 +559,7 @@
     {
       "clause": "00-BOOK/CONTROL-TOWER/UCOS-Ω∞-REG-AUTO-001-AUTOMATIC-ARTIFACT-REGISTRATION-STANDARD.md §16.3",
       "dimension": "Complete registry synchronization",
-      "evidence": "1689 registered artifacts, declared count agrees, identities unique — the registry projection is internally synchronized",
+      "evidence": "1691 registered artifacts, declared count agrees, identities unique — the registry projection is internally synchronized",
       "id": "UCEF-VAL-09",
       "probe": "registry_synchronized",
       "satisfied": true,

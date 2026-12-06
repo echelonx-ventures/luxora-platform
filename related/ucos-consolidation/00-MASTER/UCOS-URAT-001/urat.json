@@ -10,8 +10,8 @@
   "counts": {
     "attributions_derived": 4,
     "attributions_recorded": 2,
-    "discovered": 17,
-    "excluded": 11,
+    "discovered": 18,
+    "excluded": 12,
     "records": 6,
     "records_admitting_freeze": 6,
     "records_valid": 6,
@@ -38,6 +38,7 @@
       "00-MASTER/UCOS-CRAT-001/04-CANONICAL-OWNERSHIP-RATIFICATION.md",
       "00-MASTER/UCOS-CRAT-001/06-GOVERNANCE-RATIFICATION.md",
       "00-MASTER/UCOS-CRAT-001/09-RATIFICATION-CERTIFICATE.md",
+      "00-MASTER/UCOS-OMEGA-INFINITY-BLOCKER-CLOSURE/BC-4-RATIFICATION-PETITION.md",
       "02-MASTER/UCOS-RAT-001-REPOSITORY-RATIFICATION-DETERMINATION.md",
       "02-MASTER/UCOS-RAT-002-CONSTITUENT-RATIFICATION-AND-TIER-1-CLOSURE-DETERMINATION.md",
       "02-MASTER/UCOS-Ω∞-CONSTITUTIONAL-RATIFICATION-REPORT.md"
@@ -92,6 +93,11 @@
         "class": "COMPONENT-OF-REGISTERED-RECORD",
         "path": "00-MASTER/UCOS-CRAT-001/06-GOVERNANCE-RATIFICATION.md",
         "reason": "Component of URAT-REC-02; carried there as evidence."
+      },
+      {
+        "class": "PETITION",
+        "path": "00-MASTER/UCOS-OMEGA-INFINITY-BLOCKER-CLOSURE/BC-4-RATIFICATION-PETITION.md",
+        "reason": "A petition requests ratification; it does not perform it. It records the 550-subject ownership partition offered for ratification and the ratifier's signature, but CEP-006 VII.1 requires a decision to yield exactly one outcome and a petition yields none until the ratification act it solicits is completed and registered. Its effect is tracked in the blocker register as BC-4 A4-6/A4-7."
       },
       {
         "class": "ANALYSIS",
@@ -587,7 +593,7 @@
       "rule": "ratification authority is never self-conferred by execution authority"
     }
   ],
-  "seal_sha256": "546c2f5b1027d3d0dfeef685549801311517d5b649b49c324b3e95a29fb1494f",
+  "seal_sha256": "4acca121b13f4dc4a8820f3d68b7e27213d4a3f3ddedcfa4e2dccadb69dd0ed5",
   "states": [
     {
       "admits_to_freeze": false,

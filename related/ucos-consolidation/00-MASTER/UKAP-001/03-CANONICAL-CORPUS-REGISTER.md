@@ -9,7 +9,7 @@
 | Corpus class | Canonical export | Location(s) | Extent | Identity (first 16) |
 |---|---|---|---|---|
 | EXPORT-ARCHIVE | `ac1451ac4015cf8b` | `external:46244e1f09989bb95cd3e4415961d3e48dbe841d2f72c46166e91c44cbb2ec95-2026-07-29-12-03-41-1d48b6b6d0504018bba29c16b1c54e80` · `external:46244e1f09989bb95cd3e4415961d3e48dbe841d2f72c46166e91c44cbb2ec95-2026-07-29-12-03-41-1d48b6b6d0504018bba29c16b1c54e80.zip` | 382 conversations | ac1451ac4015cf8b |
-| EXPORT-DOCUMENT | `04-REFERENCE/ChatGPT Chat-1.docx` | `04-REFERENCE/ChatGPT Chat-1.docx` | 71144 bytes | 1fbdb8248ef63b27 |
+| EXPORT-DOCUMENT | `04-REFERENCE/ChatGPT Chat.docx` | `04-REFERENCE/ChatGPT Chat.docx` | 96420 bytes | e92a893135027d23 |
 
 ## Canonical-exclusive knowledge (EXPORT-ARCHIVE)
 

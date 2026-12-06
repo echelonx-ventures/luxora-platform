@@ -60,7 +60,7 @@
       "kind": "registry-artifact",
       "name": "Universal Registry adapter",
       "note": "Supplies the registration graph and the capability category space.",
-      "objects": 1689,
+      "objects": 1691,
       "pointer": "artifacts",
       "provider": "PRV-REGISTRY",
       "providers_matched": 1,
@@ -71,7 +71,7 @@
       "kind": "lineage-record",
       "name": "Universal Lineage adapter",
       "note": "Supplies the lineage graph as a derived projection over recorded snapshot history. An empty id mapping means the collection key IS the identity, so a keyed store needs no engine change. No new lineage store is created (UCI-001 Part XVI.5).",
-      "objects": 1720,
+      "objects": 1722,
       "pointer": "history",
       "provider": "PRV-LEDGER",
       "providers_matched": 1,
@@ -595,11 +595,11 @@
     "capabilities_created": 0,
     "capabilities_unowned": 0,
     "capability_artifacts_unresolved": 0,
-    "capability_nodes_discovered": 1710,
+    "capability_nodes_discovered": 1712,
     "cko_identity_collisions": 0,
     "cko_kind_registry_closed": 0,
     "cko_reference_ambiguities": 0,
-    "ckos_discovered": 4482,
+    "ckos_discovered": 4486,
     "ckos_of_unknown_kind": 0,
     "ckos_without_provenance": 0,
     "ckos_without_semantic_identity": 0,
@@ -619,7 +619,7 @@
     "knowledge_objects_discovered": 159,
     "lifecycle_authorities_unresolved": 0,
     "limit_tokens_present": 0,
-    "lineage_records_discovered": 1720,
+    "lineage_records_discovered": 1722,
     "parallel_authority_claims": 0,
     "providers_not_open": 0,
     "providers_unlocated": 0,
@@ -628,7 +628,7 @@
     "readiness_owners_unresolved": 0,
     "record_write_intersections": 0,
     "reentry_declarations_absent": 0,
-    "registry_artifacts_discovered": 1689,
+    "registry_artifacts_discovered": 1691,
     "relations_discovered": 549,
     "relations_of_unknown_type": 0,
     "relationship_ckos_discovered": 549,
@@ -1159,7 +1159,7 @@
     }
   ],
   "gate": "OPEN",
-  "graph_digest": "dc659c9659bd128442a8dd29f5b622f525c4d8fb9a3d6c6c690cc1cf021af5d1",
+  "graph_digest": "5f11485c9586d727baf29801eb0b7c66e4cc511b2f1a67406ae0b6183168c22f",
   "graphs": [
     {
       "edge_relations": [
@@ -1189,7 +1189,7 @@
         "governance-programme",
         "registry-artifact"
       ],
-      "nodes": 1710,
+      "nodes": 1712,
       "relations_known": true
     },
     {
@@ -1286,7 +1286,7 @@
       "node_kinds": [
         "registry-artifact"
       ],
-      "nodes": 1689,
+      "nodes": 1691,
       "relations_known": true
     },
     {
@@ -1298,7 +1298,7 @@
       "node_kinds": [
         "lineage-record"
       ],
-      "nodes": 1720,
+      "nodes": 1722,
       "relations_known": true
     },
     {
@@ -1961,7 +1961,7 @@
       "owner": "00-BOOK/MASTER-BOOK/UMB-010-LINEAGE-ARCHITECTURE.md",
       "owner_located": true,
       "ready": true,
-      "value": 1720
+      "value": 1722
     },
     {
       "comparator": ">=",
@@ -14171,7 +14171,7 @@
       "goal": "Execute the Universal Constitutional Lifecycle over the Universal Constitutional Lifecycle itself.",
       "id": "GOAL-SELF",
       "note": "Self-application. The lifecycle is the first capability the lifecycle governs, which is what makes it a substrate rather than a description.",
-      "run_id": "7138dc9d1071fd09af9a5b4143391ae1476050be065077685908990ff7da00b0",
+      "run_id": "db4d0b091cc1f2b7efff42c6c323092722d29644c9638be4c33686f28e90f814",
       "stages_admitted": 45,
       "stages_traversed": 45,
       "steps": [
@@ -14677,7 +14677,7 @@
       "goal": "Engineer the Universal Constitutional Engineering Substrate required for the Autonomous Constitutional Engineering Engine.",
       "id": "GOAL-SUBSTRATE",
       "note": "The Ω-E04→Ω-E05 handover goal.",
-      "run_id": "e6544b7bd22b96d6e970bdbc3eee78a92ea11a9ab63d93b349b8e8796f1f57eb",
+      "run_id": "8178e91b595bc01b601e3cdcee0e733d288043d128d5c22a40b0a06c179a6d9c",
       "stages_admitted": 45,
       "stages_traversed": 45,
       "steps": [
@@ -15183,7 +15183,7 @@
       "goal": "Engineer an arbitrary future canonical capability that Repository Truth does not yet record.",
       "id": "GOAL-ARBITRARY-CAPABILITY",
       "note": "Proves universal applicability WITHOUT naming a capability: the traversal is identical for every goal, so no capability needs its own methodology and no capability list exists to be incomplete.",
-      "run_id": "f8516b414ce4e063afe12f3593ec274dfbc5fe68eabb80fb1168decb9b819992",
+      "run_id": "ee6449306f6127d5014cfc9cf4ca61dbfb4e621fad2212efeb4ec995c7da06c1",
       "stages_admitted": 45,
       "stages_traversed": 45,
       "steps": [
@@ -15685,7 +15685,7 @@
       ]
     }
   ],
-  "seal_sha256": "3b0ae2bbf37ffee32f0745802ddac7d12d8bb39d50a30104cd968c2f1850bc9b",
+  "seal_sha256": "e43a72f375f4d2fed664d6894c4f078bff4a0a51c8c30cdc7824e187d78340af",
   "self_evolution": [
     {
       "anchor": "",
@@ -19557,7 +19557,7 @@
       "measure": "capability_nodes_discovered",
       "requirement": "the capability graph is discovered, never enumerated by this programme",
       "satisfied": true,
-      "value": 1710
+      "value": 1712
     },
     {
       "blocking": true,

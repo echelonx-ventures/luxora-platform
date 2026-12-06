@@ -80,7 +80,11 @@
       "WAVE01READIN"
     ]
   },
-  "blocking_failures": [],
+  "blocking_failures": [
+    "UIS-V-09",
+    "UIS-V-14",
+    "UIS-V-19"
+  ],
   "bookkeeping": [
     {
       "bound": true,
@@ -1104,13 +1108,13 @@
     "identity_records_claiming_authority": 0,
     "identity_records_with_secret_field": 0,
     "laws_unbound": 0,
-    "laws_violated": 0,
-    "lifecycle_states_undeclared": 0,
+    "laws_violated": 1,
+    "lifecycle_states_undeclared": 1,
     "mechanisms_unclassified": 0,
     "mechanisms_unresolved": 0,
     "namespace_partition_ambiguities": 28,
     "namespaces_near_capacity": 0,
-    "namespaces_ungoverned": 201,
+    "namespaces_ungoverned": 202,
     "nonsource_identity_admissions": 25,
     "planes_unrealized": 0,
     "realization_obligations_unmet": 0,
@@ -1124,19 +1128,21 @@
   },
   "counts": {
     "declared_namespaces": 50,
-    "live_namespaces": 237,
+    "live_namespaces": 238,
     "namespace_capacity": 1000000,
     "namespace_width": 6,
-    "recorded_histories": 1720,
-    "recorded_identities": 1720,
-    "registered_identities": 1689
+    "recorded_histories": 1722,
+    "recorded_identities": 1722,
+    "registered_identities": 1691
   },
-  "determination": "IDENTITY-CONFORMANCE-BOUND",
+  "determination": "IDENTITY-CONFORMANCE-NOT-ESTABLISHED",
   "evidence": {
     "authority_hits": [],
     "dangling": [],
     "secret_hits": [],
-    "undeclared_states": []
+    "undeclared_states": [
+      "IMPLEMENTED"
+    ]
   },
   "exit_criteria": [
     {
@@ -1275,7 +1281,7 @@
       "why_not_repaired": "Adopting the parsing reading would require amending AIF-L02 and UIS-P-06, which is an act of their owners and not of a measurement. The reading is disclosed so it can be overturned by the owner rather than silently assumed here."
     }
   ],
-  "gate": "OPEN",
+  "gate": "CLOSED",
   "grammar": "^UCOS-[A-Z][A-Z0-9]{1,11}-[0-9]{6}$",
   "immutability": {
     "disjoint": true,
@@ -1493,9 +1499,9 @@
       "measurable": true,
       "measure": "lifecycle_states_undeclared",
       "reason": "",
-      "satisfied": true,
-      "state": "SATISFIED",
-      "value": 0
+      "satisfied": false,
+      "state": "VIOLATED",
+      "value": 1
     },
     {
       "blocking": true,
@@ -1759,9 +1765,9 @@
     "intelligence/UCOS-RIE-SNAPSHOT.json"
   ],
   "peak_namespace": {
-    "fraction": 0.003151,
+    "fraction": 0.00316,
     "namespace": "EXDOC",
-    "used": 3151
+    "used": 3160
   },
   "planes": [
     {
@@ -2051,7 +2057,7 @@
       "owner": "00-BOOK/MASTER-BOOK/UMB-004-NOMENCLATURE-ARCHITECTURE.md"
     }
   ],
-  "seal_sha256": "2c6b83302714db66d7d315bb77ce4bc1402ede394ae89df21683593bf2e4ad8d",
+  "seal_sha256": "16ad5dcb6b1b1ac225657f8d7160b932e299f23b1493a3402a4a8d49cc16fa71",
   "terminal_hits": [],
   "unboundedness": [
     {
@@ -2248,6 +2254,7 @@
     "FINALI",
     "FINALIMPLEME",
     "FINALRECOMME",
+    "FINALS",
     "FINALU",
     "FOUNDATIONFR",
     "GAPCLASSIFIC",
@@ -2498,8 +2505,8 @@
       "expect": 0,
       "id": "UIS-V-09",
       "measure": "laws_violated",
-      "satisfied": true,
-      "value": 0
+      "satisfied": false,
+      "value": 1
     },
     {
       "blocking": true,
@@ -2553,8 +2560,8 @@
       "expect": 201,
       "id": "UIS-V-14",
       "measure": "namespaces_ungoverned",
-      "satisfied": true,
-      "value": 201
+      "satisfied": false,
+      "value": 202
     },
     {
       "blocking": true,
@@ -2608,8 +2615,8 @@
       "expect": 0,
       "id": "UIS-V-19",
       "measure": "lifecycle_states_undeclared",
-      "satisfied": true,
-      "value": 0
+      "satisfied": false,
+      "value": 1
     },
     {
       "blocking": true,

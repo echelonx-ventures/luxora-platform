@@ -11,11 +11,11 @@
 | Certified | Evidence |
 |---|---|
 | Export discovery is implemented, not documented | `corpus_engine.py` structural discovery over the configured corpus roots |
-| Newest-export detection is content-derived | Register 02 — canonical EXPORT-ARCHIVE `ac1451ac4015cf8b`, canonical EXPORT-DOCUMENT `04-REFERENCE/ChatGPT Chat-1.docx` |
+| Newest-export detection is content-derived | Register 02 — canonical EXPORT-ARCHIVE `ac1451ac4015cf8b`, canonical EXPORT-DOCUMENT `04-REFERENCE/ChatGPT Chat.docx` |
 | Canonical input resolution is recorded | Register 03 + `corpus.json` (`canonical_archive`, `canonical_document`) |
 | Stale corpus is rejected automatically | CC-04/CC-05/CC-06/CC-07 are blocking; `make corpus-gate` exits non-zero |
 | Assimilation cannot run against an unverified corpus | `assimilate`, `assimilate-replay` and `assimilate-gate` depend on `corpus-gate` |
-| Determinism | no timestamps are emitted; regeneration is byte-identical; seal `7865284947d038c7` |
+| Determinism | no timestamps are emitted; regeneration is byte-identical; seal `7df38187bc3accf4` |
 | Knowledge Once | an export discovered at several locations is one export (content identity); no corpus is counted or assimilated twice |
 | Repository Truth | consumption is measured from committed in-repo baselines only; the external corpus is read-only |
 

@@ -137,7 +137,7 @@
       "kind": "registered-artifact",
       "name": "Registered artifacts",
       "note": "the source of REGISTERED constitutional identity for a relationship target",
-      "objects": 1689,
+      "objects": 1691,
       "pointer": "artifacts",
       "provider": "PRV-REGISTRY",
       "providers_matched": 1,
@@ -148,7 +148,7 @@
       "kind": "lineage-record",
       "name": "Lineage and bookkeeping records",
       "note": "a keyed store: the mapping key IS the identity, which needs no adapter change and no engine change",
-      "objects": 1720,
+      "objects": 1722,
       "pointer": "by_path",
       "provider": "PRV-LEDGER",
       "providers_matched": 1,
@@ -712,7 +712,7 @@
     "capabilities_created": 0,
     "capabilities_unowned": 0,
     "cko_identity_collisions": 0,
-    "ckos_discovered": 4468,
+    "ckos_discovered": 4472,
     "ckos_of_unknown_kind": 0,
     "ckos_without_semantic_identity": 0,
     "closed_enumerations_declared": 0,
@@ -752,7 +752,7 @@
     "objects_from_invariants": 48,
     "objects_from_lifecycle": 45,
     "objects_from_pipeline": 44,
-    "objects_from_registry": 1689,
+    "objects_from_registry": 1691,
     "parallel_authority_claims": 0,
     "privileged_branches": 0,
     "providers_not_open": 0,
@@ -1614,7 +1614,7 @@
       "measure": "ckos_discovered",
       "measured": true,
       "reusable_as": "a composable object graph any further measurement reads without re-parsing its owners",
-      "value": 4468
+      "value": 4472
     },
     {
       "id": "EK-05",
@@ -5672,7 +5672,7 @@
       "subject_located": true
     }
   ],
-  "graph_digest": "bf29ff21ed92c532353b0d3b6008e54edd20a9c70a9117939397325efac01b2d",
+  "graph_digest": "ef9bfa2860a75e6e72e5141a1184fa402a196a2c9fae105cb711d7435234edd6",
   "graphs": [
     {
       "composed": true,
@@ -6098,7 +6098,7 @@
         "measure_declared": true,
         "measure_located": true,
         "measure_met": true,
-        "measure_value": 1710,
+        "measure_value": 1712,
         "outside_own_home": true,
         "owner_located": true,
         "properties_unmet": false
@@ -6106,7 +6106,7 @@
       "invariant": "Universal Capability Discovery",
       "measure": "counters.capability_nodes_discovered",
       "measure_source": "00-MASTER/UCL-000001/ucl.json",
-      "measure_value": 1710,
+      "measure_value": 1712,
       "ordinal": 50,
       "owner": "00-MASTER/UCCEP-000000/uccep-bindings.json",
       "properties": {
@@ -6709,7 +6709,7 @@
         "measure_declared": true,
         "measure_located": true,
         "measure_met": false,
-        "measure_value": 2,
+        "measure_value": 1,
         "outside_own_home": true,
         "owner_located": true,
         "properties_unmet": true
@@ -6717,7 +6717,7 @@
       "invariant": "Universal Execution Coordination",
       "measure": "independent_view.00-MASTER/ACEE-000001.gate_blocking",
       "measure_source": "00-MASTER/UCCEP-000000/uccep.json",
-      "measure_value": 2,
+      "measure_value": 1,
       "ordinal": 180,
       "owner": "00-MASTER/UCOS-RFP-001/rfp-declaration.json",
       "properties": {
@@ -6897,7 +6897,7 @@
         "measure_declared": true,
         "measure_located": true,
         "measure_met": false,
-        "measure_value": 2,
+        "measure_value": 1,
         "outside_own_home": true,
         "owner_located": true,
         "properties_unmet": true
@@ -6905,7 +6905,7 @@
       "invariant": "Universal Validation",
       "measure": "independent_view.00-MASTER/ACEE-000001.blocking_failures",
       "measure_source": "00-MASTER/UCCEP-000000/uccep.json",
-      "measure_value": 2,
+      "measure_value": 1,
       "ordinal": 220,
       "owner": "00-MASTER/UCCEP-000000/uccep-bindings.json",
       "properties": {
@@ -7038,7 +7038,7 @@
         "measure_declared": true,
         "measure_located": true,
         "measure_met": true,
-        "measure_value": 1689,
+        "measure_value": 1691,
         "outside_own_home": true,
         "owner_located": true,
         "properties_unmet": false
@@ -7046,7 +7046,7 @@
       "invariant": "Universal Registration",
       "measure": "counters.registry_artifacts_discovered",
       "measure_source": "00-MASTER/UCL-000001/ucl.json",
-      "measure_value": 1689,
+      "measure_value": 1691,
       "ordinal": 250,
       "owner": "00-BOOK/MASTER-BOOK/UMB-005-REGISTRY-ARCHITECTURE.md",
       "properties": {
@@ -8072,7 +8072,7 @@
         "measure_declared": true,
         "measure_located": true,
         "measure_met": false,
-        "measure_value": 2,
+        "measure_value": 1,
         "outside_own_home": true,
         "owner_located": true,
         "properties_unmet": true
@@ -8080,7 +8080,7 @@
       "invariant": "Auto Integration",
       "measure": "independent_view.00-MASTER/ACEE-000001.blocking_failures",
       "measure_source": "00-MASTER/UCCEP-000000/uccep.json",
-      "measure_value": 2,
+      "measure_value": 1,
       "ordinal": 470,
       "owner": "00-MASTER/UCL-000001/ucl-stage-manifest.json",
       "properties": {
@@ -24178,7 +24178,7 @@
       "target_identified": true
     }
   ],
-  "seal_sha256": "fbd8ce7cd6767d728ca1742c426afa0eb6b94c705afd3a47ac4d2af50dec2930",
+  "seal_sha256": "a795c6340a892550b355d4d7a1fca2dfd5f96528dcebdc0fa253005fe6e7b194",
   "self_evolution": [
     {
       "anchor": "determination",

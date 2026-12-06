@@ -38,4 +38,4 @@ Every mandatory validation dimension and every exit criterion is satisfied, and 
 
 > **Standing.** CERTIFIED-PROVISIONAL — Tier T1 is VACANT (VAC-01 / CMG-OQ-02) and no ratification authority exists within the located corpus (CMG-OQ-01). No determination of this programme is ratified or final.
 
-- Assessment digest: `e44c2801380c4e4d37d11ae269eed5ee4a3c7837e45764e043fc476d6063511e`
+- Assessment digest: `3b40ade29d56272513b9e6bad9ff936b40b23fbdff4a5d7863df1e29619b1649`

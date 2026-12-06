@@ -1,31 +1,31 @@
 {
   "blocking_failures": [],
   "constitutional_traceability": {
-    "artifacts": 1689,
+    "artifacts": 1691,
     "dangling_endpoints": 0,
     "evidence_field_gaps": 0,
     "lineage_cycles": 0,
     "orphans": 0,
-    "relationships": 13811,
+    "relationships": 13815,
     "rooted_and_closed": true,
     "unrooted": 0
   },
   "counts": {
-    "artifacts": 1689,
+    "artifacts": 1691,
     "artifacts_fully_traced": 0,
-    "artifacts_with_any_lane": 1688,
+    "artifacts_with_any_lane": 1690,
     "derivable_not_written": 0,
     "lanes": 13,
     "lanes_with_mechanism": 8,
     "lanes_without_mechanism": 5,
     "obligations": 6,
     "obligations_bound": 6,
-    "relationships": 13811
+    "relationships": 13815
   },
   "derivation": [
     {
-      "already_written": 1688,
-      "artifacts_supported": 1688,
+      "already_written": 1690,
+      "artifacts_supported": 1690,
       "basis": "The located vocabulary declares this type's subject lane to be the architecture lane; the structural edges already exist in the certified corpus but the generator writes no lane entry for them.",
       "cited_edges": [
         "UEDGE-000000002",
@@ -58,9 +58,9 @@
       "artifacts_supported": 38,
       "basis": "Declared subject lane in the located vocabulary.",
       "cited_edges": [
-        "UEDGE-000004443",
-        "UEDGE-000004445",
-        "UEDGE-000004449"
+        "UEDGE-000004447",
+        "UEDGE-000004449",
+        "UEDGE-000004453"
       ],
       "derivable_not_written": 0,
       "id": "UTCE-DR-03",
@@ -73,9 +73,9 @@
       "artifacts_supported": 36,
       "basis": "Declared subject lane in the located vocabulary.",
       "cited_edges": [
-        "UEDGE-000003907",
-        "UEDGE-000003975",
-        "UEDGE-000004045"
+        "UEDGE-000003911",
+        "UEDGE-000003979",
+        "UEDGE-000004049"
       ],
       "derivable_not_written": 0,
       "id": "UTCE-DR-04",
@@ -88,9 +88,9 @@
       "artifacts_supported": 17,
       "basis": "Declared object lane of the located Implements type. The object of a forward Implements edge is its target, and the target is the FROM endpoint of the materialized inverse, so the object lane is measured there. Reading the inverse edge's TO endpoint selected the DECLARER instead of the object — measured 4/36 populated against 17/17 for the object — which counted as headroom a lane entry no located edge supports. Corrected to the endpoint this basis names; the located vocabulary at 00-BOOK/tools/config.py governs the attribution (CMG-000001 XXXIV.5).",
       "cited_edges": [
-        "UEDGE-000003908",
-        "UEDGE-000003910",
-        "UEDGE-000003976"
+        "UEDGE-000003912",
+        "UEDGE-000003914",
+        "UEDGE-000003980"
       ],
       "derivable_not_written": 0,
       "id": "UTCE-DR-05",
@@ -103,9 +103,9 @@
       "artifacts_supported": 24,
       "basis": "Declared subject lane in the located vocabulary.",
       "cited_edges": [
-        "UEDGE-000003587",
-        "UEDGE-000003629",
-        "UEDGE-000003649"
+        "UEDGE-000003591",
+        "UEDGE-000003633",
+        "UEDGE-000003653"
       ],
       "derivable_not_written": 0,
       "id": "UTCE-DR-06",
@@ -118,9 +118,9 @@
       "artifacts_supported": 5,
       "basis": "Declared subject lane in the located vocabulary.",
       "cited_edges": [
-        "UEDGE-000003957",
-        "UEDGE-000004029",
-        "UEDGE-000004095"
+        "UEDGE-000003961",
+        "UEDGE-000004033",
+        "UEDGE-000004099"
       ],
       "derivable_not_written": 0,
       "id": "UTCE-DR-07",
@@ -131,10 +131,10 @@
   ],
   "determination": "CONSTITUTIONAL-TRACEABILITY-CLOSED",
   "engineering_spine": {
-    "artifacts": 1689,
+    "artifacts": 1691,
     "artifacts_fully_traced": 0,
-    "artifacts_incomplete": 1689,
-    "artifacts_with_any_lane": 1688,
+    "artifacts_incomplete": 1691,
+    "artifacts_with_any_lane": 1690,
     "lanes": 13,
     "owner": "platform/measurement · 00-BOOK/tools"
   },
@@ -224,7 +224,7 @@
         "Authorized-By",
         "Traces-To"
       ],
-      "unevidenced": 1594
+      "unevidenced": 1596
     },
     {
       "labels": [
@@ -239,7 +239,7 @@
       ],
       "lane": "architecture",
       "obligation_class": "DISCHARGEABLE",
-      "populated": 1688,
+      "populated": 1690,
       "types": [
         "Parent",
         "Depends-On",
@@ -254,7 +254,7 @@
       "obligation_class": "MECHANISM-ABSENT",
       "populated": 0,
       "types": [],
-      "unevidenced": 1689
+      "unevidenced": 1691
     },
     {
       "labels": [
@@ -267,7 +267,7 @@
       "types": [
         "Implements"
       ],
-      "unevidenced": 1672
+      "unevidenced": 1674
     },
     {
       "labels": [],
@@ -275,7 +275,7 @@
       "obligation_class": "MECHANISM-ABSENT",
       "populated": 0,
       "types": [],
-      "unevidenced": 1689
+      "unevidenced": 1691
     },
     {
       "labels": [
@@ -287,7 +287,7 @@
       "types": [
         "Tests"
       ],
-      "unevidenced": 1689
+      "unevidenced": 1691
     },
     {
       "labels": [],
@@ -295,7 +295,7 @@
       "obligation_class": "MECHANISM-ABSENT",
       "populated": 0,
       "types": [],
-      "unevidenced": 1689
+      "unevidenced": 1691
     },
     {
       "labels": [],
@@ -303,7 +303,7 @@
       "obligation_class": "MECHANISM-ABSENT",
       "populated": 0,
       "types": [],
-      "unevidenced": 1689
+      "unevidenced": 1691
     },
     {
       "labels": [
@@ -315,7 +315,7 @@
       "types": [
         "Secures"
       ],
-      "unevidenced": 1689
+      "unevidenced": 1691
     },
     {
       "labels": [
@@ -327,7 +327,7 @@
       "types": [
         "Certifies"
       ],
-      "unevidenced": 1689
+      "unevidenced": 1691
     },
     {
       "labels": [
@@ -339,7 +339,7 @@
       "types": [
         "Deploys"
       ],
-      "unevidenced": 1689
+      "unevidenced": 1691
     },
     {
       "labels": [
@@ -355,7 +355,7 @@
         "Produces",
         "Publishes"
       ],
-      "unevidenced": 1689
+      "unevidenced": 1691
     },
     {
       "labels": [],
@@ -363,7 +363,7 @@
       "obligation_class": "MECHANISM-ABSENT",
       "populated": 0,
       "types": [],
-      "unevidenced": 1689
+      "unevidenced": 1691
     }
   ],
   "obligation_classes": [
@@ -441,7 +441,7 @@
     "operational_home": "00-MASTER/UCOS-UTCE-001/",
     "version": "1.0"
   },
-  "seal_sha256": "e86a41b62a7105efdfc8ed80637c5e531c34684c512e306726d33c0f3d658900",
+  "seal_sha256": "4655a44ccca98453f49c2c7b0791041268b28bed2bf4d8bdc290cd5c7b3bb2d9",
   "validations": [
     {
       "blocking": true,
@@ -584,7 +584,7 @@
       "dimension": "ENGINEERING-SPINE-COMPLETE",
       "failure_count": 1,
       "failures": [
-        "1689 of 1689 artifacts do not populate every lane"
+        "1691 of 1691 artifacts do not populate every lane"
       ],
       "id": "UTCE-VAL-14",
       "measured": true,

@@ -27,7 +27,7 @@ An export discovered at several locations (an archive and its unpacked tree, or 
 
 | Export | Bytes | Tracked | Commit | Content sha256 (first 16) |
 |---|---|---|---|---|
-| `04-REFERENCE/ChatGPT Chat.docx` | 96420 | yes | `2bf5312` | e92a893135027d23 |
-| `04-REFERENCE/ChatGPT Chat-1.docx` | 71144 | yes | `a091722` | 1fbdb8248ef63b27 |
+| `04-REFERENCE/ChatGPT Chat-1.docx` | 71144 | yes | `0515e65` | 1fbdb8248ef63b27 |
+| `04-REFERENCE/ChatGPT Chat.docx` | 96420 | yes | `0515e65` | e92a893135027d23 |
 
 Class membership is decided by the EXISTING PHASE-001B source classifier, imported by this engine — the repository has exactly one definition of what a ChatGPT conversation export is.
