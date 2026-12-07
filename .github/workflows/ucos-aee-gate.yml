@@ -109,8 +109,10 @@ jobs:
         run: python3 00-MASTER/UCOS-AEE-001/aee_engine.py --check-mandate-coverage
 
   convergence-gate:
-    name: Autonomous evolution loop — convergence gate (standard tier)
+    name: Autonomous evolution loop — convergence gate (closure tier)
     runs-on: ubuntu-latest
+    # the closure tier runs the whole aggregate certifier, full verification included
+    timeout-minutes: 300
     needs: self-guards
     steps:
       - name: Checkout
@@ -165,16 +167,16 @@ jobs:
           }
           .ec1-venv/bin/python --version
 
-      # Tier note: the `closure` tier additionally actuates the aggregate constitutional
-      # certifier at its own full tier, which itself runs verification, the determinism
-      # double-build and the registration-drift gate. Those three execute in their own
-      # owning workflows (ec1-ci.yml, determinism.yml, ucos-registration-gate.yml), so
-      # running them again here would duplicate work without adding evidence. The
-      # exclusion is not silent: the engine discloses every tier-excluded actuator and
-      # caps this run's determination at CONVERGED-PROVISIONAL. `make aee-closure` is the
-      # local path to an unqualified determination.
+      # Tier: `closure` (owner decision D-1, 7 December 2026). At the `standard` tier the
+      # aggregate certifier excluded four blocking checks (verification, the determinism
+      # double-build, registration drift, MCOS certification), and OBS-AGGREGATE-GATES-PASS /
+      # OBS-AGGREGATE-PROGRAMMES-PASS read those NOT-EXECUTED gates as unmet, so this gate
+      # could never converge in CI. The owner chose to run the heavy tier here rather than
+      # relax either observation: every check executes and none is excluded. This duplicates
+      # work the owning workflows also do (ec1-ci.yml, determinism.yml,
+      # ucos-registration-gate.yml) and makes this job much slower; that cost is accepted.
       - name: Autonomous evolution loop (fail-closed on non-convergence)
-        run: python3 00-MASTER/UCOS-AEE-001/aee_engine.py --tier standard --gate
+        run: python3 00-MASTER/UCOS-AEE-001/aee_engine.py --tier closure --gate
 
       - name: Publish the loop determinations, learning ledger and evidence
         if: always()
