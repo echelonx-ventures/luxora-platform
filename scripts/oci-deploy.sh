@@ -243,8 +243,15 @@ APP_CLOUD_INIT="${APP_CLOUD_INIT/__DB_PASSWORD__/${DB_PASSWORD}}"
 APP_CLOUD_INIT="${APP_CLOUD_INIT/__REGION__/${REGION}}"
 # DB_PRIVATE_IP, OCI_ACCESS_KEY, OCI_SECRET_KEY, OCI_NAMESPACE filled later
 
-# Encode cloud-init as base64
+# Encode cloud-init as base64 and write metadata to file (avoids CLI escaping issues)
 APP_CLOUD_INIT_B64=$(echo "${APP_CLOUD_INIT}" | base64 -w0)
+
+cat > /tmp/app-metadata.json <<METAEOF
+{
+  "ssh_authorized_keys": "${SSH_PUB_KEY}",
+  "user_data": "${APP_CLOUD_INIT_B64}"
+}
+METAEOF
 
 APP_INSTANCE_OCID=$(oci compute instance launch \
   --compartment-id "${COMPARTMENT_OCID}" \
@@ -255,7 +262,7 @@ APP_INSTANCE_OCID=$(oci compute instance launch \
   --image-id "${IMAGE_OCID}" \
   --subnet-id "${PUBLIC_SUBNET_OCID}" \
   --assign-public-ip true \
-  --metadata '{"ssh_authorized_keys": "'"${SSH_PUB_KEY}"'", "user_data": "'"${APP_CLOUD_INIT_B64}"'"}' \
+  --metadata file:///tmp/app-metadata.json \
   --wait-for-state RUNNING \
   --query "data.id" --raw-output)
 
@@ -290,6 +297,13 @@ DB_CLOUD_INIT_B64=$(echo "${DB_CLOUD_INIT}" | base64 -w0)
 
 # DB VM in same public subnet for simplicity (no NAT gateway on free tier)
 # For production, use private subnet + NAT
+cat > /tmp/db-metadata.json <<METAEOF
+{
+  "ssh_authorized_keys": "${SSH_PUB_KEY}",
+  "user_data": "${DB_CLOUD_INIT_B64}"
+}
+METAEOF
+
 DB_INSTANCE_OCID=$(oci compute instance launch \
   --compartment-id "${COMPARTMENT_OCID}" \
   --availability-domain "$(oci iam availability-domain list --query "data[0].name" --raw-output)" \
@@ -299,7 +313,7 @@ DB_INSTANCE_OCID=$(oci compute instance launch \
   --image-id "${IMAGE_OCID}" \
   --subnet-id "${PUBLIC_SUBNET_OCID}" \
   --assign-public-ip false \
-  --metadata '{"ssh_authorized_keys": "'"${SSH_PUB_KEY}"'", "user_data": "'"${DB_CLOUD_INIT_B64}"'"}' \
+  --metadata file:///tmp/db-metadata.json \
   --wait-for-state RUNNING \
   --query "data.id" --raw-output)
 
