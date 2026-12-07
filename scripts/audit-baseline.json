@@ -6,10 +6,10 @@
    "count": 6,
    "lines": 194
   },
-  "swallowed": 682,
+  "swallowed": 610,
   "swallowedByKind": {
-   "empty catch": 360,
-   "catch with only a comment": 23,
+   "empty catch": 289,
+   "catch with only a comment": 22,
    "catch that returns a default": 240,
    ".catch that discards": 59
   }
@@ -182,7 +182,7 @@
   "lib/coupons.js": 4,
   "lib/crm.js": 1,
   "lib/dashboards.js": 5,
-  "lib/db.js": 90,
+  "lib/db.js": 20,
   "lib/dbpool.js": 1,
   "lib/defaults.js": 6,
   "lib/deliverables.js": 1,
@@ -285,7 +285,6 @@
   "lib/ucos-universes.js": 2,
   "lib/ucos.js": 4,
   "lib/ugc.js": 1,
-  "lib/uid.js": 2,
   "lib/vouchers.js": 2,
   "lib/wallet.js": 2,
   "lib/webauthn.js": 3,
