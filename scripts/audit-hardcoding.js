@@ -30,7 +30,7 @@ const db = require(path.join(ROOT, "lib", "db.js"));
 console.log = silence;
 
 const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
-const J = v => { try { return JSON.parse(v); } catch (e) { return null; } };
+const J = v => require("../lib/db.js").readJson(v, null);
 
 /* ---------- the vocabulary, from the registries ---------- */
 const vocab = new Map();   /* literal → Set(category) */
