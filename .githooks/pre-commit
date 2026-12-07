@@ -1,4 +1,15 @@
 #!/bin/sh
-# Refuses a commit that stages any file of 50 MB or more (scripts/size-guard.js).
-# Installed by `npm install` (package.json "prepare" sets core.hooksPath to .githooks).
-exec node "$(git rev-parse --show-toplevel)/scripts/size-guard.js" --staged
+# Installed by `npm install` (package.json "prepare" sets core.hooksPath to .githooks). In seconds:
+#   - refuses a commit that stages any file of 50 MB or more (scripts/size-guard.js)
+#   - every staged .js file outside related/ still parses (node --check)
+#   - no SQL string in server.js or lib/ carries JavaScript (test/audit-gate.js --sql-only;
+#     the regression of 6-7 December 2026, which reached CI because nothing checked it locally)
+# Bypass a single commit with: git commit --no-verify
+set -e
+ROOT="$(git rev-parse --show-toplevel)"
+node "$ROOT/scripts/size-guard.js" --staged
+for f in $(git diff --cached --name-only --diff-filter=ACMR -- '*.js'); do
+  case "$f" in related/*|node_modules/*) continue ;; esac
+  node --check "$ROOT/$f"
+done
+node "$ROOT/test/audit-gate.js" --sql-only >/dev/null || { node "$ROOT/test/audit-gate.js" --sql-only | tail -20; echo "pre-commit: SQL guard failed" >&2; exit 1; }

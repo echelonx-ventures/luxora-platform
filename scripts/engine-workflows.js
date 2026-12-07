@@ -9,7 +9,8 @@
    So the engine's files stay the one source, unchanged, and each is PROJECTED here as
    .github/workflows/ucos-<name>.yml with only what the change of location requires:
 
-     · every run step works in the engine's directory (defaults.run.working-directory)
+     · every run step works in the engine's directory (defaults.run.working-directory),
+       except in a job that checks nothing out, which keeps the workspace root
      · artifact upload and download paths that are relative get the engine's prefix
      · setup-python's pip cache reads the engine's pyproject.toml
      · the workflow name says it is the engine's gate
@@ -82,12 +83,34 @@ function project(source, file) {
     }
   }
   if (!named || !defaulted) throw new Error(`${file}: no top-level name or jobs, cannot project`);
+  rootForJobsWithoutCheckout(out);
   const header = [
     `# GENERATED — do not edit. Projected from ${ENGINE}/.github/workflows/${file}`,
     "# by scripts/engine-workflows.js; the engine's file is the source (WP-G step 1).",
     ""
   ];
   return header.concat(out).join("\n");
+}
+
+/* A job that checks nothing out (a summary that only echoes, for example) has no engine directory
+   to work in: on the runner the workspace is empty, so the projected default directory does not
+   exist and the shell cannot start ("No such file or directory"). In the engine's own repository
+   that job ran from the root, so it keeps the root here: a job-level default of ".". */
+function rootForJobsWithoutCheckout(out) {
+  const start = out.findIndex(l => /^jobs:\s*$/.test(l));
+  if (start < 0) return;
+  const jobs = [];
+  for (let i = start + 1; i < out.length; i++) {
+    if (/^\S/.test(out[i]) && out[i].trim() !== "") break;
+    if (/^ {2}[A-Za-z0-9_-]+:\s*$/.test(out[i])) jobs.push(i);
+  }
+  for (let j = jobs.length - 1; j >= 0; j--) {
+    const from = jobs[j], to = j + 1 < jobs.length ? jobs[j + 1] : out.length;
+    const body = out.slice(from + 1, to);
+    const checksOut = body.some(l => /uses:\s*actions\/checkout@/.test(l));
+    const hasDefaults = body.some(l => /^ {4}defaults:\s*$/.test(l));
+    if (!checksOut && !hasDefaults) out.splice(from + 1, 0, "    defaults:", "      run:", "        working-directory: .");
+  }
 }
 
 function sources() { return fs.readdirSync(SOURCE_DIR).filter(f => /\.ya?ml$/.test(f)).sort(); }

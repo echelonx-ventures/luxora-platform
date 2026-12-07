@@ -1317,7 +1317,7 @@ Every primitive and term, once, with its single owner.
 <a id="code-map"></a>
 ## 8. Code and document map
 
-Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, `public/js/admin/*.js`, `public/js/*.js`, `public/js/seed/*.js`, `public/docs/*`, `scripts/*` and the single domain that owns it. A file that mixes concerns is split into parts, each with one owner. 416 files.
+Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, `public/js/admin/*.js`, `public/js/*.js`, `public/js/seed/*.js`, `public/docs/*`, `scripts/*` and the single domain that owns it. A file that mixes concerns is split into parts, each with one owner. 417 files.
 
 ### C02 · Meaning
 
@@ -1711,6 +1711,7 @@ Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, 
 | `lib/seed/cluster.json` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
 | `lib/ops-alerts.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
 | `scripts/preflight.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
+| `scripts/oci-deploy.sh` | [Operations](volumes/V11.1-platform.md#d-ops) | provisions an Oracle Cloud host and starts the compose stack on it |
 | `scripts/sandbox.js` | [Quality](volumes/V11.2-platform.md#d-qlt) |  |
 | `scripts/demo.js` | [Quality](volumes/V11.2-platform.md#d-qlt) |  |
 | `scripts/demo-data.js` | [Quality](volumes/V11.2-platform.md#d-qlt) |  |
