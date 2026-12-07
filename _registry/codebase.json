@@ -1968,6 +1968,11 @@
       "owner": "Operations"
     },
     {
+      "path": "scripts/oci-deploy.sh",
+      "owner": "Operations",
+      "note": "provisions an Oracle Cloud host and starts the compose stack on it"
+    },
+    {
       "path": "scripts/sandbox.js",
       "owner": "Quality"
     },
