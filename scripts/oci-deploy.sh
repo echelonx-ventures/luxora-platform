@@ -99,32 +99,56 @@ echo "   ADMIN_PASSWORD:    ${ADMIN_PASSWORD}"
 echo "   DB_PASSWORD:       ${DB_PASSWORD}"
 echo ""
 
-# ─── Lookup Existing Network Resources ───
-echo "🌐 Looking up existing network resources in VCN-Astro..."
+# ─── Lookup or Create Network Resources ───
+echo "🌐 Looking up or creating network resources in VCN-Astro..."
 
 # 1. VCN
 VCN_OCID=$(oci network vcn list --compartment-id "${ROOT_COMPARTMENT_OCID}" --query "data[?\"display-name\"=='${VCN_NAME}'].id | [0]" --raw-output)
-if [[ -z "${VCN_OCID}" || "${VCN_OCID}" == "null" ]]; then echo "❌ VCN ${VCN_NAME} not found"; exit 1; fi
+if [[ -z "${VCN_OCID}" || "${VCN_OCID}" == "null" ]]; then
+  echo "   Creating VCN ${VCN_NAME}..."
+  VCN_OCID=$(oci network vcn create --compartment-id "${ROOT_COMPARTMENT_OCID}" --cidr-block "10.0.0.0/16" --display-name "${VCN_NAME}" --dns-label "luxora" --query "data.id" --raw-output)
+  echo "   Waiting for VCN to be available..."
+  for i in {1..30}; do
+    STATE=$(oci network vcn get --vcn-id "${VCN_OCID}" --query "data.\"lifecycle-state\"" --raw-output 2>/dev/null)
+    [[ "${STATE}" == "AVAILABLE" ]] && break
+    sleep 2
+  done
+fi
 echo "   VCN: ${VCN_OCID}"
 
-# 2. Internet Gateway (existing)
+# 2. Internet Gateway
 IGW_OCID=$(oci network internet-gateway list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?\"display-name\"=='${IGW_NAME}'].id | [0]" --raw-output)
-if [[ -z "${IGW_OCID}" || "${IGW_OCID}" == "null" ]]; then echo "❌ Internet Gateway ${IGW_NAME} not found"; exit 1; fi
+if [[ -z "${IGW_OCID}" || "${IGW_OCID}" == "null" ]]; then
+  echo "   Creating Internet Gateway ${IGW_NAME}..."
+  IGW_OCID=$(oci network internet-gateway create --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --display-name "${IGW_NAME}" --is-enabled true --query "data.id" --raw-output)
+fi
 echo "   Internet Gateway: ${IGW_OCID}"
 
-# 3. Route Table (existing default with 0.0.0.0/0 -> IGW)
+# 3. Route Table (default with 0.0.0.0/0 -> IGW)
 RT_OCID=$(oci network route-table list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?\"display-name\"=='${RT_NAME}'].id | [0]" --raw-output)
-if [[ -z "${RT_OCID}" || "${RT_OCID}" == "null" ]]; then echo "❌ Route Table ${RT_NAME} not found"; exit 1; fi
+if [[ -z "${RT_OCID}" || "${RT_OCID}" == "null" ]]; then
+  echo "   Creating Route Table ${RT_NAME}..."
+  RT_OCID=$(oci network route-table create --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --display-name "${RT_NAME}" --route-rules '[{"cidrBlock":"0.0.0.0/0","networkEntityId":"'${IGW_OCID}'"}]' --query "data.id" --raw-output)
+else
+  # Ensure route rule exists
+  oci network route-table update --rt-id "${RT_OCID}" --route-rules '[{"cidrBlock":"0.0.0.0/0","networkEntityId":"'${IGW_OCID}'"}]' --force >/dev/null 2>&1
+fi
 echo "   Route Table: ${RT_OCID}"
 
-# 4. Security List (existing with SSH/HTTP/HTTPS)
+# 4. Security List (with SSH/HTTP/HTTPS)
 SECURITY_LIST_OCID=$(oci network security-list list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?\"display-name\"=='${SECURITY_LIST_NAME}'].id | [0]" --raw-output)
-if [[ -z "${SECURITY_LIST_OCID}" || "${SECURITY_LIST_OCID}" == "null" ]]; then echo "❌ Security List ${SECURITY_LIST_NAME} not found"; exit 1; fi
+if [[ -z "${SECURITY_LIST_OCID}" || "${SECURITY_LIST_OCID}" == "null" ]]; then
+  echo "   Creating Security List ${SECURITY_LIST_NAME}..."
+  SECURITY_LIST_OCID=$(oci network security-list create --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --display-name "${SECURITY_LIST_NAME}" --egress-security-rules '[{"destination":"0.0.0.0/0","protocol":"all","isStateless":false}]' --ingress-security-rules '[{"source":"0.0.0.0/0","protocol":"6","tcpOptions":{"destinationPortRange":{"max":22,"min":22}},"isStateless":false},{"source":"0.0.0.0/0","protocol":"6","tcpOptions":{"destinationPortRange":{"max":80,"min":80}},"isStateless":false},{"source":"0.0.0.0/0","protocol":"6","tcpOptions":{"destinationPortRange":{"max":443,"min":443}},"isStateless":false}]' --query "data.id" --raw-output)
+fi
 echo "   Security List: ${SECURITY_LIST_OCID}"
 
-# 5. Public Subnet (existing)
+# 5. Public Subnet
 PUBLIC_SUBNET_OCID=$(oci network subnet list --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --query "data[?\"display-name\"=='${PUBLIC_SUBNET_NAME}'].id | [0]" --raw-output)
-if [[ -z "${PUBLIC_SUBNET_OCID}" || "${PUBLIC_SUBNET_OCID}" == "null" ]]; then echo "❌ Public Subnet ${PUBLIC_SUBNET_NAME} not found"; exit 1; fi
+if [[ -z "${PUBLIC_SUBNET_OCID}" || "${PUBLIC_SUBNET_OCID}" == "null" ]]; then
+  echo "   Creating Public Subnet ${PUBLIC_SUBNET_NAME}..."
+  PUBLIC_SUBNET_OCID=$(oci network subnet create --compartment-id "${ROOT_COMPARTMENT_OCID}" --vcn-id "${VCN_OCID}" --cidr-block "10.0.0.0/24" --display-name "${PUBLIC_SUBNET_NAME}" --route-table-id "${RT_OCID}" --security-list-ids '["'${SECURITY_LIST_OCID}'"]' --query "data.id" --raw-output)
+fi
 echo "   Public Subnet: ${PUBLIC_SUBNET_OCID}"
 
 # 6. Reserved Public IP (create if not exists)
