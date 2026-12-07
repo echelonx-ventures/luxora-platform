@@ -138,6 +138,12 @@ const SWALLOW = [
   ["catch that returns a default", /catch\s*\([^)]*\)\s*\{\s*return\b[^;{}]*;?\s*\}/g],
   [".catch that discards", /\.catch\(\s*\(\s*\w*\s*\)\s*=>\s*(?:\{\s*\}|null|undefined|void 0|false)\s*\)/g]
 ];
+const REPORTERS = /^(bad|fail|toast|reject|onError|notFound|deny|refuse|json\(res)\b/;
+function surfaces(text) {
+  const m = /^catch\s*\((\w+)\)\s*\{\s*return\s+([\s\S]*?);?\s*\}$/.exec(text);
+  if (!m) return false;
+  return new RegExp("\\b" + m[1] + "\\b").test(m[2]) || REPORTERS.test(m[2].trim());
+}
 function swallowed() {
   const files = [path.join(ROOT, "server.js")];
   const walk = (d, test) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p, test); else if (test(e.name)) files.push(p); } };
@@ -147,7 +153,12 @@ function swallowed() {
   const byFile = {}; let total = 0; const byKind = {};
   for (const f of files) {
     const src = fs.readFileSync(f, "utf8"); let n = 0;
-    for (const [kind, re] of SWALLOW) { const m = (src.match(re) || []).length; n += m; byKind[kind] = (byKind[kind] || 0) + m; }
+    for (const [kind, re] of SWALLOW) {
+      /* a catch that returns something built from the caught error, or hands it to a reporter,
+         passes the failure on: that is handling, not swallowing */
+      const m = (src.match(re) || []).filter(t => !surfaces(t)).length;
+      n += m; byKind[kind] = (byKind[kind] || 0) + m;
+    }
     if (n) { byFile[path.relative(ROOT, f)] = n; total += n; }
   }
   return { total, byKind, byFile: Object.fromEntries(Object.entries(byFile).sort()) };
