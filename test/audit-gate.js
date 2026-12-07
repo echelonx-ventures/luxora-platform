@@ -125,6 +125,34 @@ function sqlGuard() {
 
 if (process.argv.includes("--sql-only")) { sqlGuard(); console.log(`\n${passed} passed, ${failed} failed`); process.exit(failed ? 1 : 0); }
 
+/* ─── no error is swallowed in silence ────────────────────────────────────────────────────────
+   On 7 December 2026 the code held about 650 places where a failure vanished: an empty catch, a
+   catch holding only a comment, a catch that quietly returns a default, a .catch(() => {}). Each
+   hides the next real fault (the broken SQL of 6–7 December failed loudly only because a test
+   reached it). Owner direction: zero shortcut. Every such site is to be handled, logged, or
+   rewritten to say what it tolerates; this ratchet holds each file's count and fails when any
+   file's count grows, so the total can only fall. */
+const SWALLOW = [
+  ["empty catch", /catch\s*(?:\([^)]*\))?\s*\{\s*\}/g],
+  ["catch with only a comment", /catch\s*(?:\([^)]*\))?\s*\{\s*(?:\/\*[\s\S]*?\*\/|\/\/[^\n]*)\s*\}/g],
+  ["catch that returns a default", /catch\s*\([^)]*\)\s*\{\s*return\b[^;{}]*;?\s*\}/g],
+  [".catch that discards", /\.catch\(\s*\(\s*\w*\s*\)\s*=>\s*(?:\{\s*\}|null|undefined|void 0|false)\s*\)/g]
+];
+function swallowed() {
+  const files = [path.join(ROOT, "server.js")];
+  const walk = (d, test) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p, test); else if (test(e.name)) files.push(p); } };
+  walk(path.join(ROOT, "lib"), n => n.endsWith(".js"));
+  walk(path.join(ROOT, "public", "js"), n => n.endsWith(".js"));
+  for (const f of fs.readdirSync(path.join(ROOT, "scripts"))) if (f.endsWith(".js")) files.push(path.join(ROOT, "scripts", f));
+  const byFile = {}; let total = 0; const byKind = {};
+  for (const f of files) {
+    const src = fs.readFileSync(f, "utf8"); let n = 0;
+    for (const [kind, re] of SWALLOW) { const m = (src.match(re) || []).length; n += m; byKind[kind] = (byKind[kind] || 0) + m; }
+    if (n) { byFile[path.relative(ROOT, f)] = n; total += n; }
+  }
+  return { total, byKind, byFile: Object.fromEntries(Object.entries(byFile).sort()) };
+}
+
 function snapshot() {
   execFileSync(process.execPath, [path.join(ROOT, "scripts", "audit-hardcoding.js"), "--json", OUT], { cwd: ROOT, stdio: "ignore" });
   const a = JSON.parse(fs.readFileSync(OUT, "utf8")); fs.rmSync(OUT, { force: true });
@@ -133,6 +161,7 @@ function snapshot() {
   for (const h of a.hits) if (GATED.includes(h.use)) { const k = h.file + " · " + h.literal; snap.hits[h.use][k] = (snap.hits[h.use][k] || 0) + 1; }
   for (const c of a.seedConstants) snap.seedConstants[c.file + " · " + c.name] = c.lines;
   for (const u of GATED) snap.hits[u] = Object.fromEntries(Object.entries(snap.hits[u]).sort());
+  const sw = swallowed(); snap.summary.swallowed = sw.total; snap.summary.swallowedByKind = sw.byKind; snap.swallowed = sw.byFile;
   return snap;
 }
 
@@ -154,9 +183,16 @@ console.log("▸ NO NEW SEED-SIZED CONSTANT IN lib/");
 const grown = Object.entries(now.seedConstants).filter(([k, n]) => n > (base.seedConstants[k] || 0)).map(([k, n]) => k + " (" + (base.seedConstants[k] || 0) + " → " + n + " lines)");
 ok(grown.length === 0, "seed-sized constants: " + now.summary.seedConstants.count + " (baseline " + base.summary.seedConstants.count + ")", grown);
 
+console.log("▸ NO NEW SWALLOWED ERROR");
+if (!base.swallowed) ok(false, "the baseline holds no swallowed-error counts — run npm run audit:baseline once to start the ratchet");
+else {
+  const more = Object.entries(now.swallowed).filter(([f, n]) => n > (base.swallowed[f] || 0)).map(([f, n]) => f + " (" + (base.swallowed[f] || 0) + " → " + n + ")");
+  ok(more.length === 0, "swallowed errors: " + now.summary.swallowed + " (baseline " + base.summary.swallowed + ")", more);
+}
+
 sqlGuard();
 
-const lower = GATED.some(u => now.summary[u] < base.summary[u]) || now.summary.seedConstants.count < base.summary.seedConstants.count;
+const lower = GATED.some(u => now.summary[u] < base.summary[u]) || now.summary.seedConstants.count < base.summary.seedConstants.count || (base.summary.swallowed != null && now.summary.swallowed < base.summary.swallowed);
 if (lower && !failed) console.log("  ↓ below the baseline — run npm run audit:baseline to hold the lower count");
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
