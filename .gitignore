@@ -122,3 +122,5 @@ LUXORA-Complete-Master-Execution-Prompt.md
 .euron/knowledge/
 .euron/security/
 .euron/settings.local.json
+# run evidence the tool writes on every gate check: output, never source
+.euron/evidence/

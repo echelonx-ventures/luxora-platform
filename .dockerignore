@@ -14,7 +14,6 @@ node_modules/
 .github/
 .opencode/
 _superseded/
-.workbuddy-ai/
 .vscode/
 .idea/
 .DS_Store
