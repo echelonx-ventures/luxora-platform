@@ -52,7 +52,7 @@ from pathlib import Path
 from typing import Any, NoReturn
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent.parent
+REPO = HERE.parent.parent.parent
 DECLARATION = HERE / "rib-blueprint.json"
 EVIDENCE_DIR = HERE / "evidence"
 EVIDENCE_INDEX = "rib-evidence-index.json"

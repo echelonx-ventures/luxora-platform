@@ -42,6 +42,18 @@ LAW = REPO / "engine" / "uckp" / "law.py"
 UGA_DECLARATION = REPO / "00-MASTER" / "UCOS-UGA-001" / "uga-declaration.json"
 UGA_ENGINE = REPO / "00-MASTER" / "UCOS-UGA-001" / "uga_engine.py"
 
+# Import UGA engine's path resolution for scoped paths
+sys.path.insert(0, str(REPO / "00-MASTER" / "UCOS-UGA-001"))
+from uga_engine import _abs as uga_abs  # noqa: E402
+
+
+def _resolve_instrument_path(instrument: str) -> Path:
+    """Resolve an instrument path, handling scoped paths like 'luxora:_registry/domains.json'."""
+    if ":" in instrument and not instrument.startswith(("http://", "https://", "file://")):
+        # Scoped path: resolve through UGA engine
+        return Path(uga_abs(instrument))
+    return REPO / instrument
+
 ALIGNMENT_INVARIANTS = (
     "CAA-INV-01",
     "CAA-INV-02",
@@ -55,6 +67,11 @@ ALIGNMENT_INVARIANTS = (
 
 def _load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _load_instrument(instrument: str) -> dict:
+    """Load an instrument, resolving scoped paths."""
+    return _load(_resolve_instrument_path(instrument))
 
 
 @pytest.fixture(scope="module")
@@ -138,19 +155,27 @@ def test_every_bound_instrument_still_claims_authority(binding, claims) -> None:
     Role ORTHOGONAL is exempt: by definition (CAA-INV-08) it names no superior to
     claim, and its instrument need not even be JSON — CMG-000001 is markdown.
     """
-    stale = sorted(
-        entry["instrument"]
-        for entry in binding["subordinate_instruments"]
-        if entry["instrument"] not in claims and entry["role"] != "ORTHOGONAL"
-    )
-    assert stale == []
+    stale = []
+    for entry in binding["subordinate_instruments"]:
+        if entry["role"] == "ORTHOGONAL":
+            continue
+        # Load the instrument to check its authority claim (handles scoped paths)
+        try:
+            document = _load_instrument(entry["instrument"])
+        except (FileNotFoundError, OSError, ValueError) as e:
+            stale.append(f"{entry['instrument']}: could not load ({e})")
+            continue
+        value = document.get("authority") if isinstance(document, dict) else None
+        if not isinstance(value, str) or not value.strip():
+            stale.append(f"{entry['instrument']}: no authority claim")
+    assert stale == [], "instruments claiming authority under no superior:\n  " + "\n  ".join(stale)
 
 
 def test_every_bound_instrument_carries_the_block_the_binding_says_it_does(binding) -> None:
     for entry in binding["subordinate_instruments"]:
         if entry["role"] == "ORTHOGONAL":
             continue
-        document = _load(REPO / entry["instrument"])
+        document = _load_instrument(entry["instrument"])
         superior = document["constitutional_superior"]
         assert superior["authority"] == "UCKP-LAW-0001", entry["instrument"]
         assert superior["role"] == entry["role"], entry["instrument"]

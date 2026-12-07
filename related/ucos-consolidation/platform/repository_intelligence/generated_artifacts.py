@@ -409,8 +409,35 @@ def unregistered_paths(repo: Path) -> list[str]:
 
 
 def reconcile_owner_view(repo: Path, owner: str, engine_view: Iterable[str]) -> list[str]:
-    """Findings where a producer's own idea of its outputs differs from the register."""
-    registry = paths_for_owner(repo, owner)
+    """Findings where a producer's own idea of its outputs differs from the register.
+
+    Both the registry and the engine view are expected to be git-root-relative paths.
+    The registry stores consolidation-relative paths, so we convert them here.
+    """
+    import subprocess
+    try:
+        git_root = Path(
+            subprocess.run(
+                ["git", "rev-parse", "--show-toplevel"],
+                cwd=repo,
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout.strip()
+        ).resolve()
+    except (subprocess.CalledProcessError, OSError):
+        git_root = repo.resolve()
+
+    repo_resolved = repo.resolve()
+    try:
+        prefix = repo_resolved.relative_to(git_root)
+    except ValueError:
+        prefix = Path(".")
+
+    registry_consolidation = paths_for_owner(repo, owner)
+    # Convert to git-root-relative for comparison with engine_view
+    registry = {str(prefix / p) for p in registry_consolidation}
+
     engine = set(engine_view)
     findings = []
     for missing in sorted(registry - engine):

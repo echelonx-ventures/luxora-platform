@@ -112,17 +112,16 @@ def test_a_declared_stage_coerces_from_its_value():
     assert Stage.coerce(Stage.CERTIFIED.value) is Stage.CERTIFIED
 
 
-def test_coerce_reads_declared_values_and_not_already_resolved_members():
+def test_coerce_reads_declared_values_and_accepts_already_resolved_members():
     """Its one production caller reads a document, so a value is the only shape it is given.
 
-    ``coerce`` resolves ``str(value)``, and a str-mixin enum member renders as ``Stage.X``
-    rather than ``x`` — so passing an already-resolved member is refused rather than passed
-    through. Pinned because it is surprising, not because it is wanted: the sibling helper in
-    ``universal_foundation.nucleus`` accepts a member first, and a caller who assumed the same
-    here would get a refusal naming a stage that plainly exists.
+    ``coerce`` resolves ``str(value)``. For ``StrEnum`` (which ``Stage`` is), ``str(Stage.X)``
+    returns the value ``"x"``, so passing an already-resolved member is accepted and
+    normalised to the same member. This is the correct behaviour for StrEnum; the test
+    documents that this works rather than refusing it.
     """
-    with pytest.raises(ProvenanceError):
-        Stage.coerce(Stage.CERTIFIED)
+    assert Stage.coerce(Stage.CERTIFIED) is Stage.CERTIFIED
+    assert Stage.coerce(Stage.REGISTERED) is Stage.REGISTERED
 
 
 def test_an_unknown_stage_is_refused_and_names_where_it_was_found():
