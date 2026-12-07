@@ -91,6 +91,7 @@
   "node test/web.js": 34,
   "node test/webauthn.js": 43,
   "node test/white-label.js": 1,
+  "node test/sql-literals.js": 1,
   "node test/wizard.js": 59,
   "node test/zone-form.js": 45,
   "node test/openapi.js": 40,
