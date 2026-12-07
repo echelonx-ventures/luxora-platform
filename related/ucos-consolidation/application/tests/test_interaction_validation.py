@@ -7,7 +7,7 @@ import dataclasses
 import pytest
 
 from application.interaction import make_interaction
-from application.interaction_meta import InteractionKind, InteractionState
+from application.interaction_meta import InteractionKind
 from application.interaction_traceability import build_traceability
 from application.interaction_validation import (
     InteractionValidationSubject,

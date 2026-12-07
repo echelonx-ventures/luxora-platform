@@ -24,7 +24,7 @@ at the constitutional anchor ``b7e7657``:
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # ---------------------------------------------------------------------------
 # Traceability anchors (No-Orphan spine — EC-3-B13-P01 §5 / §11; GOV-001-T3)
@@ -119,7 +119,7 @@ ADMITTED_META_RELATIONSHIPS: tuple[str, ...] = (
 CAPABILITY_RELATIONSHIPS: tuple[str, ...] = ("dependsOn",)
 
 
-class InfrastructureCapabilityKind(str, Enum):
+class InfrastructureCapabilityKind(StrEnum):
     """INFRASTRUCTURE-006 §2 — the classification of an Infrastructure Capability.
 
     A capability is classified by exactly one kind (single-facet). Each kind names the
@@ -133,7 +133,7 @@ class InfrastructureCapabilityKind(str, Enum):
     RESILIENCE = "Resilience-Capability"  # sustain continuity across failure
 
 
-class InfrastructureState(str, Enum):
+class InfrastructureState(StrEnum):
     """INFRASTRUCTURE-003 §3 — the forward-only infrastructure lifecycle states.
 
     The only state vocabulary the frozen Infrastructure Foundation defines

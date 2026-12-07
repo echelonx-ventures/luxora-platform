@@ -18,9 +18,22 @@ import yaml
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "s1"))
 sys.path.insert(0, str(HERE.parent))
-import kernelclient as kc  # noqa: E402
-from oauthclient import (IDENTITY, Key, LoginError, authorize, bootstrap, call, client_credentials, decode,  # noqa: E402
-                         exchange, login, login_code, token_from_code, verify_es256)
+import kernelclient as kc
+from oauthclient import (
+    IDENTITY,
+    Key,
+    LoginError,
+    authorize,
+    bootstrap,
+    call,
+    client_credentials,
+    decode,
+    exchange,
+    login,
+    login_code,
+    token_from_code,
+    verify_es256,
+)
 
 ALICE = ("alice@acme.example", "alice-dev-password")
 BOB = ("bob@acme.example", "bob-dev-password")

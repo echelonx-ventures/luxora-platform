@@ -6,7 +6,6 @@ CIC-002-003 §8-12, CIC-005-001 (Idempotency-Key), CIC-015-001 §1 (remote owner
 authority clock forward, so it runs last.
 """
 import concurrent.futures
-import datetime
 import os
 import pathlib
 import sys
@@ -22,12 +21,23 @@ sys.path.insert(0, str(HERE.parent / "s1"))
 sys.path.insert(0, str(HERE.parent / "s2"))
 sys.path.insert(0, str(HERE.parent / "s2c"))
 sys.path.insert(0, str(HERE.parent))
-import kernelclient as kc  # noqa: E402
-import pytest  # noqa: E402
-import tokens  # noqa: E402
-from oauthclient import IDENTITY, Key, bootstrap, call, decode, login  # noqa: E402
-from test_authority import (ADMIN_ROLES, ALICE, BOB, DELEGATOR, META, PARTY_SCOPES, Principal, capture,  # noqa: E402
-                            eur, later, ok, problem)
+import kernelclient as kc
+import pytest
+from oauthclient import IDENTITY, Key, bootstrap, call, decode, login
+from test_authority import (
+    ADMIN_ROLES,
+    ALICE,
+    BOB,
+    DELEGATOR,
+    META,
+    PARTY_SCOPES,
+    Principal,
+    capture,
+    eur,
+    later,
+    ok,
+    problem,
+)
 
 IDENTITY_ADMIN = os.environ.get("UCOS_IDENTITY_ADMIN_URL", "http://identity:8081").rstrip("/")
 

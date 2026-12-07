@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from intelligence.realization.canonical import content_hash, sha256_text, short_seal
@@ -30,7 +30,7 @@ REALIZATION_CONTRACT_VERSION = "1.0.0"
 DERIVED_AUTHORITY = "NONE (derived from canonical knowledge)"
 
 
-class RealizationStage(str, Enum):
+class RealizationStage(StrEnum):
     """The ordered stages of the realization pipeline."""
 
     INTAKE = "intake"
@@ -43,7 +43,7 @@ class RealizationStage(str, Enum):
     EVIDENCE = "evidence"
 
 
-class ArtifactFamily(str, Enum):
+class ArtifactFamily(StrEnum):
     """The seven artifact families a realization target is realized into.
 
     OPEN BY REGISTRATION (LYR-L14/IF-08 — "Future Interface"). The seven members are the
@@ -133,7 +133,7 @@ def _make_family(value: str, name: str) -> ArtifactFamily:
     return member
 
 
-class MediaKind(str, Enum):
+class MediaKind(StrEnum):
     """The concrete serialization of a generated artifact."""
 
     JSON = "json"

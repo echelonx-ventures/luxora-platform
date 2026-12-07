@@ -699,9 +699,9 @@ def test_a_sealed_chain_carries_every_mandated_field_non_empty(
     for obj in unknown_chain.objects:
         for mandated in wired_authority.required_fields:
             if mandated.non_empty:
-                assert obj.field_value(mandated.field_name), (
-                    f"{obj.object_kind}.{mandated.field_name}"
-                )
+                assert obj.field_value(
+                    mandated.field_name
+                ), f"{obj.object_kind}.{mandated.field_name}"
 
 
 def test_sealing_does_not_change_any_identity(unknown_chain: EvolutionChain) -> None:
@@ -1047,14 +1047,14 @@ def test_the_engine_imports_no_platform_or_intelligence_module() -> None:
         tree = ast.parse(path.read_text("utf-8"))
         for node in ast.walk(tree):
             if isinstance(node, ast.ImportFrom) and node.module:
-                assert not node.module.startswith(("platform", "intelligence")), (
-                    f"{path.name} imports {node.module}"
-                )
+                assert not node.module.startswith(
+                    ("platform", "intelligence")
+                ), f"{path.name} imports {node.module}"
             elif isinstance(node, ast.Import):
                 for alias in node.names:
-                    assert not alias.name.startswith(("platform", "intelligence")), (
-                        f"{path.name} imports {alias.name}"
-                    )
+                    assert not alias.name.startswith(
+                        ("platform", "intelligence")
+                    ), f"{path.name} imports {alias.name}"
 
 
 def test_context_is_canonical_and_hashable() -> None:

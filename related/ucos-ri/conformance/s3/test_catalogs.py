@@ -4,8 +4,18 @@ Traces: DOM-CAT (INV-CAT-1..3, RUL-CAT-1..3, DEC-CAT-1/2, CR-CAT-01, CR-CAT-02, 
 §3 materialization, §4 fallback; CR-011-005-01 incremental = full, CR-011-005-02 visible states). Black-box: HTTP only.
 """
 import pytest
-
-from commerce import (Principal, activate, eq, install_std, isin, money, ok, problem, publish_list, unique, wait_for)
+from commerce import (
+    Principal,
+    activate,
+    eq,
+    install_std,
+    money,
+    ok,
+    problem,
+    publish_list,
+    unique,
+    wait_for,
+)
 
 ORG = "urn:ucos:{t}:party:acme-org"
 
@@ -194,7 +204,7 @@ def test_composed_catalogs_follow_their_parts(env):
                              revision=part["revision"]))
     publish(env, part)
     wait_for(lambda: refs(ok(resolve(env, ctx, catalogRef=whole["urn"]))) == sorted([b["urn"], x["urn"]]))
-    item = [i for i in ok(resolve(env, ctx, catalogRef=whole["urn"]))["items"] if i["objectRef"] == b["urn"]][0]
+    item = next(i for i in ok(resolve(env, ctx, catalogRef=whole["urn"]))["items"] if i["objectRef"] == b["urn"])
     assert item["catalogs"] == [whole["urn"]]
 
 

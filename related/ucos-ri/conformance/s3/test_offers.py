@@ -7,8 +7,19 @@ brute-force equivalence runs as the Configurator's unit test.
 import datetime
 
 import pytest
-
-from commerce import (Principal, activate, eq, install_std, isin, money, ok, problem, publish_list, unique, wait_for)
+from commerce import (
+    Principal,
+    activate,
+    eq,
+    install_std,
+    isin,
+    money,
+    ok,
+    problem,
+    publish_list,
+    unique,
+    wait_for,
+)
 
 
 @pytest.fixture(scope="module")
@@ -54,7 +65,7 @@ def approve_all(env, o):
     used = set()
     for stage in o["approvalPlan"]:
         for i in range(stage["quorum"]):
-            role = [r for r in stage["approverRoles"] if r not in used][0] if len(stage["approverRoles"]) > 1 else stage["approverRoles"][0]
+            role = next(r for r in stage["approverRoles"] if r not in used) if len(stage["approverRoles"]) > 1 else stage["approverRoles"][0]
             used.add(role)
             o = ok(who[role].call("POST", f"/v1/offer/offers/{o['id']}:approve", {"decision": "approve"}))
     assert o["lifecycleState"] == "approved", o
@@ -108,7 +119,7 @@ def test_withdraw_and_go_live(env):
     p = product(env)
     priced(env, p)
     o = approve_all(env, ok(env["author"].call("POST", f"/v1/offer/offers/{ok(offer(env, [slot('main', [p], mn=1)]), 201)['id']}:submit", {})))
-    later = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(seconds=4)).isoformat().replace("+00:00", "Z")
+    later = (datetime.datetime.now(datetime.UTC) + datetime.timedelta(seconds=4)).isoformat().replace("+00:00", "Z")
     o = ok(env["publisher"].call("POST", f"/v1/offer/offers/{o['id']}:publish", {"effectiveAt": later}))
     assert o["lifecycleState"] == "scheduled"
     assert ok(ctx_eligible(env, o, {"market": "de"}))["eligible"] is False

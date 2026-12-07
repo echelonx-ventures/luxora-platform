@@ -62,7 +62,7 @@ def lint_schema_common(p, doc):
 
 
 def lint_openapi(p, generated):
-    spec, base = read_from_filename(str(p))
+    spec, _base = read_from_filename(str(p))
     try:
         validate(spec, base_uri=f"file://{p}")
     except Exception as e:  # noqa: BLE001 — report any validator failure as a lint error
@@ -111,7 +111,7 @@ def lint_asyncapi(p, src_ctx, seen_types):
             err(p, f"AsyncAPI missing '{key}'")
     lint_schema_common(p, doc.get("components", {}))
     types = []
-    for name, ch in (doc.get("channels") or {}).items():
+    for ch in (doc.get("channels") or {}).values():
         t = ch.get("address", "")
         m = EVENT.match(t)
         if not m:

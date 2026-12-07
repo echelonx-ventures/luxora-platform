@@ -54,9 +54,9 @@ def test_registry_exists_and_is_authored() -> None:
 def test_1_every_generated_path_resolves_to_exactly_one_producer(artifacts) -> None:
     seen: dict[str, str] = {}
     for a in artifacts:
-        assert a.canonical_path not in seen, (
-            f"{a.canonical_path} claimed by {seen.get(a.canonical_path)} and {a.producer}"
-        )
+        assert (
+            a.canonical_path not in seen
+        ), f"{a.canonical_path} claimed by {seen.get(a.canonical_path)} and {a.producer}"
         seen[a.canonical_path] = a.producer
     assert producer_of(REPO, "intelligence/UCOS-RIE-MODEL.json") == "intelligence/rie/engine.py"
 
@@ -83,9 +83,9 @@ def test_6_every_input_carries_a_classification(artifacts) -> None:
     for a in artifacts:
         for inp in a.input_closure:
             klass = a.input_classification.get(inp)
-            assert klass in INPUT_CLASSIFICATIONS, (
-                f"{a.canonical_path}: input {inp!r} classified {klass!r}"
-            )
+            assert (
+                klass in INPUT_CLASSIFICATIONS
+            ), f"{a.canonical_path}: input {inp!r} classified {klass!r}"
 
 
 def test_7_unknown_input_classification_fails_closed(tmp_path: Path) -> None:

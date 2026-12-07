@@ -9,7 +9,7 @@ import uuid
 import requests
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-import tokens  # noqa: E402
+import tokens
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 BASE = os.environ.get("UCOS_METADATA_URL", "http://metadata:8080").rstrip("/")

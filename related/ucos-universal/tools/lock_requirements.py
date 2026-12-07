@@ -5,7 +5,13 @@ Resolves the exact closure in a throwaway virtualenv with an isolated environmen
 every published distribution of each pinned version from the PyPI JSON API, so the lock works on every platform
 CI may use. Usage: python3 tools/lock_requirements.py
 """
-import json, os, re, subprocess, sys, tempfile, urllib.request
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IN, OUT = os.path.join(ROOT, 'tools', 'requirements.in'), os.path.join(ROOT, 'tools', 'requirements.txt')

@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import threading
 from dataclasses import dataclass, field
-from typing import Optional
 
 from marketplace.kernel import AuthorizationContext, IdempotencyStore, Stateful, generate
 from marketplace.kernel.errors import (
@@ -130,8 +129,8 @@ class FulfillmentOrder:
     lines: list[FulfillmentLine]
     model: str  # seller_fulfilled | platform_fulfilled | dropship | digital | service
     status: str = "released"
-    shipment_id: Optional[str] = None
-    promise: Optional[DeliveryPromise] = None
+    shipment_id: str | None = None
+    promise: DeliveryPromise | None = None
     correlation_id: str = ""
     version: int = 0
 
@@ -155,7 +154,7 @@ class Shipment:
     tracking_url: str = ""
     status: str = "created"
     milestones: list[TrackingEvent] = field(default_factory=list)
-    proof: Optional[dict] = None
+    proof: dict | None = None
 
 
 @dataclass
@@ -164,7 +163,7 @@ class ReturnMovement:
 
     return_id: str
     authorization_id: str
-    shipment: Optional[Shipment] = None
+    shipment: Shipment | None = None
     disposition: str = "pending"  # pending | restock | refurbish | dispose | return_to_vendor
     inspected: bool = False
     inspection_outcome: str = ""
@@ -220,7 +219,7 @@ class LocalCarrierAdapter(CarrierAdapter):
 
 
 class FulfillmentService:
-    def __init__(self, carrier: Optional[CarrierAdapter] = None) -> None:
+    def __init__(self, carrier: CarrierAdapter | None = None) -> None:
         self.warehouses: dict[str, Warehouse] = {}
         self.fulfillments: dict[str, FulfillmentOrder] = {}
         self.shipments: dict[str, Shipment] = {}
@@ -256,7 +255,7 @@ class FulfillmentService:
         """REQ-FUL-003: delivery promise from explicit inputs."""
         from datetime import datetime, timedelta
 
-        start = datetime.fromisoformat(at.replace("Z", "+00:00"))
+        start = datetime.fromisoformat(at)
         earliest = start + timedelta(days=max(lead_time_days, 1))
         latest = earliest + timedelta(days=2)
         return DeliveryPromise(
@@ -285,7 +284,7 @@ class FulfillmentService:
         model: str,
         correlation_id: str,
         idempotency_key: str,
-        promise: Optional[DeliveryPromise] = None,
+        promise: DeliveryPromise | None = None,
     ) -> FulfillmentOrder:
         """INV-05: one fulfillment instruction per order obligation.
 

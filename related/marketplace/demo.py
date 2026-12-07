@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import textwrap
 from decimal import Decimal
-from typing import Optional
 
 from marketplace.kernel import AuthorizationContext, Money
 from marketplace.kernel.errors import IllegalTransitionError
@@ -137,7 +136,7 @@ def actor_with_roles(actor: AuthorizationContext, roles: frozenset[str]) -> Auth
     )
 
 
-def advance(entity: DecisionCaseEntity, to_state: str, actor: AuthorizationContext, event: str, case: Optional[DecisionCase] = None) -> None:
+def advance(entity: DecisionCaseEntity, to_state: str, actor: AuthorizationContext, event: str, case: DecisionCase | None = None) -> None:
     """Move the decision lifecycle machine one step, printing the transition."""
     legal = entity.machine.legal_targets(entity.state)
     if to_state not in legal:
@@ -374,7 +373,7 @@ def main() -> None:
             scenario_id="",
             alternative_id="",
             objective_values={"net_margin": margin, "revenue_lift": elasticity * Decimal("0.04")},
-            financial_effects={"net": money(margin * Decimal("60000"))},
+            financial_effects={"net": money(margin * Decimal(60000))},
             feasibility_status="feasible" if margin >= Decimal("0.15") else "infeasible",
         )
 

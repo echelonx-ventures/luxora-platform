@@ -19,12 +19,12 @@ def inventory():
 
 
 def position(inventory, authz, **over):
-    base = dict(
-        product_id="sku-1",
-        owner_id="seller-1",
-        location_id="wh-1",
-        on_hand=10,
-    )
+    base = {
+        "product_id": "sku-1",
+        "owner_id": "seller-1",
+        "location_id": "wh-1",
+        "on_hand": 10,
+    }
     base.update(over)
     return inventory.create_position(authz, **base)
 
@@ -64,12 +64,12 @@ class TestReservations:
     def reserve(self, inventory, authz, **over):
         pos = position(inventory, authz)
         inventory.link_offer("offer-1", pos.position_id)
-        base = dict(
-            offer_id="offer-1",
-            quantity=2,
-            correlation_id="cart-1",
-            idempotency_key="key-1",
-        )
+        base = {
+            "offer_id": "offer-1",
+            "quantity": 2,
+            "correlation_id": "cart-1",
+            "idempotency_key": "key-1",
+        }
         base.update(over)
         return inventory.reserve(**base)
 
@@ -168,7 +168,7 @@ class TestReservationExpiry:
         from datetime import datetime, timedelta
 
         later = (
-            datetime.fromisoformat(res.expires_at.replace("Z", "+00:00")) + timedelta(seconds=1)
+            datetime.fromisoformat(res.expires_at) + timedelta(seconds=1)
         ).isoformat()
         expired = inventory.expire_stale_reservations(later)
         assert len(expired) == 1

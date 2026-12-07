@@ -20,7 +20,6 @@ from __future__ import annotations
 import threading
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Optional
 
 from marketplace.kernel import AuthorizationContext, Money, generate
 from marketplace.kernel.errors import (
@@ -116,7 +115,7 @@ class ReviewPolicy:
 class ReviewService:
     """Module 15: compare expectation to observation and open governed reviews."""
 
-    def __init__(self, policy: Optional[ReviewPolicy] = None) -> None:
+    def __init__(self, policy: ReviewPolicy | None = None) -> None:
         self.policy = policy or ReviewPolicy()
         self.reviews: dict[str, DecisionReview] = {}
         self.findings: dict[str, ReviewFinding] = {}
@@ -130,9 +129,9 @@ class ReviewService:
         case_id: str,
         review_type: str,
         review_trigger: str,
-        evaluation: Optional[DecisionEvaluation] = None,
-        realization: Optional[ValueRealizationRecord] = None,
-        evidence_refs: Optional[list[str]] = None,
+        evaluation: DecisionEvaluation | None = None,
+        realization: ValueRealizationRecord | None = None,
+        evidence_refs: list[str] | None = None,
         reviewer_ref: str = "",
     ) -> DecisionReview:
         """FR-043/044: compare expected and observed outcomes and open a review."""
@@ -216,7 +215,7 @@ class ReviewService:
         return findings
 
     @staticmethod
-    def _expected_total(evaluation: DecisionEvaluation) -> Optional[Money]:
+    def _expected_total(evaluation: DecisionEvaluation) -> Money | None:
         effects = list(evaluation.financial_effects.values())
         if not effects:
             return None
@@ -299,7 +298,7 @@ class ReviewService:
         requested_change: str,
         rationale: str,
         severity: str = "medium",
-        finding_refs: Optional[list[str]] = None,
+        finding_refs: list[str] | None = None,
     ) -> CorrectiveActionProposal:
         """FR-045: create a governed corrective action proposal.
 

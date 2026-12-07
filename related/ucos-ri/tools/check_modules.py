@@ -11,11 +11,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CORPUS = ROOT / "corpus"
 REQUIRED = ["module", "context", "domains", "traces", "ports", "api", "runtime", "certificationLevel"]
 DEF_PATTERNS = [
-    re.compile(r"^id:\s*([A-Z][A-Z0-9-]+)\s*$", re.M),                 # front matter / header ids
-    re.compile(r"^\s+id:\s*([A-Z][A-Z0-9-]+)\s*$", re.M),              # yaml header ids
+    re.compile(r"^id:\s*([A-Z][A-Z0-9-]+)\s*$", re.MULTILINE),                 # front matter / header ids
+    re.compile(r"^\s+id:\s*([A-Z][A-Z0-9-]+)\s*$", re.MULTILINE),              # yaml header ids
     re.compile(r"\*\*((?:CR|VR)-[A-Z0-9-]+)\*\*"),                     # markdown rule definitions
     re.compile(r"\{id:\s*((?:CR|VR|RUL|INV|DEC)-[A-Z0-9-]+)\s*,"),     # yaml rule definitions
-    re.compile(r"^\|\s*(PRIN-\d{3})\s*\|", re.M),                      # principle table rows
+    re.compile(r"^\|\s*(PRIN-\d{3})\s*\|", re.MULTILINE),                      # principle table rows
     re.compile(r"[\"'](INV-[A-Z]+-\d+):"),                              # invariants defined inline in DOM specs
 ]
 
@@ -60,7 +60,7 @@ def main():
         if not cf.is_file():
             errors.append(f"{rel}: Containerfile missing (container-only build, CIC-001-001 §1.1)")
         else:
-            froms = re.findall(r"^FROM\s+(\S+)", cf.read_text(), re.M)
+            froms = re.findall(r"^FROM\s+(\S+)", cf.read_text(), re.MULTILINE)
             if image and image not in froms:
                 errors.append(f"{rel}: runtime.image is not a FROM image of the Containerfile")
             for f in froms:

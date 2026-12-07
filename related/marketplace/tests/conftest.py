@@ -4,27 +4,26 @@ import pytest
 
 # Importing the universes registers their state machines, concepts and
 # capabilities in the canonical registries (registration happens at import).
-import marketplace.universes.u01_identity  # noqa: F401
-import marketplace.universes.u02_commerce  # noqa: F401
-import marketplace.universes.u03_catalog  # noqa: F401
-import marketplace.universes.u04_offer  # noqa: F401
-import marketplace.universes.u05_pricing  # noqa: F401
-import marketplace.universes.u06_inventory  # noqa: F401
-import marketplace.universes.u07_seller  # noqa: F401
-import marketplace.universes.u08_order  # noqa: F401
-import marketplace.universes.u09_finance  # noqa: F401
-import marketplace.universes.u10_fulfillment  # noqa: F401
-import marketplace.universes.u11_u15  # noqa: F401
-import marketplace.universes.u12_intelligence.constitution  # noqa: F401
-import marketplace.universes.u12_intelligence.constraints  # noqa: F401
-import marketplace.universes.u12_intelligence.entities  # noqa: F401
-import marketplace.universes.u12_intelligence.evaluation  # noqa: F401
-import marketplace.universes.u12_intelligence.governance  # noqa: F401
-import marketplace.universes.u12_intelligence.monitoring  # noqa: F401
-import marketplace.universes.u12_intelligence.review  # noqa: F401
-import marketplace.universes.u12_intelligence.scenarios  # noqa: F401
+import marketplace.universes.u01_identity
+import marketplace.universes.u02_commerce
+import marketplace.universes.u03_catalog
+import marketplace.universes.u04_offer
+import marketplace.universes.u05_pricing
+import marketplace.universes.u06_inventory
+import marketplace.universes.u07_seller
+import marketplace.universes.u08_order
+import marketplace.universes.u09_finance
+import marketplace.universes.u10_fulfillment
+import marketplace.universes.u11_u15
+import marketplace.universes.u12_intelligence.constitution
+import marketplace.universes.u12_intelligence.constraints
+import marketplace.universes.u12_intelligence.entities
+import marketplace.universes.u12_intelligence.evaluation
+import marketplace.universes.u12_intelligence.governance
+import marketplace.universes.u12_intelligence.monitoring
+import marketplace.universes.u12_intelligence.review
+import marketplace.universes.u12_intelligence.scenarios
 import marketplace.universes.u12_intelligence.traceability  # noqa: F401
-
 from marketplace.kernel import AuthorizationContext
 
 
@@ -56,7 +55,6 @@ def authz():
                 "model.governance",
                 "consent.admin",
                 "delegator",
-                "inventory.feed",
             }
         ),
         tenant_id="tenant-A",

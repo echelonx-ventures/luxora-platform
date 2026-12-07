@@ -795,9 +795,9 @@ def test_measuring_does_not_mutate_the_declaration_it_reads(
     # The bounds moved to the sealed state and are reported separately as ``ratchet_best``.
     assert report["ratchet_kinds"] == snapshot
     assert dict(contract.load_declaration(str(REPO)).ratchet) == snapshot
-    assert set(report["ratchet_best"]) == set(contract.RATCHETED), (
-        "every measured law must report the bound it was held to"
-    )
+    assert set(report["ratchet_best"]) == set(
+        contract.RATCHETED
+    ), "every measured law must report the bound it was held to"
 
 
 # ------------------------------------------------ the reader's remaining shapes and refusals

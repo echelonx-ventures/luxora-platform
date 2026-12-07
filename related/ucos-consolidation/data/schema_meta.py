@@ -17,7 +17,7 @@ re-defined.
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # --- DMC-01 reuse by reference (UDL-02) — shared foundation constants, never re-defined
 from data.meta import (
@@ -97,7 +97,7 @@ SCHEMA_SUBSTRATE_REFS: tuple[str, ...] = (
 # ---------------------------------------------------------------------------
 
 
-class SchemaKind(str, Enum):
+class SchemaKind(StrEnum):
     """DXH-05 Schema Hierarchy (DATA-004 §3; DATA-009 §5).
 
     A schema is classified by exactly one kind (single-facet, DXC-02):

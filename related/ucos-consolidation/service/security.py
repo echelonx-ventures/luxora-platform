@@ -46,7 +46,7 @@ classifies and references them only *by reference*.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.certification.contracts import canonical_json, content_hash
@@ -83,7 +83,7 @@ SECURITY_FOUNDATION_REUSE: dict[str, str] = {
 }
 
 
-class SecurityVerdict(str, Enum):
+class SecurityVerdict(StrEnum):
     """The recorded outcome of *evaluating* a security classification (SSE-C1 / SOV-09).
 
     A verdict is a recorded *classification judgment*, never an enacted decision (USL-14 /

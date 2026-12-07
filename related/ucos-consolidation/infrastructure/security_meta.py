@@ -36,8 +36,6 @@ non-enforcing) and **C7** (no technology/authority/secret — UIL-15 / ISEC-03/0
 
 from __future__ import annotations
 
-from enum import Enum
-
 # --- Infrastructure vocabulary reused by reference from the first Band-13 unit ---
 from infrastructure.capability_meta import (
     ADMITTED_META_RELATIONSHIPS,

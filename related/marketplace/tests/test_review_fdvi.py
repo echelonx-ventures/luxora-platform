@@ -25,7 +25,7 @@ from marketplace.universes.u12_intelligence.review import (
 pytestmark = pytest.mark.unit
 
 
-def evaluation(net=Decimal("100")):
+def evaluation(net=Decimal(100)):
     return DecisionEvaluation(
         evaluation_id="ev-1",
         case_id="case-1",
@@ -37,7 +37,7 @@ def evaluation(net=Decimal("100")):
     )
 
 
-def realization(value=Decimal("60")):
+def realization(value=Decimal(60)):
     return ValueRealizationRecord(
         realization_id="real-1",
         case_id="case-1",
@@ -56,7 +56,7 @@ class TestReviewComparison:
             review_type="outcome",
             review_trigger="periodic",
             evaluation=evaluation(),
-            realization=realization(Decimal("60")),
+            realization=realization(Decimal(60)),
         )
         assert review.findings
         finding = service.findings[review.findings[0]]
@@ -72,7 +72,7 @@ class TestReviewComparison:
             review_type="outcome",
             review_trigger="periodic",
             evaluation=evaluation(),
-            realization=realization(Decimal("97")),
+            realization=realization(Decimal(97)),
         )
         assert review.findings == []
         assert review.outcome_assessment == "no material deviation detected"
@@ -85,7 +85,7 @@ class TestReviewComparison:
             review_type="outcome",
             review_trigger="periodic",
             evaluation=evaluation(),
-            realization=realization(Decimal("97")),
+            realization=realization(Decimal(97)),
         )
         assert review.findings
 
@@ -95,7 +95,7 @@ class TestReviewComparison:
             case_id="case-1",
             value_hypothesis_ref="hyp-1",
             baseline_snapshot_ref="base-1",
-            observed_value=Money.of(Decimal("60"), "EUR"),
+            observed_value=Money.of(Decimal(60), "EUR"),
         )
         service = ReviewService()
         review = service.compare(
@@ -128,7 +128,7 @@ class TestReviewComparison:
             review_type="periodic",
             review_trigger="scheduled",
             evaluation=evaluation(net=None),
-            realization=realization(Decimal("60")),
+            realization=realization(Decimal(60)),
         )
         assert review.findings == []
 
@@ -151,7 +151,7 @@ class TestReviewComparison:
             review_type="outcome",
             review_trigger="periodic",
             evaluation=evaluation(),
-            realization=realization(Decimal("60")),
+            realization=realization(Decimal(60)),
         )
         assert "material deviation" in critical.outcome_assessment
 
@@ -165,7 +165,7 @@ class TestFindings:
             review_type="outcome",
             review_trigger="periodic",
             evaluation=evaluation(),
-            realization=realization(Decimal("60")),
+            realization=realization(Decimal(60)),
         )
         bad = ReviewFinding(finding_id="", code="x", description="d", severity="catastrophic")
         with pytest.raises(ValidationError):
@@ -179,7 +179,7 @@ class TestFindings:
             review_type="outcome",
             review_trigger="periodic",
             evaluation=evaluation(),
-            realization=realization(Decimal("60")),
+            realization=realization(Decimal(60)),
         )
         before = len(review.findings)
         finding = ReviewFinding(finding_id="", code="drift.signal", description="d")
@@ -197,7 +197,7 @@ class TestCorrectiveAction:
             review_type="outcome",
             review_trigger="periodic",
             evaluation=evaluation(),
-            realization=realization(Decimal("60")),
+            realization=realization(Decimal(60)),
         )
         return service, review
 
@@ -372,7 +372,7 @@ class TestCorrectiveAction:
             service.withdraw(authz, proposal.proposal_id)
 
     def test_unknown_proposal_raises(self, authz):
-        service, review = self._review(authz)
+        service, _review = self._review(authz)
         with pytest.raises(NotFoundError):
             service.get_proposal("nope")
         with pytest.raises(NotFoundError):
@@ -381,18 +381,18 @@ class TestCorrectiveAction:
 
 class TestNoSelfAppliedProposal:
     def _proposal(self, **over):
-        base = dict(
-            proposal_id="p1",
-            review_id="r1",
-            case_id="case-1",
-            target_kind="policy",
-            target_ref="pol-1",
-            target_owner_ref="policy-owner",
-            requested_change="amend",
-            rationale="r",
-            status="implemented",
-            accepted_by="policy-owner",
-        )
+        base = {
+            "proposal_id": "p1",
+            "review_id": "r1",
+            "case_id": "case-1",
+            "target_kind": "policy",
+            "target_ref": "pol-1",
+            "target_owner_ref": "policy-owner",
+            "requested_change": "amend",
+            "rationale": "r",
+            "status": "implemented",
+            "accepted_by": "policy-owner",
+        }
         base.update(over)
         return CorrectiveActionProposal(**base)
 

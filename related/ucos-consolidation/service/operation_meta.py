@@ -23,7 +23,7 @@ Derived verbatim from the frozen ``11-SERVICE/`` specification at anchor ``b7e76
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from service.service_meta import (
     CONSTITUTIONAL_ANCHOR,
@@ -91,7 +91,7 @@ OPERATION_RELATIONSHIPS: tuple[str, ...] = (
 )
 
 
-class OperationKind(str, Enum):
+class OperationKind(StrEnum):
     """SXH-05 Operation Hierarchy (SERVICE-004 §3 / SERVICE-009 §5) — single-facet (SXC-02)."""
 
     QUERY = "Query-Operation"  # reads/derives; no represented state change
@@ -99,7 +99,7 @@ class OperationKind(str, Enum):
     EVENT = "Event-Operation"  # emits/consumes an event (RUNTIME event by reference)
 
 
-class EffectKind(str, Enum):
+class EffectKind(StrEnum):
     """The decidable declared-effect vocabulary (SERVICE-009 §5/§8/§9 — effect honesty).
 
     An operation's effects are declared explicitly (SOP-03); a query declares no

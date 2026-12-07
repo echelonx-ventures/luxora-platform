@@ -55,12 +55,12 @@ def case():
 
 
 def alternative(**over):
-    base = dict(
-        alternative_id="alt-1",
-        case_id="case-1",
-        alternative_type="approve_refund",
-        action_intent="refund the order",
-    )
+    base = {
+        "alternative_id": "alt-1",
+        "case_id": "case-1",
+        "alternative_type": "approve_refund",
+        "action_intent": "refund the order",
+    }
     base.update(over)
     return DecisionAlternative(**base)
 
@@ -234,8 +234,8 @@ class TestRiskLimitConstraint:
             effective_interval=("2026-01-01T00:00:00+00:00", "2027-01-01T00:00:00+00:00"),
             source_policy_ref="risk/v1", limit_amount=Money.of(1000, "USD"), metric="exposure",
         )
-        assert registry.evaluate(c, {"exposure": Decimal("500")})[0]
-        assert not registry.evaluate(c, {"exposure": Decimal("5000")})[0]
+        assert registry.evaluate(c, {"exposure": Decimal(500)})[0]
+        assert not registry.evaluate(c, {"exposure": Decimal(5000)})[0]
 
 
 class TestFairnessConstraint:
@@ -251,16 +251,16 @@ class TestFairnessConstraint:
 
 class TestConflictDetection:
     def test_conflicting_mandatory_constraints_flagged(self, registry, authz):
-        args = dict(
-            constraint_type="policy",
-            semantic_definition_ref="same/definition",
-            owner_ref="o",
-            mandatory=True,
-            scope="same",
-            evaluation_method_ref="m",
-            effective_interval=("2026-01-01T00:00:00+00:00", "2027-01-01T00:00:00+00:00"),
-            source_policy_ref="p",
-        )
+        args = {
+            "constraint_type": "policy",
+            "semantic_definition_ref": "same/definition",
+            "owner_ref": "o",
+            "mandatory": True,
+            "scope": "same",
+            "evaluation_method_ref": "m",
+            "effective_interval": ("2026-01-01T00:00:00+00:00", "2027-01-01T00:00:00+00:00"),
+            "source_policy_ref": "p",
+        }
         registry.define(authz, code="c1", **args)
         registry.define(authz, code="c2", **args)
         conflicts = registry.detect_conflicts([registry.by_code("c1"), registry.by_code("c2")])
@@ -268,16 +268,16 @@ class TestConflictDetection:
 
     def test_soft_constraints_do_not_conflict(self, registry, authz):
         from marketplace.universes.u12_intelligence.constraints import ConstraintSet
-        args = dict(
-            constraint_type="policy",
-            semantic_definition_ref="same/definition",
-            owner_ref="o",
-            mandatory=False,
-            scope="same",
-            evaluation_method_ref="m",
-            effective_interval=("2026-01-01T00:00:00+00:00", "2027-01-01T00:00:00+00:00"),
-            source_policy_ref="p",
-        )
+        args = {
+            "constraint_type": "policy",
+            "semantic_definition_ref": "same/definition",
+            "owner_ref": "o",
+            "mandatory": False,
+            "scope": "same",
+            "evaluation_method_ref": "m",
+            "effective_interval": ("2026-01-01T00:00:00+00:00", "2027-01-01T00:00:00+00:00"),
+            "source_policy_ref": "p",
+        }
         a = registry.define(authz, code="s1", **args)
         b = registry.define(authz, code="s2", **args)
         cs = ConstraintSet(set_id="x", case_id="case-1", constraints=[a, b])
@@ -388,17 +388,17 @@ class TestFeasibilityGate:
 class TestModelVersionRegistry:
     def model(self, **over):
         from marketplace.universes.u12_intelligence.entities import DecisionModelVersion
-        base = dict(
-            model_version_id="mv-1",
-            model_type="forecaster",
-            semantic_purpose="pricing.forecast",
-            implementation_ref="models/pricing/v1",
-            version="1.0.0",
-            validation_status="validated",
-            retirement_status="active",
-            limitations=["drift on holidays"],
-            effective_interval=("2026-01-01T00:00:00+00:00", "2027-01-01T00:00:00+00:00"),
-        )
+        base = {
+            "model_version_id": "mv-1",
+            "model_type": "forecaster",
+            "semantic_purpose": "pricing.forecast",
+            "implementation_ref": "models/pricing/v1",
+            "version": "1.0.0",
+            "validation_status": "validated",
+            "retirement_status": "active",
+            "limitations": ["drift on holidays"],
+            "effective_interval": ("2026-01-01T00:00:00+00:00", "2027-01-01T00:00:00+00:00"),
+        }
         base.update(over)
         return DecisionModelVersion(**base)
 

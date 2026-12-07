@@ -13,7 +13,7 @@ the constitutional anchor ``b7e7657`` — no obligation is invented, none is dro
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # ---------------------------------------------------------------------------
 # Traceability anchors (No-Orphan spine — EC3-B10 package §5/§6)
@@ -62,7 +62,7 @@ META_RELATIONSHIPS: tuple[str, ...] = tuple(f"DMR-{n:02d}" for n in range(1, 13)
 DATUM_RELATIONSHIPS: tuple[str, ...] = ("DMR-02", "DMR-09", "DMR-10")
 
 
-class DatumKind(str, Enum):
+class DatumKind(StrEnum):
     """DXH-01 Datum Hierarchy (DATA-004 §3) — the classification of a Datum.
 
     A Datum is classified by exactly one kind (DMR-09 classified-by):
@@ -73,7 +73,7 @@ class DatumKind(str, Enum):
     DERIVED = "Derived-Datum"  # a datum computed/aggregated from other data
 
 
-class DatumState(str, Enum):
+class DatumState(StrEnum):
     """DOS-01…05 (DATA-003 §4) — the forward-only data lifecycle states (UDL-12)."""
 
     DEFINED = "DEFINED"  # DOS-01 — declared but not yet in use

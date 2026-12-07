@@ -10,8 +10,8 @@ profile; Identity must not be confused with Party or session").
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from typing import Iterable, Optional
 
 from marketplace.kernel import (
     AuthorizationContext,
@@ -50,7 +50,7 @@ class Party:
     status: str = "active"
     display_name: str = ""
     version: int = 0
-    merged_into: Optional[str] = None
+    merged_into: str | None = None
 
 
 @dataclass
@@ -96,8 +96,8 @@ class Consent:
     purpose: str
     scopes: frozenset[str]
     granted_at: str
-    expires_at: Optional[str]
-    revoked_at: Optional[str] = None
+    expires_at: str | None
+    revoked_at: str | None = None
 
     def active_at(self, moment: str) -> bool:
         if self.revoked_at is not None:
@@ -243,7 +243,7 @@ class IdentityService:
         proof: str,
         *,
         tenant_id: str,
-        mfa_code: Optional[str] = None,
+        mfa_code: str | None = None,
     ) -> Session:
         """REQ-IAM-002: authentication with optional MFA.
 
@@ -251,8 +251,8 @@ class IdentityService:
         proof raises AuthenticationError — never a success with reduced
         privileges.
         """
-        from hashlib import pbkdf2_hmac
         import secrets
+        from hashlib import pbkdf2_hmac
 
         identity_id = self._by_external.get(("idp", subject))
         if identity_id is None:
@@ -311,7 +311,7 @@ class IdentityService:
         purpose: str,
         scopes: Iterable[str],
         *,
-        expires_at: Optional[str] = None,
+        expires_at: str | None = None,
     ) -> Consent:
         if authz.actor_id != principal_id and "consent.admin" not in authz.roles:
             raise ConsentRequiredError(
@@ -342,7 +342,7 @@ class IdentityService:
         scopes: Iterable[str],
         validity_end: str,
         *,
-        transaction_limits: Optional[dict] = None,
+        transaction_limits: dict | None = None,
     ) -> Delegation:
         authz.requires_role("delegator")
         delegation = Delegation(
@@ -362,7 +362,7 @@ class IdentityService:
         return delegation
 
     def validate_delegation(
-        self, delegation_id: str, scope: str, *, dimension: Optional[str] = None, amount=None
+        self, delegation_id: str, scope: str, *, dimension: str | None = None, amount=None
     ) -> Delegation:
         delegation = self.delegations.get(delegation_id)
         if delegation is None:

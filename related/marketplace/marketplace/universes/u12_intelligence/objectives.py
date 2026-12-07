@@ -11,7 +11,6 @@ from __future__ import annotations
 import threading
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Optional
 
 from marketplace.kernel import AuthorizationContext, generate
 from marketplace.kernel.errors import (
@@ -81,15 +80,15 @@ class ObjectiveRegistry:
         definition_ref: str,
         desired_direction: str,
         measurement_definition_ref: str,
-        target_value: Optional[Decimal],
+        target_value: Decimal | None,
         time_horizon: str,
         unit: str,
         priority: int = 5,
         mandatory: bool = False,
-        target_interval: Optional[tuple[Decimal, Decimal]] = None,
-        currency: Optional[str] = None,
+        target_interval: tuple[Decimal, Decimal] | None = None,
+        currency: str | None = None,
         stakeholder_scope: str = "",
-        constraint_refs: Optional[list[str]] = None,
+        constraint_refs: list[str] | None = None,
     ) -> DecisionObjective:
         objective = DecisionObjective(
             objective_id=generate("evidence"),
@@ -142,7 +141,7 @@ class ObjectiveRegistry:
         authz: AuthorizationContext,
         case_id: str,
         objective_codes: list[str],
-        precedence: Optional[list[str]] = None,
+        precedence: list[str] | None = None,
     ) -> ObjectiveSet:
         objectives = [self.by_code(c) for c in objective_codes]
         for objective in objectives:

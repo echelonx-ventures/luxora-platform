@@ -37,40 +37,199 @@ BYTES_PER_PAGE = 2400  # for binary (.docx) source artifacts
 # VOLUMES — permanent, append-only. Serial == numeric suffix.
 # ---------------------------------------------------------------------------
 VOLUMES = [
-    ("VOL-000", 0,  "MASTER INDEX",   "IDX", "Root navigation, master index, and book infrastructure."),
-    ("VOL-001", 1,  "VISION",         "VSN", "Canonical vision and North Star source material."),
-    ("VOL-002", 2,  "CONSTITUTION",   "CON", "Constitutional corpus, consolidation program, freeze, and registers."),
-    ("VOL-003", 3,  "ARCHITECTURE",   "ARCH","Universal architecture constitutions, catalogs, and engineering foundation."),
-    ("VOL-004", 4,  "IMPLEMENTATION", "IMP", "Implementation governance, plans, trackers, and technology constitution."),
-    ("VOL-005", 5,  "RUNTIME",        "RUN", "Runtime constitution, architecture, and canonical runtime catalogs."),
-    ("VOL-006", 6,  "PLATFORM",       "PLT", "Implementation platforms and engines."),
-    ("VOL-007", 7,  "DATA",           "DAT", "Data architecture, catalog, reference, and generation."),
-    ("VOL-008", 8,  "SERVICE",        "SVC", "Service architecture, catalog, reference, and generation."),
-    ("VOL-009", 9,  "APPLICATION",    "APP", "Application architecture, catalog, reference, and generation."),
-    ("VOL-010", 10, "INFRASTRUCTURE", "INF", "Infrastructure architecture."),
-    ("VOL-011", 11, "SECURITY",       "SEC", "Security architecture and controls."),
-    ("VOL-012", 12, "TESTING",        "TST", "Testing and quality-assurance architecture."),
-    ("VOL-013", 13, "QUALITY",        "QA",  "Quality architecture (reserved; shares testing lineage)."),
-    ("VOL-014", 14, "DEPLOYMENT",     "DEP", "Deployment architecture (reserved)."),
-    ("VOL-015", 15, "OPERATIONS",     "OPS", "Operations and observability architecture."),
-    ("VOL-016", 16, "PRODUCTS",       "PRD", "Production platform and product lines."),
-    ("VOL-017", 17, "FACTORY",        "FAC", "Application factory and generation frameworks."),
-    ("VOL-018", 18, "REGISTRIES",     "REG", "Universal registries, manifests, and schemas."),
-    ("VOL-019", 19, "CERTIFICATION",  "CRT", "Certification architecture and readiness."),
-    ("VOL-020", 20, "CONTROL TOWER",  "CTL", "Program control tower and external-execution support."),
+    (
+        "VOL-000",
+        0,
+        "MASTER INDEX",
+        "IDX",
+        "Root navigation, master index, and book infrastructure.",
+    ),
+    (
+        "VOL-001",
+        1,
+        "VISION",
+        "VSN",
+        "Canonical vision and North Star source material.",
+    ),
+    (
+        "VOL-002",
+        2,
+        "CONSTITUTION",
+        "CON",
+        "Constitutional corpus, consolidation program, freeze, and registers.",
+    ),
+    (
+        "VOL-003",
+        3,
+        "ARCHITECTURE",
+        "ARCH",
+        "Universal architecture constitutions, catalogs, and engineering foundation.",
+    ),
+    (
+        "VOL-004",
+        4,
+        "IMPLEMENTATION",
+        "IMP",
+        "Implementation governance, plans, trackers, and technology constitution.",
+    ),
+    (
+        "VOL-005",
+        5,
+        "RUNTIME",
+        "RUN",
+        "Runtime constitution, architecture, and canonical runtime catalogs.",
+    ),
+    (
+        "VOL-006",
+        6,
+        "PLATFORM",
+        "PLT",
+        "Implementation platforms and engines.",
+    ),
+    (
+        "VOL-007",
+        7,
+        "DATA",
+        "DAT",
+        "Data architecture, catalog, reference, and generation.",
+    ),
+    (
+        "VOL-008",
+        8,
+        "SERVICE",
+        "SVC",
+        "Service architecture, catalog, reference, and generation.",
+    ),
+    (
+        "VOL-009",
+        9,
+        "APPLICATION",
+        "APP",
+        "Application architecture, catalog, reference, and generation.",
+    ),
+    (
+        "VOL-010",
+        10,
+        "INFRASTRUCTURE",
+        "INF",
+        "Infrastructure architecture.",
+    ),
+    (
+        "VOL-011",
+        11,
+        "SECURITY",
+        "SEC",
+        "Security architecture and controls.",
+    ),
+    (
+        "VOL-012",
+        12,
+        "TESTING",
+        "TST",
+        "Testing and quality-assurance architecture.",
+    ),
+    (
+        "VOL-013",
+        13,
+        "QUALITY",
+        "QA",
+        "Quality architecture (reserved; shares testing lineage).",
+    ),
+    (
+        "VOL-014",
+        14,
+        "DEPLOYMENT",
+        "DEP",
+        "Deployment architecture (reserved).",
+    ),
+    (
+        "VOL-015",
+        15,
+        "OPERATIONS",
+        "OPS",
+        "Operations and observability architecture.",
+    ),
+    (
+        "VOL-016",
+        16,
+        "PRODUCTS",
+        "PRD",
+        "Production platform and product lines.",
+    ),
+    (
+        "VOL-017",
+        17,
+        "FACTORY",
+        "FAC",
+        "Application factory and generation frameworks.",
+    ),
+    (
+        "VOL-018",
+        18,
+        "REGISTRIES",
+        "REG",
+        "Universal registries, manifests, and schemas.",
+    ),
+    (
+        "VOL-019",
+        19,
+        "CERTIFICATION",
+        "CRT",
+        "Certification architecture and readiness.",
+    ),
+    (
+        "VOL-020",
+        20,
+        "CONTROL TOWER",
+        "CTL",
+        "Program control tower and external-execution support.",
+    ),
     # --- Appended by the UKB Advancement Program (Digital Twin). Append-only; no
     #     existing volume above is renumbered or modified (UKB-INV-01/03). --------
-    ("VOL-021", 21, "DIGITAL TWIN",   "ADV", "UKB Advancement Program: living Digital-Twin architecture — connectors, repository/implementation/testing/security/deployment/production intelligence, UI-UX twin, publication, navigation portal, enterprise search, control-tower automation, AI knowledge layer, and twin certification."),
+    (
+        "VOL-021",
+        21,
+        "DIGITAL TWIN",
+        "ADV",
+        "UKB Advancement Program: living Digital-Twin architecture — connectors, "
+        "repository/implementation/testing/security/deployment/production intelligence, "
+        "UI-UX twin, publication, navigation portal, enterprise search, control-tower "
+        "automation, AI knowledge layer, and twin certification.",
+    ),
     # --- Appended by the Universal Master Book Architecture Program (UMB). Append-only;
     #     no existing volume above is renumbered or modified (UKB-INV-01/03; AUTH-INF-001
     #     CR-INF-002/005). Holds the consolidated complete future-state architecture of the
     #     UCOS Ω∞ Master Book as a Universal Digital-Twin Knowledge Operating System. ------
-    ("VOL-022", 22, "MASTER BOOK ARCHITECTURE", "UMB", "Universal Master Book Architecture Program: the complete future-state architecture of the UCOS Ω∞ Master Book as a continuously synchronized, infinitely scalable, infinitely extensible, infinitely traceable, self-evolving Universal Digital-Twin Knowledge Operating System — Master Book, Digital Twin, Identity, Nomenclature, Registry, Knowledge Graph, Traceability, Change, Version, Lineage, Publication, Synchronization, Search, AI Knowledge, Security, Control Tower, Certification, Runtime, and Operational architectures."),
+    (
+        "VOL-022",
+        22,
+        "MASTER BOOK ARCHITECTURE",
+        "UMB",
+        "Universal Master Book Architecture Program: the complete future-state architecture "
+        "of the UCOS Ω∞ Master Book as a continuously synchronized, infinitely scalable, "
+        "infinitely extensible, infinitely traceable, self-evolving Universal Digital-Twin "
+        "Knowledge Operating System — Master Book, Digital Twin, Identity, Nomenclature, "
+        "Registry, Knowledge Graph, Traceability, Change, Version, Lineage, Publication, "
+        "Synchronization, Search, AI Knowledge, Security, Control Tower, Certification, "
+        "Runtime, and Operational architectures.",
+    ),
     # --- Appended by Wave 0 (UCOS-USIS-001 / EIP-018 — authorized; Phase 0.3).
     #     Append-only; no existing volume above is renumbered or modified
     #     (USIS-009 §1; UKB-INV-01/03). Thematic home for the Universal Science &
     #     Intelligence substrate corpus (15-UNIVERSAL-SCIENCE-INTELLIGENCE/). -----
-    ("VOL-024", 24, "UNIVERSAL SCIENCE & INTELLIGENCE", "USIS", "Universal Science & Intelligence Substrate (USIS): the constitutional substrate beneath every scientific discipline and intelligence paradigm — 21 universes, Universal Science, Human Intelligence, Self-Evolution, and Data/Analytics/Algorithm/Model universes, the 24-tier Universal Capability Meta-Model, reasoning/learning/analytics/simulation runtime, grounding/explanation validation, and explainability/bounded-autonomy/reproducibility certification."),
+    (
+        "VOL-024",
+        24,
+        "UNIVERSAL SCIENCE & INTELLIGENCE",
+        "USIS",
+        "Universal Science & Intelligence Substrate (USIS): the constitutional substrate "
+        "beneath every scientific discipline and intelligence paradigm — 21 universes, "
+        "Universal Science, Human Intelligence, Self-Evolution, and "
+        "Data/Analytics/Algorithm/Model universes, the 24-tier Universal Capability "
+        "Meta-Model, reasoning/learning/analytics/simulation runtime, "
+        "grounding/explanation validation, and "
+        "explainability/bounded-autonomy/reproducibility certification.",
+    ),
 ]
 
 # ---------------------------------------------------------------------------

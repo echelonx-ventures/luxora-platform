@@ -9,13 +9,13 @@ or alter the foundation engine (00-BOOK/tools/ukb.py).
 """
 
 from .base import (  # noqa: F401
-    SOURCES,
     DIMENSIONS,
+    SOURCES,
     STATE_ORDER,
     Connector,
     SignalLedger,
-    rollup_dimensions,
     make_signal,
+    rollup_dimensions,
 )
 
 REGISTRY = {}

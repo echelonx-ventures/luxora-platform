@@ -34,7 +34,7 @@ the constitutional anchor ``b7e7657`` — no obligation is invented, none is dro
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # ---------------------------------------------------------------------------
 # Realization unit (EC-3 Band 12, Unit 09) — defined locally so the frozen U01
@@ -139,7 +139,7 @@ SECURITY_RELATIONSHIPS: tuple[str, ...] = (
 )
 
 
-class SecurityKind(str, Enum):
+class SecurityKind(StrEnum):
     """AXH-09 Security Hierarchy (APPLICATION-004 §3; APPLICATION-013 §5) — the classification
     of an application Security record.
 
@@ -208,7 +208,7 @@ KIND_PRECEDENCE: dict[SecurityKind, int] = {
 }
 
 
-class SecurityState(str, Enum):
+class SecurityState(StrEnum):
     """AOS-01…06 (APPLICATION-003 §4; APPLICATION-013 §8) — the forward-only Security
     lifecycle states (UAL-12)."""
 

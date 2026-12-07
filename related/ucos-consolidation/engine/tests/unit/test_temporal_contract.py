@@ -657,6 +657,6 @@ def test_duration_measurement_is_distinguished_from_coordinate_emission() -> Non
         f"removed={sorted(_DURATION_MODULES - durations)}"
     )
     assert not (_DURATION_CALLS & _EMISSION_CALLS), "a call cannot be both classes"
-    assert {path for path, _ in emissions} != durations, (
-        "the two populations are measured separately and must not be the same set"
-    )
+    assert {
+        path for path, _ in emissions
+    } != durations, "the two populations are measured separately and must not be the same set"

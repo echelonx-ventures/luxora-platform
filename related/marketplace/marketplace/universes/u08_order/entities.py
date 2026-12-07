@@ -11,7 +11,6 @@ checkout sequence of master spec §13.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 from marketplace.kernel import Money, Stateful
 from marketplace.kernel.state import StateMachine, Transition, register_machine
@@ -86,7 +85,7 @@ class OrderEntity(Stateful):
 class CartLine:
     offer_id: str
     product_id: str
-    variant_id: Optional[str]
+    variant_id: str | None
     seller_id: str
     quantity: int
     added_at: str
@@ -112,7 +111,7 @@ class LineSnapshot:
     line_id: str
     offer_id: str
     product_id: str
-    variant_id: Optional[str]
+    variant_id: str | None
     seller_id: str
     quantity: int
     unit_price: Money
@@ -142,14 +141,14 @@ class Order:
     order_id: str
     buyer_id: str
     tenant_id: str
-    cart_id: Optional[str]
+    cart_id: str | None
     status: str = "pending"
-    snapshot: Optional[OrderSnapshot] = None
+    snapshot: OrderSnapshot | None = None
     seller_suborders: dict[str, list[str]] = field(default_factory=dict)
     placed_at: str = ""
     correlation_id: str = ""
-    cancellation_reason: Optional[str] = None
-    payment_correlation_id: Optional[str] = None
+    cancellation_reason: str | None = None
+    payment_correlation_id: str | None = None
     version: int = 0
 
 

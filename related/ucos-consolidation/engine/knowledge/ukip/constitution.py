@@ -303,9 +303,9 @@ def _laws_statement() -> str:
     return " ".join(f"{law.law_id}: {law.title}." for law in KNOWLEDGE_LAWS)
 
 
-def constitution_objects() -> tuple[
-    tuple[CanonicalKnowledgeObject, ...], tuple[DecisionRecord, ...]
-]:
+def constitution_objects() -> (
+    tuple[tuple[CanonicalKnowledgeObject, ...], tuple[DecisionRecord, ...]]
+):
     """Project the Knowledge Constitution as canonical knowledge (UKIP-LAW-012).
 
     Additive: the caller merges the result into a base explicitly, and the frozen

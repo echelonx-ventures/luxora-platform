@@ -2,16 +2,27 @@
 catalog with prices in 3 markets x 2 channels — through metadata, price lists, a catalog and an offer only, with no
 code or configuration change in the services. Black-box: HTTP only.
 """
-import pytest
 
-from commerce import Principal, activate, eq, fixtures, install_std, isin, money, ok, publish_list, unique, wait_for
+from commerce import (
+    Principal,
+    activate,
+    eq,
+    fixtures,
+    install_std,
+    isin,
+    money,
+    ok,
+    publish_list,
+    unique,
+    wait_for,
+)
 
 MARKETS = {"de": "EUR", "fr": "EUR", "us": "USD"}
 CHANNELS = ["direct.web", "direct.store"]
 
 
 def fixture_values(typ):
-    f = [f for f in fixtures() if f["type"] == typ][0]
+    f = next(f for f in fixtures() if f["type"] == typ)
     values = dict(f["values"])
     values["sku"] = unique(values["sku"].split("-")[0])        # natural keys are unique per tenant
     return values, {name: {} for name in f.get("enabledFacets", [])}

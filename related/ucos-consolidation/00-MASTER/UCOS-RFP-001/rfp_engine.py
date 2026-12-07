@@ -59,7 +59,7 @@ _PY_TOKEN = "$PY"
 
 
 # --------------------------------------------------------------------------- io
-def fail_closed(reason: str) -> "NoReturn":  # type: ignore[valid-type]
+def fail_closed(reason: str) -> NoReturn:  # type: ignore[valid-type]
     print(f"UCOS-RFP-001: FAIL-CLOSED ABORT — {reason}", file=sys.stderr)
     raise SystemExit(2)
 

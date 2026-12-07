@@ -1438,7 +1438,7 @@ def build() -> OD:
         ("frame_kind_owner", "engine/context/catalog/reference-frames.json"),
         ("seed", [OD([("identifier", i), ("title", t), ("residual", res), ("frame_kind", fk),
                       ("frame_kind_gap", fg),
-                      ("systems", OD(zip([x[0] for x in REALITY_DIMENSIONS], sv)))])
+                      ("systems", OD(zip([x[0] for x in REALITY_DIMENSIONS], sv, strict=False)))])
                   for i, t, res, fk, fg, sv in REALITIES]),
     ])
     d["temporal"] = OD([

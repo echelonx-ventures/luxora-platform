@@ -15,7 +15,6 @@ import threading
 from collections import defaultdict
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Optional
 
 from marketplace.kernel import Money, generate
 from marketplace.kernel.errors import (
@@ -60,8 +59,8 @@ class LedgerService:
         kind: str,
         currency: str,
         *,
-        party_id: Optional[str] = None,
-        dimensions: Optional[dict] = None,
+        party_id: str | None = None,
+        dimensions: dict | None = None,
     ) -> LedgerAccount:
         if kind not in {"asset", "liability", "revenue", "expense", "equity"}:
             raise ValidationError(f"Unknown account kind {kind!r}")
@@ -105,7 +104,7 @@ class LedgerService:
         amount: Money,
         source: str,
         correlation_id: str,
-        dimensions: Optional[dict] = None,
+        dimensions: dict | None = None,
     ) -> JournalEntry:
         """Post one double-entry record. Raises if the pair is unbalanced."""
         if debit_account_id == credit_account_id:

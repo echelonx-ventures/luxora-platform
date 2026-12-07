@@ -25,7 +25,7 @@ Derived verbatim from the frozen ``11-SERVICE/`` specification at anchor ``b7e76
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from service.service_meta import (
     CONSTITUTIONAL_ANCHOR,
@@ -92,7 +92,7 @@ ORCHESTRATION_RELATIONSHIPS: tuple[str, ...] = (
 )
 
 
-class OrchestrationKind(str, Enum):
+class OrchestrationKind(StrEnum):
     """SXH-07 Orchestration Hierarchy (SERVICE-004 / SERVICE-011 §5) — single-facet (SXC-02).
 
     Membership is decidable and single-facet; each kind carries a distinct coordination

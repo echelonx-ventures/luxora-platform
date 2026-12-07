@@ -7,11 +7,12 @@ placeholders; handlers receive a ``Request`` and return a ``Response``.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field, is_dataclass
 from datetime import date, datetime
 from decimal import Decimal
 from enum import Enum
-from typing import Any, Callable, Optional
+from typing import Any
 from urllib.parse import parse_qs
 
 from marketplace.kernel import Money
@@ -27,7 +28,7 @@ class Request:
     query: dict[str, Any] = field(default_factory=dict)
     body: Any = None
     headers: dict[str, str] = field(default_factory=dict)
-    token: Optional[str] = None
+    token: str | None = None
     authz: Any = None  # AuthorizationContext once resolved
 
 
@@ -38,15 +39,15 @@ class Response:
     headers: dict[str, str] = field(default_factory=dict)
 
     @staticmethod
-    def ok(payload: Any = None, **extra: Any) -> "Response":
+    def ok(payload: Any = None, **extra: Any) -> Response:
         return Response(200, _merge(payload, extra))
 
     @staticmethod
-    def created(payload: Any = None, **extra: Any) -> "Response":
+    def created(payload: Any = None, **extra: Any) -> Response:
         return Response(201, _merge(payload, extra))
 
     @staticmethod
-    def html(document: str) -> "Response":
+    def html(document: str) -> Response:
         return Response(200, document, headers={"Content-Type": "text/html; charset=utf-8"})
 
 
@@ -70,7 +71,7 @@ class Router:
     def add(self, method: str, pattern: str, handler: Handler) -> None:
         self._routes.append((method.upper(), pattern.strip("/").split("/"), handler))
 
-    def resolve(self, method: str, path: str) -> Optional[tuple[Handler, dict[str, str]]]:
+    def resolve(self, method: str, path: str) -> tuple[Handler, dict[str, str]] | None:
         segments = path.strip("/").split("/")
         for route_method, pattern, handler in self._routes:
             if route_method != method.upper():
@@ -107,7 +108,7 @@ class Router:
         return register
 
 
-def _match(pattern: list[str], segments: list[str]) -> Optional[dict[str, str]]:
+def _match(pattern: list[str], segments: list[str]) -> dict[str, str] | None:
     params: dict[str, str] = {}
     for p, s in zip(pattern, segments):
         if p.startswith("{") and p.endswith("}") and len(p) > 2:

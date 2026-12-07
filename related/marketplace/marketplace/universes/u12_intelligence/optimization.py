@@ -10,9 +10,9 @@ from __future__ import annotations
 
 import threading
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Callable, Optional
 
 from marketplace.kernel import AuthorizationContext, generate
 from marketplace.kernel.errors import (
@@ -88,7 +88,7 @@ class Candidate:
 class SolverResult:
     """What a solver actually produced, in the solver's own honest terms."""
 
-    selected: Optional[Candidate]
+    selected: Candidate | None
     solution_status: str  # optimal | feasible | heuristic | infeasible | unknown
     termination_reason: str
     candidates_evaluated: int
@@ -105,7 +105,7 @@ class SolverRegistration:
     version: str
     proves_optimality: bool
     is_heuristic: bool = False
-    fallback_of: Optional[str] = None
+    fallback_of: str | None = None
     approved_fallback: bool = False
 
 
@@ -118,7 +118,7 @@ class OptimizationProblem:
     objective_set_ref: str
     constraint_set: ConstraintSet
     candidates: list[Candidate]
-    constraint_registry: Optional[ConstraintRegistry] = None
+    constraint_registry: ConstraintRegistry | None = None
     weights: dict[str, Decimal] = field(default_factory=dict)
     precedence: list[str] = field(default_factory=list)
     budget: ResourceBudget = field(default_factory=ResourceBudget)
@@ -172,7 +172,7 @@ class SolverRegistry:
         exact = [r for r in available if r.proves_optimality and not r.is_heuristic]
         return (exact or available)[0]
 
-    def fallback_of(self, solver_id: str) -> Optional[SolverRegistration]:
+    def fallback_of(self, solver_id: str) -> SolverRegistration | None:
         registration = self.registration(solver_id)
         if registration.fallback_of is None:
             return None
@@ -220,7 +220,7 @@ class OptimizationService:
         started = time.monotonic()
         try:
             result = self._solve(problem, solver_registration)
-        except Exception as exc:  # noqa: BLE001 - the run records its own failure
+        except Exception as exc:
             run.termination_reason = "failed"
             run.optimality_claim = "unknown"
             run.solution_status = "unknown"
@@ -422,8 +422,8 @@ def greedy_heuristic_solver(problem: OptimizationProblem, registration: SolverRe
                 feasible_candidates=1,
                 iterations=evaluated,
                 limitations=[
-                    "greedy first-feasible heuristic; no optimality guarantee over "
-                    "the candidate set is provided"
+                    ("greedy first-feasible heuristic; no optimality guarantee over "
+                    "the candidate set is provided")
                 ],
             )
     return SolverResult(

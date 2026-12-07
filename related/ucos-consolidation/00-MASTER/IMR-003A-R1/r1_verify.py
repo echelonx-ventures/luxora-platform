@@ -251,7 +251,7 @@ def check_identifier_sequences(rep: Report, b: dict) -> None:
         expected = [pattern.format(i) for i in range(lo, hi + 1)]
         rep.check("V-08", f"{key} identifiers contiguous {pattern.format(lo)}..{pattern.format(hi)}",
                   got == expected,
-                  f"mismatch at {[g for g, e in zip(got, expected) if g != e][:3]}"
+                  f"mismatch at {[g for g, e in zip(got, expected, strict=False) if g != e][:3]}"
                   if got != expected else "contiguous")
 
 

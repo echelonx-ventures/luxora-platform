@@ -19,7 +19,12 @@ Request bodies are untyped objects until per-command payload schemas exist; obje
 
 Usage: python3 tools/gen_contracts.py [--check]
 """
-import glob, json, os, re, sys
+import glob
+import json
+import os
+import re
+import sys
+
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

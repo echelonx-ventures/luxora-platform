@@ -13,6 +13,7 @@ Language-neutral driver for any ucos-context-runtime runner (contracts/context-r
   ctxrt_suite.py bench-check OUT [OUT…]            p99 ≤ 2 ms (CR-011-001-04)
 """
 import hashlib
+import itertools
 import json
 import pathlib
 import random
@@ -122,13 +123,13 @@ def fallback_order_cases():
                     out.append((short, {"status": "not-found", "code": "E-CTX-FALLBACK-EXHAUSTED"}))
     order = [d["code"] for d in sorted(w["dimensions"], key=lambda d: (d["precedence"], d["code"]))
              if not d["required"]]
-    for a, b in zip(order, order[1:]):  # precedence(a) < precedence(b): b is dropped first
+    for a, b in itertools.pairwise(order):  # precedence(a) < precedence(b): b is dropped first
         va, vb = f"{a}-v", f"{b}-v"
         dims = {x["code"]: x for x in w["dimensions"]}
         if dims[a]["values"] or dims[a]["hierarchy"] or dims[b]["values"] or dims[b]["hierarchy"]:
             va = dims[a]["values"][0] if dims[a]["values"] else (next(iter(dims[a]["hierarchy"])) if dims[a]["hierarchy"] else va)
             vb = dims[b]["values"][0] if dims[b]["values"] else (next(iter(dims[b]["hierarchy"])) if dims[b]["hierarchy"] else vb)
-        cand = lambda cid, keep, drop, kv, dv: {  # noqa: E731
+        cand = lambda cid, keep, drop, kv, dv: {
             "id": cid, "validFrom": "2026-01-01T00:00:00.000Z", "validTo": None, "priority": 0, "value": None,
             "scope": [{"dimension": keep, "op": "eq", "values": [kv]}, {"dimension": drop, "op": "not-in", "values": [dv]}]}
         out.append(({"kind": "case", "id": f"D-{a}-{b}", "world": "std", "op": "resolve", "factKind": "fallback-order",
@@ -353,8 +354,7 @@ def gen_assemble(rnd, w, cid):
 
 def generated(n, seed):
     ws = worlds(seed)
-    for w in ws:
-        yield w
+    yield from ws
     for i in range(n):
         yield from case_at(ws, seed, i)
 

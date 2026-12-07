@@ -17,7 +17,7 @@ re-defined.
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # --- DMC-01 reuse by reference (UDL-02) — shared foundation constants, never re-defined
 from data.meta import (
@@ -95,7 +95,7 @@ ENTITY_SUBSTRATE_REFS: tuple[str, ...] = (
 # ---------------------------------------------------------------------------
 
 
-class EntityKind(str, Enum):
+class EntityKind(StrEnum):
     """DXH-02 Entity Hierarchy (DATA-004 §3; DATA-006 §5).
 
     An entity is classified by exactly one kind (single-facet, DXC-02):

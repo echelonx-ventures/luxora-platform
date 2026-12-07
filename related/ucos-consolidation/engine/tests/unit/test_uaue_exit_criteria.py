@@ -62,9 +62,9 @@ def test_every_declared_criterion_binds_a_measure_this_engine_implements(
 ) -> None:
     declared = {entry.measure for entry in report.context.authority.exit_criteria}
     assert declared <= set(MEASURES), sorted(declared - set(MEASURES))
-    assert set(MEASURES) == declared, (
-        f"implemented but declared by nothing: {sorted(set(MEASURES) - declared)}"
-    )
+    assert (
+        set(MEASURES) == declared
+    ), f"implemented but declared by nothing: {sorted(set(MEASURES) - declared)}"
 
 
 def test_every_criterion_is_measured_and_meets_its_declared_expectation(
@@ -277,9 +277,9 @@ def test_a_missing_plan_component_is_measured(report: GateReport) -> None:
 
 
 def test_an_execution_with_no_simulation_is_measured(report: GateReport) -> None:
-    assert [run for run in report.runs if run.chain.execution is not None], (
-        "no run produced an execution object, so this measure would be unmeasurable"
-    )
+    assert [
+        run for run in report.runs if run.chain.execution is not None
+    ], "no run produced an execution object, so this measure would be unmeasurable"
     assert _one_measure(_break_chain(report, simulation=None), "executions_without_simulation")
 
 
@@ -466,9 +466,9 @@ def test_the_measurement_module_is_not_a_second_declaration(report: GateReport) 
     """No criterion identifier appears in the engine: the declaration says which, code says how."""
     source = EXITS_SOURCE.read_text("utf-8")
     for entry in report.context.authority.exit_criteria:
-        assert entry.identifier not in _code_literals(source), (
-            f"exits.py carries the criterion identifier {entry.identifier} as a code literal"
-        )
+        assert entry.identifier not in _code_literals(
+            source
+        ), f"exits.py carries the criterion identifier {entry.identifier} as a code literal"
 
 
 def _code_literals(source: str) -> set[str]:

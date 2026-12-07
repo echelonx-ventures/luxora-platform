@@ -36,15 +36,15 @@ class TestChartOfAccounts:
 
 class TestDoubleEntry:
     def post(self, ledger, **over):
-        base = dict(
-            journal_id="j1",
-            description="sale",
-            debit_account_id="cash",
-            credit_account_id="revenue",
-            amount=Money.of(10, "USD"),
-            source="test",
-            correlation_id="c1",
-        )
+        base = {
+            "journal_id": "j1",
+            "description": "sale",
+            "debit_account_id": "cash",
+            "credit_account_id": "revenue",
+            "amount": Money.of(10, "USD"),
+            "source": "test",
+            "correlation_id": "c1",
+        }
         base.update(over)
         return ledger.post(**base)
 

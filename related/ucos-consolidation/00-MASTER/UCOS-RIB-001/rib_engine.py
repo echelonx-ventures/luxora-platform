@@ -441,7 +441,7 @@ def contamination_state(decl: dict) -> dict:
     except (subprocess.CalledProcessError, OSError):
         git_root = REPO.resolve()
 
-    repo_resolved = REPO.resolve()
+    REPO.resolve()
 
     # own_generated_paths now returns git-root-relative paths directly
     generated_git_rel = own_generated_paths(decl)

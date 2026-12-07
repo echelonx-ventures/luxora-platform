@@ -10,7 +10,6 @@ deliberately distinct from Product (master), Listing (presentation) and Price
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 from marketplace.kernel import (
     AuthorizationContext,
@@ -115,7 +114,7 @@ class OfferTerms:
     lead_time_days: int = 0
     return_window_days: int = 30
     minimum_order_quantity: int = 1
-    maximum_order_quantity: Optional[int] = None
+    maximum_order_quantity: int | None = None
     allowed_buyer_classes: frozenset[str] = field(default_factory=lambda: frozenset({"consumer"}))
     territories: frozenset[str] = field(default_factory=lambda: frozenset({"*"}))
     channels: frozenset[str] = field(default_factory=lambda: frozenset({"web"}))
@@ -132,7 +131,7 @@ class Offer:
     listing_id: str
     seller_id: str
     product_id: str
-    variant_id: Optional[str]
+    variant_id: str | None
     condition: str  # new | refurbished | used | open_box
     list_price: Money
     currency: str
@@ -140,7 +139,7 @@ class Offer:
     valid_from: str
     valid_until: str
     status: str = "proposed"
-    inventory_position_id: Optional[str] = None
+    inventory_position_id: str | None = None
     version: int = 0
 
 
@@ -194,8 +193,8 @@ class OfferService:
         title: str,
         taxonomy_node_id: str,
         *,
-        tenant_id: Optional[str] = None,
-        overlays: Optional[dict[str, str]] = None,
+        tenant_id: str | None = None,
+        overlays: dict[str, str] | None = None,
     ) -> Listing:
         # The seller's tenant is authoritative for isolation (REQ-IAM-008).
         # OfferService cannot see U07 seller profiles, so the caller states the
@@ -261,13 +260,13 @@ class OfferService:
         listing_id: str,
         product_id: str,
         *,
-        variant_id: Optional[str],
+        variant_id: str | None,
         condition: str,
         list_price: Money,
         terms: OfferTerms,
         valid_from: str,
         valid_until: str,
-        inventory_position_id: Optional[str] = None,
+        inventory_position_id: str | None = None,
     ) -> Offer:
         authz.requires_role("seller")
         listing = self._require_listing(listing_id)

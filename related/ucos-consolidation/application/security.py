@@ -52,7 +52,7 @@ units; this construct classifies and references them only *by reference*.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from application.security_meta import (
@@ -158,7 +158,7 @@ class SecurityError(ValueError):
     """
 
 
-class SecurityVerdict(str, Enum):
+class SecurityVerdict(StrEnum):
     """The recorded outcome of *evaluating* a security classification (SEC-C1 / AOV-09).
 
     A verdict is a recorded *classification judgment*, never an enacted decision (UAL-14 /

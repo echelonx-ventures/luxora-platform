@@ -128,9 +128,9 @@ def test_2_live_every_input_of_every_artifact_carries_a_known_classification(art
         assert a.input_closure, f"{a.canonical_path}: empty input closure"
         for inp in a.input_closure:
             klass = a.input_classification.get(inp)
-            assert klass in INPUT_CLASSIFICATIONS, (
-                f"{a.canonical_path}: input {inp!r} classified {klass!r}"
-            )
+            assert (
+                klass in INPUT_CLASSIFICATIONS
+            ), f"{a.canonical_path}: input {inp!r} classified {klass!r}"
 
 
 def test_2_structural_an_unclassified_input_fails_closed(tmp_path: Path) -> None:

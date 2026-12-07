@@ -371,5 +371,8 @@ select = ["E", "F", "I", "B", "UP", "S"]
 
 [tool.ruff.lint.per-file-ignores]
 # Tests may use assert (S101) and secret-like literals in fixtures (S105/S106).
-"engine/tests/*" = ["S101", "S105", "S106"]
-"platform/tests/*" = ["S101", "S105", "S106"]
+# Tests also often have long lines (E501) with assertions and fixtures.
+"engine/tests/*" = ["S101", "S105", "S106", "E501"]
+"platform/tests/*" = ["S101", "S105", "S106", "E501"]
+"*tests*" = ["S101", "S105", "S106", "E501"]
+"*test*" = ["S101", "S105", "S106", "E501"]

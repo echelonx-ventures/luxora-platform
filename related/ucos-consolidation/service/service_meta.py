@@ -13,7 +13,7 @@ the constitutional anchor ``b7e7657`` — no obligation is invented, none is dro
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # ---------------------------------------------------------------------------
 # Traceability anchors (No-Orphan spine — EC-3-AP-3 §5/§9)
@@ -71,7 +71,7 @@ META_RELATIONSHIPS: tuple[str, ...] = tuple(f"SMR-{n:02d}" for n in range(1, 14)
 SERVICE_RELATIONSHIPS: tuple[str, ...] = ("SMR-01", "SMR-10", "SMR-11", "SMR-12")
 
 
-class ServiceKind(str, Enum):
+class ServiceKind(StrEnum):
     """SXH-01 Service Hierarchy (SERVICE-004 §3) — the classification of a Service.
 
     A Service is classified by exactly one kind (single-facet, SXC-02):
@@ -82,7 +82,7 @@ class ServiceKind(str, Enum):
     ORCHESTRATED = "Orchestrated-Service"  # coordinates operations via orchestration (SOR-06)
 
 
-class ServiceState(str, Enum):
+class ServiceState(StrEnum):
     """SOS-01…06 (SERVICE-003 §4) — the forward-only service lifecycle states (USL-12)."""
 
     DEFINED = "DEFINED"  # SOS-01 — declared but not yet contracted

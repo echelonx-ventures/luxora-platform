@@ -54,12 +54,12 @@ STATE_ORDER = [
 
 
 def now_iso() -> str:
-    return _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat()
+    return _dt.datetime.now(_dt.UTC).replace(microsecond=0).isoformat()
 
 
 def _load(path, default):
     if os.path.exists(path):
-        with open(path, "r", encoding="utf-8") as fh:
+        with open(path, encoding="utf-8") as fh:
             return json.load(fh)
     return default
 
@@ -81,7 +81,7 @@ def _stamp_eq_json(path, obj, stamp_keys=("generated_at",)):
     if not os.path.exists(path):
         return False
     try:
-        with open(path, "r", encoding="utf-8") as fh:
+        with open(path, encoding="utf-8") as fh:
             old = json.load(fh)
     except Exception:
         return False

@@ -52,8 +52,8 @@ from __future__ import annotations
 
 import argparse
 import ast
-import hashlib
 import functools
+import hashlib
 import json
 import os
 import re
@@ -129,7 +129,7 @@ CODE_ROOTS = ("engine", "platform", "service", "data", "application",
 # Which files are code, tests, configuration or data is DECLARED, per object class, in
 # uga-declaration.json `object_classes.<class>.recognition` (open lists, UCKP-ART-17). It was
 # hard-coded here as .py/.sh, so source in any other language was classed a document.
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def _recognition_cached() -> dict:
     return _recognition()
 
@@ -150,7 +150,7 @@ SCOPE_SEP = ":"
 _SCOPE_ID = re.compile(r"^[a-z][a-z0-9-]*$")
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def _top_level() -> str:
     """The enclosing checkout's top level: the base every scope root is declared against."""
     out = subprocess.run(  # noqa: S603 — fixed argv, no shell, no user input
@@ -160,7 +160,7 @@ def _top_level() -> str:
     return os.path.abspath(top) if out.returncode == 0 and top else REPO
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def _scopes_cached() -> tuple:
     return tuple(_scopes_uncached())
 
@@ -211,7 +211,7 @@ def _dotted(doc, dotted: str):
     return doc
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def _register(abspath: str):
     """A scope's ownership register, read once per run."""
     return _load(abspath, {})

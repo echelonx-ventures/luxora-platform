@@ -228,9 +228,9 @@ def test_the_engine_discharges_ucl_000001_rather_than_copying_it(lawful: Populat
     # because the engine carried one verdict per stage group and had a faculty for only
     # seven of sixteen. engine.constitution.stages now supplies one faculty per declared
     # stage, so nothing is unclaimed — and the honest assertion is the stronger one.
-    assert len(satisfied) == len(execution.outcomes), (
-        "every declared stage must be discharged by a measurement"
-    )
+    assert len(satisfied) == len(
+        execution.outcomes
+    ), "every declared stage must be discharged by a measurement"
     assert unclaimed == [], "a stage with no faculty would be silently unmeasured"
 
 

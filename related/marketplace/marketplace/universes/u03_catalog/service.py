@@ -11,7 +11,7 @@ GAP-0001 closure).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import Any
 
 from marketplace.kernel import (
     AuthorizationContext,
@@ -38,10 +38,10 @@ class TaxonomyNode:
     node_id: str
     code: str
     label: str
-    parent_id: Optional[str]
+    parent_id: str | None
     version: int = 1
     effective_from: str = ""
-    effective_to: Optional[str] = None
+    effective_to: str | None = None
     locales: dict[str, str] = field(default_factory=dict)
 
 
@@ -52,7 +52,7 @@ class AttributeDefinition:
     label: str
     value_type: str  # text | number | boolean | money | date | reference | enum
     required: bool = False
-    unit: Optional[str] = None
+    unit: str | None = None
     enum_values: list[str] = field(default_factory=list)
     indexed: bool = False
     schema_version: int = 1
@@ -91,7 +91,7 @@ class SchemaRegistry:
 
     def ancestors(self, node_id: str) -> list[str]:
         out: list[str] = []
-        current: Optional[str] = node_id
+        current: str | None = node_id
         while current is not None and current in self._nodes:
             out.append(current)
             current = self._nodes[current].parent_id
@@ -142,7 +142,7 @@ class SchemaRegistry:
         return attribute
 
     def validate_attributes(
-        self, taxonomy_node_id: str, values: dict[str, Any], *, version: Optional[int] = None
+        self, taxonomy_node_id: str, values: dict[str, Any], *, version: int | None = None
     ) -> dict[str, Any]:
         """REQ-CAT-004: typed extensible attributes with validation."""
         schema = (
@@ -248,7 +248,7 @@ class ProductVersion:
     description: str
     attributes: dict[str, Any]
     taxonomy_assignments: list[str]
-    brand_id: Optional[str]
+    brand_id: str | None
     media_ids: list[str]
     created_at: str
     created_by: str
@@ -261,11 +261,11 @@ class Product:
     """Canonical sellable concept (master spec §4.1: not a listing or stock record)."""
 
     product_id: str
-    family_id: Optional[str]
+    family_id: str | None
     product_type: str  # physical | digital | service | bundle | subscription | rental
     identifier_mappings: dict[str, str] = field(default_factory=dict)
     versions: list[ProductVersion] = field(default_factory=list)
-    variants: dict[str, "ProductVariant"] = field(default_factory=dict)
+    variants: dict[str, ProductVariant] = field(default_factory=dict)
     status: str = "draft"
     version: int = 0
 
@@ -343,7 +343,7 @@ class CatalogService:
     # -- taxonomy & schema ------------------------------------------------
 
     def define_taxonomy(
-        self, authz: AuthorizationContext, code: str, label: str, parent_code: Optional[str] = None, **locales
+        self, authz: AuthorizationContext, code: str, label: str, parent_code: str | None = None, **locales
     ) -> TaxonomyNode:
         authz.requires_role("taxonomy.writer")
         parent_id = None
@@ -391,16 +391,16 @@ class CatalogService:
         self,
         authz: AuthorizationContext,
         product_type: str,
-        family_code: Optional[str],
+        family_code: str | None,
         title: str,
         description: str,
         taxonomy_code: str,
         attributes: dict[str, Any],
         *,
-        brand_code: Optional[str] = None,
-        schema_version: Optional[int] = None,
+        brand_code: str | None = None,
+        schema_version: int | None = None,
         locale: str = "en",
-        external_identifiers: Optional[dict[str, str]] = None,
+        external_identifiers: dict[str, str] | None = None,
     ) -> Product:
         authz.requires_role("catalog.writer")
         if product_type not in {
@@ -452,7 +452,7 @@ class CatalogService:
         code: str,
         attributes: dict[str, Any],
         *,
-        external_identifiers: Optional[dict[str, str]] = None,
+        external_identifiers: dict[str, str] | None = None,
     ) -> ProductVariant:
         authz.requires_role("catalog.writer")
         product = self._require_product(product_id)
@@ -475,9 +475,9 @@ class CatalogService:
         authz: AuthorizationContext,
         product_id: str,
         *,
-        title: Optional[str] = None,
-        description: Optional[str] = None,
-        attributes: Optional[dict[str, Any]] = None,
+        title: str | None = None,
+        description: str | None = None,
+        attributes: dict[str, Any] | None = None,
     ) -> ProductVersion:
         """REQ-CAT-009: content versioning with audit history."""
         authz.requires_role("catalog.writer")
@@ -545,7 +545,7 @@ class CatalogService:
         product.status = entity.state
         return product
 
-    def resolve_by_external(self, system: str, external_id: str, scope: str) -> Optional[Product]:
+    def resolve_by_external(self, system: str, external_id: str, scope: str) -> Product | None:
         canonical_id = self.mappings.resolve(system, external_id, scope)
         if canonical_id is None:
             return None
@@ -581,7 +581,7 @@ class CatalogService:
             raise NotFoundError(f"Product {product_id} not found")
         return product
 
-    def _brand_id(self, brand_code: Optional[str]) -> Optional[str]:
+    def _brand_id(self, brand_code: str | None) -> str | None:
         if brand_code is None:
             return None
         brand = next((b for b in self.brands.values() if b.code == brand_code), None)

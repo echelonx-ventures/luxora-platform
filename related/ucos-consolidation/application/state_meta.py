@@ -15,7 +15,7 @@ the constitutional anchor ``b7e7657`` — no obligation is invented, none is dro
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # ---------------------------------------------------------------------------
 # Realization unit (EC-3 Band 12, Unit 07) — defined locally so the frozen U01
@@ -112,7 +112,7 @@ STATE_RELATIONSHIPS: tuple[str, ...] = (
 )
 
 
-class StateKind(str, Enum):
+class StateKind(StrEnum):
     """AXH-07 State Hierarchy (APPLICATION-004 §3; APPLICATION-011 §5) — the classification
     of an application State.
 
@@ -134,7 +134,7 @@ STATE_FACETS: dict[StateKind, str] = {
 }
 
 
-class StateLifecycle(str, Enum):
+class StateLifecycle(StrEnum):
     """AOS-01…06 (APPLICATION-003 §4; APPLICATION-011 §8) — the forward-only State lifecycle
     (UAL-12)."""
 

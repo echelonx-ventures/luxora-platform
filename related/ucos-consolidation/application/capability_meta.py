@@ -15,7 +15,7 @@ at the constitutional anchor ``b7e7657`` — no obligation is invented, none is 
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # ---------------------------------------------------------------------------
 # Realization unit (EC-3 Band 12, Unit 02) — defined locally so the frozen U01
@@ -95,7 +95,7 @@ CAPABILITY_RELATIONSHIPS: tuple[str, ...] = (
 )
 
 
-class CapabilityKind(str, Enum):
+class CapabilityKind(StrEnum):
     """AXH-02 Capability Hierarchy (APPLICATION-004 §3; APPLICATION-006 §5) — the
     classification of an application Capability.
 
@@ -107,7 +107,7 @@ class CapabilityKind(str, Enum):
     TRANSACTIONAL = "Transactional-Capability"  # delivers an intended state change (write-side)
 
 
-class CapabilityState(str, Enum):
+class CapabilityState(StrEnum):
     """AOS-01…06 (APPLICATION-003 §4; APPLICATION-006 §8) — the forward-only capability
     lifecycle states (UAL-12)."""
 

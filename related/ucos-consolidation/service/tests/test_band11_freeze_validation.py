@@ -14,7 +14,10 @@ from service.band11_freeze_meta import (
 from service.band11_freeze_traceability import build_band11_freeze_traceability
 from service.band11_freeze_validation import (
     Band11FreezeValidation,
+    FreezeAllUnitsCertifiedCheck,
+    FreezeAllUnitsFrozenCheck,
     FreezeBandCompletionReferencedCheck,
+    FreezeBaselineFidelityCheck,
     FreezeEffectsDeclaredCheck,
     FreezeFoundingAcyclicCheck,
     FreezeIdentifiedCheck,
@@ -29,9 +32,6 @@ from service.band11_freeze_validation import (
     FreezeReuseIntegrityCheck,
     FreezeTraceabilityRootedCheck,
     FreezeTypedCheck,
-    FreezeAllUnitsCertifiedCheck,
-    FreezeAllUnitsFrozenCheck,
-    FreezeBaselineFidelityCheck,
     FreezeValidationSubject,
     FreezeValidStateCheck,
     FreezeVersionedCheck,

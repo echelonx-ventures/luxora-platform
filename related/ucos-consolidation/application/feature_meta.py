@@ -15,7 +15,7 @@ at the constitutional anchor ``b7e7657`` — no obligation is invented, none is 
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # ---------------------------------------------------------------------------
 # Realization unit (EC-3 Band 12, Unit 04) — defined locally so the frozen U01
@@ -116,7 +116,7 @@ FEATURE_RELATIONSHIPS: tuple[str, ...] = (
 )
 
 
-class FeatureKind(str, Enum):
+class FeatureKind(StrEnum):
     """AXH-04 Feature Hierarchy (APPLICATION-004 §3; APPLICATION-008 §5) — the
     classification of an application Feature.
 
@@ -128,7 +128,7 @@ class FeatureKind(str, Enum):
     COMPOSITE = "Composite-Feature"  # composes multiple SF-2 operations toward one capability
 
 
-class FeatureState(str, Enum):
+class FeatureState(StrEnum):
     """AOS-01…06 (APPLICATION-003 §4; APPLICATION-008 §8) — the forward-only feature
     lifecycle states (UAL-12)."""
 

@@ -3,7 +3,12 @@
 import pytest
 
 from marketplace.kernel import AuthorizationContext
-from marketplace.kernel.errors import IllegalTransitionError, NotFoundError, PolicyViolationError, ValidationError
+from marketplace.kernel.errors import (
+    IllegalTransitionError,
+    NotFoundError,
+    PolicyViolationError,
+    ValidationError,
+)
 from marketplace.universes.u11_u15.services import TrustService
 
 pytestmark = pytest.mark.unit

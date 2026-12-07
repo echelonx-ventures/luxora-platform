@@ -28,26 +28,26 @@ pytestmark = pytest.mark.unit
 
 
 def alternative(**over):
-    base = dict(
-        alternative_id="alt-1",
-        case_id="case-1",
-        alternative_type="pricing",
-        action_intent="discount 5%",
-    )
+    base = {
+        "alternative_id": "alt-1",
+        "case_id": "case-1",
+        "alternative_type": "pricing",
+        "action_intent": "discount 5%",
+    }
     base.update(over)
     return DecisionAlternative(**base)
 
 
 def evaluation(**over):
-    base = dict(
-        evaluation_id="ev-1",
-        case_id="case-1",
-        alternative_ref="alt-1",
-        evidence_snapshot_ref="snap-1",
-        objective_snapshot_refs=[],
-        constraint_snapshot_refs=[],
-        financial_effects={"net": Money.of(Decimal("100"), "USD")},
-    )
+    base = {
+        "evaluation_id": "ev-1",
+        "case_id": "case-1",
+        "alternative_ref": "alt-1",
+        "evidence_snapshot_ref": "snap-1",
+        "objective_snapshot_refs": [],
+        "constraint_snapshot_refs": [],
+        "financial_effects": {"net": Money.of(Decimal(100), "USD")},
+    }
     base.update(over)
     return DecisionEvaluation(**base)
 
@@ -55,7 +55,7 @@ def evaluation(**over):
 def revenue_evaluator(context, overrides):
     """A scenario evaluator whose objective depends on one assumption."""
     revenue = Decimal(str(context["revenue"]))
-    profit = revenue - Decimal("100")
+    profit = revenue - Decimal(100)
     return ScenarioOutcome(
         scenario_id="",
         alternative_id="",
@@ -162,8 +162,8 @@ class TestScenarioEvaluation:
         codes = {registry.get(o.scenario_id).code for o in comparison.outcomes}
         assert codes == {"BASE", "DOWN", "UP"}
         # baseline profit 50, downside -20, upside 100
-        assert comparison.deltas[registry.by_code("DOWN").scenario_id]["profit"] == Decimal("-70")
-        assert comparison.deltas[registry.by_code("UP").scenario_id]["profit"] == Decimal("50")
+        assert comparison.deltas[registry.by_code("DOWN").scenario_id]["profit"] == Decimal(-70)
+        assert comparison.deltas[registry.by_code("UP").scenario_id]["profit"] == Decimal(50)
         assert comparison.baseline_scenario_id == registry.by_code("BASE").scenario_id
 
     def test_assumption_overrides_are_applied(self, authz):
@@ -263,7 +263,7 @@ class TestScenarioEvaluation:
             return ScenarioOutcome(
                 scenario_id="",
                 alternative_id="",
-                financial_effects={"net": Money.of(Decimal("10"), currency)},
+                financial_effects={"net": Money.of(Decimal(10), currency)},
             )
 
         registry = ScenarioRegistry()
@@ -291,11 +291,11 @@ class TestSensitivity:
         def _probe(input_name, delta):
             if input_name == "revenue":
                 # objective moves 1:1 with the input
-                return Decimal("100") * (Decimal(1) + delta)
+                return Decimal(100) * (Decimal(1) + delta)
             if input_name == "noise":
                 # an input the objective does not depend on
-                return Decimal("100")
-            return Decimal("100")
+                return Decimal(100)
+            return Decimal(100)
 
         return _probe
 
@@ -308,7 +308,7 @@ class TestSensitivity:
             objective_name="profit",
         )
         assert len(report.results) == 2  # -10% and +10%
-        assert set(r.relative_delta for r in report.results) == {Decimal("-0.1"), Decimal("0.1")}
+        assert {r.relative_delta for r in report.results} == {Decimal("-0.1"), Decimal("0.1")}
         assert "revenue" in report.material_inputs
 
     def test_immaterial_input_not_reported_as_material(self, authz):
@@ -333,7 +333,7 @@ class TestSensitivity:
         )
         result = report.results[0]
         # objective_delta = 10, relative_delta = 0.1 -> elasticity 100
-        assert result.elasticity == Decimal("100")
+        assert result.elasticity == Decimal(100)
 
     def test_zero_delta_skipped(self, authz):
         service = SensitivityService()
@@ -342,7 +342,7 @@ class TestSensitivity:
             alternative=alternative(),
             probes={"revenue": self.probe()},
             objective_name="profit",
-            deltas=(Decimal("0"), Decimal("0.1")),
+            deltas=(Decimal(0), Decimal("0.1")),
         )
         assert len(report.results) == 1
 

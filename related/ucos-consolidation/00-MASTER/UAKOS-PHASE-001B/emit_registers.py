@@ -118,7 +118,7 @@ def w(name: str, body: str) -> None:
 # family -> canonical owner root (mode of top-level dir across def/exact/files evidence)
 def family_owner(fam: str) -> str:
     tops = Counter()
-    for cid, c in CONCEPTS.items():
+    for _cid, c in CONCEPTS.items():
         if c["family"] != fam:
             continue
         for f in (c.get("exact_homes") or c.get("def_homes") or c.get("files") or []):
@@ -468,8 +468,8 @@ def r11():
                      f"- **Paragraph** → index **{o['paragraph']}**\n"
                      f"- **Original text** → \"{esc(o['original_text'][:180])}\"\n")
         else:
-            body += (f"- **Document** → _no frozen-document origin_; originating source = repository canonical home\n"
-                     f"- **Page/Section/Paragraph/Original text** → n/a (repository-minted identifier)\n")
+            body += ("- **Document** → _no frozen-document origin_; originating source = repository canonical home\n"
+                     "- **Page/Section/Paragraph/Original text** → n/a (repository-minted identifier)\n")
         body += (f"- **Knowledge object** → `{p['id']}` (disposition {p['disposition']})\n"
                  f"- **Repository evidence** → home `{p['repository_home']}`; "
                  f"**{p['repository_evidence_files']}** repository files cite it\n"

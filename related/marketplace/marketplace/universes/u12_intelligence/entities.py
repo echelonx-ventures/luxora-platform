@@ -13,7 +13,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Optional
 
 from marketplace.kernel import Money, Stateful
 from marketplace.kernel.state import StateMachine, Transition, register_machine
@@ -145,13 +144,13 @@ class DecisionObjective:
     definition_ref: str
     desired_direction: str  # maximize | minimize | target | reduce | maintain
     measurement_definition_ref: str
-    target_value: Optional[Decimal]
-    target_interval: Optional[tuple[Decimal, Decimal]]
+    target_value: Decimal | None
+    target_interval: tuple[Decimal, Decimal] | None
     time_horizon: str
     priority: int
     mandatory: bool
     unit: str
-    currency: Optional[str] = None
+    currency: str | None = None
     stakeholder_scope: str = ""
     constraint_refs: list[str] = field(default_factory=list)
     version: int = 1
@@ -170,21 +169,21 @@ class DecisionCase:
     initiating_principal_ref: str
     correlation_id: str
     idempotency_key: str
-    context_ref: Optional[str] = None
+    context_ref: str | None = None
     objective_refs: list[str] = field(default_factory=list)
-    constraint_set_ref: Optional[str] = None
-    evidence_bundle_ref: Optional[str] = None
+    constraint_set_ref: str | None = None
+    evidence_bundle_ref: str | None = None
     alternatives_ref: list[str] = field(default_factory=list)
-    recommendation_ref: Optional[str] = None
-    approval_ref: Optional[str] = None
-    execution_intent_ref: Optional[str] = None
-    execution_outcome_ref: Optional[str] = None
-    value_realization_ref: Optional[str] = None
-    review_ref: Optional[str] = None
+    recommendation_ref: str | None = None
+    approval_ref: str | None = None
+    execution_intent_ref: str | None = None
+    execution_outcome_ref: str | None = None
+    value_realization_ref: str | None = None
+    review_ref: str | None = None
     lifecycle_state: str = "draft"
     version: int = 1
-    supersedes_ref: Optional[str] = None
-    superseded_by_ref: Optional[str] = None
+    supersedes_ref: str | None = None
+    superseded_by_ref: str | None = None
     created_at: str = ""
     updated_at: str = ""
 
@@ -204,7 +203,7 @@ class DecisionAlternative:
     reversibility_class: str = "partially_reversible"
     feasibility_status: str = "unknown"  # feasible | infeasible | unknown | unverified
     feasibility_reasons: list[str] = field(default_factory=list)
-    evaluation_result_ref: Optional[str] = None
+    evaluation_result_ref: str | None = None
     version: int = 1
 
 
@@ -225,7 +224,7 @@ class DecisionConstraint:
     evaluation_method_ref: str
     effective_interval: tuple[str, str]
     source_policy_ref: str
-    exception_policy_ref: Optional[str] = None
+    exception_policy_ref: str | None = None
     version: int = 1
 
 
@@ -250,7 +249,7 @@ class DecisionEvaluation:
     objective_values: dict[str, Decimal] = field(default_factory=dict)
     financial_effects: dict[str, Money] = field(default_factory=dict)
     uncertainty_summary: dict = field(default_factory=dict)
-    explanation_ref: Optional[str] = None
+    explanation_ref: str | None = None
     computed_at: str = ""
     evaluation_version: int = 1
 
@@ -275,9 +274,9 @@ class OptimizationRun:
     solution_status: str = "unknown"  # optimal | feasible | heuristic | infeasible | unknown
     optimality_claim: str = "unknown"  # proven_optimal | approximately_optimal | heuristic | incomplete | infeasible | unknown
     limitation_summary: list[str] = field(default_factory=list)
-    selected_alternative_ref: Optional[str] = None
+    selected_alternative_ref: str | None = None
     started_at: str = ""
-    completed_at: Optional[str] = None
+    completed_at: str | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -343,7 +342,7 @@ class ExecutionIntent:
     action_type: str
     action_payload: dict
     precondition_refs: list[str] = field(default_factory=list)
-    authorization_ref: Optional[str] = None
+    authorization_ref: str | None = None
     idempotency_key: str = ""
     requested_at: str = ""
     status: str = "pending"  # pending | submitted | accepted | superseded | cancelled
@@ -354,10 +353,10 @@ class ExecutionOutcome:
     outcome_id: str
     intent_ref: str
     execution_authority_ref: str
-    external_execution_ref: Optional[str] = None
+    external_execution_ref: str | None = None
     outcome_status: str = "unknown"  # succeeded | failed | unknown
     authoritative_evidence_refs: list[str] = field(default_factory=list)
-    failure_reason: Optional[str] = None
+    failure_reason: str | None = None
     occurred_at: str = ""
     recorded_at: str = ""
     reconciliation_status: str = "unreconciled"  # unreconciled | reconciled
@@ -379,7 +378,7 @@ class ValueHypothesis:
     assumptions: list[str] = field(default_factory=list)
     confounder_refs: list[str] = field(default_factory=list)
     measurement_window: tuple[str, str] = ("", "")
-    attribution_method_ref: Optional[str] = None
+    attribution_method_ref: str | None = None
     owner_ref: str = ""
     status: str = "not_defined"
 
@@ -391,12 +390,12 @@ class BaselineDefinition:
     method: str  # historical | budget | matched_comparison | randomized | difference_in_differences | counterfactual | expert_review
     metric: str
     unit: str
-    currency: Optional[str]
+    currency: str | None
     value: Decimal
     measurement_window: tuple[str, str]
     evidence_refs: list[str] = field(default_factory=list)
-    approved_by: Optional[str] = None
-    locked_at: Optional[str] = None
+    approved_by: str | None = None
+    locked_at: str | None = None
 
 
 @dataclass
@@ -406,18 +405,18 @@ class ValueRealizationRecord:
     value_hypothesis_ref: str
     baseline_snapshot_ref: str
     observed_outcome_refs: list[str] = field(default_factory=list)
-    observed_value: Optional[Money] = None
-    gross_effect_estimate: Optional[Money] = None
-    incremental_effect_estimate: Optional[Money] = None
-    attributable_effect_estimate: Optional[Money] = None
-    cost_of_action: Optional[Money] = None
-    net_effect_estimate: Optional[Money] = None
+    observed_value: Money | None = None
+    gross_effect_estimate: Money | None = None
+    incremental_effect_estimate: Money | None = None
+    attributable_effect_estimate: Money | None = None
+    cost_of_action: Money | None = None
+    net_effect_estimate: Money | None = None
     uncertainty_summary: dict = field(default_factory=dict)
     attribution_method_ref: str = ""
     attribution_category: str = "insufficient_evidence"
     confidence_level: str = "low"
     measurement_window: tuple[str, str] = ("", "")
-    reviewer_ref: Optional[str] = None
+    reviewer_ref: str | None = None
     status: str = "not_defined"
 
 
@@ -457,7 +456,7 @@ class DecisionModelVersion:
     validation_status: str = "pending"  # pending | validated | failed | retired
     applicable_context: str = ""
     limitations: list[str] = field(default_factory=list)
-    approval_ref: Optional[str] = None
+    approval_ref: str | None = None
     effective_interval: tuple[str, str] = ("", "")
     retirement_status: str = "active"  # active | retired | review_required
 
@@ -505,7 +504,7 @@ class DecisionPolicySnapshot:
 
 # Concept ownership (GOV-02): U12 is the single write authority for the
 # decision-intelligence concepts introduced by Spec 030 (ADR-FDVI-001).
-from marketplace.universes._base import U12  # noqa: E402
+from marketplace.universes._base import U12
 
 U12.owns(
     "decision_case",

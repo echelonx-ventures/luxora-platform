@@ -48,6 +48,7 @@ SCHEMA_DIR = os.path.join(BOOK_DIR, "SCHEMAS")
 sys.path.insert(0, HERE)
 import config as C  # noqa: E402
 import governance_telemetry as T  # noqa: E402  (the one runtime-telemetry authority)
+
 sys.path.insert(0, REPO)  # the repository root, so `engine.*` resolves from a script run
 from engine import ledger_authority as LA  # noqa: E402  (the one identity-ledger write chokepoint)
 
@@ -63,12 +64,12 @@ CHANGE_LEDGER_PATH = os.path.join(DATA_DIR, C.CHANGE_LEDGER_FILE)
 # helpers
 # ---------------------------------------------------------------------------
 def _now() -> str:
-    return _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat()
+    return _dt.datetime.now(_dt.UTC).replace(microsecond=0).isoformat()
 
 
 def _load_json(path, default):
     if os.path.exists(path):
-        with open(path, "r", encoding="utf-8") as fh:
+        with open(path, encoding="utf-8") as fh:
             return json.load(fh)
     return default
 
@@ -86,7 +87,7 @@ def _stamp_eq_json(path, obj, stamp_keys=("generated_at",)):
     if not os.path.exists(path):
         return False
     try:
-        with open(path, "r", encoding="utf-8") as fh:
+        with open(path, encoding="utf-8") as fh:
             old = json.load(fh)
     except Exception:
         return False
@@ -581,7 +582,7 @@ def classify(relpath: str, abspath: str | None = None):
 
 def _read_head(abspath: str, n_lines: int = 60) -> str:
     try:
-        with open(abspath, "r", encoding="utf-8", errors="ignore") as fh:
+        with open(abspath, encoding="utf-8", errors="ignore") as fh:
             return "".join(fh.readline() for _ in range(n_lines))
     except Exception:
         return ""
@@ -646,7 +647,7 @@ def infer_native_id(abspath: str, relpath: str) -> str | None:
 def title_from(abspath: str, relpath: str) -> str:
     if relpath.endswith((".md", ".txt")):
         try:
-            with open(abspath, "r", encoding="utf-8", errors="ignore") as fh:
+            with open(abspath, encoding="utf-8", errors="ignore") as fh:
                 for line in fh:
                     s = line.strip()
                     if s.startswith("#"):
@@ -669,7 +670,7 @@ def page_count_for(abspath: str, relpath: str) -> int:
         if relpath.endswith(".docx"):
             size = os.path.getsize(abspath)
             return max(1, math.ceil(size / C.BYTES_PER_PAGE))
-        with open(abspath, "r", encoding="utf-8", errors="ignore") as fh:
+        with open(abspath, encoding="utf-8", errors="ignore") as fh:
             lines = sum(1 for _ in fh)
         return max(1, math.ceil(lines / C.LINES_PER_PAGE))
     except Exception:
@@ -1115,7 +1116,7 @@ def cmd_build(args):
     for prog, sub in C.PROGRAM_ROOTS.items():
         root_uid_by_program[prog] = find_uid(sub)
 
-    book_uid = by_uid.get(C.BOOK_ROOT_ID, {}).get("universal_id", C.BOOK_ROOT_ID)
+    by_uid.get(C.BOOK_ROOT_ID, {}).get("universal_id", C.BOOK_ROOT_ID)
     for rel, art in artifacts.items():
         uid = art["universal_id"]
         if uid == C.BOOK_ROOT_ID:
@@ -1496,7 +1497,7 @@ def _link(rel):
 
 
 def write_artifact_registry(art_list, volumes):
-    lines = [f"# UCOS Ω∞ — UNIVERSAL ARTIFACT REGISTRY", "", _AUTOGEN, "",
+    lines = ["# UCOS Ω∞ — UNIVERSAL ARTIFACT REGISTRY", "", _AUTOGEN, "",
              "The authoritative crosswalk from every reachable UCOS Ω∞ artifact to its "
              "**Universal Artifact ID**, volume, page range, native program identifier, "
              "status, parent, dependencies, and direct/return links. Universal IDs and "
@@ -1540,7 +1541,7 @@ def write_volume_registry(volumes, art_list):
     lines.append("")
     for v in volumes:
         arts = by_vol.get(v["volume_id"], [])
-        lines += [f"", f"### {v['volume_id']} — {v['name']} <a id=\"{v['volume_id'].lower()}\"></a>",
+        lines += ["", f"### {v['volume_id']} — {v['name']} <a id=\"{v['volume_id'].lower()}\"></a>",
                   "", f"*{v['description']}*  \\\n**Category:** {v['category']} · "
                   f"**Status:** {v['status']} · **Artifacts:** {len(arts)}", ""]
         if arts:
@@ -1680,13 +1681,14 @@ def _stamp_eq_text(path, text, markers=("**Generated:**", "*Generated ")):
     if not os.path.exists(path):
         return False
     try:
-        with open(path, "r", encoding="utf-8") as fh:
+        with open(path, encoding="utf-8") as fh:
             old = fh.read()
     except Exception:
         return False
-    strip = lambda s: "\n".join(
-        ln for ln in s.splitlines()
-        if not any(ln.lstrip().startswith(m) for m in markers))
+    def strip(s):
+        return "\n".join(
+            ln for ln in s.splitlines()
+            if not any(ln.lstrip().startswith(m) for m in markers))
     return strip(old) == strip(text)
 
 
@@ -2371,7 +2373,7 @@ def validate_executions():
         if trs:
             if trs[0].get("from") is not None or trs[0].get("to") != C.EXECUTION_INITIAL_STATE:
                 problems.append(f"{eid}: first transition must be →{C.EXECUTION_INITIAL_STATE}")
-            for a, b in zip(trs, trs[1:]):
+            for a, b in zip(trs, trs[1:], strict=False):
                 if b.get("from") != a.get("to"):
                     problems.append(f"{eid}: transition #{b.get('seq')} from-state discontinuity")
                 if b.get("to") not in C.EXECUTION_TRANSITIONS.get(a.get("to"), ()):

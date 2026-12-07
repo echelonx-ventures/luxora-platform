@@ -105,9 +105,9 @@ def test_a_composition_owns_nothing_and_that_is_derived_not_labelled():
     # No composition appears as the owner of any capability
     composition_keys = _seed_composition_keys()
     for capability in registry.capabilities():
-        assert capability.owner_key not in composition_keys, (
-            f"capability {capability.key} is owned by composition {capability.owner_key}"
-        )
+        assert (
+            capability.owner_key not in composition_keys
+        ), f"capability {capability.key} is owned by composition {capability.owner_key}"
 
 
 def test_every_platform_selects_only_registered_nuclei():

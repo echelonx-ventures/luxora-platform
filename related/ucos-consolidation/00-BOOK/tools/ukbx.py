@@ -41,8 +41,9 @@ PORTAL_DIR = os.path.join(BOOK_DIR, "PORTAL")
 sys.path.insert(0, HERE)
 import config as C  # noqa: E402
 import governance_telemetry as T  # noqa: E402  (the one runtime-telemetry authority)
-from connectors import base as B  # noqa: E402
 from connectors import REGISTRY, discover  # noqa: E402
+from connectors import base as B  # noqa: E402
+
 # UMB-IMP-004: Live Source Discovery. Dynamically discover every connector in the
 # connectors package (their @register decorators run on import), instead of a
 # hard-coded import list — so a new connector is a new file, not a core edit
@@ -53,12 +54,12 @@ GEN_VERSION = "1.0.0-adv"
 
 
 def _now():
-    return _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat()
+    return _dt.datetime.now(_dt.UTC).replace(microsecond=0).isoformat()
 
 
 def _load(path, default):
     if os.path.exists(path):
-        with open(path, "r", encoding="utf-8") as fh:
+        with open(path, encoding="utf-8") as fh:
             return json.load(fh)
     return default
 
@@ -84,7 +85,7 @@ def _stamp_eq_json(path, obj, stamp_keys=("generated_at",)):
     if not os.path.exists(path):
         return False
     try:
-        with open(path, "r", encoding="utf-8") as fh:
+        with open(path, encoding="utf-8") as fh:
             old = json.load(fh)
     except Exception:
         return False
@@ -310,7 +311,7 @@ def cmd_sync(args):
 
     if args.schedule:
         last_runs = _sync_last_runs()
-        now_dt = _dt.datetime.now(_dt.timezone.utc)
+        now_dt = _dt.datetime.now(_dt.UTC)
         print("-- sync schedule (cadence-driven; no connector list is compiled in):")
         for name in discovered:
             conn = REGISTRY[name]()
@@ -327,7 +328,7 @@ def cmd_sync(args):
             sys.exit(f"unknown connector: {args.connector} (discovered: {', '.join(discovered)})")
     elif args.due:
         last_runs = _sync_last_runs()
-        now_dt = _dt.datetime.now(_dt.timezone.utc)
+        now_dt = _dt.datetime.now(_dt.UTC)
         run_names = [n for n in discovered
                      if _is_due(n, getattr(REGISTRY[n](), "cadence_seconds",
                                            C.SYNC_DEFAULT_CADENCE_SECONDS), last_runs, now_dt)]
@@ -703,13 +704,14 @@ def _stamp_eq_text(path, text, markers=("**Generated:**", "*Generated ")):
     if not os.path.exists(path):
         return False
     try:
-        with open(path, "r", encoding="utf-8") as fh:
+        with open(path, encoding="utf-8") as fh:
             old = fh.read()
     except Exception:
         return False
-    strip = lambda s: "\n".join(
-        ln for ln in s.splitlines()
-        if not any(ln.lstrip().startswith(m) for m in markers))
+    def strip(s):
+        return "\n".join(
+            ln for ln in s.splitlines()
+            if not any(ln.lstrip().startswith(m) for m in markers))
     return strip(old) == strip(text + "\n")
 
 
@@ -1166,7 +1168,7 @@ def _certify_domains():
         if [t.get("seq") for t in trs] != list(range(1, len(trs) + 1)):
             bad_lifecycle.append(e)
         else:
-            for a, b in zip(trs, trs[1:]):
+            for a, b in zip(trs, trs[1:], strict=False):
                 if b.get("to") not in C.EXECUTION_TRANSITIONS.get(a.get("to"), ()):
                     bad_lifecycle.append(e)
                     break
@@ -1319,14 +1321,14 @@ def cmd_portal(args):
                 "Breadcrumbs: " + " › ".join(f"[{c}]({c}.md)" if c in by_uid else c for c in crumbs), "",
                 f"- Volume: {a['volume']}  ·  Status: {a['status']}  ·  Twin: [{tw}]",
                 f"- Native: {a.get('native_id') or '—'}  ·  Program: {a['program']}",
-                f"- Parent: " + (f"[{a['parent']}]({a['parent']}.md)" if a['parent'] else "— (root)"),
+                "- Parent: " + (f"[{a['parent']}]({a['parent']}.md)" if a['parent'] else "— (root)"),
                 f"- Source: [{a['path']}](../../{a['path']})", "",
                 "## Children (forward)"]
         page += [f"- [{c}]({c}.md) {by_uid[c]['name'][:50]}" for c in children.get(uid, [])] or ["- (none)"]
         page += ["", "## Backlinks (reverse)"]
         page += [f"- [{f}]({f}.md) —{t}→" for f, t in inbound.get(uid, [])] or ["- (none)"]
-        page += ["", f"Return: [Portal Index](index.md) · "
-                 f"[Master Index](../UCOS-BOOK-000000-UNIVERSAL-MASTER-KNOWLEDGE-BOOK.md)"]
+        page += ["", "Return: [Portal Index](index.md) · "
+                 "[Master Index](../UCOS-BOOK-000000-UNIVERSAL-MASTER-KNOWLEDGE-BOOK.md)"]
         _dump_text(os.path.join(PORTAL_DIR, f"{uid}.md"), "\n".join(page))
     print(f"portal generated: {len(arts)} pages + index at 00-BOOK/PORTAL/")
 

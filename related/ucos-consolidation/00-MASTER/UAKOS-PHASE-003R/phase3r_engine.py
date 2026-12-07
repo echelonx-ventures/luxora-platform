@@ -355,7 +355,7 @@ def main():
                      "software_eligible": stream in SOFTWARE_STREAMS})
     N = len(rows)
     BY_TYPE = Counter(r["rtype"] for r in rows)
-    BY_LC = Counter(r["lifecycle"] for r in rows)
+    Counter(r["lifecycle"] for r in rows)
     BY_STREAM = Counter(r["stream"] for r in rows)
     BY_GAP = Counter(r["gap"] for r in rows)
     types_used = sorted(BY_TYPE)

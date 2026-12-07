@@ -12,7 +12,6 @@ retaining their own policies.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 from marketplace.kernel import AuthorizationContext, generate
 from marketplace.kernel.errors import NotFoundError, ValidationError
@@ -51,7 +50,7 @@ class TradingRelationship:
     status: str = "active"
     terms: dict = field(default_factory=dict)
     valid_from: str = ""
-    valid_until: Optional[str] = None
+    valid_until: str | None = None
 
 
 @dataclass
@@ -77,7 +76,7 @@ class CommerceContext:
     buyer_class: str = "consumer"
     language: str = "en"
     is_cross_border: bool = False
-    contract_id: Optional[str] = None
+    contract_id: str | None = None
 
     def __post_init__(self) -> None:
         if self.business_model not in BUSINESS_MODELS:
@@ -127,8 +126,8 @@ class CommerceService:
         model_code: str,
         *,
         valid_from: str,
-        valid_until: Optional[str] = None,
-        terms: Optional[dict] = None,
+        valid_until: str | None = None,
+        terms: dict | None = None,
     ) -> TradingRelationship:
         authz.requires_role("commerce.writer")
         if model_code not in self.models:
@@ -153,7 +152,7 @@ class CommerceService:
         self.channels[code] = channel
         return channel
 
-    def relationship_between(self, from_party_id: str, to_party_id: str) -> Optional[TradingRelationship]:
+    def relationship_between(self, from_party_id: str, to_party_id: str) -> TradingRelationship | None:
         return next(
             (
                 r

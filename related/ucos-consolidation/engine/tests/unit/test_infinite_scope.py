@@ -337,9 +337,9 @@ def test_the_live_disclosures_record_their_one_unintentional_closure() -> None:
     """
     contract = load_contract()
     unintentional = [d for d in contract.closed_enumerations if not d.intentional]
-    assert unintentional, (
-        "no unintentional closure is recorded, which would be a claim of completeness"
-    )
+    assert (
+        unintentional
+    ), "no unintentional closure is recorded, which would be a claim of completeness"
     for disclosure in unintentional:
         assert disclosure.gap, f"{disclosure.disclosure_id}: unintentional closure names no gap"
     by_name = {d.enumeration: d for d in unintentional}

@@ -1,6 +1,5 @@
 """Standard tables per context schema (CIC-003-001 §4) against contracts/persistence/standard-tables.yaml."""
 import yaml
-
 from conftest import CONTRACTS
 
 CONTRACT = yaml.safe_load((CONTRACTS / "persistence/standard-tables.yaml").read_text())

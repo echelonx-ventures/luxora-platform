@@ -3,22 +3,22 @@
 import pytest
 
 from marketplace.kernel.errors import AuthorizationError, IllegalTransitionError, NotFoundError
-from marketplace.kernel.state import REGISTRY, StateMachine, Stateful, Transition, register_machine
+from marketplace.kernel.state import REGISTRY, Stateful, StateMachine, Transition, register_machine
 
 pytestmark = pytest.mark.state
 
 
 def machine(**over):
-    base = dict(
-        name="test.sm",
-        concept="test_concept",
-        initial_state="open",
-        transitions=(
+    base = {
+        "name": "test.sm",
+        "concept": "test_concept",
+        "initial_state": "open",
+        "transitions": (
             Transition("open", "closed", frozenset({"clerk"}), event="closed"),
             Transition("closed", "done", frozenset({"clerk"}), terminal=True),
         ),
-        terminal_states=frozenset({"done"}),
-    )
+        "terminal_states": frozenset({"done"}),
+    }
     base.update(over)
     return StateMachine(**base)
 

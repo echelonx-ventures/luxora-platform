@@ -58,7 +58,7 @@ def constraints():
     registry.register_evaluator(
         "budget.cap",
         lambda _constraint, ctx: "cost" in ctx
-        and Decimal(str(ctx["cost"])) <= Decimal("100"),
+        and Decimal(str(ctx["cost"])) <= Decimal(100),
     )
     return registry
 

@@ -9,30 +9,28 @@ from __future__ import annotations
 
 import threading
 from dataclasses import dataclass, field
-from typing import Optional
 
 # Importing the universes registers their concepts/machines/capabilities.
-import marketplace.universes.u01_identity  # noqa: F401
-import marketplace.universes.u02_commerce  # noqa: F401
-import marketplace.universes.u03_catalog  # noqa: F401
-import marketplace.universes.u04_offer  # noqa: F401
-import marketplace.universes.u05_pricing  # noqa: F401
-import marketplace.universes.u06_inventory  # noqa: F401
-import marketplace.universes.u07_seller  # noqa: F401
-import marketplace.universes.u08_order  # noqa: F401
-import marketplace.universes.u09_finance  # noqa: F401
-import marketplace.universes.u10_fulfillment  # noqa: F401
-import marketplace.universes.u11_u15  # noqa: F401
-import marketplace.universes.u12_intelligence.constitution  # noqa: F401
-import marketplace.universes.u12_intelligence.constraints  # noqa: F401
-import marketplace.universes.u12_intelligence.entities  # noqa: F401
-import marketplace.universes.u12_intelligence.evaluation  # noqa: F401
-import marketplace.universes.u12_intelligence.governance  # noqa: F401
-import marketplace.universes.u12_intelligence.monitoring  # noqa: F401
-import marketplace.universes.u12_intelligence.review  # noqa: F401
-import marketplace.universes.u12_intelligence.scenarios  # noqa: F401
+import marketplace.universes.u01_identity
+import marketplace.universes.u02_commerce
+import marketplace.universes.u03_catalog
+import marketplace.universes.u04_offer
+import marketplace.universes.u05_pricing
+import marketplace.universes.u06_inventory
+import marketplace.universes.u07_seller
+import marketplace.universes.u08_order
+import marketplace.universes.u09_finance
+import marketplace.universes.u10_fulfillment
+import marketplace.universes.u11_u15
+import marketplace.universes.u12_intelligence.constitution
+import marketplace.universes.u12_intelligence.constraints
+import marketplace.universes.u12_intelligence.entities
+import marketplace.universes.u12_intelligence.evaluation
+import marketplace.universes.u12_intelligence.governance
+import marketplace.universes.u12_intelligence.monitoring
+import marketplace.universes.u12_intelligence.review
+import marketplace.universes.u12_intelligence.scenarios
 import marketplace.universes.u12_intelligence.traceability  # noqa: F401
-
 from marketplace.kernel import AuthorizationContext
 from marketplace.kernel.identifiers import IdentifierMappingStore
 from marketplace.universes.u01_identity.service import IdentityService, TokenAuthorizationResolver
@@ -86,7 +84,7 @@ class Runtime:
     intelligence: IntelligenceService = field(default_factory=IntelligenceService)
     platform: PlatformService = field(default_factory=PlatformService)
     tokens: dict[str, str] = field(default_factory=dict)
-    seed_report: Optional[dict] = None
+    seed_report: dict | None = None
     _lock: threading.RLock = field(default_factory=threading.RLock)
 
     def __post_init__(self) -> None:
@@ -111,7 +109,7 @@ class Runtime:
 
         return f"{identity_id}:{tenant_id}:{','.join(sorted(set(roles)))}"
 
-    def resolve(self, token: Optional[str]) -> AuthorizationContext:
+    def resolve(self, token: str | None) -> AuthorizationContext:
         """Resolve a bearer token into an AuthorizationContext.
 
         Raises ``AuthenticationError`` when the token is malformed or its
@@ -129,7 +127,7 @@ class Runtime:
         with self._lock:
             self.tokens[key] = token
 
-    def token_for(self, key: str) -> Optional[str]:
+    def token_for(self, key: str) -> str | None:
         with self._lock:
             return self.tokens.get(key)
 

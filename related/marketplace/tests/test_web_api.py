@@ -81,7 +81,7 @@ class TestSeeding:
 class TestRouter:
     def test_matches_literal_and_param_segments(self):
         assert router.resolve("GET", "/api/health")[0] is not None
-        handler, params = router.resolve("GET", "/api/orders/ORD-1")
+        _handler, params = router.resolve("GET", "/api/orders/ORD-1")
         assert params == {"order_id": "ORD-1"}
 
     def test_method_must_match(self):
@@ -315,7 +315,6 @@ class TestSerialization:
         from decimal import Decimal
 
         from marketplace.kernel import Money
-
         from marketplace.web.router import serialize
 
         assert serialize(Money.of(Decimal("10.5"), "USD")) == {

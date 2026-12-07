@@ -21,7 +21,7 @@ Derived verbatim from the frozen ``11-SERVICE/`` specification at anchor ``b7e76
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from service.service_meta import (
     CONSTITUTIONAL_ANCHOR,
@@ -77,7 +77,7 @@ CONTRACT_SUBSTRATE_REFS: tuple[str, ...] = (
 CONTRACT_RELATIONSHIPS: tuple[str, ...] = ("SMR-02", "SMR-08", "SMR-10", "SMR-13")
 
 
-class ContractKind(str, Enum):
+class ContractKind(StrEnum):
     """SXH-03 Contract Hierarchy (SERVICE-004 §3 / SERVICE-007 §5) — single-facet (SXC-02)."""
 
     OPERATION = "Operation-Contract"  # specifies a single operation (I/O, effects, faults)

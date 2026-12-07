@@ -16,7 +16,7 @@ DMC-01 surface (:mod:`data.meta`); they are re-exported here, never re-defined.
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # --- DMC-01 reuse by reference (UDL-02) — shared foundation constants, never re-defined
 from data.meta import (
@@ -86,7 +86,7 @@ ATTRIBUTE_SUBSTRATE_REFS: tuple[str, ...] = (
 # ---------------------------------------------------------------------------
 
 
-class AttributeKind(str, Enum):
+class AttributeKind(StrEnum):
     """DXH-03 Attribute Hierarchy (DATA-004 §3; DATA-007 §5).
 
     An attribute is classified by exactly one kind (single-facet, DXC-02):

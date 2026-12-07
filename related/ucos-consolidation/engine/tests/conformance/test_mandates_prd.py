@@ -145,9 +145,9 @@ ECONOMIC_TENURE = {
 
 def test_every_economic_mandate_is_a_faculty_or_a_tenure() -> None:
     mandates = section("PRD-ECON")
-    assert len(mandates) == 21, (
-        f"section 13 states 21 economic mandates, corpus has {len(mandates)}"
-    )
+    assert (
+        len(mandates) == 21
+    ), f"section 13 states 21 economic mandates, corpus has {len(mandates)}"
     assert_partitions(
         "PRD-ECON",
         mandates,
@@ -299,9 +299,9 @@ def test_every_category_backed_dimension_is_proven_with_the_kernel_unchanged() -
     proof = architectural_proof()
     proven = {record["category"] for record in proof["records"] if record["ok"]}
     for mandate, category in DIMENSION_UNKNOWN_CATEGORY.items():
-        assert category in proven, (
-            f"{mandate}: {category!r} is not among the represented categories {sorted(proven)}"
-        )
+        assert (
+            category in proven
+        ), f"{mandate}: {category!r} is not among the represented categories {sorted(proven)}"
     assert proof["kernel_unchanged"] is True, (
         "the categories are represented but the kernel source changed, so 'without limits' "
         "is false for every dimension bound above"
@@ -330,12 +330,12 @@ def test_the_unheld_dimensions_are_refused_by_nothing_and_represented_by_nothing
     categories = {key.lower() for key, _i, _a in UNKNOWN_CATEGORIES}
     for mandate, dimension in DIMENSION_UNHELD.items():
         axis = dimension.removeprefix("Multi-").lower()
-        assert axis not in PROHIBITED_TOKENS, (
-            f"{mandate}: {axis!r} is now a prohibited token and this dimension is held"
-        )
-        assert not any(axis in category for category in categories), (
-            f"{mandate}: {axis!r} is now represented by an unknown category"
-        )
+        assert (
+            axis not in PROHIBITED_TOKENS
+        ), f"{mandate}: {axis!r} is now a prohibited token and this dimension is held"
+        assert not any(
+            axis in category for category in categories
+        ), f"{mandate}: {axis!r} is now represented by an unknown category"
 
 
 # --- PRD-SELF — the fourteen self-* requirements --------------------------------
@@ -379,9 +379,9 @@ SELF_NEAR_MISS = {
 
 def test_every_self_requirement_is_instrumented_or_a_near_miss() -> None:
     mandates = section("PRD-SELF")
-    assert len(mandates) == 14, (
-        f"section 20 states 14 self-* requirements, corpus has {len(mandates)}"
-    )
+    assert (
+        len(mandates) == 14
+    ), f"section 20 states 14 self-* requirements, corpus has {len(mandates)}"
     assert_partitions("PRD-SELF", mandates, SELF_INSTRUMENT, SELF_NEAR_MISS)
 
 
@@ -399,13 +399,13 @@ def test_the_self_classifying_and_self_documenting_claims_name_what_does_the_wor
     from engine.tests.conformance.mandate_corpus import repo_root
 
     config = (repo_root() / "00-BOOK" / "tools" / "config.py").read_text(encoding="utf-8")
-    assert "CLASSIFY_RULES" in config, (
-        "PRD-SELF/SELF-03 rests on config.py carrying CLASSIFY_RULES; it does not"
-    )
+    assert (
+        "CLASSIFY_RULES" in config
+    ), "PRD-SELF/SELF-03 rests on config.py carrying CLASSIFY_RULES; it does not"
     book = (repo_root() / "00-BOOK" / "tools" / "ukb.py").read_text(encoding="utf-8")
-    assert "UNIVERSAL-ARTIFACT-REGISTRY.md" in book, (
-        "PRD-SELF/SELF-04 rests on ukb.py writing the repository's own registry; it does not"
-    )
+    assert (
+        "UNIVERSAL-ARTIFACT-REGISTRY.md" in book
+    ), "PRD-SELF/SELF-04 rests on ukb.py writing the repository's own registry; it does not"
 
 
 def test_the_near_misses_are_near_and_are_misses() -> None:
@@ -571,12 +571,12 @@ def test_whitepapers_and_research_papers_are_declared_formats_not_gaps() -> None
     from intelligence.publication.formats import BUILT_IN_FORMATS
 
     labels = {fmt["label"] for fmt in BUILT_IN_FORMATS}
-    assert "White Paper" in labels, (
-        "no White Paper format is declared; PRD-PUB/PUB-05 is a genuine gap after all"
-    )
-    assert "Research Paper" in labels, (
-        "no Research Paper format is declared; PRD-PUB/PUB-06 is a genuine gap after all"
-    )
+    assert (
+        "White Paper" in labels
+    ), "no White Paper format is declared; PRD-PUB/PUB-05 is a genuine gap after all"
+    assert (
+        "Research Paper" in labels
+    ), "no Research Paper format is declared; PRD-PUB/PUB-06 is a genuine gap after all"
     mandates = section("PRD-PUB")
     assert mandates["PRD-PUB/PUB-05"] == "Whitepapers"
     assert mandates["PRD-PUB/PUB-06"] == "Research Papers"
@@ -593,9 +593,9 @@ def test_specifications_and_standards_share_a_genre_and_that_is_stated() -> None
     assert doubled == ["standards", "technical-article"], f"unexpected doubling: {doubled}"
     for genre in doubled:
         formats = [f for f in BUILT_IN_FORMATS if f["genre"] == genre]
-        assert len(formats) >= 2, (
-            f"genre {genre!r} answers two mandates and declares only {len(formats)} format"
-        )
+        assert (
+            len(formats) >= 2
+        ), f"genre {genre!r} answers two mandates and declares only {len(formats)} format"
 
 
 def test_the_absent_publication_kind_has_no_genre_and_no_producer() -> None:
@@ -713,9 +713,9 @@ def test_availability_and_interoperability_are_answered_by_nothing() -> None:
     assert_named_by_nothing("PRD-NFR", NFR_ABSENT)
     from engine.tests.conformance.test_mandates_arch import VALIDATION_ABSENT
 
-    assert "interoperability" in set(VALIDATION_ABSENT.values()), (
-        "interoperability validation now exists; PRD-NFR/NFR-06 may be answered"
-    )
+    assert "interoperability" in set(
+        VALIDATION_ABSENT.values()
+    ), "interoperability validation now exists; PRD-NFR/NFR-06 may be answered"
 
 
 # --- PRD-SEC — the Universal Security Framework ---------------------------------
@@ -830,9 +830,9 @@ def test_the_autonomous_security_principles_have_no_threat_model_to_act_on() -> 
         "security monitoring now exists; the autonomous security principles have a signal "
         "to act on and are ordinary gaps rather than subjectless ones"
     )
-    assert "risk" in set(CONSTRUCT_DISCOVERY_ABSENT.values()), (
-        "risk discovery now exists; the same re-tiering applies"
-    )
+    assert "risk" in set(
+        CONSTRUCT_DISCOVERY_ABSENT.values()
+    ), "risk discovery now exists; the same re-tiering applies"
 
 
 # --- PRD-COMP — the nine modes of composition -----------------------------------
@@ -901,13 +901,13 @@ def test_the_composer_is_driven_by_intent_and_knowledge_at_once() -> None:
     from engine.knowledge.integration.composition import AutonomousComposer
 
     init = inspect.signature(AutonomousComposer.__init__)
-    assert "base" in init.parameters, (
-        "the composer no longer takes a knowledge base; the Knowledge Driven row rests on it"
-    )
+    assert (
+        "base" in init.parameters
+    ), "the composer no longer takes a knowledge base; the Knowledge Driven row rests on it"
     source = inspect.getsource(AutonomousComposer)
-    assert "ArtifactIntent" in source, (
-        "the composer no longer takes an ArtifactIntent; the Intent Driven row rests on it"
-    )
+    assert (
+        "ArtifactIntent" in source
+    ), "the composer no longer takes an ArtifactIntent; the Intent Driven row rests on it"
 
 
 def test_the_undriven_modes_are_all_about_when_composition_happens() -> None:
@@ -930,9 +930,9 @@ def test_the_undriven_modes_are_all_about_when_composition_happens() -> None:
         and "event" in path.lower()
         and "compos" in path.lower()
     ]
-    assert not event_composers, (
-        f"an event-driven composer now exists: {event_composers}; COMP-04 is driven"
-    )
+    assert (
+        not event_composers
+    ), f"an event-driven composer now exists: {event_composers}; COMP-04 is driven"
 
 
 # --- PRD-INT — the Universal Intelligence Framework -----------------------------
@@ -1003,9 +1003,9 @@ def test_the_uncovered_forms_are_the_ones_the_kernel_suite_already_records() -> 
 
     bound = set(BOUND_TO_PROHIBITED_TOKEN) | set(BOUND_TO_UNKNOWN_CATEGORY) | set(BOUND_TO_GATE)
     for mandate, recorded in INTELLIGENCE_DECLARED_UNCOVERED.items():
-        assert recorded in UNCOVERED, (
-            f"{mandate}: {recorded} is no longer declared uncovered by the kernel suite"
-        )
+        assert (
+            recorded in UNCOVERED
+        ), f"{mandate}: {recorded} is no longer declared uncovered by the kernel suite"
         assert recorded not in bound, f"{mandate}: {recorded} is now bound and is covered"
         assert "intelligence" in UNCOVERED[recorded] or "AI" in UNCOVERED[recorded]
 
@@ -1025,9 +1025,9 @@ def test_no_intelligence_category_exists_so_the_rule_is_unenforced() -> None:
         "an intelligence-model category now exists; the framework's rule is enforced and "
         "PRD-SC/SC-07 is no longer uncovered"
     )
-    assert "ai" not in PROHIBITED_TOKENS, (
-        "an AI token is now refused; UAKP-IND/ID-06 is no longer uncovered"
-    )
+    assert (
+        "ai" not in PROHIBITED_TOKENS
+    ), "an AI token is now refused; UAKP-IND/ID-06 is no longer uncovered"
 
 
 def test_the_unheld_forms_are_named_by_nothing() -> None:
@@ -1086,9 +1086,9 @@ def test_policy_and_rule_are_two_instruments_and_not_one() -> None:
     assert policy_home != rule_home
     for home in (policy_home, rule_home):
         tree = ast.parse((repo_root() / home).read_text(encoding="utf-8"))
-        assert any(isinstance(n, ast.ClassDef) for n in ast.walk(tree)), (
-            f"{home} defines no class, so it carries no governance element"
-        )
+        assert any(
+            isinstance(n, ast.ClassDef) for n in ast.walk(tree)
+        ), f"{home} defines no class, so it carries no governance element"
 
 
 def test_governance_governs_itself() -> None:
@@ -1267,9 +1267,9 @@ def test_the_knowledge_plane_validates_and_certifies_and_does_not_verify() -> No
     ukip = [p for p in tracked() if p.startswith("engine/knowledge/ukip/") and p.endswith(".py")]
     assert "engine/knowledge/ukip/validation.py" in ukip
     assert "engine/knowledge/ukip/certification.py" in ukip
-    assert "engine/knowledge/ukip/verification.py" not in ukip, (
-        "the knowledge plane now verifies; PRD-KN/KN-06 has an instrument and must be re-tiered"
-    )
+    assert (
+        "engine/knowledge/ukip/verification.py" not in ukip
+    ), "the knowledge plane now verifies; PRD-KN/KN-06 has an instrument and must be re-tiered"
 
 
 def test_the_missing_verification_is_the_same_distinction_the_lattice_collapses() -> None:
@@ -1333,9 +1333,9 @@ def test_traces_are_observable_here_and_unproduced_in_the_operation_fabric() -> 
     asks whether a trace is a thing it can observe."""
     from engine.tests.conformance.test_mandates_arch import OPERATION_UNBUILT
 
-    assert "ARCH-OPF/OF-10" in OPERATION_UNBUILT, (
-        "tracing is now produced; the two verdicts have converged and this note is stale"
-    )
+    assert (
+        "ARCH-OPF/OF-10" in OPERATION_UNBUILT
+    ), "tracing is now produced; the two verdicts have converged and this note is stale"
     assert OBSERVABILITY_SIGNAL["PRD-OBS/OBS-04"] == "platform/observability/traces.py"
 
 
@@ -1346,9 +1346,9 @@ def test_the_framework_observes_what_happened_and_not_what_is_inferred() -> None
     from engine.tests.conformance.mandate_corpus import assert_named_by_nothing
 
     assert_named_by_nothing("PRD-OBS", OBSERVABILITY_ABSENT)
-    assert "anomaly" in set(CONSTRUCT_DISCOVERY_ABSENT.values()), (
-        "anomaly discovery now exists; the observability framework may infer after all"
-    )
+    assert "anomaly" in set(
+        CONSTRUCT_DISCOVERY_ABSENT.values()
+    ), "anomaly discovery now exists; the observability framework may infer after all"
 
 
 # --- PRD-P — the ten constitutional principles ----------------------------------
@@ -1428,9 +1428,9 @@ def test_the_negative_principles_stay_bound_in_the_kernel_suite() -> None:
 
     gates = {gate["id"]: gate for gate in quality_gates()["gates"]}
     for mandate, gate_id in PRINCIPLE_GATED_ELSEWHERE.items():
-        assert BOUND_TO_GATE.get(mandate) == gate_id, (
-            f"{mandate}: the kernel suite no longer binds this to {gate_id!r}"
-        )
+        assert (
+            BOUND_TO_GATE.get(mandate) == gate_id
+        ), f"{mandate}: the kernel suite no longer binds this to {gate_id!r}"
         assert gates[gate_id]["passed"] is True, f"{mandate}: gate {gate_id!r} fails"
 
 
@@ -1494,12 +1494,12 @@ def test_the_last_prd_mandates_are_joined_instrumented_or_absent() -> None:
 def test_admission_and_retirement_resolve_through_the_sections_that_own_them() -> None:
     """The join. Section 6 summarises the document; re-locating its rows here would author
     each finding twice and let the summary drift from what it summarises."""
-    assert len(ADMISSION_STEP_HOME) == 9, (
-        "the admission framework no longer states nine steps; PRD-FR/FR-01 rests on it"
-    )
-    assert "PRD-KN/KN-09" in KNOWLEDGE_STAGE, (
-        "knowledge retirement is no longer located; PRD-FR/FR-13 rests on it"
-    )
+    assert (
+        len(ADMISSION_STEP_HOME) == 9
+    ), "the admission framework no longer states nine steps; PRD-FR/FR-01 rests on it"
+    assert (
+        "PRD-KN/KN-09" in KNOWLEDGE_STAGE
+    ), "knowledge retirement is no longer located; PRD-FR/FR-13 rests on it"
 
 
 def test_monetization_is_the_one_fundamental_requirement_with_no_instrument() -> None:
@@ -1508,9 +1508,9 @@ def test_monetization_is_the_one_fundamental_requirement_with_no_instrument() ->
     one hole, asserted together."""
     from engine.tests.conformance.mandate_corpus import assert_named_by_nothing
 
-    assert "PRD-P/P-009" in PRINCIPLE_ABSENT, (
-        "the monetization principle is no longer absent; this row must be re-read"
-    )
+    assert (
+        "PRD-P/P-009" in PRINCIPLE_ABSENT
+    ), "the monetization principle is no longer absent; this row must be re-read"
     assert {"revenue", "billing", "settlement"} <= set(ECONOMIC_FACULTY_ABSENT.values())
     assert_named_by_nothing("PRD-last", FUNDAMENTAL_ABSENT)
 

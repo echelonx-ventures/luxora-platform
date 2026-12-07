@@ -11,7 +11,11 @@ digest changes without the recorded value being updated, so tests always run on 
 
 Usage: python3 tools/gen_golden_data.py [outdir] [--check]
 """
-import hashlib, json, os, random, sys
+import hashlib
+import json
+import os
+import random
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CROCKFORD = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'

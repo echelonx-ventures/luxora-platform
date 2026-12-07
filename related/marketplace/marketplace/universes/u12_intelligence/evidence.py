@@ -9,8 +9,8 @@ validity).
 from __future__ import annotations
 
 import threading
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from typing import Iterable, Optional
 
 from marketplace.kernel import AuthorizationContext, generate
 from marketplace.kernel.errors import (
@@ -103,26 +103,25 @@ class EvidenceStore:
 
     # -- freshness (FR-011, AC-009) ---------------------------------------
 
-    def assess_freshness(self, evidence_id: str, now: str, max_age_hours: Optional[int] = None) -> DecisionEvidence:
+    def assess_freshness(self, evidence_id: str, now: str, max_age_hours: int | None = None) -> DecisionEvidence:
         item = self.get(evidence_id)
         limit = max_age_hours if max_age_hours is not None else self.default_max_age_hours
         start, end = item.validity_interval
-        if start and end:
-            if now < start or now > end:
-                item.freshness_status = "stale"
-                item.evidence_status = "stale"
-                return item
+        if start and end and (now < start or now > end):
+            item.freshness_status = "stale"
+            item.evidence_status = "stale"
+            return item
         if limit is not None:
             from datetime import datetime, timedelta
 
-            observed = datetime.fromisoformat(item.observation_time.replace("Z", "+00:00"))
-            moment = datetime.fromisoformat(now.replace("Z", "+00:00"))
+            observed = datetime.fromisoformat(item.observation_time)
+            moment = datetime.fromisoformat(now)
             if (moment - observed) > timedelta(hours=limit):
                 item.freshness_status = "stale"
                 item.evidence_status = "stale"
         return item
 
-    def assert_fresh(self, evidence_ids: Iterable[str], now: str, max_age_hours: Optional[int] = None) -> None:
+    def assert_fresh(self, evidence_ids: Iterable[str], now: str, max_age_hours: int | None = None) -> None:
         """Block progression when evidence required to be current is stale."""
         stale: list[str] = []
         for evidence_id in evidence_ids:
@@ -159,7 +158,7 @@ class EvidenceStore:
         *,
         now: str,
         freshness_required: bool = True,
-        max_age_hours: Optional[int] = None,
+        max_age_hours: int | None = None,
     ) -> EvidenceManifest:
         items = self.retrieve_many(authz, evidence_ids)
         if freshness_required:

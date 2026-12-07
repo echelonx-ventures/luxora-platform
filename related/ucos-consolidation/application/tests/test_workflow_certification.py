@@ -96,12 +96,6 @@ def test_certification_is_deterministic():
 
 # --- per-gate negative coverage (crafted CertificationSubject) -------------------
 
-from engine.certification.contracts import (  # noqa: E402
-    CertificationClass,
-    CertificationSubject,
-    CriterionStatus,
-)
-
 from application.workflow_certification import (  # noqa: E402
     Gate1Architecture,
     Gate2Dependencies,
@@ -115,6 +109,11 @@ from application.workflow_certification import (  # noqa: E402
     Gate10Completeness,
 )
 from application.workflow_validation import workflow_checks  # noqa: E402
+from engine.certification.contracts import (  # noqa: E402
+    CertificationClass,
+    CertificationSubject,
+    CriterionStatus,
+)
 
 _ALL_CHECKS = tuple(c.check_id for c in workflow_checks())
 

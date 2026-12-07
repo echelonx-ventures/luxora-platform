@@ -429,7 +429,7 @@ def main():
             "Per execution package: rollback trigger, scope, evidence, validation, certification.")
     rows = []
     for p in packages:
-        utype = next(iter(p["types"]))
+        next(iter(p["types"]))
         rows.append([p["pkg_id"], p["capability"], p["wave"],
                      "any gate FAIL / validation regression / dependency breach",
                      f"{len(p['units'])} units (package-atomic)",

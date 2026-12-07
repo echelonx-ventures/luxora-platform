@@ -11,12 +11,11 @@ import hashlib
 import hmac
 import json
 import threading
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from typing import Iterable, Optional
+from datetime import UTC, datetime
 
 from .errors import AuthorizationError, TenantIsolationError
-
 
 # ---------------------------------------------------------------------------
 # Clock — single canonical time source (deterministic in tests)
@@ -26,8 +25,8 @@ from .errors import AuthorizationError, TenantIsolationError
 class Clock:
     """Canonical UTC clock. Tests inject a deterministic clock."""
 
-    def __init__(self, start: Optional[str] = None, tick_seconds: float = 0.0) -> None:
-        self._start = datetime.fromisoformat(start) if start else datetime.now(timezone.utc)
+    def __init__(self, start: str | None = None, tick_seconds: float = 0.0) -> None:
+        self._start = datetime.fromisoformat(start) if start else datetime.now(UTC)
         self._tick = tick_seconds
         self._elapsed = 0.0
 
@@ -56,10 +55,10 @@ class AuthorizationContext:
     roles: frozenset[str]
     tenant_id: str
     scopes: frozenset[str] = field(default_factory=frozenset)
-    delegation_id: Optional[str] = None  # consent/delegation chain, if delegated
-    on_behalf_of: Optional[str] = None
+    delegation_id: str | None = None  # consent/delegation chain, if delegated
+    on_behalf_of: str | None = None
 
-    def requires_role(self, role: str) -> "AuthorizationContext":
+    def requires_role(self, role: str) -> AuthorizationContext:
         if role not in self.roles:
             raise AuthorizationError(
                 f"Actor {self.actor_id!r} lacks required role {role!r}",
@@ -67,7 +66,7 @@ class AuthorizationContext:
             )
         return self
 
-    def requires_scope(self, scope: str) -> "AuthorizationContext":
+    def requires_scope(self, scope: str) -> AuthorizationContext:
         if scope not in self.scopes:
             raise AuthorizationError(
                 f"Actor {self.actor_id!r} lacks required scope {scope!r}",
@@ -75,7 +74,7 @@ class AuthorizationContext:
             )
         return self
 
-    def same_tenant(self, resource_tenant_id: str) -> "AuthorizationContext":
+    def same_tenant(self, resource_tenant_id: str) -> AuthorizationContext:
         if self.tenant_id != resource_tenant_id:
             raise TenantIsolationError(
                 f"Actor in tenant {self.tenant_id!r} cannot access resource in tenant "
@@ -142,7 +141,7 @@ class Delegation:
         scopes: Iterable[str],
         validity_start: str,
         validity_end: str,
-        transaction_limits: Optional[dict] = None,
+        transaction_limits: dict | None = None,
         revokable: bool = True,
     ) -> None:
         self.delegation_id = delegation_id
@@ -194,10 +193,10 @@ class ProvenanceRecord:
     reason: str
     source: str
     recorded_at: str
-    version_before: Optional[int] = None
-    version_after: Optional[int] = None
-    correlation_id: Optional[str] = None
-    signature: Optional[str] = None
+    version_before: int | None = None
+    version_after: int | None = None
+    correlation_id: str | None = None
+    signature: str | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -241,9 +240,9 @@ class AuditChain:
         reason: str,
         source: str,
         recorded_at: str,
-        correlation_id: Optional[str] = None,
-        version_before: Optional[int] = None,
-        version_after: Optional[int] = None,
+        correlation_id: str | None = None,
+        version_before: int | None = None,
+        version_after: int | None = None,
     ) -> dict:
         entry = {
             "actor": actor,

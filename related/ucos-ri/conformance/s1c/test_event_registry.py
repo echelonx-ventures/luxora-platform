@@ -18,10 +18,10 @@ import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import evt_seed  # noqa: E402
+import evt_seed
 
 sys.path.insert(0, str(ROOT / "conformance"))
-import tokens  # noqa: E402
+import tokens
 
 BASE = os.environ.get("UCOS_EVENTING_URL", "http://eventing:8080").rstrip("/")
 OPERATOR = ("eventing-operator",)  # ucos.std 1.2.0: grants eventing.registry.write (AMD-0003)

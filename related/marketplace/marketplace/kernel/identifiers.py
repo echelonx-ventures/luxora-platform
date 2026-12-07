@@ -18,7 +18,6 @@ import re
 import threading
 import uuid
 from dataclasses import dataclass
-from typing import Optional
 
 # Each canonical concept owns a stable identifier prefix. Adding a prefix is a
 # governed registry change; prefixes are never reused (GOV-12).
@@ -80,7 +79,7 @@ class IdentifierError(ValueError):
     pass
 
 
-def generate(concept: str, scope_code: Optional[str] = None) -> str:
+def generate(concept: str, scope_code: str | None = None) -> str:
     """Generate a new canonical identifier for ``concept``."""
     prefix = IDENTIFIER_PREFIXES.get(concept)
     if prefix is None:
@@ -92,7 +91,7 @@ def generate(concept: str, scope_code: Optional[str] = None) -> str:
     return f"{prefix}-{scope}-{_ulidish()}"
 
 
-def validate(value: str, concept: Optional[str] = None) -> str:
+def validate(value: str, concept: str | None = None) -> str:
     """Validate an identifier's shape and (optionally) its concept prefix."""
     if not isinstance(value, str) or not _ID_PATTERN.match(value):
         raise IdentifierError(f"Malformed canonical identifier: {value!r}")
@@ -181,7 +180,7 @@ class IdentifierMappingStore:
             self._by_canonical.setdefault(canonical_id, []).append(mapping)
             return mapping
 
-    def resolve(self, external_system: str, external_id: str, scope: str) -> Optional[str]:
+    def resolve(self, external_system: str, external_id: str, scope: str) -> str | None:
         mapping = self._by_key.get((external_system.upper(), external_id, scope))
         return mapping.canonical_id if mapping else None
 

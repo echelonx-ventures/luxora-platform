@@ -11,7 +11,6 @@ facts (LAW-ARCH-04) and INV-03/INV-04.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 from marketplace.kernel import Money, Stateful
 from marketplace.kernel.state import StateMachine, Transition, register_machine
@@ -115,9 +114,9 @@ class PaymentIntent:
     method: str  # card | wallet | bank_transfer | bnpl | cash_on_delivery
     provider: str
     status: str = "intent_created"
-    provider_operation_id: Optional[str] = None
-    captured_amount: Optional[Money] = None
-    refunded_amount: Optional[Money] = None
+    provider_operation_id: str | None = None
+    captured_amount: Money | None = None
+    refunded_amount: Money | None = None
     correlation_id: str = ""
     created_at: str = ""
 
@@ -131,10 +130,10 @@ class PaymentOperation:
     kind: str  # authorize | capture | void | refund
     amount: Money
     provider: str
-    provider_operation_id: Optional[str]
+    provider_operation_id: str | None
     status: str = "pending"  # pending | succeeded | failed | unknown
     requested_at: str = ""
-    completed_at: Optional[str] = None
+    completed_at: str | None = None
     idempotency_key: str = ""
 
 
@@ -146,9 +145,9 @@ class Refund:
     amount: Money
     reason: str
     status: str = "requested"
-    approver: Optional[str] = None
+    approver: str | None = None
     requested_at: str = ""
-    operation_id: Optional[str] = None
+    operation_id: str | None = None
 
 
 @dataclass
@@ -158,7 +157,7 @@ class LedgerAccount:
     label: str
     kind: str  # asset | liability | revenue | expense | equity
     currency: str
-    party_id: Optional[str] = None
+    party_id: str | None = None
     dimensions: dict = field(default_factory=dict)
 
 
@@ -181,7 +180,7 @@ class JournalEntry:
     dimensions: dict
     source: str  # e.g. order id, settlement id
     correlation_id: str
-    reverses_entry_id: Optional[str] = None
+    reverses_entry_id: str | None = None
     sequence: int = 0
 
 
@@ -194,13 +193,13 @@ class SellerPayable:
     order_id: str
     gross_sales: Money
     commission: Money
-    taxes_collected: Optional[Money]
+    taxes_collected: Money | None
     fees: Money
     adjustments: Money
     net_payable: Money
     currency: str
     created_at: str
-    settlement_id: Optional[str] = None
+    settlement_id: str | None = None
 
 
 @dataclass
@@ -212,10 +211,10 @@ class Settlement:
     currency: str
     payables: list[SellerPayable] = field(default_factory=list)
     status: str = "scheduled"
-    total_payable: Optional[Money] = None
-    total_commission: Optional[Money] = None
-    approved_by: Optional[str] = None
-    paid_at: Optional[str] = None
+    total_payable: Money | None = None
+    total_commission: Money | None = None
+    approved_by: str | None = None
+    paid_at: str | None = None
 
 
 @dataclass
@@ -225,10 +224,10 @@ class ReconciliationItem:
     item_id: str
     kind: str  # provider_statement | bank_payout | ledger
     external_reference: str
-    expected: Optional[Money]
-    observed: Optional[Money]
+    expected: Money | None
+    observed: Money | None
     matched: bool
-    unmatched_reason: Optional[str] = None
+    unmatched_reason: str | None = None
     at: str = ""
 
 
@@ -240,5 +239,5 @@ class Payout:
     amount: Money
     destination: str
     status: str = "initiated"  # initiated | submitted | succeeded | failed
-    provider_reference: Optional[str] = None
+    provider_reference: str | None = None
     at: str = ""

@@ -11,8 +11,8 @@ from __future__ import annotations
 
 import threading
 from collections import defaultdict, deque
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from typing import Callable, Iterable, Optional
 
 from .errors import DeadLetterError
 from .identifiers import generate
@@ -84,7 +84,7 @@ class Event:
     occurred_at: str
     recorded_at: str
     correlation_id: str
-    causation_id: Optional[str]
+    causation_id: str | None
     ordering_key: str
     privacy_class: str
     payload: dict
@@ -185,7 +185,7 @@ class EventBus:
             delivered += 1
         return delivered
 
-    def history(self, contract_name: Optional[str] = None) -> list[Event]:
+    def history(self, contract_name: str | None = None) -> list[Event]:
         if contract_name is None:
             return list(self._log)
         return [e for e in self._log if e.contract_name == contract_name]
@@ -203,9 +203,9 @@ def emit(
     payload: dict,
     *,
     correlation_id: str,
-    causation_id: Optional[str],
+    causation_id: str | None,
     clock: Callable[[], str],
-    event_id: Optional[str] = None,
+    event_id: str | None = None,
 ) -> Event:
     """Build an event that conforms to its registered contract."""
     contract = CONTRACTS.get(contract_name)

@@ -12,7 +12,12 @@ name heuristics and are marked `derived: heuristic` until a steward confirms the
 
 Usage: python3 tools/gen_registries.py [--check]   (--check: exit 1 if the files on disk are out of date)
 """
-import glob, json, os, re, sys
+import glob
+import json
+import os
+import re
+import sys
+
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -106,9 +111,9 @@ def find_definition(text, name, full):
     """Locate an object definition in one of the four notations used by the specs.
     Returns ('block', '<fields>') or ('table', [(names, type), ...]) or None."""
     # 1/2. a heading naming the type, followed by an attribute table or a `{ ... }` block
-    h = re.search(r'^#{2,5} [^\n]*`(?:' + re.escape(full) + '|' + re.escape(name) + r')`[^\n]*$', text, re.M)
+    h = re.search(r'^#{2,5} [^\n]*`(?:' + re.escape(full) + '|' + re.escape(name) + r')`[^\n]*$', text, re.MULTILINE)
     if h:
-        end = re.search(r'^#{1,5} ', text[h.end():], re.M)
+        end = re.search(r'^#{1,5} ', text[h.end():], re.MULTILINE)
         sect = text[h.end(): h.end() + end.start()] if end else text[h.end():]
         rows = [l for l in sect.splitlines() if l.startswith('|')]
         if len(rows) > 2 and re.search(r'\|\s*(attribute|field)\s*\|', rows[0].lower()):
@@ -118,12 +123,12 @@ def find_definition(text, name, full):
                 if len(cells) >= 2:
                     out.append((re.findall(r'`([A-Za-z][A-Za-z0-9]*)\??`', cells[0]), cells[1]))
             return ('table', out)
-        b = re.search(r'^`\{', sect, re.M)
+        b = re.search(r'^`\{', sect, re.MULTILINE)
         if b and b.start() < 400:
             body = brace_body(sect, b.start() + 1)
             if body:
                 return ('block', body)
-        y = re.search(r'^```(?:yaml|json)\n(.*?)^```', sect, re.M | re.S)
+        y = re.search(r'^```(?:yaml|json)\n(.*?)^```', sect, re.MULTILINE | re.DOTALL)
         if y and y.start() < 400:
             try:
                 doc = yaml.safe_load(y.group(1))
@@ -143,7 +148,7 @@ def find_definition(text, name, full):
             if isinstance(doc, dict) and doc:
                 return ('example', doc)
     # 2b. a table row naming the type with a `{ ... }` cell, e.g. | `Waitlist` | purpose | `{ ... }` |
-    m = re.search(r'^\|\s*`' + re.escape(name) + r'`\s*\|[^\n]*?`\{', text, re.M)
+    m = re.search(r'^\|\s*`' + re.escape(name) + r'`\s*\|[^\n]*?`\{', text, re.MULTILINE)
     if m:
         body = brace_body(text, m.end() - 1)
         if body:
@@ -163,13 +168,13 @@ def find_definition(text, name, full):
         if body:
             return ('block', body)
     # 4. Mermaid classDiagram `class Name { a; b }`
-    m = re.search(r'^\s*class ' + re.escape(name) + r'\s*\{', text, re.M)
+    m = re.search(r'^\s*class ' + re.escape(name) + r'\s*\{', text, re.MULTILINE)
     if m:
         body = brace_body(text, m.end() - 1)
         if body:
             return ('block', re.sub(r'[;\n]+', ',', body))
     # 5. YAML flow mapping `Name: { ... }` inside a code block
-    m = re.search(r'^\s*' + re.escape(name) + r':\s*\{', text, re.M)
+    m = re.search(r'^\s*' + re.escape(name) + r':\s*\{', text, re.MULTILINE)
     if m:
         body = brace_body(text, m.end() - 1)
         if body:

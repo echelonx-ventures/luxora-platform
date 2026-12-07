@@ -61,14 +61,14 @@ class TestFailSafeResolver:
 
 class TestDelegation:
     def make(self, **over):
-        base = dict(
-            delegation_id="d1",
-            principal="boss",
-            delegate="assistant",
-            scopes=["approve.refund"],
-            validity_start="2026-01-01T00:00:00+00:00",
-            validity_end="2026-12-31T00:00:00+00:00",
-        )
+        base = {
+            "delegation_id": "d1",
+            "principal": "boss",
+            "delegate": "assistant",
+            "scopes": ["approve.refund"],
+            "validity_start": "2026-01-01T00:00:00+00:00",
+            "validity_end": "2026-12-31T00:00:00+00:00",
+        }
         base.update(over)
         return Delegation(**base)
 
@@ -109,16 +109,16 @@ class TestAuditChain:
     """LAW-ARCH-04: the audit log is append-only and tamper-evident."""
 
     def record(self, **over):
-        base = dict(
-            actor="alice",
-            authority="role:admin",
-            action="update",
-            target_type="price",
-            target_id="p1",
-            reason="price change",
-            source="U05",
-            recorded_at="2026-01-01T00:00:00+00:00",
-        )
+        base = {
+            "actor": "alice",
+            "authority": "role:admin",
+            "action": "update",
+            "target_type": "price",
+            "target_id": "p1",
+            "reason": "price change",
+            "source": "U05",
+            "recorded_at": "2026-01-01T00:00:00+00:00",
+        }
         base.update(over)
         return base
 

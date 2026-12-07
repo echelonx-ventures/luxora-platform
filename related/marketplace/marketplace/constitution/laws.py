@@ -11,8 +11,8 @@ record that supersedes it; the original record is never deleted or renumbered
 
 from __future__ import annotations
 
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from typing import Callable, Iterable
 
 # ---------------------------------------------------------------------------
 # Law registry (self-describing, append-only)

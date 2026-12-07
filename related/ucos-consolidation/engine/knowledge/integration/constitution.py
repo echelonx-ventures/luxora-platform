@@ -204,9 +204,9 @@ def _laws_statement() -> str:
     return " ".join(f"{law.law_id}: {law.title}." for law in INTEGRATION_LAWS)
 
 
-def constitution_objects() -> tuple[
-    tuple[CanonicalKnowledgeObject, ...], tuple[DecisionRecord, ...]
-]:
+def constitution_objects() -> (
+    tuple[tuple[CanonicalKnowledgeObject, ...], tuple[DecisionRecord, ...]]
+):
     """Project the integration constitution as canonical knowledge (authored once).
 
     Returns the canonical objects and decision records that record EPIC-UKDA-002 in

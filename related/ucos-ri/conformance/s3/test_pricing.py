@@ -8,7 +8,6 @@ import json
 import random
 
 import pytest
-
 from commerce import Principal, install_std, ok, problem, unique
 
 
@@ -211,7 +210,7 @@ def test_replay_and_supersede(env):
     code = unique("PL")
     publish(env, draft(env, [entry(p["urn"], per_unit(1000))], code=code))
     first = ok(price(env, [line(p, "2")], {"currency": "EUR"}))
-    later = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=30)).replace(microsecond=0)
+    later = (datetime.datetime.now(datetime.UTC) + datetime.timedelta(days=30)).replace(microsecond=0)
     v2 = publish(env, draft(env, [entry(p["urn"], per_unit(1200))], code=code), effective_at=iso(later))
     assert v2["lifecycleState"] == "scheduled" and v2["version"] == 2
     assert ok(price(env, [line(p, "2")], {"currency": "EUR"}))["lines"][0]["total"] == eur(2000)

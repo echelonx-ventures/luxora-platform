@@ -52,7 +52,7 @@ construct classifies and references them only *by reference*.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from application.governance_meta import (
@@ -152,7 +152,7 @@ class GovernanceError(ValueError):
     """
 
 
-class GovernanceVerdict(str, Enum):
+class GovernanceVerdict(StrEnum):
     """The recorded outcome of *evaluating* a governance record (GOV-C1 / AOV-09).
 
     A verdict is a recorded *governance judgment*, never an enacted decision (UAL-14 / GOV-03 /

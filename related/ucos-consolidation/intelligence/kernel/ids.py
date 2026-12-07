@@ -16,7 +16,7 @@ makes duplicate detection and Knowledge-Once enforcement possible.
 from __future__ import annotations
 
 import hashlib
-from enum import Enum
+from enum import StrEnum
 
 from engine.registry.universal.identity import (
     ID_PREFIX,
@@ -35,7 +35,7 @@ RESEARCH_NAMESPACE = "ucos.intelligence.research"
 PUBLICATION_NAMESPACE = "ucos.intelligence.publication"
 
 
-class ArtifactClass(str, Enum):
+class ArtifactClass(StrEnum):
     """The artifact classes the research/publication ledgers govern.
 
     Each class owns a distinct id code so an identifier is self-describing and the

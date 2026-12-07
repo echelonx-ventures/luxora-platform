@@ -372,9 +372,9 @@ def test_the_running_suite_is_measured_against_the_derived_denominator(
     source = getattr(request.config.option, "cov_source", None)
     if not source:
         pytest.skip("this run was invoked with --no-cov, so there is no denominator to witness")
-    assert set(source) == set(omega.population.measurable_packages), (
-        "the denominator pytest-cov received is not the one discovery derived"
-    )
+    assert set(source) == set(
+        omega.population.measurable_packages
+    ), "the denominator pytest-cov received is not the one discovery derived"
 
 
 def test_the_hook_injects_the_derived_scope_and_the_derived_collection_set() -> None:
@@ -828,9 +828,9 @@ def test_the_wrapper_is_installed_once_however_often_the_module_is_loaded() -> N
     namespace = {"__name__": pytest_scope.__name__, "__file__": pytest_scope.__file__}
     exec(compile(source, pytest_scope.__file__, "exec"), namespace)  # noqa: S102
 
-    assert coverage.Coverage.__init__ is installed, (
-        "the module body re-wrapped an installed wrapper"
-    )
+    assert (
+        coverage.Coverage.__init__ is installed
+    ), "the module body re-wrapped an installed wrapper"
 
 
 def test_the_child_environment_drops_every_ambient_measurement_variable() -> None:

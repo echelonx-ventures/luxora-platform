@@ -522,7 +522,7 @@ class PackChecker:
             }.get(dt, True)
             if dt == "datetime":
                 try:
-                    datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+                    datetime.fromisoformat(str(v))
                 except ValueError:
                     ok = False
             if not ok:

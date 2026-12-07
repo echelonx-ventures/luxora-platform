@@ -321,7 +321,7 @@ def measure(document: dict) -> dict:
     repository_outcomes: dict[str, dict] = {}
     ordered_repository = [entry for entry in document["preconditions"] if entry["scope"] == "repository"]
     ordered_sources = [traceability, determinism]
-    for entry, evaluation in zip(ordered_repository, ordered_sources):
+    for entry, evaluation in zip(ordered_repository, ordered_sources, strict=False):
         if evaluation is None:
             repository_outcomes[entry["id"]] = {
                 "outcome": UNSATISFIED,

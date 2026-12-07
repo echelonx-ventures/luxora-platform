@@ -24,7 +24,7 @@ Derived verbatim from the frozen ``11-SERVICE/`` specification at anchor ``b7e76
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from service.service_meta import (
     CONSTITUTIONAL_ANCHOR,
@@ -92,7 +92,7 @@ COMPOSITION_RELATIONSHIPS: tuple[str, ...] = (
 )
 
 
-class CompositionKind(str, Enum):
+class CompositionKind(StrEnum):
     """SXH-06 Composition Hierarchy (SERVICE-004 §3 / SERVICE-010 §5) — single-facet (SXC-02).
 
     Membership is decidable and single-facet; each kind carries a distinct topology:

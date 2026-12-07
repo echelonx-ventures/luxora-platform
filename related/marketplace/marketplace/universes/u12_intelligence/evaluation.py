@@ -10,9 +10,9 @@ Enforces:
 from __future__ import annotations
 
 import threading
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Iterable
 
 from marketplace.kernel import AuthorizationContext, Money, generate
 from marketplace.kernel.errors import (
@@ -300,7 +300,7 @@ class EvaluationService:
 
 # Concept ownership declaration (GOV-02). The evaluation record is the canonical
 # artifact other U12 capabilities read when they reason about a decision.
-from marketplace.universes._base import U12  # noqa: E402
+from marketplace.universes._base import U12
 
 U12.owns(
     "decision_evaluation",

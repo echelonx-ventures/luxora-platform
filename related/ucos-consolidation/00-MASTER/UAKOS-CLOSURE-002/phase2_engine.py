@@ -264,7 +264,8 @@ def emit(model: dict, concepts: list[dict], graph: dict) -> tuple[list[Path], di
       _fence([[k, v] for k, v in sorted(disp_counts.items())], ["Disposition", "Concepts"]))
 
     # ---- 26 Concept Traceability Matrix
-    tr = lambda r, k: "✓" if r["trace"][k] else "·"
+    def tr(r, k):
+        return "✓" if r["trace"][k] else "·"
     full_chain = [r for r in concepts if all(r["trace"][k] for k in
                   ("constitution", "specification", "implementation", "certification"))]
     w("26-CONCEPT-TRACEABILITY-MATRIX.md",

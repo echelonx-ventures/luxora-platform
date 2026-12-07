@@ -10,9 +10,9 @@ with verification evidence (§7.1 required machine).
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Iterable, Optional
 
 from marketplace.kernel import (
     AuthorizationContext,
@@ -20,7 +20,12 @@ from marketplace.kernel import (
     Stateful,
     generate,
 )
-from marketplace.kernel.errors import IllegalTransitionError, InvariantViolationError, NotFoundError, ValidationError
+from marketplace.kernel.errors import (
+    IllegalTransitionError,
+    InvariantViolationError,
+    NotFoundError,
+    ValidationError,
+)
 from marketplace.kernel.state import StateMachine, Transition, register_machine
 from marketplace.universes._base import U07
 
@@ -69,8 +74,8 @@ class VerificationEvidence:
     kind: str  # business_registry | kyb | beneficial_ownership | tax_id | bank_account | insurance
     status: str  # pending | passed | failed | expired
     reference: str
-    verified_at: Optional[str] = None
-    expires_at: Optional[str] = None
+    verified_at: str | None = None
+    expires_at: str | None = None
 
 
 @dataclass
@@ -90,11 +95,11 @@ class CommissionTerms:
 
     terms_id: str
     rate: Decimal  # fraction of net sales
-    fixed_fee: Optional[Money] = None
-    minimum_fee: Optional[Money] = None
+    fixed_fee: Money | None = None
+    minimum_fee: Money | None = None
     currency: str = "USD"
     effective_from: str = ""
-    effective_until: Optional[str] = None
+    effective_until: str | None = None
 
 
 @dataclass
@@ -107,9 +112,9 @@ class SellerContract:
     territories: frozenset[str] = field(default_factory=lambda: frozenset())
     channels: frozenset[str] = field(default_factory=lambda: frozenset())
     catalog_permissions: frozenset[str] = field(default_factory=lambda: frozenset({"create_listing"}))
-    commission_terms_id: Optional[str] = None
+    commission_terms_id: str | None = None
     valid_from: str = ""
-    valid_until: Optional[str] = None
+    valid_until: str | None = None
 
 
 @dataclass
@@ -120,7 +125,7 @@ class SellerProfile:
     party_id: str
     display_name: str
     status: str = "prospective"  # prospective | active | suspended | exited
-    contract_id: Optional[str] = None
+    contract_id: str | None = None
     performance: dict = field(default_factory=dict)
     version: int = 0
 
@@ -249,7 +254,7 @@ class SellerService:
         commission_rate: Decimal,
         currency: str,
         valid_from: str,
-        valid_until: Optional[str] = None,
+        valid_until: str | None = None,
     ) -> SellerContract:
         authz.requires_role("contracts.writer")
         case = self._require_case(case_id)
@@ -302,7 +307,7 @@ class SellerService:
         )
         return profile
 
-    def commission_for(self, seller_id: str) -> Optional[CommissionTerms]:
+    def commission_for(self, seller_id: str) -> CommissionTerms | None:
         profile = self.profiles.get(seller_id)
         if profile is None or profile.contract_id is None:
             return None

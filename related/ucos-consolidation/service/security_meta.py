@@ -27,7 +27,7 @@ Derived verbatim from the frozen ``11-SERVICE/`` specification at anchor ``b7e76
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from service.service_meta import (
     CONSTITUTIONAL_ANCHOR,
@@ -97,7 +97,7 @@ SECURITY_RELATIONSHIPS: tuple[str, ...] = (
 )
 
 
-class SecurityKind(str, Enum):
+class SecurityKind(StrEnum):
     """SXH-10 Security Hierarchy (SERVICE-004 / SERVICE-014 §5) — single-facet (SXC-02).
 
     Membership is decidable and single-facet; each kind is a distinct family of decidable,

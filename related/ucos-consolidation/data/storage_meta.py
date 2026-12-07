@@ -18,7 +18,7 @@ from the CERTIFIED DMC-01 surface (:mod:`data.meta`); re-exported, never re-defi
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # --- DMC-01 reuse by reference (UDL-02) — shared foundation constants, never re-defined
 from data.meta import (
@@ -99,7 +99,7 @@ STORAGE_SUBSTRATE_REFS: tuple[str, ...] = (
 # ---------------------------------------------------------------------------
 
 
-class StorageKind(str, Enum):
+class StorageKind(StrEnum):
     """DXH-06 Storage Hierarchy (DATA-004 §3; DATA-010 §5) — abstract topology only.
 
     A storage topology is classified by exactly one kind (single-facet, DXC-02); none
@@ -111,7 +111,7 @@ class StorageKind(str, Enum):
     TIERED = "Tiered-Topology"  # durability/latency-tiered persistence concept
 
 
-class DurabilityLevel(str, Enum):
+class DurabilityLevel(StrEnum):
     """DTA-04 — the declared, decidable durability property of a topology.
 
     Durability is a *declared* concept, never assumed (DTA-C2); it names no product.

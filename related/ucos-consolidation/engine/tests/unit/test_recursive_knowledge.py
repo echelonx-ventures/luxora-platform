@@ -1073,9 +1073,9 @@ def test_every_law_refuses_a_declaration_that_violates_it(law: str) -> None:
     mutate, expected = DECLARATION_FORGERIES[law]
     violations = getattr(contract, law)(_forged(mutate))
     assert violations, f"{law} accepted a declaration that violates it"
-    assert any(expected in str(item) for item in violations), (
-        f"{law} refused, but for a different reason than the forgery: {violations[:2]}"
-    )
+    assert any(
+        expected in str(item) for item in violations
+    ), f"{law} refused, but for a different reason than the forgery: {violations[:2]}"
 
 
 # --- three laws forged by emptying the ledger ----------------------------------------------

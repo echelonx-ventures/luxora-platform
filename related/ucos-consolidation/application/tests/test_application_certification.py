@@ -2,11 +2,6 @@
 
 from __future__ import annotations
 
-from engine.certification.contracts import (
-    CertificationClass,
-    CertificationSubject,
-    CriterionStatus,
-)
 from application.application import make_application
 from application.application_certification import (
     Gate1Architecture,
@@ -25,6 +20,11 @@ from application.application_certification import (
 )
 from application.application_traceability import build_traceability
 from application.application_validation import application_checks, validate_application
+from engine.certification.contracts import (
+    CertificationClass,
+    CertificationSubject,
+    CriterionStatus,
+)
 
 CAP_REF = "ENG-005:CAPABILITY:ucos.demo.capability"
 UNIT = "EC3-B12-U01"

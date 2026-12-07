@@ -12,9 +12,9 @@ in Financial Commerce).
 from __future__ import annotations
 
 import threading
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Iterable, Optional
 
 from marketplace.kernel import (
     AuthorizationContext,
@@ -39,14 +39,14 @@ from marketplace.universes._base import U05
 class PriceBookEntry:
     entry_id: str
     product_id: str
-    variant_id: Optional[str]
+    variant_id: str | None
     currency: str
     amount: Money
     valid_from: str = ""
     valid_until: str = ""
     min_quantity: int = 1
     tier_code: str = "standard"
-    seller_id: Optional[str] = None
+    seller_id: str | None = None
 
 
 @dataclass
@@ -54,7 +54,7 @@ class PriceBook:
     pricebook_id: str
     code: str
     currency: str
-    seller_id: Optional[str]
+    seller_id: str | None
     entries: dict[str, PriceBookEntry] = field(default_factory=dict)
     precedence: int = 100
 
@@ -71,11 +71,11 @@ class Promotion:
     valid_from: str = ""
     valid_until: str = ""
     funded_by: str = "seller"  # seller | platform
-    seller_id: Optional[str] = None
-    max_redemptions: Optional[int] = None
-    per_buyer_limit: Optional[int] = None
-    min_spend: Optional[Money] = None
-    stacking_group: Optional[str] = None
+    seller_id: str | None = None
+    max_redemptions: int | None = None
+    per_buyer_limit: int | None = None
+    min_spend: Money | None = None
+    stacking_group: str | None = None
     status: str = "active"
     redemptions: int = 0
     buyer_redemptions: dict[str, int] = field(default_factory=dict)
@@ -86,9 +86,9 @@ class Coupon:
     coupon_id: str
     promotion_id: str
     code: str
-    buyer_id: Optional[str] = None  # None = open coupon
+    buyer_id: str | None = None  # None = open coupon
     status: str = "issued"
-    redeemed_at: Optional[str] = None
+    redeemed_at: str | None = None
 
 
 @dataclass
@@ -116,7 +116,7 @@ class PriceEvaluation:
     evaluation_id: str
     offer_id: str
     product_id: str
-    variant_id: Optional[str]
+    variant_id: str | None
     quantity: int
     unit_price: Money
     components: list[PriceComponent]
@@ -153,7 +153,7 @@ class PricingService:
     # -- price books ------------------------------------------------------
 
     def create_pricebook(
-        self, authz: AuthorizationContext, code: str, currency: str, *, seller_id: Optional[str] = None, precedence: int = 100
+        self, authz: AuthorizationContext, code: str, currency: str, *, seller_id: str | None = None, precedence: int = 100
     ) -> PriceBook:
         authz.requires_role("pricing.writer")
         book = PriceBook(
@@ -175,7 +175,7 @@ class PricingService:
         *,
         valid_from: str,
         valid_until: str,
-        variant_id: Optional[str] = None,
+        variant_id: str | None = None,
         min_quantity: int = 1,
         tier_code: str = "standard",
     ) -> PriceBookEntry:
@@ -210,8 +210,8 @@ class PricingService:
         *,
         at: str,
         quantity: int = 1,
-        variant_id: Optional[str] = None,
-        seller_id: Optional[str] = None,
+        variant_id: str | None = None,
+        seller_id: str | None = None,
         tier_code: str = "standard",
     ) -> tuple[Money, str]:
         """Resolve the governing unit price from the highest-precedence book.
@@ -255,18 +255,18 @@ class PricingService:
         valid_from: str,
         valid_until: str,
         funded_by: str = "seller",
-        seller_id: Optional[str] = None,
-        max_redemptions: Optional[int] = None,
-        per_buyer_limit: Optional[int] = None,
-        min_spend: Optional[Money] = None,
-        stacking_group: Optional[str] = None,
+        seller_id: str | None = None,
+        max_redemptions: int | None = None,
+        per_buyer_limit: int | None = None,
+        min_spend: Money | None = None,
+        stacking_group: str | None = None,
     ) -> Promotion:
         authz.requires_role("promotion.writer")
         if kind not in {"percent", "fixed_amount", "shipping"}:
             raise ValidationError(f"Unknown promotion kind {kind!r}")
         if funded_by not in {"seller", "platform"}:
             raise ValidationError(f"Unknown funding source {funded_by!r}")
-        if kind == "percent" and not (Decimal("0") < value <= Decimal("100")):
+        if kind == "percent" and not (Decimal(0) < value <= Decimal(100)):
             raise ValidationError("Percent promotions must be in (0, 100]")
         promotion = Promotion(
             promotion_id=generate("promotion"),
@@ -287,7 +287,7 @@ class PricingService:
         return promotion
 
     def issue_coupon(
-        self, authz: AuthorizationContext, promotion_id: str, code: str, *, buyer_id: Optional[str] = None
+        self, authz: AuthorizationContext, promotion_id: str, code: str, *, buyer_id: str | None = None
     ) -> Coupon:
         authz.requires_role("promotion.writer")
         promotion = self._require_promotion(promotion_id)
@@ -369,7 +369,7 @@ class PricingService:
         self, authz: AuthorizationContext, jurisdiction: str, tax_type: str, rate: Decimal, *, compound: bool = False
     ) -> TaxRate:
         authz.requires_role("tax.writer")
-        if not (Decimal("0") <= rate <= Decimal("1")):
+        if not (Decimal(0) <= rate <= Decimal(1)):
             raise ValidationError("Tax rates are fractions in [0, 1]")
         rate_record = TaxRate(
             rate_id=generate("tax"), jurisdiction=jurisdiction, tax_type=tax_type, rate=rate, compound=compound
@@ -378,7 +378,7 @@ class PricingService:
         return rate_record
 
     def define_fee_policy(
-        self, authz: AuthorizationContext, code: str, kind: str, *, currency: str, amount: Optional[Money] = None, rate: Optional[Decimal] = None
+        self, authz: AuthorizationContext, code: str, kind: str, *, currency: str, amount: Money | None = None, rate: Decimal | None = None
     ) -> dict:
         authz.requires_role("pricing.writer")
         if kind not in {"fixed", "percent"}:
@@ -398,7 +398,7 @@ class PricingService:
         *,
         offer_id: str,
         product_id: str,
-        variant_id: Optional[str],
+        variant_id: str | None,
         quantity: int,
         currency: str,
         at: str,
@@ -408,7 +408,7 @@ class PricingService:
         buyer_id: str = "anonymous",
         jurisdiction: str = "",
         fee_policy_codes: Iterable[str] = (),
-        shipping_cost: Optional[Money] = None,
+        shipping_cost: Money | None = None,
         validity_seconds: int = 600,
     ) -> PriceEvaluation:
         """REQ-PRC-001: contextual price with explainable breakdown.
@@ -544,9 +544,9 @@ class PricingService:
                 f"Promotion {promotion.code} is in {promotion.currency}, basket is {currency}",
             )
         if promotion.kind == "percent":
-            return (subtotal * (promotion.value / Decimal("100"))).round_to_currency()
+            return (subtotal * (promotion.value / Decimal(100))).round_to_currency()
         if promotion.kind == "fixed_amount":
-            return min(promotion.value * Decimal("1"), subtotal) if False else min(
+            return min(promotion.value * Decimal(1), subtotal) if False else min(
                 Money.of(promotion.value, currency), subtotal
             )
         return zero(currency)  # shipping promotions are handled by the caller

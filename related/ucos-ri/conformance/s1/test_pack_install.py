@@ -5,18 +5,28 @@ Traces: CR-015-001-01..04, CR-029-001-03/04, CR-ONT-01/03, INV-POL-1, INV-GOV-1/
 """
 import hashlib
 import json
-import pathlib
 import sys
 
 import psycopg
 import pytest
 import yaml
-
-from kernelclient import (ROOT, advance_clock, approve, approve_plan, call, changeset_with_types,
-                          inject_apply_fault, ok, problem, publish_std_pack, tenant, wait_ready)
+from kernelclient import (
+    ROOT,
+    advance_clock,
+    approve,
+    approve_plan,
+    call,
+    changeset_with_types,
+    inject_apply_fault,
+    ok,
+    problem,
+    publish_std_pack,
+    tenant,
+    wait_ready,
+)
 
 sys.path.insert(0, str(ROOT / "corpus/tools"))
-from pack_checks import PackChecker  # noqa: E402  — the corpus's own checker is the independent oracle
+from pack_checks import PackChecker
 
 PACK = ROOT / "corpus/packs/ucos.std"
 PACK_VERSION = yaml.safe_load((PACK / "pack.yaml").read_text())["version"]
@@ -236,10 +246,10 @@ def test_supertype_cycle_is_rejected(installed):
 
 def test_freeze_window_blocks_non_emergency_apply(bundle):
     """governance.freeze-windows: month-end close (last day 00:00 UTC, P3D) blocks low-risk ChangeSets."""
-    from datetime import datetime, timedelta, timezone
+    from datetime import datetime, timedelta
     t = tenant("freeze")
     install(t)  # the tenant needs the governance policies published
-    now = datetime.fromisoformat(advance_clock(0).replace("Z", "+00:00"))
+    now = datetime.fromisoformat(advance_clock(0))
     first_next = (now.replace(day=1) + timedelta(days=32)).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
     last_day = first_next - timedelta(days=1)
     target = last_day + timedelta(hours=2)
@@ -266,7 +276,7 @@ def test_registry_keys_unique_and_served(installed):
 
 def verify_inclusion(leaf_hex, index, size, path_hex, root_hex):
     """RFC 6962 §2.1.1 inclusion proof verification (independent of the service)."""
-    h = lambda b: hashlib.sha256(b).digest()  # noqa: E731
+    h = lambda b: hashlib.sha256(b).digest()
     fn, sn, r = index, size - 1, bytes.fromhex(leaf_hex)
     for p in map(bytes.fromhex, path_hex):
         if sn == 0:
@@ -338,6 +348,7 @@ def test_kernel_tables_are_tenant_isolated(installed):
     rows in every kernel tenant table; writing another tenant's row is refused by RLS."""
     import os
     import uuid
+
     from conftest import tenant_id
     fresh = tenant_id(f"never-{uuid.uuid4().hex[:8]}")
     with psycopg.connect(os.environ["UCOS_KERNEL_DB_URL"]) as conn:

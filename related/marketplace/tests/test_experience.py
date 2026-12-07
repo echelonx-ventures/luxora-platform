@@ -134,8 +134,8 @@ class TestSupportCases:
     def test_open_case_sets_sla(self, service, buyer):
         case = service.open_case(buyer, "buyer-1", "Order never arrived", sla_hours=48)
         assert case.status == "open"
-        opened = datetime.fromisoformat(case.opened_at.replace("Z", "+00:00"))
-        due = datetime.fromisoformat(case.sla_due_at.replace("Z", "+00:00"))
+        opened = datetime.fromisoformat(case.opened_at)
+        due = datetime.fromisoformat(case.sla_due_at)
         assert due - opened == timedelta(hours=48)
 
     def test_escalate_assigns_agent(self, service, buyer, agent):

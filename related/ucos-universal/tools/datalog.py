@@ -17,7 +17,12 @@ Usage:
   python3 tools/datalog.py export <pd.yaml> <outdir>    # write .facts files for an engine spike
   python3 tools/datalog.py synth <n-caps> <outdir>      # deterministic synthetic registry (S-01: 125000 -> ~1M facts)
 """
-import glob, json, os, re, sys
+import glob
+import json
+import os
+import re
+import sys
+
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -60,7 +65,7 @@ def parse_literal(s):
     if m:
         return ('cmp', m.group(2), parse_term(m.group(1)), parse_term(m.group(3)))
     neg = s.startswith('!')
-    m = re.fullmatch(r'!?\s*([a-z_][a-z0-9_]*)\s*\((.*)\)', s, re.S)
+    m = re.fullmatch(r'!?\s*([a-z_][a-z0-9_]*)\s*\((.*)\)', s, re.DOTALL)
     if not m:
         raise ValueError(f'cannot parse literal: {s}')
     return ('neg' if neg else 'pos', m.group(1), [parse_term(a) for a in split_top(m.group(2), ',')])
@@ -357,8 +362,7 @@ def export(pd_path, outdir):
     for p in decls:
         rows = sorted(edb.get(p, set()), key=lambda r: tuple(map(str, r)))
         with open(os.path.join(outdir, f'{p}.facts'), 'w') as f:
-            for r in rows:
-                f.write('\t'.join(map(str, r)) + '\n')
+            f.writelines('\t'.join(map(str, r)) + '\n' for r in rows)
     print(f'wrote {sum(len(v) for v in edb.values())} facts for {len(decls)} predicates to {outdir}')
 
 def synth(n_caps, outdir, seed=42):

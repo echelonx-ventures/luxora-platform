@@ -28,7 +28,6 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from decimal import Decimal
 from statistics import median
-from typing import Optional
 
 from marketplace.kernel import AuthorizationContext, generate
 from marketplace.kernel.errors import (
@@ -85,13 +84,13 @@ class ReliabilityIndicator:
     last_observed_at: str = ""
 
     @property
-    def failure_rate(self) -> Optional[Decimal]:
+    def failure_rate(self) -> Decimal | None:
         if self.total == 0:
             return None
         return Decimal(self.failed) / Decimal(self.total)
 
     @property
-    def unknown_rate(self) -> Optional[Decimal]:
+    def unknown_rate(self) -> Decimal | None:
         if self.total == 0:
             return None
         return Decimal(self.unknown) / Decimal(self.total)
@@ -125,10 +124,10 @@ class LatencySummary:
     summary_id: str
     stage: str
     count: int = 0
-    min_seconds: Optional[Decimal] = None
-    max_seconds: Optional[Decimal] = None
-    mean_seconds: Optional[Decimal] = None
-    median_seconds: Optional[Decimal] = None
+    min_seconds: Decimal | None = None
+    max_seconds: Decimal | None = None
+    mean_seconds: Decimal | None = None
+    median_seconds: Decimal | None = None
 
     def assert_substantiated(self) -> None:
         if self.count == 0:
@@ -180,7 +179,7 @@ class AlertPolicy:
     failure_rate_warning: Decimal = Decimal("0.05")
     failure_rate_critical: Decimal = Decimal("0.20")
     unknown_rate_warning: Decimal = Decimal("0.10")
-    latency_warning_seconds: Optional[Decimal] = Decimal("60")
+    latency_warning_seconds: Decimal | None = Decimal(60)
     unresolved_dependency_critical: int = 3
     open_review_warning: int = 10
 
@@ -189,7 +188,7 @@ def _parse_timestamp(value: str) -> datetime:
     if not value:
         raise ValidationError("A latency observation needs both timestamps")
     try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return datetime.fromisoformat(value)
     except ValueError as exc:
         raise ValidationError(
             f"Timestamp {value!r} is not ISO-8601; latency cannot be measured"
@@ -204,7 +203,7 @@ class ObservabilityService:
     can inspect indicators without being able to fabricate them.
     """
 
-    def __init__(self, alert_policy: Optional[AlertPolicy] = None) -> None:
+    def __init__(self, alert_policy: AlertPolicy | None = None) -> None:
         self.alert_policy = alert_policy or AlertPolicy()
         self.lifecycle: dict[str, LifecycleIndicator] = {}
         self.reliability: dict[str, ReliabilityIndicator] = {}
@@ -339,7 +338,7 @@ class ObservabilityService:
         *,
         subject_ref: str,
         subject_kind: str,
-        operation: Optional[str] = None,
+        operation: str | None = None,
     ) -> HealthIndicator:
         """Derive the health of a model, solver or dependency from observations.
 

@@ -97,7 +97,7 @@ class Money:
     # -- construction ----------------------------------------------------
 
     @classmethod
-    def of(cls, amount, currency: str | Currency) -> "Money":
+    def of(cls, amount, currency: str | Currency) -> Money:
         currency = get_currency(currency) if isinstance(currency, str) else currency
         quantized = decimal.Decimal(str(amount)).quantize(currency.quantum, rounding=ROUNDING)
         return cls(quantized, currency)
@@ -107,46 +107,46 @@ class Money:
 
     # -- arithmetic ------------------------------------------------------
 
-    def _check(self, other: "Money") -> None:
+    def _check(self, other: Money) -> None:
         if self.currency != other.currency:
             raise CurrencyMismatch(
                 f"cannot combine {self.currency} and {other.currency}; "
                 "convert explicitly via convert_to"
             )
 
-    def __add__(self, other: "Money") -> "Money":
+    def __add__(self, other: Money) -> Money:
         self._check(other)
         return Money(self._quantized(self.amount + other.amount), self.currency)
 
-    def __sub__(self, other: "Money") -> "Money":
+    def __sub__(self, other: Money) -> Money:
         self._check(other)
         return Money(self._quantized(self.amount - other.amount), self.currency)
 
-    def __mul__(self, factor) -> "Money":
+    def __mul__(self, factor) -> Money:
         if isinstance(factor, Money):
             raise TypeError("Money * Money is not a monetary operation")
         return Money(self._quantized(self.amount * decimal.Decimal(str(factor))), self.currency)
 
     __rmul__ = __mul__
 
-    def __truediv__(self, divisor) -> "Money":
+    def __truediv__(self, divisor) -> Money:
         if isinstance(divisor, Money):
             raise TypeError("Money / Money is a rate, not Money; use ratio()")
         if decimal.Decimal(str(divisor)) == 0:
             raise ZeroDivisionError("cannot divide money by zero")
         return Money(self._quantized(self.amount / decimal.Decimal(str(divisor))), self.currency)
 
-    def ratio(self, other: "Money") -> decimal.Decimal:
+    def ratio(self, other: Money) -> decimal.Decimal:
         """Money / Money -> dimensionless rate, unrounded."""
         self._check(other)
         if other.amount == 0:
             raise ZeroDivisionError("ratio with zero denominator")
         return self.amount / other.amount
 
-    def __neg__(self) -> "Money":
+    def __neg__(self) -> Money:
         return Money(-self.amount, self.currency)
 
-    def __abs__(self) -> "Money":
+    def __abs__(self) -> Money:
         return Money(abs(self.amount), self.currency)
 
     # -- comparison ------------------------------------------------------
@@ -189,7 +189,7 @@ class Money:
 
     # -- allocation & rounding -------------------------------------------
 
-    def allocate(self, ratios: list[decimal.Decimal]) -> list["Money"]:
+    def allocate(self, ratios: list[decimal.Decimal]) -> list[Money]:
         """Split this money across ``ratios`` with exact remainder distribution.
 
         The largest-remainder method guarantees the parts sum to exactly the
@@ -216,10 +216,10 @@ class Money:
                 ratio_units[i] += 1
         return [Money(decimal.Decimal(u) * unit, self.currency) for u in ratio_units]
 
-    def round_to_currency(self) -> "Money":
+    def round_to_currency(self) -> Money:
         return Money(self._quantized(self.amount), self.currency)
 
-    def convert_to(self, rate: decimal.Decimal, target: str | Currency) -> "Money":
+    def convert_to(self, rate: decimal.Decimal, target: str | Currency) -> Money:
         """Convert to another currency at an explicitly supplied exchange rate.
 
         The rate is caller-supplied and provenance-tracked by the caller; this
@@ -237,7 +237,7 @@ class Money:
         return {"amount": str(self.amount), "currency": self.currency.code}
 
     @classmethod
-    def from_dict(cls, data: dict) -> "Money":
+    def from_dict(cls, data: dict) -> Money:
         return cls.of(decimal.Decimal(data["amount"]), data["currency"])
 
     def __str__(self) -> str:

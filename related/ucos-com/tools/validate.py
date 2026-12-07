@@ -17,17 +17,16 @@ from pathlib import Path
 
 import yaml
 from jsonschema import Draft202012Validator
-from referencing import Registry, Resource
-
 from pack_checks import PackChecker
+from referencing import Registry, Resource
 
 ROOT = Path(__file__).resolve().parent.parent
 CORPORA = ROOT / "corpora"
 SCHEMAS = ROOT / "schemas"
 PACKS = ROOT / "packs"
 
-RULE_DEF_MD = re.compile(r"^- \*\*((?:CR|VR)-[A-Z0-9-]+)\*\*", re.M)
-PRINCIPLE_ROW = re.compile(r"^\| (PRIN-\d{3}) \|", re.M)
+RULE_DEF_MD = re.compile(r"^- \*\*((?:CR|VR)-[A-Z0-9-]+)\*\*", re.MULTILINE)
+PRINCIPLE_ROW = re.compile(r"^\| (PRIN-\d{3}) \|", re.MULTILINE)
 EVENT_TYPE = re.compile(r"^ucos\.[a-z0-9-]+\.[a-z0-9-]+\.[a-z0-9-]+\.v[0-9]+$")
 DOMAIN_SECTIONS = [
     "purpose", "scope", "responsibilities", "principles", "boundaries", "ownership", "capabilities",
@@ -118,7 +117,7 @@ class Corpus:
         dv = Draft202012Validator(domain_schema, registry=registry)
         known_ids = set(self.artifacts) | set(self.registry) | self.principles
 
-        for aid, a in self.artifacts.items():
+        for a in self.artifacts.values():
             where = self._rel(a["path"])
             h = a["header"]
             for e in hv.iter_errors(h):
@@ -314,9 +313,9 @@ class Corpus:
         real = sum(1 for r in self.registry.values() if r.get("status") == "realized")
         sub = sum(1 for r in self.registry.values() if r.get("status") == "subsumed")
         lines += ["", "DOMAIN COVERAGE", "=" * 72,
-                  f"{spec}/{len(self.registry)} domains fully specified (25 sections), "
+                  (f"{spec}/{len(self.registry)} domains fully specified (25 sections), "
                   f"{real} realized by type packs, {sub} subsumed by parent specs, "
-                  f"{len(self.registry) - spec - real - sub} pending"]
+                  f"{len(self.registry) - spec - real - sub} pending")]
         by_tier = defaultdict(lambda: [0, 0])
         for r in self.registry.values():
             by_tier[r["tier"]][1] += 1

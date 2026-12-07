@@ -118,9 +118,9 @@ def test_every_projection_is_generated_registered_absent_domain_shaped_or_open()
 def test_every_generator_backed_projection_has_a_generator_that_claims_its_family() -> None:
     claimed = {generator.family for generator in GENERATORS}
     for mandate, family in PROJECTION_GENERATOR.items():
-        assert family in claimed, (
-            f"{mandate}: no generator claims {family.value!r}, so nothing emits this projection"
-        )
+        assert (
+            family in claimed
+        ), f"{mandate}: no generator claims {family.value!r}, so nothing emits this projection"
     families = list(PROJECTION_GENERATOR.values())
     duplicated = sorted({f.value for f in families if families.count(f) > 1})
     assert not duplicated, f"one family claimed by two projections: {duplicated}"
@@ -214,9 +214,9 @@ def test_the_producer_set_is_open_which_is_what_the_last_projection_claims() -> 
     property of `GENERATORS` being a registry rather than a branch, so it is proven the way
     the object classes are: by admitting something the document never listed."""
     assert isinstance(GENERATORS, tuple)
-    assert len(GENERATORS) == len({generator.family for generator in GENERATORS}), (
-        "two generators claim one family, so the registry cannot be extended safely"
-    )
+    assert len(GENERATORS) == len(
+        {generator.family for generator in GENERATORS}
+    ), "two generators claim one family, so the registry cannot be extended safely"
     assert len(ArtifactFamily) >= len(GENERATORS)
 
 
@@ -312,9 +312,9 @@ def test_every_owned_domain_has_a_tracked_owner_that_is_not_a_constitution() -> 
     known = set(tracked())
     for mandate, home in DOMAIN_OWNED_NOT_CONSTITUTED.items():
         assert home in known, f"{mandate}: {home} is not a tracked path"
-        assert not home.endswith(CONSTITUTION_SUFFIX), (
-            f"{mandate}: {home} is a constitution and is understated as a bare owner"
-        )
+        assert not home.endswith(
+            CONSTITUTION_SUFFIX
+        ), f"{mandate}: {home} is a constitution and is understated as a bare owner"
 
 
 def test_the_unconstituted_domains_are_named_by_no_constitution() -> None:
@@ -328,9 +328,9 @@ def test_the_unconstituted_domains_are_named_by_no_constitution() -> None:
     assert constitutions, "no file ends CONSTITUTION.md, so the suffix rule is vacuous"
     for mandate, domain in DOMAIN_UNCONSTITUTED.items():
         found = [p for p in constitutions if domain in p.rsplit("/", 1)[-1].lower()]
-        assert not found, (
-            f"{mandate}: {domain!r} is declared unconstituted but {found} carries its name"
-        )
+        assert (
+            not found
+        ), f"{mandate}: {domain!r} is declared unconstituted but {found} carries its name"
 
 
 def test_the_suffix_rule_that_proves_absence_can_return_a_positive() -> None:
@@ -580,9 +580,9 @@ def test_every_instrument_backed_graph_is_tracked_and_is_not_a_projection() -> N
     for mandate, home in GRAPH_INSTRUMENT.items():
         assert home in known, f"{mandate}: {home} is not a tracked path"
         name = mandates[mandate].removesuffix(" Graph").lower()
-        assert name not in built, (
-            f"{mandate}: {name!r} IS a built projection and is understated as a loose instrument"
-        )
+        assert (
+            name not in built
+        ), f"{mandate}: {name!r} IS a built projection and is understated as a loose instrument"
 
 
 def test_the_absent_graphs_are_built_by_no_projection_and_no_module() -> None:
@@ -694,9 +694,9 @@ def test_the_shared_module_really_carries_a_distinct_class_per_model() -> None:
             shared.setdefault(home, []).append(class_name)
 
     for home, expected in shared.items():
-        assert len(expected) == len(set(expected)), (
-            f"{home}: one class claimed by two models: {sorted(expected)}"
-        )
+        assert len(expected) == len(
+            set(expected)
+        ), f"{home}: one class claimed by two models: {sorted(expected)}"
         tree = ast.parse((repo_root() / home).read_text(encoding="utf-8"))
         defined = {n.name for n in ast.walk(tree) if isinstance(n, ast.ClassDef)}
         missing = sorted(set(expected) - defined)
@@ -708,9 +708,9 @@ def test_no_two_models_share_a_home_without_naming_a_class() -> None:
     in the opposite direction -- indistinguishable answers presented as two."""
     bare = [home for _m, (home, class_name) in UNIVERSAL_MODEL.items() if not class_name]
     duplicated = sorted({h for h in bare if bare.count(h) > 1})
-    assert not duplicated, (
-        f"modules claimed by two models with no class distinguishing them: {duplicated}"
-    )
+    assert (
+        not duplicated
+    ), f"modules claimed by two models with no class distinguishing them: {duplicated}"
 
 
 def test_the_absent_models_are_defined_by_nothing() -> None:
@@ -798,9 +798,9 @@ def test_every_held_element_has_a_tracked_home_and_its_named_class() -> None:
             continue
         tree = ast.parse((repo_root() / home).read_text(encoding="utf-8"))
         defined = {n.name for n in ast.walk(tree) if isinstance(n, ast.ClassDef)}
-        assert class_name in defined, (
-            f"{mandate}: {home} defines no {class_name!r}, so the element is unanswered"
-        )
+        assert (
+            class_name in defined
+        ), f"{mandate}: {home} defines no {class_name!r}, so the element is unanswered"
 
 
 def test_the_law_really_carries_articles_invariants_and_an_axiom_category() -> None:
@@ -810,9 +810,9 @@ def test_the_law_really_carries_articles_invariants_and_an_axiom_category() -> N
 
     assert len(ROOT_LAW.articles) == 20, f"the law carries {len(ROOT_LAW.articles)} articles"
     assert len(ROOT_LAW.invariants) == 17, f"the law carries {len(ROOT_LAW.invariants)} invariants"
-    assert "axiom" in ROOT_LAW.governed_categories, (
-        "MI-000/K-09 rests on `axiom` being a governed category of the root law; it is not"
-    )
+    assert (
+        "axiom" in ROOT_LAW.governed_categories
+    ), "MI-000/K-09 rests on `axiom` being a governed category of the root law; it is not"
 
 
 def test_the_intent_and_the_formalism_are_absent_for_different_reasons() -> None:
@@ -923,9 +923,9 @@ def test_the_two_documents_agree_on_which_dimensions_are_unheld() -> None:
         return {v.replace("Multi-", "").replace("Multi ", "").lower() for v in values}
 
     here, there = axes(DIMENSION_UNHELD_MI.values()), axes(DIMENSION_UNHELD.values())
-    assert {"tenant", "universe"} <= here & there, (
-        f"the two sections no longer agree on the unheld axes: {sorted(here ^ there)}"
-    )
+    assert (
+        {"tenant", "universe"} <= here & there
+    ), f"the two sections no longer agree on the unheld axes: {sorted(here ^ there)}"
     shared_tokens = set(DIMENSION_REFUSED_TOKEN.values()) & set(DIMENSION_REFUSED_TOKEN_MI.values())
     assert {"company", "language", "currency", "tax", "cloud"} <= shared_tokens
 
@@ -1098,9 +1098,9 @@ def test_the_two_authority_carrying_surfaces_are_bound_under_the_root_law() -> N
     )
     bound = {entry["id"]: entry for entry in alignment["subordinate_instruments"]}
     for mandate, instrument_id in GOVERNANCE_SUBORDINATE_INSTRUMENT.items():
-        assert instrument_id in bound, (
-            f"{mandate}: {instrument_id} is no longer a bound subordinate instrument"
-        )
+        assert (
+            instrument_id in bound
+        ), f"{mandate}: {instrument_id} is no longer a bound subordinate instrument"
         home = GOVERNANCE_SURFACE[mandate]
         assert bound[instrument_id]["instrument"] == home, (
             f"{mandate}: CAA binds {instrument_id} to "
@@ -1116,9 +1116,9 @@ def test_constitutional_governance_resolves_to_the_root_law_itself() -> None:
     from engine.uckp.law import ROOT_LAW
 
     assert GOVERNANCE_SURFACE["MI-009/GV-14"] == "engine/uckp/law.py"
-    assert ROOT_LAW.law_id == "UCKP-LAW-0001", (
-        f"the root law is now {ROOT_LAW.law_id}; GV-14 names a different supreme authority"
-    )
+    assert (
+        ROOT_LAW.law_id == "UCKP-LAW-0001"
+    ), f"the root law is now {ROOT_LAW.law_id}; GV-14 names a different supreme authority"
     assert len(ROOT_LAW.articles) == 20 and len(ROOT_LAW.invariants) == 17
 
 
@@ -1179,9 +1179,9 @@ def test_extension_rides_on_the_reuse_verdict_exactly_as_arch_certv_records() ->
     from engine.tests.conformance.test_mandates_arch import VERDICT_EXPRESSED_DIFFERENTLY
 
     _home, symbol, _why = VERDICT_EXPRESSED_DIFFERENTLY["ARCH-CERTV/CV-03"]
-    assert symbol == DECISION_RIDES_ON_REUSE["MI-006/DEC-07"], (
-        "the two sections no longer name the same carrier for the extend instruction"
-    )
+    assert (
+        symbol == DECISION_RIDES_ON_REUSE["MI-006/DEC-07"]
+    ), "the two sections no longer name the same carrier for the extend instruction"
     assert DECISION_STAGE["MI-006/DEC-06"] == "engine/constitution/assimilation.py"
 
 
@@ -1244,9 +1244,9 @@ def test_the_four_documents_that_restate_the_evolution_cycle_still_agree() -> No
     shared = {"Learn", "Improve", "Elevate", "Observe"}
     assert shared <= set(EVOLUTION_CYCLE_STAGE.values())
     assert shared <= set(EVOLUTION_LIFECYCLE_VERBATIM.values()) | {"Observe"}
-    assert "Extract Engineering Knowledge" in set(EVOLUTION_LIFECYCLE_STAGE.values()), (
-        "ARCH-EVOF no longer names the extraction stage; the four restatements have drifted"
-    )
+    assert "Extract Engineering Knowledge" in set(
+        EVOLUTION_LIFECYCLE_STAGE.values()
+    ), "ARCH-EVOF no longer names the extraction stage; the four restatements have drifted"
 
 
 def test_optimization_is_the_same_near_miss_all_four_restatements_reach() -> None:

@@ -66,11 +66,11 @@ MANIFEST = REPO / "00-MASTER" / "UCL-000001" / "ucl-stage-manifest.json"
 
 sys.path.insert(0, str(REPO))
 
+from engine.certification_integrity import immutable  # noqa: E402
 from engine.foundation.composition.ordering import (  # noqa: E402
     derive_order,
     unresolved_keys,
 )
-from engine.certification_integrity import immutable  # noqa: E402
 from engine.uckp.canonical import content_hash  # noqa: E402
 
 #: How many consecutive replay rounds Phase 5 requires before asserting stability.

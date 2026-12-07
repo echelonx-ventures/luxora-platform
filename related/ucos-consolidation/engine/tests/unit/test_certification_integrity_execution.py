@@ -949,14 +949,14 @@ def test_a_short_undescribed_list_is_reported_whole() -> None:
 
 def test_pytest_argv_pins_the_four_things_two_runs_must_share() -> None:
     argv = suite.pytest_argv()
-    assert argv[0] == immutable.PYTHON_PLACEHOLDER, (
-        "the interpreter is substituted by the extraction, so the argv must not name this one"
-    )
+    assert (
+        argv[0] == immutable.PYTHON_PLACEHOLDER
+    ), "the interpreter is substituted by the extraction, so the argv must not name this one"
     assert argv[1:3] == ["-m", "pytest"]
     assert "-p" in argv and "no:cacheprovider" in argv, "run B must not be a function of run A"
-    assert argv[argv.index("-o") + 1] == "addopts=", (
-        "the project's own --cov flags are cleared and re-added from the declared scope"
-    )
+    assert (
+        argv[argv.index("-o") + 1] == "addopts="
+    ), "the project's own --cov flags are cleared and re-added from the declared scope"
     assert "--cov-report=xml:coverage.xml" in argv
     assert "--cov-fail-under=0" in argv, (
         "the floor is applied once over combined data; a shard failing it alone would abort before "
@@ -1768,9 +1768,9 @@ def test_combine_unions_the_shard_measurements_rather_than_replacing_them(measur
     assert combined_xml == str(measurable / ".uci-combined.xml")
     report = coverage_data.parse(combined_xml, repository=str(measurable))
     module = report.files["engine/x.py"]
-    assert module.missed == frozenset(), (
-        f"the combination lost a shard's measurement: {sorted(module.missed)} still missing"
-    )
+    assert (
+        module.missed == frozenset()
+    ), f"the combination lost a shard's measurement: {sorted(module.missed)} still missing"
     assert module.hit == frozenset({1, 2, 5, 6})
     assert (measurable / ".uci-combined.data").exists(), "the combined data is kept as evidence"
     assert (measurable / ".uci-shard-1.data").exists(), "--keep must leave the inputs in place"

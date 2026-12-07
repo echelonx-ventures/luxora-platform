@@ -15,7 +15,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Optional
 
 from marketplace.kernel import AuthorizationContext, Money
 
@@ -80,9 +79,9 @@ class Persona:
     party_type: str
     roles: frozenset[str]
     tenant_id: str = DEFAULT_TENANT
-    party_id: Optional[str] = None
-    identity_id: Optional[str] = None
-    api_key: Optional[str] = None
+    party_id: str | None = None
+    identity_id: str | None = None
+    api_key: str | None = None
 
     def to_public_dict(self) -> dict:
         return {
@@ -140,15 +139,15 @@ class SeedReport:
     tenant_id: str = DEFAULT_TENANT
     currency: str = DEFAULT_CURRENCY
     taxonomy: dict[str, str] = field(default_factory=dict)
-    brand: Optional[dict] = None
-    family: Optional[dict] = None
-    seller: Optional[dict] = None
-    pricebook: Optional[dict] = None
-    promotion: Optional[dict] = None
-    coupon_code: Optional[str] = None
+    brand: dict | None = None
+    family: dict | None = None
+    seller: dict | None = None
+    pricebook: dict | None = None
+    promotion: dict | None = None
+    coupon_code: str | None = None
     products: list[dict] = field(default_factory=list)
     ledger_accounts: list[str] = field(default_factory=list)
-    journal_id: Optional[str] = None
+    journal_id: str | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -343,7 +342,7 @@ def seed_demo(runtime) -> SeedReport:
         system,
         code="PCT10",
         kind="percent",
-        value=Decimal("10"),
+        value=Decimal(10),
         currency=DEFAULT_CURRENCY,
         valid_from=NOW,
         valid_until=UNTIL,

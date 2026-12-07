@@ -32,7 +32,7 @@ Constructing a construct enforces its well-formedness rules and laws fail-closed
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 # --- EC-1 reuse by reference (UIL-02) ---
@@ -86,7 +86,7 @@ FOUNDATION_REUSE: dict[str, str] = {
 }
 
 
-class GovernanceFacetKind(str, Enum):
+class GovernanceFacetKind(StrEnum):
     """INFRASTRUCTURE-014 §2 — the five record-only constructs of infrastructure governance."""
 
     CONFORMANCE = "conformance"

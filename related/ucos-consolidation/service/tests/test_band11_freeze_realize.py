@@ -15,7 +15,6 @@ from service.band11_freeze_realize import (
     realize,
 )
 
-
 # ---------------------------------------------------------------------------
 # Live aggregation of the twelve CERTIFIED units (U01…U12)
 # ---------------------------------------------------------------------------

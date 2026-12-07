@@ -1812,7 +1812,7 @@ def render(model: dict) -> dict[str, str]:  # noqa: C901 - one page per measured
     )
     body.append("\n## Per-stage binding\n")
     body.append(
-        f"`PASS` bound · `FAIL` in scope and unbound · `n/a` not applicable to this stage.\n"
+        "`PASS` bound · `FAIL` in scope and unbound · `n/a` not applicable to this stage.\n"
     )
     body.append(
         table(

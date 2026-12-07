@@ -6,7 +6,6 @@ Semantics under test: contracts/authority/semantics.md. Black-box: HTTP, plus SQ
 """
 import concurrent.futures
 import datetime
-import json
 import os
 import pathlib
 import random
@@ -23,9 +22,18 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "s1"))
 sys.path.insert(0, str(HERE.parent / "s2"))
 sys.path.insert(0, str(HERE.parent))
-import kernelclient as kc  # noqa: E402
-import tokens  # noqa: E402
-from oauthclient import IDENTITY, Key, bootstrap, call, client_credentials, decode, exchange, login  # noqa: E402
+import kernelclient as kc
+import tokens
+from oauthclient import (
+    IDENTITY,
+    Key,
+    bootstrap,
+    call,
+    client_credentials,
+    decode,
+    exchange,
+    login,
+)
 
 META = os.environ.get("UCOS_METADATA_URL", "http://metadata:8080").rstrip("/")
 EVT = os.environ.get("UCOS_EVENTING_URL", "http://eventing:8080").rstrip("/")
@@ -41,7 +49,7 @@ def eur(major_cents: int) -> dict:
 
 
 def later(hours=24) -> str:
-    return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=hours)).isoformat().replace("+00:00", "Z")
+    return (datetime.datetime.now(datetime.UTC) + datetime.timedelta(hours=hours)).isoformat().replace("+00:00", "Z")
 
 
 def problem(r, status, code):
@@ -520,14 +528,14 @@ def test_tokens_carry_delegations_and_never_outlive_them(tenant):
     bob_party = decode(bob)[1]["ucos_party"]
     director = new_party(tenant, "Delegating director")
     ok(assign(tenant, director, "sales-director"), 201)
-    soon = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=3)).isoformat().replace("+00:00", "Z")
+    soon = (datetime.datetime.now(datetime.UTC) + datetime.timedelta(minutes=3)).isoformat().replace("+00:00", "Z")
     dl = ok(Principal(t, director, delegated=["authority.delegate"]).call("POST", "/v1/authority/delegations", {
         "delegate": bob_party, "permissions": ["quote.approve"], "validTo": soon}), 201)
     key = Key()
     tok = login(tenant["client"], *BOB, "ucos:party:read", key)["access_token"]
     c = decode(tok)[1]
     assert c["ucos_delegated"] == ["quote.approve"]
-    assert c["exp"] <= datetime.datetime.fromisoformat(dl["validTo"].replace("Z", "+00:00")).timestamp()
+    assert c["exp"] <= datetime.datetime.fromisoformat(dl["validTo"]).timestamp()
     me = ok(call("GET", "/v1/identity/me", tok, key))
     assert "quote.approve" in me["permissions"] and me["delegatedPermissions"] == ["quote.approve"]
 

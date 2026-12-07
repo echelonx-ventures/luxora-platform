@@ -13,8 +13,8 @@ orphan artifacts and unauthorized write paths are all detected here
 from __future__ import annotations
 
 import threading
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from typing import Iterable
 
 from .errors import DuplicateCanonicalConceptError, NotFoundError, OrphanArtifactError
 

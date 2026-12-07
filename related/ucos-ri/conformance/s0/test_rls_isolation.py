@@ -8,8 +8,6 @@ by the service role.
 """
 import psycopg
 import pytest
-import requests
-
 from conftest import tenant_id, unique_tenant, wait_for
 from tokens import request, token
 
@@ -101,7 +99,7 @@ def test_no_tenant_setting_fails_closed(app_db):
 def test_bookkeeping_tables_not_readable_by_service_role(app_db):
     """Per schema, every service role with USAGE may only INSERT into the outbox; every relay role may only read and
     mark the outbox and has no privilege on tenant tables. Checked on grants by OID (no schema privileges needed)."""
-    q = lambda sql, *a: app_db.execute(sql, a or None).fetchall()  # noqa: E731
+    q = lambda sql, *a: app_db.execute(sql, a or None).fetchall()
     roles = [r[0] for r in q("SELECT rolname FROM pg_roles WHERE rolname LIKE 'ucos\\_%\\_app' OR rolname LIKE 'ucos\\_%\\_relay'")]
     checked = 0
     for nsp_oid, schema in q("SELECT oid, nspname FROM pg_namespace WHERE nspname LIKE 'ucos\\_%' AND nspname <> 'ucos_meta'"):
@@ -111,7 +109,7 @@ def test_bookkeeping_tables_not_readable_by_service_role(app_db):
         for role in roles:
             if not q("SELECT has_schema_privilege(%s, %s, 'USAGE')", role, nsp_oid)[0][0]:
                 continue
-            can = lambda oid, priv: q("SELECT has_table_privilege(%s, %s, %s)", role, oid, priv)[0][0]  # noqa: E731
+            can = lambda oid, priv: q("SELECT has_table_privilege(%s, %s, %s)", role, oid, priv)[0][0]
             if role.endswith("_app"):
                 assert not can(outbox, "SELECT") and can(outbox, "INSERT"), f"{schema}.outbox grants for {role}"
             else:

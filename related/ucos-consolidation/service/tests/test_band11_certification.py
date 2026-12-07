@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from engine.certification.ledger import CertificationLedger
 from service.band11 import make_band11_completion
 from service.band11_certification import (
     ServiceComplianceReport,
@@ -11,7 +12,6 @@ from service.band11_certification import (
 from service.band11_meta import EXPECTED_UNITS, TRACE_BACKWARD_BAND
 from service.band11_traceability import build_band11_traceability
 from service.band11_validation import validate_band11
-from engine.certification.ledger import CertificationLedger
 
 _FULL_INTEGRATION = {
     "all_members_certified": True,

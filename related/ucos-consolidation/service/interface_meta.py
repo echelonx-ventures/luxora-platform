@@ -21,7 +21,7 @@ Derived verbatim from the frozen ``11-SERVICE/`` specification at anchor ``b7e76
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from service.service_meta import (
     CONSTITUTIONAL_ANCHOR,
@@ -78,7 +78,7 @@ INTERFACE_SUBSTRATE_REFS: tuple[str, ...] = (
 INTERFACE_RELATIONSHIPS: tuple[str, ...] = ("SMR-03", "SMR-10", "SMR-11", "SMR-13")
 
 
-class InterfaceKind(str, Enum):
+class InterfaceKind(StrEnum):
     """SXH-04 Interface Hierarchy (SERVICE-004 §3 / SERVICE-008 §5) — single-facet (SXC-02)."""
 
     REQUEST_RESPONSE = "Request-Response-Interface"  # synchronous request/response surface

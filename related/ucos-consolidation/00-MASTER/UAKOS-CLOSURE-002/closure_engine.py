@@ -982,14 +982,14 @@ def _certificate(m: dict, kind: str) -> str:
                    sort_keys=True).encode()).hexdigest()
     body = [
         f"# {kind} Closure Certificate — UAKOS-CLOSURE-002\n",
-        f"| Field | Value |", "|---|---|",
-        f"| Program | UAKOS-CLOSURE-002 |",
+        "| Field | Value |", "|---|---|",
+        "| Program | UAKOS-CLOSURE-002 |",
         f"| Certificate | {kind} Closure |",
         f"| Baseline | `{m['baseline_commit']}` (branch `{m['branch']}`) |",
         f"| Determination | **{verdict}** |",
         f"| Concepts | {m['concept_total']} |",
         f"| Seal (sha256) | `{seal}` |",
-        f"| Authority | NONE — DERIVED TRUTH (fail-closed, TRACK-001) |",
+        "| Authority | NONE — DERIVED TRUTH (fail-closed, TRACK-001) |",
         "",
     ]
     if ok:
@@ -1011,7 +1011,7 @@ def _final_report(m: dict) -> str:
         + _fence([[k, v] for k, v in m["gaps"].items()], ["Invariant (must be 0)", "Count"])
         + "\n\n## Dispositions\n\n"
         + _fence([[k, v] for k, v in m["dispositions"].items()], ["Disposition", "Concepts"])
-        + f"\n\n## Success criteria\n\n"
+        + "\n\n## Success criteria\n\n"
         + _fence([
             ["Every concept has one canonical home", "PASS" if m["gaps"]["not_homed_concepts"] == 0 else "FAIL"],
             ["Every concept has one disposition", "PASS" if m["gaps"]["not_homed_concepts"] == 0 else "FAIL"],

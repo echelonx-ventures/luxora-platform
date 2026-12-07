@@ -9,9 +9,9 @@ averaged away (LAW-UMFDVI-021, AC-007).
 from __future__ import annotations
 
 import threading
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Callable, Optional
 
 from marketplace.kernel import AuthorizationContext, Money, generate
 from marketplace.kernel.errors import (
@@ -32,7 +32,7 @@ class ConstraintSet:
     case_id: str
     constraints: list[DecisionConstraint] = field(default_factory=list)
     conflicts: list[dict] = field(default_factory=list)
-    policy_snapshot: Optional[DecisionPolicySnapshot] = None
+    policy_snapshot: DecisionPolicySnapshot | None = None
     version: int = 1
 
     @property
@@ -87,7 +87,7 @@ class ConstraintRegistry:
         evaluation_method_ref: str,
         effective_interval: tuple[str, str],
         source_policy_ref: str,
-        exception_policy_ref: Optional[str] = None,
+        exception_policy_ref: str | None = None,
     ) -> DecisionConstraint:
         constraint = DecisionConstraint(
             constraint_id=generate("evidence"),
@@ -135,7 +135,7 @@ class ConstraintRegistry:
         codes: list[str],
         *,
         now: str,
-        precedence: Optional[list[str]] = None,
+        precedence: list[str] | None = None,
     ) -> ConstraintSet:
         constraints = [self.by_code(c) for c in codes]
         for constraint in constraints:
@@ -228,8 +228,8 @@ def risk_limit_constraint(
     owner_ref: str,
     effective_interval: tuple[str, str],
     source_policy_ref: str,
-    limit_amount: Optional[Money] = None,
-    metric: Optional[str] = None,
+    limit_amount: Money | None = None,
+    metric: str | None = None,
 ) -> DecisionConstraint:
     """A risk boundary owned by the canonical risk authority (LAW-UMFDVI-013).
 
@@ -259,8 +259,8 @@ def risk_limit_constraint(
 def _risk_satisfied(
     constraint: DecisionConstraint,
     candidate: dict,
-    limit_amount: Optional[Money],
-    metric: Optional[str],
+    limit_amount: Money | None,
+    metric: str | None,
 ) -> bool:
     exposure = candidate.get("risk_exposure")
     if exposure is None and metric is not None:

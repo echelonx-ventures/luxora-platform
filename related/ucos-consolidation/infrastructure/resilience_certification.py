@@ -27,15 +27,13 @@ from engine.certification.contracts import (
     CertificationFinding,
     CertificationSubject,
     CriterionSeverity,
-    CriterionStatus,
 )
 from engine.certification.criteria import CertificationCriterion
 from engine.certification.engine import CertificationDecision, CertificationEngine
 from engine.certification.evidence import CertificationEvidence, build_certification_evidence
-from engine.certification.ledger import CertificationLedger, CertificationLedgerEntry
+from engine.certification.ledger import CertificationLedger
 from infrastructure.resilience_meta import (
     INFRASTRUCTURE_COMPLIANCE,
-    RESILIENCE_CONCERN_RULES,
 )
 from infrastructure.resilience_validation import ResilienceValidation
 

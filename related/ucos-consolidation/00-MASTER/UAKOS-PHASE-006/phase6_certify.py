@@ -396,7 +396,7 @@ def main():
     b = hdr("04 — Governance Compliance Report",
             "Verification of the nine execution-readiness checks (Steps 1–8 + baseline).")
     b += (fence([[name, "PASS" if ok else "**FAIL**"] for name, ok in checks], ["Check", "Result"])
-          + f"\n\n### Constitutional governance rules\n\n"
+          + "\n\n### Constitutional governance rules\n\n"
           + fence([
               ["FREEZE A–E immutable", "PASS" if all_freezes_valid else "FAIL"],
               ["No implementation may bypass an Execution Authorization", "PASS (186/186 authorized)"],
@@ -425,7 +425,7 @@ def main():
           "## Evidence\n\n"
           + fence([[k, FREEZE_NAME[k], "VALID ✓" if integrity[k] else "INVALID"] for k in "ABCDE"],
                   ["Freeze", "Baseline", "Integrity"])
-          + f"\n\nEvery determination above is supported by recomputed evidence (Register 03) and the "
+          + "\n\nEvery determination above is supported by recomputed evidence (Register 03) and the "
           "reproduced execution model (Registers 02, 04).")
     w("01-EXECUTION-READINESS-CERTIFICATE.md", b)
 

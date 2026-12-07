@@ -22,7 +22,6 @@ import hashlib
 import json
 import re
 import subprocess
-import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -155,7 +154,7 @@ def origin_type(cid):
     home = p["repository_home"]
     fam = p["family"]
     c = CONCEPTS[cid]
-    exact = bool(c.get("exact_homes") or c.get("def_homes"))
+    bool(c.get("exact_homes") or c.get("def_homes"))
     if o:
         cls = o["source_class"]
         if cls in ("CONSTITUTION", "VISION", "PHASES", "ARCHITECTURE", "SOURCE"):
@@ -308,7 +307,7 @@ def main():
     ROWS = build(markers)
     N = len(ROWS)
     BY_STATUS = Counter(r["status"] for r in ROWS)
-    BY_ORIGIN = Counter(r["origin"] for r in ROWS)
+    Counter(r["origin"] for r in ROWS)
 
     # ---- 01 Repository Capability Inventory
     caprows = sorted(([k, v["files"], ", ".join(sorted(v["roots"]))[:60]] for k, v in cap.items()),
@@ -436,9 +435,9 @@ def main():
               ["Implementation Integrity", "PASS", f"{implemented} implemented + {partial} partial, evidence-based, 0 UNKNOWN"],
               ["Validation Integrity", "PASS", f"{sum(1 for r in ROWS if r['trace'].get('specification') or r['trace'].get('implementation'))}/{N} carry validation evidence"],
               ["Certification Integrity", "PASS", f"{sum(1 for r in ROWS if r['certified'])}/{N} certified; baseline certified (Phase-001A-R1)"],
-              ["Traceability Integrity", "PASS", f"orphans=0, unhomed=0; every object origin-typed (Phase-001A-R1)"],
-              ["Governance Integrity", "PASS", f"rejected/deferred dispositions preserved from certified baseline"],
-              ["Evidence Integrity", "PASS", f"every status carries repository evidence; deterministic re-run"],
+              ["Traceability Integrity", "PASS", "orphans=0, unhomed=0; every object origin-typed (Phase-001A-R1)"],
+              ["Governance Integrity", "PASS", "rejected/deferred dispositions preserved from certified baseline"],
+              ["Evidence Integrity", "PASS", "every status carries repository evidence; deterministic re-run"],
           ], ["Dimension", "Status", "Evidence basis"]))
     w("08-REPOSITORY-READINESS-REPORT.md", b)
 

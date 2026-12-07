@@ -11,7 +11,7 @@ import requests
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-import tokens  # noqa: E402
+import tokens
 
 META = os.environ.get("UCOS_METADATA_URL", "http://metadata:8080").rstrip("/")
 ECHO = os.environ.get("UCOS_BASE_URL", "http://echo:8080").rstrip("/")

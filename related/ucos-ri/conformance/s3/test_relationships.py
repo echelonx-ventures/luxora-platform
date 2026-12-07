@@ -11,7 +11,6 @@ import threading
 
 import psycopg
 import pytest
-
 from commerce import SCOPES, Principal, install_std, ok, problem, unique
 
 IDENTITY = os.environ.get("UCOS_IDENTITY_URL", "http://identity:8080").rstrip("/")
@@ -72,7 +71,7 @@ def test_endpoint_types_and_attributes(env):
 def test_cardinality_over_time(env):
     """INV-REL-2: VARIANT_OF is N:1 — a variant has one master at any instant, possibly different ones over time."""
     v, m1, m2 = product(env), product(env), product(env)
-    t0 = datetime.datetime(2031, 1, 1, tzinfo=datetime.timezone.utc)
+    t0 = datetime.datetime(2031, 1, 1, tzinfo=datetime.UTC)
     ok(link(env, "VARIANT_OF", v, m1, validFrom=iso(t0), validTo=iso(t0 + datetime.timedelta(days=30))), 201)
     problem(link(env, "VARIANT_OF", v, m2, validFrom=iso(t0 + datetime.timedelta(days=10))), 409, "E-REL-CARDINALITY")
     later = ok(link(env, "VARIANT_OF", v, m2, validFrom=iso(t0 + datetime.timedelta(days=30))), 201)

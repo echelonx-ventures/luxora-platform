@@ -116,9 +116,9 @@ def test_the_absent_verdict_is_emitted_by_nothing() -> None:
             and "/tests/" not in path
             and f'"{verdict}"' in (repo_root() / path).read_text(encoding="utf-8", errors="ignore")
         ]
-        assert not emitters, (
-            f"ARCH-CERTV/{mandate}: {verdict} is declared absent but is emitted by {emitters}"
-        )
+        assert (
+            not emitters
+        ), f"ARCH-CERTV/{mandate}: {verdict} is declared absent but is emitted by {emitters}"
 
 
 def test_the_naming_rule_this_suite_relies_on_can_find_something() -> None:
@@ -244,9 +244,9 @@ def test_the_absent_universals_are_named_by_no_module_and_no_facet() -> None:
     missing -- a facet with no module, or a module with no facet."""
     facet_names = {facet.value.replace("-", "") for facet in Facet}
     for mandate, concept in META_MODEL_ABSENT.items():
-        assert concept not in facet_names, (
-            f"{mandate}: {concept!r} is declared absent but a facet is named for it"
-        )
+        assert (
+            concept not in facet_names
+        ), f"{mandate}: {concept!r} is declared absent but a facet is named for it"
     assert_named_by_nothing("ARCH-UCMM", META_MODEL_ABSENT)
 
 
@@ -465,12 +465,12 @@ def test_a_missing_test_for_a_missing_capability_is_one_gap_and_not_two() -> Non
     not -- which is a different obligation."""
     from engine.tests.conformance.test_mandates_prd import ECONOMIC_FACULTY_ABSENT
 
-    assert "billing" in set(ECONOMIC_FACULTY_ABSENT.values()), (
-        "billing now exists, so ARCH-TEST/TS-11 is a missing test rather than a moot one"
-    )
-    assert "performance" in set(VALIDATION_ABSENT.values()), (
-        "performance validation now exists, so ARCH-TEST/TS-07 is a missing test"
-    )
+    assert "billing" in set(
+        ECONOMIC_FACULTY_ABSENT.values()
+    ), "billing now exists, so ARCH-TEST/TS-11 is a missing test rather than a moot one"
+    assert "performance" in set(
+        VALIDATION_ABSENT.values()
+    ), "performance validation now exists, so ARCH-TEST/TS-07 is a missing test"
 
 
 # --- ARCH-GOVF — the eighteen steps of the Universal Governance Fabric -----------
@@ -540,9 +540,9 @@ def test_every_stage_backed_step_names_a_stage_ucl_declares() -> None:
 
     declared = _ucl_stage_names()
     for mandate, stage in GOVERNANCE_LIFECYCLE_STAGE.items():
-        assert stage in declared, (
-            f"{mandate}: UCL-000001 declares no stage named {stage!r}; this join is stale"
-        )
+        assert (
+            stage in declared
+        ), f"{mandate}: UCL-000001 declares no stage named {stage!r}; this join is stale"
     claimed = list(GOVERNANCE_LIFECYCLE_STAGE.values())
     assert len(claimed) == len(set(claimed)), "one lifecycle stage claimed by two steps"
 
@@ -555,9 +555,9 @@ def test_every_instrument_backed_step_is_tracked_and_is_not_a_declared_stage() -
     declared = {name.lower() for name in _ucl_stage_names()}
     mandates = section("ARCH-GOVF")
     for mandate in GOVERNANCE_INSTRUMENT:
-        assert mandates[mandate].lower() not in declared, (
-            f"{mandate}: {mandates[mandate]!r} IS a declared stage and is understated"
-        )
+        assert (
+            mandates[mandate].lower() not in declared
+        ), f"{mandate}: {mandates[mandate]!r} IS a declared stage and is understated"
 
 
 def test_relationship_and_dependency_share_one_register_because_a_dependency_is_an_edge() -> None:
@@ -810,9 +810,9 @@ def test_the_moot_steps_are_moot_because_their_subject_is_absent() -> None:
     from engine.tests.conformance.test_mandates_prd import ECONOMIC_FACULTY_ABSENT
 
     absent_faculties = set(ECONOMIC_FACULTY_ABSENT.values())
-    assert "billing" in absent_faculties, (
-        "billing now exists, so ARCH-OPF/OF-15 is an unbuilt step rather than a moot one"
-    )
+    assert (
+        "billing" in absent_faculties
+    ), "billing now exists, so ARCH-OPF/OF-15 is an unbuilt step rather than a moot one"
     assert {"revenue", "settlement"} <= absent_faculties, (
         "the settlement chain has partially landed; the fraud and metering rows rest on its "
         "absence and must be re-read"
@@ -833,9 +833,9 @@ def test_tracing_is_unbuilt_even_though_traces_are_stored() -> None:
     telemetry = (repo_root() / "engine" / "foundation" / "obs" / "telemetry.py").read_text(
         encoding="utf-8"
     )
-    assert "def trace(" in telemetry, (
-        "the telemetry module no longer emits spans; the Telemetry row rests on it"
-    )
+    assert (
+        "def trace(" in telemetry
+    ), "the telemetry module no longer emits spans; the Telemetry row rests on it"
     assert OPERATION_INSTRUMENT["ARCH-OPF/OF-08"].endswith("telemetry.py")
     assert "ARCH-OPF/OF-10" in OPERATION_UNBUILT
 
@@ -920,9 +920,9 @@ def test_the_instrument_steps_are_the_cognitive_ones_the_lifecycle_does_not_stag
     for mandate, home in DISCOVERY_FABRIC_INSTRUMENT.items():
         present = home in known or any(p.startswith(home.rstrip("/") + "/") for p in known)
         assert present, f"{mandate}: {home} is not a tracked path"
-        assert mandates[mandate].lower() not in declared, (
-            f"{mandate}: {mandates[mandate]!r} IS a declared stage now and is understated"
-        )
+        assert (
+            mandates[mandate].lower() not in declared
+        ), f"{mandate}: {mandates[mandate]!r} IS a declared stage now and is understated"
     assert (repo_root() / "engine" / "uckp" / "identity.py").exists()
 
 
@@ -945,9 +945,9 @@ def test_rule_resolution_is_absent_although_rules_are_declared() -> None:
     )
     functions = {n.name for n in ast.walk(ast.parse(source)) if isinstance(n, ast.FunctionDef)}
     resolvers = sorted(f for f in functions if "resolve" in f and "rule" in f)
-    assert not resolvers, (
-        f"a rule resolver now exists: {resolvers}; ARCH-DISCF/DF-09 must be re-tiered"
-    )
+    assert (
+        not resolvers
+    ), f"a rule resolver now exists: {resolvers}; ARCH-DISCF/DF-09 must be re-tiered"
 
 
 # --- ARCH-ASSUR — the eight assurance domains -----------------------------------
@@ -1083,9 +1083,9 @@ def test_the_kernel_box_and_the_graph_box_are_the_instruments_that_are_them() ->
     known = set(tracked())
     for mandate in ("ARCH-KERNEL/AK-01", "ARCH-UCG/UG-01"):
         home = ARCH_REMAINDER[mandate]
-        assert any(p.startswith(home + "/") and p.endswith(".py") for p in known), (
-            f"{mandate}: {home} is not a package carrying code"
-        )
+        assert any(
+            p.startswith(home + "/") and p.endswith(".py") for p in known
+        ), f"{mandate}: {home} is not a package carrying code"
 
 
 def test_design_is_absent_here_exactly_as_the_master_index_reports() -> None:

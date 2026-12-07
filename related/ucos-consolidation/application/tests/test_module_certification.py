@@ -2,11 +2,6 @@
 
 from __future__ import annotations
 
-from engine.certification.contracts import (
-    CertificationClass,
-    CertificationSubject,
-    CriterionStatus,
-)
 from application.module import make_module
 from application.module_certification import (
     Gate1Architecture,
@@ -25,6 +20,11 @@ from application.module_certification import (
 )
 from application.module_traceability import build_traceability
 from application.module_validation import module_checks, validate_module
+from engine.certification.contracts import (
+    CertificationClass,
+    CertificationSubject,
+    CriterionStatus,
+)
 
 FEATS = (
     "ENG-005:AMC-04:ucos.demo.feature.a",

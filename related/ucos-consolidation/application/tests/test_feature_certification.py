@@ -2,11 +2,6 @@
 
 from __future__ import annotations
 
-from engine.certification.contracts import (
-    CertificationClass,
-    CertificationSubject,
-    CriterionStatus,
-)
 from application.feature import make_feature
 from application.feature_certification import (
     Gate1Architecture,
@@ -26,6 +21,11 @@ from application.feature_certification import (
 from application.feature_meta import FeatureKind
 from application.feature_traceability import build_traceability
 from application.feature_validation import feature_checks, validate_feature
+from engine.certification.contracts import (
+    CertificationClass,
+    CertificationSubject,
+    CriterionStatus,
+)
 
 CAP = "ENG-005:AMC-02:ucos.demo.capability"
 OPS = (

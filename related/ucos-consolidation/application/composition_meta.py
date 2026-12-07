@@ -15,7 +15,7 @@ the constitutional anchor ``b7e7657`` — no obligation is invented, none is dro
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # ---------------------------------------------------------------------------
 # Realization unit (EC-3 Band 12, Unit 08) — defined locally so the frozen U01
@@ -111,7 +111,7 @@ COMPOSITION_RELATIONSHIPS: tuple[str, ...] = (
 )
 
 
-class CompositionKind(str, Enum):
+class CompositionKind(StrEnum):
     """AXH-08 Composition Hierarchy (APPLICATION-004 §3; APPLICATION-012 §5) — the
     classification of an application Composition.
 
@@ -159,7 +159,7 @@ COMPOSITION_MIN_MEMBERS: dict[CompositionKind, int] = {
 }
 
 
-class CompositionState(str, Enum):
+class CompositionState(StrEnum):
     """AOS-01…06 (APPLICATION-003 §4; APPLICATION-012 §8) — the forward-only composition
     lifecycle states (UAL-12)."""
 

@@ -52,16 +52,16 @@ def plain_authz():
 
 
 def _submit(store, authz, *, case_id="case-1", observation_time=NOW, **overrides):
-    params = dict(
-        case_id=case_id,
-        evidence_type="metric",
-        source_authority_ref="U05.PricingService",
-        source_artifact_ref="price-feed",
-        source_version=3,
-        observation_time=observation_time,
-        validity_interval=("2026-01-01T00:00:00+00:00", "2026-02-01T00:00:00+00:00"),
-        payload={"unit": "USD", "value": "100"},
-    )
+    params = {
+        "case_id": case_id,
+        "evidence_type": "metric",
+        "source_authority_ref": "U05.PricingService",
+        "source_artifact_ref": "price-feed",
+        "source_version": 3,
+        "observation_time": observation_time,
+        "validity_interval": ("2026-01-01T00:00:00+00:00", "2026-02-01T00:00:00+00:00"),
+        "payload": {"unit": "USD", "value": "100"},
+    }
     params.update(overrides)
     return store.submit(authz, **params)
 

@@ -183,9 +183,9 @@ def test_the_real_repository_has_no_unknown_or_orphan_state() -> None:
         entry["files"]
         for entry in omega.totals["by_disposition"].values()  # type: ignore[union-attr]
     )
-    assert counted == len(omega.artifacts), (
-        "the dispositions do not partition the population, so an artifact holds two or none"
-    )
+    assert counted == len(
+        omega.artifacts
+    ), "the dispositions do not partition the population, so an artifact holds two or none"
 
 
 def test_the_unexplained_bucket_is_small_and_every_member_is_nameable() -> None:

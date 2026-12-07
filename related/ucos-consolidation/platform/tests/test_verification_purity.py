@@ -375,9 +375,9 @@ def test_verification_leaves_guarded_state_identical() -> None:
         f"verification changed {', '.join(changed)}. A verification run must be "
         f"observationally pure — see GOVERNED-EVOLUTION-STATE-DETERMINATION.md §4."
     )
-    assert hashlib.sha256(_git("status", "--porcelain").encode()).hexdigest() == before_git, (
-        "verification changed the working tree"
-    )
+    assert (
+        hashlib.sha256(_git("status", "--porcelain").encode()).hexdigest() == before_git
+    ), "verification changed the working tree"
 
 
 def test_observation_is_idempotent_across_consecutive_runs() -> None:
@@ -453,9 +453,9 @@ def test_ucaf_gate_writes_nothing() -> None:
     ), f"ucaf gate aborted (rc={completed.returncode}); purity unproven\n{completed.stderr}"
     assert _ucaf_tree_digest() == before, "ucaf_engine.py --gate rewrote its own home"
     assert _dirty_paths((UCAF_HOME,)) == before_dirty, "ucaf_engine.py --gate dirtied the tree"
-    assert "nothing written" in completed.stdout, (
-        "the gate no longer reports itself read-only — the guard and the engine disagree"
-    )
+    assert (
+        "nothing written" in completed.stdout
+    ), "the gate no longer reports itself read-only — the guard and the engine disagree"
 
 
 def _gate_reachable_calls() -> tuple[set[str], list[str]]:
@@ -498,12 +498,12 @@ def _gate_reachable_calls() -> tuple[set[str], list[str]]:
 def test_ucaf_gate_path_cannot_reach_a_write_primitive() -> None:
     """Structural. No execution needed: the write must not be in the gate's call graph."""
     reachable, calls = _gate_reachable_calls()
-    assert "measure" in reachable, (
-        "the gate path no longer reaches measure() — the walk broke, not the engine"
-    )
-    assert "write_registers" not in reachable, (
-        "write_registers() is reachable from the --gate path; a gate verifies, it does not produce"
-    )
+    assert (
+        "measure" in reachable
+    ), "the gate path no longer reaches measure() — the walk broke, not the engine"
+    assert (
+        "write_registers" not in reachable
+    ), "write_registers() is reachable from the --gate path; a gate verifies, it does not produce"
     forbidden = sorted(
         {
             call

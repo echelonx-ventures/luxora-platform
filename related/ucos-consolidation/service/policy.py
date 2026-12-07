@@ -43,7 +43,7 @@ construct binds them only *by reference*.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.certification.contracts import canonical_json, content_hash
@@ -79,7 +79,7 @@ POLICY_FOUNDATION_REUSE: dict[str, str] = {
 }
 
 
-class PolicyVerdict(str, Enum):
+class PolicyVerdict(StrEnum):
     """The recorded outcome of *evaluating* a declarative policy (SPL-C1 / SOV-09).
 
     A verdict is a recorded *judgment*, never an enacted decision (SPL-04 / SPL-C2): it grants

@@ -46,7 +46,7 @@ class TestMoneyConstruction:
 
     def test_jpy_has_zero_minor_units(self):
         assert get_currency("JPY").minor_units == 0
-        assert Money.of("100", "JPY").amount == Decimal("100")
+        assert Money.of("100", "JPY").amount == Decimal(100)
 
 
 class TestCurrencyIsolation:
@@ -70,7 +70,7 @@ class TestCurrencyIsolation:
 
     def test_convert_to_needs_explicit_positive_rate(self):
         with pytest.raises(ValueError):
-            Money.of(100, "USD").convert_to(Decimal("0"), "EUR")
+            Money.of(100, "USD").convert_to(Decimal(0), "EUR")
         assert Money.of(100, "USD").convert_to(Decimal("0.9"), "EUR") == Money.of(90, "EUR")
 
     def test_sum_money_rejects_mixed_list(self):
@@ -114,28 +114,28 @@ class TestAllocation:
 
     def test_allocate_sums_exactly(self):
         total = Money.of("100.00", "USD")
-        parts = total.allocate([Decimal("1"), Decimal("1"), Decimal("1")])
+        parts = total.allocate([Decimal(1), Decimal(1), Decimal(1)])
         assert sum_money(parts) == total
 
     def test_allocate_uneven_ratios_sum_exactly(self):
         total = Money.of("100.00", "USD")
-        parts = total.allocate([Decimal("1"), Decimal("2"), Decimal("3")])
+        parts = total.allocate([Decimal(1), Decimal(2), Decimal(3)])
         assert sum_money(parts) == total
 
     def test_allocate_single_part(self):
         total = Money.of("99.99", "USD")
-        assert total.allocate([Decimal("7")]) == [total]
+        assert total.allocate([Decimal(7)]) == [total]
 
     def test_allocate_empty_ratios(self):
         assert Money.of(10, "USD").allocate([]) == []
 
     def test_allocate_rejects_zero_total(self):
         with pytest.raises(ValueError):
-            Money.of(10, "USD").allocate([Decimal("0")])
+            Money.of(10, "USD").allocate([Decimal(0)])
 
     def test_allocate_penny_split(self):
         total = Money.of("0.03", "USD")
-        parts = total.allocate([Decimal("1"), Decimal("1"), Decimal("1")])
+        parts = total.allocate([Decimal(1), Decimal(1), Decimal(1)])
         assert sum_money(parts) == total
         assert all(p.amount == Decimal("0.01") for p in parts)
 

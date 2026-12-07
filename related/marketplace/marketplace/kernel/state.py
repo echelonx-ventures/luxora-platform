@@ -12,8 +12,8 @@ a live instance that may only transition through its machine's table.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Iterable, Optional
 
 from .errors import IllegalTransitionError
 
@@ -25,9 +25,9 @@ class Transition:
     from_state: str
     to_state: str
     actor_roles: frozenset[str]
-    guard: Optional[str] = None  # name of the precondition predicate
-    side_effect: Optional[str] = None  # declared side effect (auditable)
-    event: Optional[str] = None  # event emitted on success
+    guard: str | None = None  # name of the precondition predicate
+    side_effect: str | None = None  # declared side effect (auditable)
+    event: str | None = None  # event emitted on success
     idempotent: bool = False  # re-applying the same command is a no-op
     terminal: bool = False  # to_state is terminal
 
@@ -82,7 +82,7 @@ class StateMachine:
     def legal_targets(self, state: str) -> list[str]:
         return sorted({t.to_state for t in self.transitions_from(state)})
 
-    def transition(self, from_state: str, to_state: str) -> Optional[Transition]:
+    def transition(self, from_state: str, to_state: str) -> Transition | None:
         for t in self.transitions:
             if t.from_state == from_state and t.to_state == to_state:
                 return t

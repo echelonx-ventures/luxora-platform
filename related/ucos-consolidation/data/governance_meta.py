@@ -18,7 +18,7 @@ from the CERTIFIED DMC-01 surface (:mod:`data.meta`); re-exported, never re-defi
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # --- DMC-01 reuse by reference (UDL-02) — shared foundation constants, never re-defined
 from data.meta import (
@@ -94,7 +94,7 @@ GOVERNANCE_SUBSTRATE_REFS: tuple[str, ...] = (
 # ---------------------------------------------------------------------------
 
 
-class GovernanceKind(str, Enum):
+class GovernanceKind(StrEnum):
     """DXH-08 Governance-Object Hierarchy (DATA-004 §3; DATA-012 §5).
 
     A governance object is classified by exactly one kind (single-facet, DXC-02); none
@@ -106,7 +106,7 @@ class GovernanceKind(str, Enum):
     EVALUATION_RECORD = "Evaluation-Record"  # recorded governance judgment (DOV-08)
 
 
-class GovernanceVerdict(str, Enum):
+class GovernanceVerdict(StrEnum):
     """A recorded, decidable governance judgment (DGA-06; DOV-08) — evaluative only.
 
     The verdict *records* an evaluation outcome; it enforces nothing (DGA-02).

@@ -28,17 +28,17 @@ def objectives():
 
 
 def _define(objectives, authz, **over):
-    base = dict(
-        code="margin.gross",
-        objective_type="financial",
-        owner_ref="finance.owner",
-        definition_ref="policy/margin",
-        desired_direction="maximize",
-        measurement_definition_ref="measure/gross-margin",
-        target_value=Decimal("0.30"),
-        time_horizon="quarterly",
-        unit="ratio",
-    )
+    base = {
+        "code": "margin.gross",
+        "objective_type": "financial",
+        "owner_ref": "finance.owner",
+        "definition_ref": "policy/margin",
+        "desired_direction": "maximize",
+        "measurement_definition_ref": "measure/gross-margin",
+        "target_value": Decimal("0.30"),
+        "time_horizon": "quarterly",
+        "unit": "ratio",
+    }
     base.update(over)
     return objectives.define(authz, **base)
 
@@ -160,7 +160,7 @@ class TestObjectiveSets:
             owner_ref="growth.owner",
             desired_direction="maximize",
             unit="units",
-            target_value=Decimal("10000"),
+            target_value=Decimal(10000),
             priority=7,
         )
         return a, b

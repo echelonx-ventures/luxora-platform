@@ -19,7 +19,7 @@ re-defined.
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # --- DMC-01 reuse by reference (UDL-02) — shared foundation constants, never re-defined
 from data.meta import (
@@ -102,7 +102,7 @@ QUALITY_SUBSTRATE_REFS: tuple[str, ...] = (
 # ---------------------------------------------------------------------------
 
 
-class QualityKind(str, Enum):
+class QualityKind(StrEnum):
     """DXH-09 Quality-Object Hierarchy (DATA-004 §3; DATA-013 §5).
 
     A quality object is classified by exactly one kind (single-facet, DXC-02); each is a
@@ -116,7 +116,7 @@ class QualityKind(str, Enum):
     INTEGRITY_MEASURE = "Integrity-Measure"  # referential/structural integrity conformance
 
 
-class QualityVerdict(str, Enum):
+class QualityVerdict(StrEnum):
     """A recorded, decidable quality judgment (DQA-C1; DOV-08) — evaluative only.
 
     The verdict *records* a measurement outcome; it enforces and remediates nothing

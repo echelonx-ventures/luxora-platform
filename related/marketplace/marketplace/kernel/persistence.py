@@ -11,9 +11,10 @@ from __future__ import annotations
 import json
 import sqlite3
 import threading
+from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
-from typing import Any, Iterator, Optional
+from typing import Any
 
 from .errors import ConcurrencyConflictError, NotFoundError
 
@@ -32,7 +33,7 @@ class InMemoryStore:
     def table(self, name: str) -> dict[str, dict]:
         return self._tables.setdefault(name, {})
 
-    def put(self, table: str, key: str, value: dict, *, expected_version: Optional[int]) -> int:
+    def put(self, table: str, key: str, value: dict, *, expected_version: int | None) -> int:
         with self._lock:
             row = self.table(table).get(key)
             if row is not None:
@@ -133,7 +134,7 @@ class SqlProjectionStore:
                 (projection_id, kind, json.dumps(payload, default=str), version, updated_at),
             )
 
-    def load(self, kind: str, projection_id: str) -> Optional[dict]:
+    def load(self, kind: str, projection_id: str) -> dict | None:
         with self.transaction() as conn:
             row = conn.execute(
                 "SELECT payload, version FROM projections WHERE id = ? AND kind = ?",

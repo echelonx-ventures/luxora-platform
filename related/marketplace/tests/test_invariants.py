@@ -38,8 +38,8 @@ from marketplace.universes.u12_intelligence.entities import (
     ExecutionOutcome,
     ValueRealizationRecord,
 )
-from marketplace.universes.u12_intelligence.evidence import EvidenceStore
 from marketplace.universes.u12_intelligence.evaluation import ModelVersionRegistry
+from marketplace.universes.u12_intelligence.evidence import EvidenceStore
 from marketplace.universes.u12_intelligence.governance import (
     DelegatedApprovalAuthority,
     DelegatedExecutionAuthority,
@@ -63,35 +63,35 @@ THEN = "2027-01-01T00:00:00+00:00"
 
 
 def approved_case(**over):
-    base = dict(
-        case_id="case-1",
-        decision_type="refund_approval",
-        tenant_id="tenant-A",
-        initiating_principal_ref="proposer",
-        correlation_id="c1",
-        idempotency_key="k1",
-        lifecycle_state="approved",
-        recommendation_ref="rec-1",
-        approval_ref="appr-1",
-    )
+    base = {
+        "case_id": "case-1",
+        "decision_type": "refund_approval",
+        "tenant_id": "tenant-A",
+        "initiating_principal_ref": "proposer",
+        "correlation_id": "c1",
+        "idempotency_key": "k1",
+        "lifecycle_state": "approved",
+        "recommendation_ref": "rec-1",
+        "approval_ref": "appr-1",
+    }
     base.update(over)
     return DecisionCase(**base)
 
 
 def grant(**over):
-    base = dict(
-        approval_id="appr-1",
-        case_id="case-1",
-        recommendation_ref="rec-1",
-        approving_authority_ref="auth-1",
-        approving_principal_ref="approver",
-        authority_evidence_ref="authority:auth-1",
-        decision_scope="tenant-A",
-        approved_action_scope=["refund"],
-        effective_interval=(NOW, THEN),
-        decision_outcome="granted",
-        recorded_at=NOW,
-    )
+    base = {
+        "approval_id": "appr-1",
+        "case_id": "case-1",
+        "recommendation_ref": "rec-1",
+        "approving_authority_ref": "auth-1",
+        "approving_principal_ref": "approver",
+        "authority_evidence_ref": "authority:auth-1",
+        "decision_scope": "tenant-A",
+        "approved_action_scope": ["refund"],
+        "effective_interval": (NOW, THEN),
+        "decision_outcome": "granted",
+        "recorded_at": NOW,
+    }
     base.update(over)
     return DecisionApproval(**base)
 

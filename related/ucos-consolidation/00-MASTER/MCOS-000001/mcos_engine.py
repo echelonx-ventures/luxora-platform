@@ -43,7 +43,6 @@ if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
 from engine.civilization.compliance import (  # noqa: E402
-    architectural_proof,
     constitutional_report,
     layer_source_fingerprint,
 )
@@ -405,7 +404,7 @@ def render_deliverables(decl: dict[str, Any], report: dict[str, Any]) -> dict[st
         + "\n## Mandatory architectural proof\n\n"
         + f"- Success-criterion categories proven: **{proof['categories_proven']}"
         + f"/{proof['categories_total']}**\n"
-        + f"- Previously unknown operating systems generated: "
+        + "- Previously unknown operating systems generated: "
         + f"**{proof['operating_systems_proven']}/{proof['operating_systems_total']}**\n"
         + f"- Layer source unchanged: **{proof['layer_unchanged']}**\n"
         + f"- Kernel source unchanged: **{proof['kernel_unchanged']}**\n"

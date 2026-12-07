@@ -16,7 +16,14 @@ Complements tools/ucos_check.py (registry, composition, gates). Deterministic, o
   9. Every decision declared by a hand-authored manifest has a default table in spec/decisions/
 Exit 0 = all pass. Usage: python3 tools/validate_contracts.py [--quick]   (--quick skips OpenAPI validation)
 """
-import glob, json, os, re, subprocess, sys, tempfile
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
 import yaml
 from jsonschema import Draft202012Validator
 
@@ -58,7 +65,7 @@ for f in oa_files:
     for path, ops in (d.get('paths') or {}).items():
         if '#' in path:
             err(f'{rel(f)}: colliding path {path!r} (fix the command/query naming or the path rule)')
-        for method, op in ops.items():
+        for op in ops.values():
             if isinstance(op, dict) and 'operationId' in op:
                 if op['operationId'] in op_ids:
                     err(f'duplicate operationId {op["operationId"]} in {rel(f)} and {op_ids[op["operationId"]]}')
@@ -108,6 +115,7 @@ counts['events'] = len(declared)
 
 # ---------------------------------------------------------------- 5. acceptance
 from gherkin.parser import Parser
+
 vocab = yaml.safe_load(open(os.path.join(ROOT, 'spec', 'acceptance', 'steps.yaml')))['steps']
 vocab_re = [(s['id'], re.compile(s['pattern'])) for s in vocab]
 used_ids = set()
@@ -193,6 +201,7 @@ counts['slo-files'] = len(slo_files)
 
 # ---------------------------------------------------------------- 7. Cedar policies and tests
 import cedarpy
+
 ENT = re.compile(r'^([A-Za-z_][A-Za-z0-9_:]*)::"([^"]*)"$')
 def to_cedar(v):
     """Turn 'Type::"id"' strings into Cedar entity references, recursively."""
@@ -431,6 +440,7 @@ counts['cel-vectors'] = len(ids)
 
 # ---------------------------------------------------------------- 13. seed data
 import datetime
+
 seed = os.path.join(ROOT, 'spec', 'seed')
 def load(p): return yaml.safe_load(open(os.path.join(seed, p)))
 for f in sorted(glob.glob(os.path.join(seed, 'refdata', '*.yaml'))):

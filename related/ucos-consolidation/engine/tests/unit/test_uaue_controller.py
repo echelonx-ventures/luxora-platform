@@ -117,9 +117,9 @@ def assert_obligation_surface(identifiers: Sequence[str]) -> None:
     detectable by a count that was itself edited to match.
     """
     declared = declared_gate_obligations()
-    assert sorted(identifiers) == sorted(declared), (
-        f"measured {sorted(identifiers)} against the gate's own surface {sorted(declared)}"
-    )
+    assert sorted(identifiers) == sorted(
+        declared
+    ), f"measured {sorted(identifiers)} against the gate's own surface {sorted(declared)}"
     assert len(identifiers) == len(set(identifiers)), f"measured twice: {identifiers}"
     ordinals = sorted(int(entry.rsplit("-", 1)[1]) for entry in identifiers)
     assert ordinals == list(range(1, len(ordinals) + 1)), f"numbering has a hole: {ordinals}"

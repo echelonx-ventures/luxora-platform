@@ -21,7 +21,7 @@ re-defined.
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # --- DMC-01 reuse by reference (UDL-02) — shared foundation constants, never re-defined
 from data.meta import (
@@ -96,7 +96,7 @@ RELATIONSHIP_SUBSTRATE_REFS: tuple[str, ...] = (
 # ---------------------------------------------------------------------------
 
 
-class RelationshipKind(str, Enum):
+class RelationshipKind(StrEnum):
     """DXH-04 Relationship Hierarchy (DATA-004 §3; DATA-008 §5).
 
     A relationship is classified by exactly one kind (single-facet, DXC-02); each is an
@@ -109,7 +109,7 @@ class RelationshipKind(str, Enum):
     REFERENCE = "Reference"  # cross-entity pointer (ENG-005 reference; DOR-02/10)
 
 
-class RelationshipDirection(str, Enum):
+class RelationshipDirection(StrEnum):
     """The declared directionality of a relationship (DRA-06; DATA-008 §4).
 
     Whether a relationship is directed (source → target) or peer is declared explicitly.
@@ -120,7 +120,7 @@ class RelationshipDirection(str, Enum):
     PEER = "peer"  # a symmetric, non-founding association (DOR-03)
 
 
-class RelationshipCardinality(str, Enum):
+class RelationshipCardinality(StrEnum):
     """The explicit, decidable cardinality of a relationship (DRA-04 / DRA-C3).
 
     Cardinality is always one of these decidable ordinals; there is **no
@@ -133,7 +133,7 @@ class RelationshipCardinality(str, Enum):
     MANY_TO_MANY = "N:M"
 
 
-class RelationshipVerdict(str, Enum):
+class RelationshipVerdict(StrEnum):
     """A recorded, decidable relationship-integrity judgment (DOV-08).
 
     The verdict *records* an integrity/cardinality-conformance outcome; it enforces and

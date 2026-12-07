@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from typing import Any, Optional
+from typing import Any
 
 from marketplace.kernel.errors import MarketplaceError
 from marketplace.kernel.registry import CONCEPTS
@@ -61,7 +61,7 @@ class MarketplaceHTTPRequestHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _bearer(self) -> Optional[str]:
+    def _bearer(self) -> str | None:
         header = self.headers.get("Authorization", "")
         if header.startswith("Bearer "):
             return header[len("Bearer "):].strip()
@@ -131,7 +131,7 @@ class MarketplaceHTTPRequestHandler(BaseHTTPRequestHandler):
         except MarketplaceError as exc:
             self._send_error(exc.http_status, exc.to_contract())
             return
-        except Exception as exc:  # noqa: BLE001 - never leak internals (GOV-10)
+        except Exception as exc:
             self._send_error(
                 500,
                 {
@@ -163,7 +163,7 @@ class MarketplaceHTTPServer(ThreadingHTTPServer):
 
 
 def create_server(
-    runtime: Optional[Runtime] = None,
+    runtime: Runtime | None = None,
     *,
     host: str = DEFAULT_HOST,
     port: int = DEFAULT_PORT,
@@ -203,9 +203,9 @@ def startup_banner(runtime: Runtime, host: str, port: int) -> str:
             "  Try it:",
             f"    curl {base}/api/health",
             f"    curl -H 'Authorization: Bearer mk_demo_buyer' {base}/api/catalog/products",
-            f"    curl -X POST -H 'Authorization: Bearer mk_demo_buyer' "
+            (f"    curl -X POST -H 'Authorization: Bearer mk_demo_buyer' "
             f"-H 'Content-Type: application/json' "
-            f"-d '{{\"offer_id\": \"<offer_id>\", \"quantity\": 2}}' {base}/api/checkout",
+            f"-d '{{\"offer_id\": \"<offer_id>\", \"quantity\": 2}}' {base}/api/checkout"),
             "",
             "  In-memory state: restarting the server resets all data and re-seeds.",
             "=" * 72,

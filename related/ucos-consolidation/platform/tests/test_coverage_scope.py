@@ -167,9 +167,9 @@ def test_the_derivation_is_actually_wired_into_the_test_run(config: dict[str, An
         "the scope-injection plugin is not in addopts, so pytest-cov receives no derived "
         "denominator and coverage would measure whatever it happened to import"
     )
-    assert addopts[addopts.index("engine.universal_discovery.pytest_scope") - 1] == "-p", (
-        "the plugin name appears in addopts but not as the value of -p, so it is not loaded"
-    )
+    assert (
+        addopts[addopts.index("engine.universal_discovery.pytest_scope") - 1] == "-p"
+    ), "the plugin name appears in addopts but not as the value of -p, so it is not loaded"
 
 
 # ------------------------------------------------------------------ Ω-1: the derivation is total
@@ -331,12 +331,12 @@ def test_a_tree_that_does_not_exist_yet_is_already_governed(unregistered_trees: 
     for name in ("civilization", "planetary", "interstellar"):
         assert f"{name}.core" in packages, f"{name} is outside the derived denominator"
 
-    assert test_roots == ("quantum/tests",), (
-        f"the suite of an unregistered tree was not discovered: {test_roots}"
-    )
-    assert "quantum.tests" not in packages, (
-        "a suite entered the coverage denominator, which would let tests raise their own coverage"
-    )
+    assert test_roots == (
+        "quantum/tests",
+    ), f"the suite of an unregistered tree was not discovered: {test_roots}"
+    assert (
+        "quantum.tests" not in packages
+    ), "a suite entered the coverage denominator, which would let tests raise their own coverage"
 
 
 def test_the_experiment_is_not_passing_by_accident(unregistered_trees: Path) -> None:
@@ -456,9 +456,9 @@ def test_a_suite_helper_is_not_measured_as_source(
     pins the reason ``derive_test_roots`` takes a graph at all.
     """
     packages, test_roots, _exemptions = derived
-    assert "platform.tests" not in packages and "engine.tests" not in packages, (
-        "a test tree entered the coverage denominator"
-    )
+    assert (
+        "platform.tests" not in packages and "engine.tests" not in packages
+    ), "a test tree entered the coverage denominator"
     assert "platform/tests" in test_roots and "engine/tests" in test_roots
     assert (REPO / "platform" / "tests" / "_coverage_helpers.py").exists(), (
         "the helper this test is pinned to is gone; repoint it at another suite module carrying no "
@@ -550,9 +550,9 @@ def test_a_directory_called_tests_that_holds_source_is_not_dropped(tmp_path: Pat
     paths = discovery.tracked_python(root)
     import_graph = graph.ImportGraph(root, paths)
     test_roots = discovery.derive_test_roots(paths, graph.imported_by_path(import_graph, paths))
-    assert test_roots == (), (
-        f"a directory named tests holding production code was treated as a suite: {test_roots}"
-    )
+    assert (
+        test_roots == ()
+    ), f"a directory named tests holding production code was treated as a suite: {test_roots}"
     assert "layer" in discovery.derive_measurable_packages(paths, test_roots), (
         "production code under a directory called tests left the denominator, which would make "
         "renaming a directory a way to retire coverage debt"

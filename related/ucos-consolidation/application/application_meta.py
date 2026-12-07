@@ -14,7 +14,7 @@ at the constitutional anchor ``b7e7657`` — no obligation is invented, none is 
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # ---------------------------------------------------------------------------
 # Traceability anchors (No-Orphan spine — EC-3-AP-4 §5/§9)
@@ -76,7 +76,7 @@ META_RELATIONSHIPS: tuple[str, ...] = tuple(f"AMR-{n:02d}" for n in range(1, 15)
 APPLICATION_RELATIONSHIPS: tuple[str, ...] = ("AMR-01", "AMR-10", "AMR-11", "AMR-12")
 
 
-class ApplicationKind(str, Enum):
+class ApplicationKind(StrEnum):
     """AXH-01 Application Hierarchy (APPLICATION-004 §3) — the classification of an
     Application.
 
@@ -88,7 +88,7 @@ class ApplicationKind(str, Enum):
     FEDERATED = "Federated-Application"  # composes bounded sub-applications (peer)
 
 
-class ApplicationState(str, Enum):
+class ApplicationState(StrEnum):
     """AOS-01…06 (APPLICATION-003 §4) — the forward-only application lifecycle states
     (UAL-12)."""
 

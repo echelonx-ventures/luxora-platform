@@ -114,9 +114,9 @@ def test_the_register_never_declares_a_stage() -> None:
     """The register names classes and detectors. Stages are computed, never read."""
     register = load_register()
     for entry in register["classes"]:
-        assert "stage" not in entry, (
-            f"{entry['class_id']} declares a stage it should be measured for"
-        )
+        assert (
+            "stage" not in entry
+        ), f"{entry['class_id']} declares a stage it should be measured for"
 
 
 def test_an_unloaded_detector_is_a_fault_not_a_pass() -> None:

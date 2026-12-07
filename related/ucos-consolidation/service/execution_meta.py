@@ -25,7 +25,7 @@ Derived verbatim from the frozen ``11-SERVICE/`` specification at anchor ``b7e76
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from service.service_meta import (
     CONSTITUTIONAL_ANCHOR,
@@ -90,7 +90,7 @@ EXECUTION_RELATIONSHIPS: tuple[str, ...] = (
 )
 
 
-class ExecutionKind(str, Enum):
+class ExecutionKind(StrEnum):
     """SXH-08 Execution Hierarchy (SERVICE-004 / SERVICE-012 §5) — single-facet (SXC-02).
 
     Membership is decidable and single-facet; each kind reuses a distinct RUNTIME concern by

@@ -133,7 +133,7 @@ def status(cid, markers):
 
 def origin_type(cid):
     p = PROV[cid]; o = p["origin"]; home = p["repository_home"]; fam = p["family"]
-    c = CONCEPTS[cid]
+    CONCEPTS[cid]
     if o:
         cl = o["source_class"]
         return {"CONSTITUTION": "SOURCE_DOCUMENT", "VISION": "SOURCE_DOCUMENT", "PHASES": "SOURCE_DOCUMENT",
@@ -328,7 +328,7 @@ def main():
             "Every certified knowledge object with its single gap status.")
     b += (fence([[g, BY_GAP.get(g, 0), f"{100*BY_GAP.get(g,0)/N:.1f}%"] for g in GAP_ORDER if BY_GAP.get(g, 0)],
                 ["Gap status", "Objects", "Share"])
-          + f"\n\nUNKNOWN/unassigned: **0** — every object carries exactly one gap status.\n\n"
+          + "\n\nUNKNOWN/unassigned: **0** — every object carries exactly one gap status.\n\n"
           + fence([[r["id"], r["family"], r["status"], r["gap"], r["readiness"], r["criticality"]] for r in ROWS],
                   ["Concept", "Family", "Impl status", "Gap", "Readiness", "Criticality"]))
     w("01-IMPLEMENTATION-GAP-REGISTER.md", b)

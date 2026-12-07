@@ -14,7 +14,6 @@ from __future__ import annotations
 import threading
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Optional
 
 from marketplace.kernel import (
     AuthorizationContext,
@@ -70,7 +69,7 @@ class InventoryPolicy:
     safety_stock: int = 0
     reservation_ttl_seconds: int = 900
     allow_oversell: bool = False
-    oversell_buffer_pct: Decimal = Decimal("0")
+    oversell_buffer_pct: Decimal = Decimal(0)
     allocation_order: str = "fifo"  # fifo | fefo
     lot_tracking: bool = False
 
@@ -85,7 +84,7 @@ class InventoryPosition:
 
     position_id: str
     product_id: str
-    variant_id: Optional[str]
+    variant_id: str | None
     owner_id: str  # seller or platform warehouse id
     location_id: str
     condition: str = "new"
@@ -125,7 +124,7 @@ class FeedUpdate:
     observed_on_hand: int
     received_at: str
     applied: bool = False
-    discrepancy: Optional[str] = None
+    discrepancy: str | None = None
 
 
 @dataclass
@@ -164,10 +163,10 @@ class InventoryService:
         owner_id: str,
         location_id: str,
         *,
-        variant_id: Optional[str] = None,
+        variant_id: str | None = None,
         on_hand: int = 0,
         condition: str = "new",
-        policy: Optional[InventoryPolicy] = None,
+        policy: InventoryPolicy | None = None,
     ) -> InventoryPosition:
         authz.requires_role("inventory.writer")
         if on_hand < 0:
@@ -189,7 +188,7 @@ class InventoryService:
         position = self._require_position(position_id)
         self.position_by_offer[offer_id] = position.position_id
 
-    def position_for_offer(self, offer_id: str) -> Optional[InventoryPosition]:
+    def position_for_offer(self, offer_id: str) -> InventoryPosition | None:
         position_id = self.position_by_offer.get(offer_id)
         if position_id is None:
             return None
@@ -233,7 +232,7 @@ class InventoryService:
         quantity: int,
         correlation_id: str,
         idempotency_key: str,
-        ttl_seconds: Optional[int] = None,
+        ttl_seconds: int | None = None,
     ) -> Reservation:
         """Reserve stock with INV-02 enforcement and duplicate protection.
 
@@ -261,7 +260,7 @@ class InventoryService:
         offer_id: str,
         quantity: int,
         correlation_id: str,
-        ttl_seconds: Optional[int],
+        ttl_seconds: int | None,
     ) -> Reservation:
         with self._lock:
             allocatable = position.allocatable
@@ -297,7 +296,7 @@ class InventoryService:
             from datetime import datetime, timedelta
 
             expires_at = (
-                datetime.fromisoformat(now.replace("Z", "+00:00")) + timedelta(seconds=ttl)
+                datetime.fromisoformat(now) + timedelta(seconds=ttl)
             ).isoformat()
             reservation = Reservation(
                 reservation_id=generate("reservation"),
@@ -456,7 +455,7 @@ class InventoryService:
         return reservation
 
 
-def _update_applied(discrepancy: Optional[str]) -> bool:
+def _update_applied(discrepancy: str | None) -> bool:
     if discrepancy is None:
         return True
     return discrepancy.startswith("applied")

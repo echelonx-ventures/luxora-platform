@@ -89,7 +89,7 @@ class TestCertificationLedger:
         at = make_availability_topology("test.at")
         trace = build_traceability(at, unit=REALIZATION_UNIT, forward=(at.construct_id, "test"))
         validation = validate_construct(at, trace)
-        cert = certify_construct(validation, version="1.0.0", ledger=ledger)
+        certify_construct(validation, version="1.0.0", ledger=ledger)
         assert len(ledger.entries) == 1
 
     def test_ledger_head_hash(self):

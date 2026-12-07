@@ -97,7 +97,7 @@ class TelemetryPathError(RuntimeError):
 
 
 def _now() -> str:
-    return _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat()
+    return _dt.datetime.now(_dt.UTC).replace(microsecond=0).isoformat()
 
 
 def _resolve(name: str) -> str:
@@ -125,7 +125,7 @@ def load_audit(name: str) -> dict:
     (a fresh runtime → the next appended run is seq 1)."""
     path = _resolve(name)
     if os.path.exists(path):
-        with open(path, "r", encoding="utf-8") as fh:
+        with open(path, encoding="utf-8") as fh:
             return json.load(fh)
     return {"version": 1, "runs": []}
 

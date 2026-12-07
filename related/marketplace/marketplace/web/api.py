@@ -16,7 +16,7 @@ A missing token is rejected, never treated as unrestricted (LAW-ARCH-07).
 from __future__ import annotations
 
 from decimal import Decimal
-from typing import Any, Optional
+from typing import Any
 
 from marketplace.kernel import AuthorizationContext, Money
 from marketplace.kernel.errors import NotFoundError, ValidationError
@@ -132,13 +132,13 @@ def landing(request: Request) -> Response:
 
 
 def _rt(request: Request) -> Runtime:
-    runtime: Optional[Runtime] = getattr(request, "runtime", None)
+    runtime: Runtime | None = getattr(request, "runtime", None)
     if runtime is None:
         raise RuntimeError("runtime not attached to request")
     return runtime
 
 
-def _authz(request: Request, *, roles: Optional[list[str]] = None) -> AuthorizationContext:
+def _authz(request: Request, *, roles: list[str] | None = None) -> AuthorizationContext:
     """The caller's resolved authority.
 
     Unauthenticated callers get an anonymous context, which fails any required
@@ -162,7 +162,7 @@ def _authz(request: Request, *, roles: Optional[list[str]] = None) -> Authorizat
     return authz
 
 
-def _principal(request: Request, *, roles: Optional[list[str]] = None) -> AuthorizationContext:
+def _principal(request: Request, *, roles: list[str] | None = None) -> AuthorizationContext:
     """An authenticated caller, in this runtime's tenant.
 
     Endpoints that expose tenant-scoped commerce data use this rather than

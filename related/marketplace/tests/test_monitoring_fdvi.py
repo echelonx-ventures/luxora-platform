@@ -101,7 +101,7 @@ class TestLatency:
             started_at="2026-01-01T00:00:00+00:00",
             completed_at="2026-01-01T00:00:30+00:00",
         )
-        assert observation.duration_seconds == Decimal("30")
+        assert observation.duration_seconds == Decimal(30)
 
     def test_aggregate_stats(self, writer):
         service = ObservabilityService()
@@ -116,10 +116,10 @@ class TestLatency:
             )
         summary = service.latency_summary("evaluate")
         assert summary.count == 3
-        assert summary.min_seconds == Decimal("10")
-        assert summary.max_seconds == Decimal("30")
-        assert summary.mean_seconds == Decimal("20")
-        assert summary.median_seconds == Decimal("20")
+        assert summary.min_seconds == Decimal(10)
+        assert summary.max_seconds == Decimal(30)
+        assert summary.mean_seconds == Decimal(20)
+        assert summary.median_seconds == Decimal(20)
 
     def test_empty_summary_cannot_be_claimed(self, writer):
         service = ObservabilityService()
@@ -223,7 +223,7 @@ class TestAlerts:
         assert any("unknown-outcome" in a.condition for a in alerts)
 
     def test_latency_alert_uses_median(self, writer, reader):
-        service = ObservabilityService(AlertPolicy(latency_warning_seconds=Decimal("5")))
+        service = ObservabilityService(AlertPolicy(latency_warning_seconds=Decimal(5)))
         service.record_latency(
             writer, correlation_id="c1", stage="evaluate",
             started_at="2026-01-01T00:00:00+00:00", completed_at="2026-01-01T00:00:10+00:00",

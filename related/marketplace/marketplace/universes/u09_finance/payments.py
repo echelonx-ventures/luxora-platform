@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import threading
 from dataclasses import dataclass
-from typing import Optional
 
 from marketplace.kernel import AuthorizationContext, IdempotencyStore, Money, generate
 from marketplace.kernel.errors import (
@@ -97,7 +96,7 @@ class DeterministicPaymentAdapter(PaymentAdapter):
         return self._outcome("refund", operation)
 
 
-def _map_operation_status(kind: str, status: str) -> Optional[str]:
+def _map_operation_status(kind: str, status: str) -> str | None:
     if kind == "authorize":
         return {"succeeded": "authorized", "failed": "failed", "declined": "declined"}.get(status)
     if kind == "capture":
@@ -131,7 +130,7 @@ class PaymentService:
         provider_code: str,
         correlation_id: str,
         idempotency_key: str,
-        intent_id: Optional[str] = None,
+        intent_id: str | None = None,
     ) -> PaymentIntent:
         provider = self.providers.get(provider_code)
         if provider is None:
@@ -180,7 +179,7 @@ class PaymentService:
 
     # -- capture -----------------------------------------------------------
 
-    def capture(self, intent_id: str, *, amount: Optional[Money] = None, idempotency_key: str) -> PaymentIntent:
+    def capture(self, intent_id: str, *, amount: Money | None = None, idempotency_key: str) -> PaymentIntent:
         def run() -> PaymentIntent:
             intent = self._require_intent(intent_id)
             if intent.status not in {"authorized", "partially_captured"}:

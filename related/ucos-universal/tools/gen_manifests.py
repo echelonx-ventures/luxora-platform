@@ -10,8 +10,12 @@ replaces them with hand-authored ones.
 
 Usage: python3 tools/gen_manifests.py   then   python3 tools/gen_registries.py && python3 tools/ucos_check.py
 """
-import glob, os, re
+import glob
+import os
+import re
+
 import yaml
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'spec', 'capabilities', 'packs')
 
@@ -526,10 +530,10 @@ pack('generation.core','U59-generation','core',2,'Deterministic generators for S
 
 # ================================================================ Part 2: derived core manifests
 def _section(text, title_re):
-    m = re.search(r'^#{2,3} [^\n]*' + title_re + r'[^\n]*$', text, re.M)
+    m = re.search(r'^#{2,3} [^\n]*' + title_re + r'[^\n]*$', text, re.MULTILINE)
     if not m:
         return ''
-    nxt = re.search(r'^#{2,3} ', text[m.end():], re.M)
+    nxt = re.search(r'^#{2,3} ', text[m.end():], re.MULTILINE)
     return text[m.end(): m.end() + nxt.start()] if nxt else text[m.end():]
 
 def _expand_alt(tok):
@@ -578,9 +582,9 @@ for doc in sorted(glob.glob(os.path.join(ROOT, 'constitutions', 'U*', 'constitut
     text = open(doc, encoding='utf-8').read()
     slug = re.search(r'\| Universe ID \| `U\d+-([a-z0-9-]+)`', text).group(1)
     phase = int(re.search(r'\| Delivery phase \| P(\d)', text).group(1))
-    deps = re.search(r'^\| Depends on \|([^\n]*)', text, re.M)
+    deps = re.search(r'^\| Depends on \|([^\n]*)', text, re.MULTILINE)
     dep_uids = list(dict.fromkeys(re.findall(r'\b(U\d{2,3})\b', deps.group(1)))) if deps else []
-    purpose = re.search(r'^> (.*)$', text, re.M)
+    purpose = re.search(r'^> (.*)$', text, re.MULTILINE)
     purpose = re.sub(r'[*`]', '', purpose.group(1)) if purpose else f'{folder} core capability.'
     purpose = (purpose.split(':')[0] if ':' in purpose[:200] else purpose.split('. ')[0][:200]).strip().rstrip('.') + '.'
     objs = _section(text, r'Objects')
@@ -597,8 +601,8 @@ for doc in sorted(glob.glob(os.path.join(ROOT, 'constitutions', 'U*', 'constitut
         elif line.startswith('Events:') or 'Events:' in line[:40]:
             evline += line
     kind_t, uses = matrix.get(uid, ('V', []))
-    derived.append(dict(uid=uid, folder=folder, slug=slug, phase=phase, deps=dep_uids, purpose=purpose, types=types,
-                        cmds=list(dict.fromkeys(cmds)), qrys=list(dict.fromkeys(qrys)), events=_events(evline), tk=kind_t, uses=uses))
+    derived.append({'uid': uid, 'folder': folder, 'slug': slug, 'phase': phase, 'deps': dep_uids, 'purpose': purpose, 'types': types,
+                        'cmds': list(dict.fromkeys(cmds)), 'qrys': list(dict.fromkeys(qrys)), 'events': _events(evline), 'tk': kind_t, 'uses': uses})
 
 def _core_of(uid):
     cands = [m for m in P if m['metadata']['universe'].startswith(uid + '-') and m['metadata']['capabilityKind'] == 'core']
@@ -652,6 +656,7 @@ wanted = {}
 for m in P:
     wanted[m['metadata']['id'] + '.yaml'] = yaml.safe_dump(m, sort_keys=False, width=140)
 import sys
+
 stale_files = sorted([n for n, c in wanted.items() if not os.path.exists(os.path.join(OUT, n)) or open(os.path.join(OUT, n)).read() != c]
                      + [f for f in os.listdir(OUT) if f.endswith('.yaml') and f not in wanted])
 if '--check' in sys.argv:

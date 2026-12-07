@@ -14,7 +14,13 @@ spec/rules/core/closure.dl over the facts in spec/ to prove the machine-readable
 Exit code 0 = no errors and no MANDATORY gaps; 1 otherwise.
 Usage: python3 tools/ucos_check.py [--write]   (--write stores blueprints/gap reports under spec/composition/golden/expected/)
 """
-import glob, hashlib, json, os, re, sys
+import glob
+import hashlib
+import json
+import os
+import re
+import sys
+
 import yaml
 from jsonschema import Draft202012Validator
 
@@ -161,6 +167,7 @@ for c in packs:
 # generated registries (errors.yaml, object-types/) must match the specs and manifests
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import gen_registries
+
 bad, extra = gen_registries.stale(gen_registries.render())
 for p_ in bad + extra:
     err(f'registry out of date: {p_} (run python3 tools/gen_registries.py)')
@@ -255,7 +262,7 @@ def compose(pd, target_phase=1):
         for e in spec_of(packs[c]).get('consumes', {}).get('events', []):
             if e not in produced:
                 gaps.append(('RECOMMENDED', 'EVENT_WITHOUT_PRODUCER_IN_BLUEPRINT', c, e))
-    for k, regs in controls.items():
+    for k in controls:
         missing = [c for c in facts_ctl[k] if c not in required]
         if missing: gaps.append(('MANDATORY', 'CONTROL_NOT_IMPLEMENTED', k, ','.join(missing)))
 

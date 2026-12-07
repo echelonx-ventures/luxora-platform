@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import threading
-from typing import Iterable, Optional
+from collections.abc import Iterable
 
 from marketplace.kernel import AuthorizationContext, IdempotencyStore, Money, generate
 from marketplace.kernel.errors import (
@@ -15,9 +15,9 @@ from marketplace.kernel.errors import (
 )
 from marketplace.universes._base import U08
 from marketplace.universes.u08_order.entities import (
+    Cancellation,
     Cart,
     CartLine,
-    Cancellation,
     Order,
     OrderEntity,
     OrderSnapshot,
@@ -43,7 +43,7 @@ class OrderService:
 
     def add_to_cart(
         self, cart_id: str, offer_id: str, product_id: str, seller_id: str, quantity: int,
-        *, variant_id: Optional[str] = None,
+        *, variant_id: str | None = None,
     ) -> Cart:
         if quantity <= 0:
             raise ValidationError("Cart quantity must be positive")
@@ -83,14 +83,14 @@ class OrderService:
     def place_order(
         self,
         *,
-        order_id: Optional[str],
+        order_id: str | None,
         buyer_id: str,
         tenant_id: str,
         cart_id: str,
         snapshot: OrderSnapshot,
         correlation_id: str,
         idempotency_key: str,
-        payment_correlation_id: Optional[str] = None,
+        payment_correlation_id: str | None = None,
     ) -> Order:
         """Create a durable, idempotent order commitment with an immutable snapshot."""
 
@@ -140,7 +140,7 @@ class OrderService:
             return order
 
     def cancel_order(
-        self, order_id: str, *, actor: str, actor_roles: Iterable[str], reason: str, line_ids: Optional[list[str]] = None
+        self, order_id: str, *, actor: str, actor_roles: Iterable[str], reason: str, line_ids: list[str] | None = None
     ) -> Order:
         with self._lock:
             order = self._require_order(order_id)

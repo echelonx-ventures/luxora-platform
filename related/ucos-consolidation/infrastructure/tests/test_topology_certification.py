@@ -117,7 +117,7 @@ class TestCertificationLedger:
         d = make_distribution_arrangement("test.d", hosts=("ENG-005:cap",))
         trace = build_traceability(d, unit=REALIZATION_UNIT, forward=(d.construct_id, "test"))
         validation = validate_construct(d, trace)
-        cert = certify_construct(validation, version="1.0.0", ledger=ledger)
+        certify_construct(validation, version="1.0.0", ledger=ledger)
         assert len(ledger.entries) == 1
 
     def test_ledger_head_hash(self):

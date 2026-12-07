@@ -17,9 +17,9 @@ canonical evaluation result (LAW-UMFDVI-011, LAW-UMFDVI-018).
 from __future__ import annotations
 
 import threading
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Callable, Optional
 
 from marketplace.kernel import AuthorizationContext, Money, generate
 from marketplace.kernel.errors import (
@@ -98,7 +98,7 @@ class SensitivityResult:
     objective_name: str
     relative_delta: Decimal
     objective_delta: Decimal
-    elasticity: Optional[Decimal] = None  # objective_delta / relative_delta
+    elasticity: Decimal | None = None  # objective_delta / relative_delta
     material: bool = False
     notes: list[str] = field(default_factory=list)
 
@@ -174,7 +174,7 @@ class ScenarioRegistry:
         code: str,
         label: str,
         description: str,
-        assumption_overrides: Optional[dict] = None,
+        assumption_overrides: dict | None = None,
         downside: bool = False,
         baseline: bool = False,
         owner_ref: str = "",
@@ -222,7 +222,7 @@ class ScenarioEvaluationService:
         alternative: DecisionAlternative,
         base_context: dict,
         evaluator: ScenarioEvaluator,
-        scenario_codes: Optional[list[str]] = None,
+        scenario_codes: list[str] | None = None,
     ) -> ScenarioComparison:
         """FR-021: evaluate an alternative under each scenario's assumptions."""
         authz.requires_role("decision.service")
@@ -386,7 +386,7 @@ class SensitivityService:
         objective_name: str,
         deltas: tuple[Decimal, ...] = (Decimal("-0.1"), Decimal("0.1")),
         material_threshold: Decimal = Decimal("0.05"),
-        method_limitations: Optional[list[str]] = None,
+        method_limitations: list[str] | None = None,
     ) -> SensitivityReport:
         """Perturb each named input and measure the objective's response.
 
@@ -412,7 +412,7 @@ class SensitivityService:
                     continue
                 try:
                     perturbed = probe(input_name, delta)
-                except Exception as exc:  # noqa: BLE001 - reported, never hidden
+                except Exception as exc:
                     raise ValidationError(
                         f"Sensitivity probe for {input_name!r} failed: "
                         f"{type(exc).__name__}: {exc}; the method does not support "

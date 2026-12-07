@@ -99,9 +99,9 @@ def test_gate_is_open_on_the_measured_working_tree(programme: tuple[str, Any, di
     if name == "ufep":
         pytest.skip("downstream of the certifier that runs this suite — see UFEP-F-005")
     model = engine.measure(document)
-    assert model["gate"] == "OPEN", (
-        f"{name}: gate CLOSED on the measured WORKING TREE — {model['blocking_failures']}"
-    )
+    assert (
+        model["gate"] == "OPEN"
+    ), f"{name}: gate CLOSED on the measured WORKING TREE — {model['blocking_failures']}"
     assert model["gate_exit"] == 0
 
 
@@ -289,9 +289,9 @@ def test_ucaf_gate_is_non_vacuous(scenario: str) -> None:
     mutate, expected = UCAF_MUTATIONS[scenario]
     model = _closed(engine, document, mutate)
     assert model["gate"] == "CLOSED", f"{scenario} did not close the gate"
-    assert expected in model["blocking_failures"], (
-        f"{scenario} closed the gate but not through {expected}: {model['blocking_failures']}"
-    )
+    assert (
+        expected in model["blocking_failures"]
+    ), f"{scenario} closed the gate but not through {expected}: {model['blocking_failures']}"
 
 
 def test_ucaf_aborts_fail_closed_on_an_unimplemented_reader() -> None:
@@ -368,9 +368,9 @@ def test_urat_gate_is_non_vacuous(scenario: str) -> None:
     mutate, expected = URAT_MUTATIONS[scenario]
     model = _closed(engine, document, mutate)
     assert model["gate"] == "CLOSED", f"{scenario} did not close the gate"
-    assert expected in model["blocking_failures"], (
-        f"{scenario} closed the gate but not through {expected}: {model['blocking_failures']}"
-    )
+    assert (
+        expected in model["blocking_failures"]
+    ), f"{scenario} closed the gate but not through {expected}: {model['blocking_failures']}"
 
 
 def test_urat_refuses_a_state_reserved_to_the_out_of_corpus_authority() -> None:
@@ -442,9 +442,9 @@ def test_utce_gate_is_non_vacuous(scenario: str) -> None:
     mutate, expected = UTCE_MUTATIONS[scenario]
     model = _closed(engine, document, mutate)
     assert model["gate"] == "CLOSED", f"{scenario} did not close the gate"
-    assert expected in model["blocking_failures"], (
-        f"{scenario} closed the gate but not through {expected}: {model['blocking_failures']}"
-    )
+    assert (
+        expected in model["blocking_failures"]
+    ), f"{scenario} closed the gate but not through {expected}: {model['blocking_failures']}"
 
 
 def test_utce_aborts_when_a_located_vocabulary_cannot_be_read() -> None:
@@ -545,9 +545,9 @@ def test_ufep_gate_is_non_vacuous(scenario: str) -> None:
     mutate, expected = UFEP_MUTATIONS[scenario]
     model = _closed(engine, document, mutate)
     assert model["gate"] == "CLOSED", f"{scenario} did not close the gate"
-    assert expected in model["blocking_failures"], (
-        f"{scenario} closed the gate but not through {expected}: {model['blocking_failures']}"
-    )
+    assert (
+        expected in model["blocking_failures"]
+    ), f"{scenario} closed the gate but not through {expected}: {model['blocking_failures']}"
 
 
 def test_ufep_aborts_when_no_subject_is_declared(tmp_path: Path) -> None:

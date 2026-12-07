@@ -14,8 +14,8 @@ Enforces:
 from __future__ import annotations
 
 import threading
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Callable, Optional
 
 from marketplace.kernel import AuthorizationContext, IdempotencyStore, Money, generate
 from marketplace.kernel.errors import (
@@ -47,7 +47,7 @@ class ApprovalScope:
     conditions: list[str] = field(default_factory=list)
 
     def authorizes(
-        self, action_type: str, amount: Optional[Money], scope: str
+        self, action_type: str, amount: Money | None, scope: str
     ) -> tuple[bool, str]:
         if self.action_types and action_type not in self.action_types:
             return False, f"action type {action_type!r} is outside the approved action scope"
@@ -137,7 +137,7 @@ class DelegatedApprovalAuthority(ApprovalAuthority):
 
 
 class GovernanceService:
-    def __init__(self, authority: Optional[ApprovalAuthority] = None) -> None:
+    def __init__(self, authority: ApprovalAuthority | None = None) -> None:
         self.authority = authority
         self.approvals: dict[str, DecisionApproval] = {}
         self.revoked: set[str] = set()
@@ -165,7 +165,7 @@ class GovernanceService:
         return approval
 
     def revalidate_authorization(
-        self, case: DecisionCase, *, now: str, action_type: str, amount: Optional[Money]
+        self, case: DecisionCase, *, now: str, action_type: str, amount: Money | None
     ) -> DecisionApproval:
         """FR-031 / AC-023..026: validate approval status, scope, authority and validity."""
         approval = self._require_approval(case)
@@ -286,7 +286,7 @@ class DelegatedExecutionAuthority(ExecutionAuthority):
     def __init__(
         self,
         submit: Callable[[ExecutionIntent], ExecutionOutcome],
-        status: Optional[Callable[[str], ExecutionOutcome]] = None,
+        status: Callable[[str], ExecutionOutcome] | None = None,
     ) -> None:
         self._submit = submit
         self._status = status
@@ -307,7 +307,7 @@ class DelegatedExecutionAuthority(ExecutionAuthority):
 
 
 class ExecutionCoordinator:
-    def __init__(self, authority: Optional[ExecutionAuthority] = None) -> None:
+    def __init__(self, authority: ExecutionAuthority | None = None) -> None:
         self.authority = authority
         self.intents: dict[str, ExecutionIntent] = {}
         self.outcomes: dict[str, ExecutionOutcome] = {}
@@ -321,9 +321,9 @@ class ExecutionCoordinator:
         *,
         action_type: str,
         action_payload: dict,
-        precondition_refs: Optional[list[str]] = None,
+        precondition_refs: list[str] | None = None,
         now: str,
-        amount: Optional[Money] = None,
+        amount: Money | None = None,
     ) -> ExecutionIntent:
         """FR-033: create a typed execution intent from an authorized decision."""
         if case.lifecycle_state not in {"approved"}:

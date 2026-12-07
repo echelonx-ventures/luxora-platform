@@ -26,7 +26,7 @@ import hashlib
 import json
 import subprocess
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -157,7 +157,6 @@ FAMILY_CLASS = {
     "RUNTIME": "Missing Specification",
     "MCP": "Missing Specification",
     "MCS": "Missing Specification",
-    "CEP": "Missing Specification",
     "UCOS-COMP": "Missing Capability",
     "BAND-UNIT": "Missing Capability",
     "FOUNDATION": "Missing Constitution",

@@ -19,7 +19,7 @@ re-defined.
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # --- DMC-01 reuse by reference (UDL-02) — shared foundation constants, never re-defined
 from data.meta import (
@@ -98,7 +98,7 @@ LIFECYCLE_SUBSTRATE_REFS: tuple[str, ...] = (
 # ---------------------------------------------------------------------------
 
 
-class StateFacet(str, Enum):
+class StateFacet(StrEnum):
     """DXH-07 Lifecycle Hierarchy (DATA-004 §3; DATA-011 §5) — the facet of a state.
 
     Every lifecycle state is classified into exactly one DXH-07 facet (single-facet,

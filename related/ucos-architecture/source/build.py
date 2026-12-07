@@ -12,7 +12,6 @@ Tokens:
 """
 import re
 import sys
-import textwrap
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -318,7 +317,7 @@ def main() -> int:
         SECTION_NUM[key] = i
 
     # every universe must have exactly one heading
-    heads = re.findall(r"^### \{\{#([^{}]+)\}\}", text, flags=re.M)
+    heads = re.findall(r"^### \{\{#([^{}]+)\}\}", text, flags=re.MULTILINE)
     for n, *_ in UNIVERSES:
         c = sum(1 for h in heads if resolve(h) == n)
         if c != 1:

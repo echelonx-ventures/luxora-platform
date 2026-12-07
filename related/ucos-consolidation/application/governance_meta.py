@@ -33,7 +33,7 @@ the constitutional anchor ``b7e7657`` — no obligation is invented, none is dro
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # ---------------------------------------------------------------------------
 # Realization unit (EC-3 Band 12, Unit 10) — defined locally so the frozen U01
@@ -139,7 +139,7 @@ GOVERNANCE_RELATIONSHIPS: tuple[str, ...] = (
 )
 
 
-class GovernanceKind(str, Enum):
+class GovernanceKind(StrEnum):
     """AXH-10 Governance Hierarchy (APPLICATION-004 §3; APPLICATION-014 §5) — the classification
     of an application Governance record.
 
@@ -201,7 +201,7 @@ KIND_PRECEDENCE: dict[GovernanceKind, int] = {
 }
 
 
-class GovernanceState(str, Enum):
+class GovernanceState(StrEnum):
     """AOS-01…06 (APPLICATION-003 §4; APPLICATION-014 §8) — the forward-only Governance
     lifecycle states (UAL-12)."""
 

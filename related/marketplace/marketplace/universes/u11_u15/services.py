@@ -8,8 +8,8 @@ policy and evidence, and platform contracts respectively.
 from __future__ import annotations
 
 import threading
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from typing import Iterable, Optional
 
 from marketplace.kernel import (
     AuthorizationContext,
@@ -57,7 +57,7 @@ class Review:
     body: str
     verified_purchase: bool
     status: str = "submitted"  # submitted | published | hidden | removed
-    moderation_outcome: Optional[str] = None
+    moderation_outcome: str | None = None
 
 
 @dataclass
@@ -79,7 +79,7 @@ class SupportCase:
     status: str = "open"  # open | waiting | escalated | resolved | closed
     queue: str = "general"
     impersonation_safe: bool = True
-    assigned_agent: Optional[str] = None
+    assigned_agent: str | None = None
 
 
 class ExperienceService:
@@ -112,7 +112,7 @@ class ExperienceService:
             self.search_index[projection.projection_id] = projection
         return projection
 
-    def search(self, query: str, *, filters: Optional[dict] = None, limit: int = 20) -> list[dict]:
+    def search(self, query: str, *, filters: dict | None = None, limit: int = 20) -> list[dict]:
         """REQ-DISC-001: text matching over a projection, with facet filters.
 
         Ranking inputs are returned so they are observable and governable
@@ -224,7 +224,7 @@ class ExperienceService:
         from datetime import datetime, timedelta
 
         opened = U11.now()
-        due = (datetime.fromisoformat(opened.replace("Z", "+00:00")) + timedelta(hours=sla_hours)).isoformat()
+        due = (datetime.fromisoformat(opened) + timedelta(hours=sla_hours)).isoformat()
         case = SupportCase(
             case_id=generate("case"),
             buyer_id=buyer_id,
@@ -345,8 +345,8 @@ class AgentCapability:
     name: str
     model_id: str
     tools: frozenset[str]
-    transaction_limit: Optional[Money] = None
-    rate_limit_per_hour: Optional[int] = None
+    transaction_limit: Money | None = None
+    rate_limit_per_hour: int | None = None
     requires_human_approval: bool = False
     revokable: bool = True
     status: str = "active"
@@ -365,7 +365,7 @@ class DecisionRecord:
     rationale: str
     authority: str
     recorded_at: str
-    approved_by: Optional[str] = None
+    approved_by: str | None = None
 
 
 @dataclass
@@ -375,9 +375,9 @@ class AITask:
     agent_id: str
     inputs: dict
     status: str = "requested"
-    decision_record_id: Optional[str] = None
+    decision_record_id: str | None = None
     approval_required: bool = False
-    approver: Optional[str] = None
+    approver: str | None = None
     created_at: str = ""
 
 
@@ -409,8 +409,8 @@ class IntelligenceService:
         capability_id: str,
         inputs: dict,
         *,
-        delegation_id: Optional[str] = None,
-        on_behalf_of: Optional[str] = None,
+        delegation_id: str | None = None,
+        on_behalf_of: str | None = None,
     ) -> AITask:
         """REQ-AI-002: agent tools are constrained by user delegation and policy."""
         capability = self.capabilities.get(capability_id)
@@ -602,8 +602,8 @@ class RiskCase:
     subject_id: str
     signals: list[str]
     status: str = "open"  # open | monitoring | escalated | closed
-    decision: Optional[str] = None
-    model_version: Optional[str] = None
+    decision: str | None = None
+    model_version: str | None = None
     owner: str = ""
 
 
@@ -615,10 +615,10 @@ class DisputeCase:
     reason: str
     status: str = "filed"
     evidence: list[EvidenceItem] = field(default_factory=list)
-    decision: Optional[str] = None
-    decided_by: Optional[str] = None
-    decided_at: Optional[str] = None
-    appeal_window_until: Optional[str] = None
+    decision: str | None = None
+    decided_by: str | None = None
+    decided_at: str | None = None
+    appeal_window_until: str | None = None
 
 
 @dataclass
@@ -631,7 +631,7 @@ class EnforcementAction:
     rule_id: str
     actor: str
     at: str
-    reversed_at: Optional[str] = None
+    reversed_at: str | None = None
 
 
 @dataclass
@@ -646,8 +646,8 @@ class ModerationDecision:
     reason: str
     at: str
     status: str = "in_moderation"  # queued | in_moderation | escalated | approved | rejected
-    outcome: Optional[str] = None  # approved | rejected
-    escalated_by: Optional[str] = None
+    outcome: str | None = None  # approved | rejected
+    escalated_by: str | None = None
 
 
 class TrustService:
@@ -659,7 +659,7 @@ class TrustService:
         self._lock = threading.RLock()
 
     def open_risk_case(
-        self, subject_type: str, subject_id: str, signals: list[str], *, model_version: Optional[str] = None
+        self, subject_type: str, subject_id: str, signals: list[str], *, model_version: str | None = None
     ) -> RiskCase:
         """REQ-TRUST-001: detection with explainable evidence."""
         case = RiskCase(
@@ -750,7 +750,7 @@ class TrustService:
         from datetime import datetime, timedelta
 
         dispute.appeal_window_until = (
-            datetime.fromisoformat(dispute.decided_at.replace("Z", "+00:00"))
+            datetime.fromisoformat(dispute.decided_at)
             + timedelta(days=appeal_window_days)
         ).isoformat()
         return dispute
@@ -888,7 +888,7 @@ class CertificationRecord:
     verifier: str
     verified_at: str
     result: str  # pass | fail | inconclusive
-    valid_until: Optional[str] = None
+    valid_until: str | None = None
 
 
 class GovernanceService:
@@ -940,8 +940,8 @@ class GovernanceService:
         """
         policy = self.active_policy(code)
         try:
-            matched = bool(eval(policy.condition, {"__builtins__": {}}, dict(context)))  # noqa: S307
-        except Exception as exc:  # noqa: BLE001
+            matched = bool(eval(policy.condition, {"__builtins__": {}}, dict(context)))
+        except Exception as exc:
             raise ValidationError(
                 f"Policy {code!r} condition failed to evaluate: {exc}"
             ) from exc
@@ -974,7 +974,7 @@ class GovernanceService:
         evidence_refs: list[str],
         result: str,
         *,
-        valid_until: Optional[str] = None,
+        valid_until: str | None = None,
     ) -> CertificationRecord:
         """GOV-11: certification requires named evidence and a verifier."""
         authz.requires_role("certification.recorder")
@@ -1040,8 +1040,8 @@ class ApiContract:
     version: str
     authn_required: bool = True
     idempotency_required: bool = True
-    rate_limit: Optional[int] = None
-    deprecation: Optional[str] = None
+    rate_limit: int | None = None
+    deprecation: str | None = None
     status: str = "active"
 
 

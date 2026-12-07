@@ -15,7 +15,7 @@ at the constitutional anchor ``b7e7657`` — no obligation is invented, none is 
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # ---------------------------------------------------------------------------
 # Realization unit (EC-3 Band 12, Unit 05) — defined locally so the frozen U01
@@ -118,7 +118,7 @@ WORKFLOW_RELATIONSHIPS: tuple[str, ...] = (
 )
 
 
-class WorkflowKind(str, Enum):
+class WorkflowKind(StrEnum):
     """AXH-05 Workflow Hierarchy (APPLICATION-004 §3; APPLICATION-009 §5) — the
     classification of an application Workflow.
 
@@ -130,7 +130,7 @@ class WorkflowKind(str, Enum):
     PROCESS = "Process-Workflow"  # long-running, state-advancing orchestration (a process)
 
 
-class WorkflowState(str, Enum):
+class WorkflowState(StrEnum):
     """AOS-01…06 (APPLICATION-003 §4; APPLICATION-009 §8) — the forward-only workflow
     lifecycle states (UAL-12)."""
 

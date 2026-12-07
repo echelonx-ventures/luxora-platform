@@ -5,7 +5,11 @@ Each case copies the repository to a temporary directory, injects one defect, ru
 expects a non-zero exit. A guard that passes on a broken repository is itself a CI failure.
 Usage: python3 tools/selftest.py
 """
-import glob, os, shutil, subprocess, sys, tempfile
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = sys.executable

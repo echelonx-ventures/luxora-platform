@@ -9,7 +9,6 @@ separate authority, then paid — never paid directly from calculation
 from __future__ import annotations
 
 import threading
-from typing import Optional
 
 from marketplace.kernel import AuthorizationContext, Money, generate
 from marketplace.kernel.errors import (
@@ -47,8 +46,8 @@ class SettlementService:
         gross_sales: Money,
         commission: Money,
         fees: Money,
-        taxes_collected: Optional[Money] = None,
-        adjustments: Optional[Money] = None,
+        taxes_collected: Money | None = None,
+        adjustments: Money | None = None,
     ) -> SellerPayable:
         currency = gross_sales.currency.code
         for amount in (commission, fees, taxes_collected or zero(currency), adjustments or zero(currency)):
@@ -244,12 +243,12 @@ class SettlementService:
         """REQ-FIN-009: exception aging across unmatched reconciliation items."""
         from datetime import datetime
 
-        reference = datetime.fromisoformat(at.replace("Z", "+00:00"))
+        reference = datetime.fromisoformat(at)
         aging = {"current": 0, "1_7_days": 0, "8_30_days": 0, "over_30_days": 0}
         for item in self.reconciliation_items:
             if item.matched:
                 continue
-            observed_at = datetime.fromisoformat(item.at.replace("Z", "+00:00"))
+            observed_at = datetime.fromisoformat(item.at)
             age_days = (reference - observed_at).days
             bucket = (
                 "current" if age_days <= 0

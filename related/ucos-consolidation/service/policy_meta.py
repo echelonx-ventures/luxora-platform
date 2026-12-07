@@ -26,7 +26,7 @@ Derived verbatim from the frozen ``11-SERVICE/`` specification at anchor ``b7e76
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from service.service_meta import (
     CONSTITUTIONAL_ANCHOR,
@@ -91,7 +91,7 @@ POLICY_RELATIONSHIPS: tuple[str, ...] = (
 )
 
 
-class PolicyKind(str, Enum):
+class PolicyKind(StrEnum):
     """SXH-09 Policy Hierarchy (SERVICE-004 / SERVICE-013 §5) — single-facet (SXC-02).
 
     Membership is decidable and single-facet; each kind is a distinct family of declarative,

@@ -20,7 +20,7 @@ constitutional anchor ``b7e7657``:
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from service.service_meta import (
     CONSTITUTIONAL_ANCHOR,
@@ -80,7 +80,7 @@ CAPABILITY_SUBSTRATE_REFS: tuple[str, ...] = (
 CAPABILITY_RELATIONSHIPS: tuple[str, ...] = ("SMR-01", "SMR-10", "SMR-11", "SMR-12")
 
 
-class CapabilityKind(str, Enum):
+class CapabilityKind(StrEnum):
     """SXH-02 Capability Hierarchy (SERVICE-004 §3) — the classification of a Capability.
 
     A Capability is classified by exactly one kind (single-facet, SXC-02):

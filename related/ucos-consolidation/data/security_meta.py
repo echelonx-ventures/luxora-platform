@@ -20,7 +20,7 @@ lifecycle states) are **reused by reference** from the CERTIFIED DMC-01 surface
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # --- DMC-01 reuse by reference (UDL-02) — shared foundation constants, never re-defined
 from data.meta import (
@@ -97,7 +97,7 @@ SECURITY_SUBSTRATE_REFS: tuple[str, ...] = (
 # ---------------------------------------------------------------------------
 
 
-class SecurityKind(str, Enum):
+class SecurityKind(StrEnum):
     """DXH-10 Security-Object Hierarchy (DATA-004 §3; DATA-014 §5).
 
     A security object is classified by exactly one kind (single-facet, DXC-02); each is a
@@ -111,7 +111,7 @@ class SecurityKind(str, Enum):
     INTEGRITY_RECORD = "Integrity-Record"  # integrity requirement classification
 
 
-class SecurityVerdict(str, Enum):
+class SecurityVerdict(StrEnum):
     """A recorded, decidable security-classification judgment (DZA-C1; DOV-08).
 
     The verdict *records* a classification outcome; it enforces and grants nothing

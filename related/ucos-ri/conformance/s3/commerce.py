@@ -13,9 +13,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "s1"))
 sys.path.insert(0, str(HERE.parent / "s2"))
 sys.path.insert(0, str(HERE.parent))
-import kernelclient as kc  # noqa: E402
-import tokens  # noqa: E402
-from oauthclient import Key, call  # noqa: E402
+import kernelclient as kc
+import tokens
+from oauthclient import Key
 
 ROOT = HERE.parent.parent
 COMMERCE = os.environ.get("UCOS_COMMERCE_URL", "http://commerce:8080").rstrip("/")

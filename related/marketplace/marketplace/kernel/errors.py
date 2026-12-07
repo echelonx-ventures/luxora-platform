@@ -7,7 +7,7 @@ contracts, GOV-10 disclosure discipline).
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any
 
 
 class MarketplaceError(Exception):
@@ -17,7 +17,7 @@ class MarketplaceError(Exception):
     http_status: int = 500
     retryable: bool = False
 
-    def __init__(self, message: str, *, details: Optional[dict[str, Any]] = None) -> None:
+    def __init__(self, message: str, *, details: dict[str, Any] | None = None) -> None:
         super().__init__(message)
         self.details = details or {}
 
@@ -87,7 +87,7 @@ class InvariantViolationError(MarketplaceError):
     code = "INVARIANT_VIOLATION"
     http_status = 409
 
-    def __init__(self, invariant_id: str, message: str, details: Optional[dict] = None) -> None:
+    def __init__(self, invariant_id: str, message: str, details: dict | None = None) -> None:
         super().__init__(f"[{invariant_id}] {message}", details=details)
         self.invariant_id = invariant_id
 
@@ -178,12 +178,12 @@ class FinancialPrecisionError(MarketplaceError):
 
 
 class LedgerImbalanceError(InvariantViolationError):
-    def __init__(self, message: str, details: Optional[dict] = None) -> None:
+    def __init__(self, message: str, details: dict | None = None) -> None:
         super().__init__("INV-04", message, details)
 
 
 class OversellError(InvariantViolationError):
-    def __init__(self, message: str, details: Optional[dict] = None) -> None:
+    def __init__(self, message: str, details: dict | None = None) -> None:
         super().__init__("INV-02", message, details)
 
 
@@ -196,12 +196,12 @@ class PolicyViolationError(MarketplaceError):
 
 
 class DuplicateCanonicalConceptError(InvariantViolationError):
-    def __init__(self, message: str, details: Optional[dict] = None) -> None:
+    def __init__(self, message: str, details: dict | None = None) -> None:
         super().__init__("GOV-05", message, details)
 
 
 class OrphanArtifactError(InvariantViolationError):
-    def __init__(self, message: str, details: Optional[dict] = None) -> None:
+    def __init__(self, message: str, details: dict | None = None) -> None:
         super().__init__("GOV-06", message, details)
 
 

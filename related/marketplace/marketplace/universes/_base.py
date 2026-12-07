@@ -7,8 +7,8 @@ capabilities and expose their public service surface.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from typing import Iterable
 
 from marketplace.kernel import (
     AuditChain,

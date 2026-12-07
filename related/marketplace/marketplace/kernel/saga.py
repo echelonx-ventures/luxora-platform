@@ -7,8 +7,8 @@ dead-letter handling, reconciliation and manual recovery.
 from __future__ import annotations
 
 import threading
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Callable, Optional
 
 from .errors import (
     DuplicateRequestError,
@@ -66,7 +66,7 @@ class IdempotencyStore:
     def has(self, key: str) -> bool:
         return key in self._outcomes
 
-    def outcome_of(self, key: str) -> Optional[dict]:
+    def outcome_of(self, key: str) -> dict | None:
         return self._outcomes.get(key)
 
 
@@ -74,8 +74,8 @@ class IdempotencyStore:
 class SagaStep:
     name: str
     execute: Callable[[dict], dict]
-    compensate: Optional[Callable[[dict, dict], None]] = None
-    timeout_seconds: Optional[float] = None
+    compensate: Callable[[dict, dict], None] | None = None
+    timeout_seconds: float | None = None
     retries: int = 0
 
 
@@ -86,7 +86,7 @@ class SagaExecution:
     state: str = "running"  # running | completed | compensating | compensated | failed
     completed_steps: list[str] = field(default_factory=list)
     context: dict = field(default_factory=dict)
-    error: Optional[str] = None
+    error: str | None = None
 
 
 class Saga:
@@ -103,7 +103,7 @@ class Saga:
         self.steps = steps
         self.executions: dict[str, SagaExecution] = {}
 
-    def run(self, saga_id: str, context: Optional[dict] = None) -> SagaExecution:
+    def run(self, saga_id: str, context: dict | None = None) -> SagaExecution:
         execution = SagaExecution(saga_id=saga_id, name=self.name, context=dict(context or {}))
         self.executions[saga_id] = execution
         for step in self.steps:

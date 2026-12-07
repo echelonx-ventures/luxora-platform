@@ -12,7 +12,10 @@ import urllib.parse
 import requests
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
-from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature, encode_dss_signature
+from cryptography.hazmat.primitives.asymmetric.utils import (
+    decode_dss_signature,
+    encode_dss_signature,
+)
 
 IDENTITY = os.environ.get("UCOS_IDENTITY_URL", "http://identity:8080").rstrip("/")
 IDENTITY_ADMIN = os.environ.get("UCOS_IDENTITY_ADMIN_URL", "http://identity:8081").rstrip("/")
@@ -112,8 +115,8 @@ def login_code(client_id: str, email: str, password: str, scope: str) -> tuple[s
                 return q["code"][0], verifier
             r = browser.get(loc, allow_redirects=False, timeout=30)
             continue
-        m = re.search(r'<form[^>]*method="post"[^>]*action="([^"]*)"', r.text, re.I) or \
-            re.search(r'<form[^>]*action="([^"]*)"[^>]*method="post"', r.text, re.I)
+        m = re.search(r'<form[^>]*method="post"[^>]*action="([^"]*)"', r.text, re.IGNORECASE) or \
+            re.search(r'<form[^>]*action="([^"]*)"[^>]*method="post"', r.text, re.IGNORECASE)
         if r.status_code == 200 and m:
             action = urllib.parse.urljoin(r.url, html.unescape(m.group(1)))
             r = browser.post(action, data={"login": email, "password": password}, allow_redirects=False, timeout=30)

@@ -8,9 +8,8 @@ import uuid
 
 import requests
 import yaml
-from jsonschema import Draft202012Validator
-
 from conftest import CONTRACTS, contract_schema, unique_tenant, wait_for
+from jsonschema import Draft202012Validator
 from tokens import request, token
 
 ECHO_SCOPES = ("ucos:echo:read", "ucos:echo:write")

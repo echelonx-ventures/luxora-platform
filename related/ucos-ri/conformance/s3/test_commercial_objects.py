@@ -10,8 +10,7 @@ import random
 import threading
 
 import pytest
-
-from commerce import (META, Principal, SCOPES, fixtures, install_std, ok, problem, unique)
+from commerce import META, Principal, fixtures, install_std, ok, problem, unique
 
 ORG = "urn:ucos:{t}:party:acme-org"
 
@@ -181,7 +180,7 @@ def iso(d):
 def test_validity_overlap_and_supersede(env):
     """INV-COB-2 / RUL-COB-1: identical scope may not overlap in time unless superseding, which closes the earlier entry."""
     o = product(env)
-    t0 = datetime.datetime(2030, 1, 1, tzinfo=datetime.timezone.utc)
+    t0 = datetime.datetime(2030, 1, 1, tzinfo=datetime.UTC)
     o = ok(set_value(env, o, "shortName", {"default": "v1"}, [eq("market", "eu")], validFrom=iso(t0)), 201)
     problem(set_value(env, o, "shortName", {"default": "v2"}, [eq("market", "eu")], validFrom=iso(t0 + datetime.timedelta(days=30))),
             409, "E-COB-SCOPE-OVERLAP")

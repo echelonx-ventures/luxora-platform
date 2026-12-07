@@ -26,8 +26,9 @@ import hmac
 import json
 import secrets
 import threading
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from typing import Any, Callable, Iterable, Optional
+from typing import Any
 
 from .errors import AuthenticationError
 
@@ -74,10 +75,10 @@ class TokenSigner:
 
     def __init__(
         self,
-        secret: Optional[bytes] = None,
+        secret: bytes | None = None,
         *,
         ttl_seconds: int = DEFAULT_TTL_SECONDS,
-        now: Optional[Callable[[], int]] = None,
+        now: Callable[[], int] | None = None,
     ) -> None:
         if ttl_seconds <= 0:
             raise ValueError("token ttl_seconds must be positive")
@@ -96,8 +97,8 @@ class TokenSigner:
         tenant_id: str,
         roles: Iterable[str],
         *,
-        scopes: Optional[Iterable[str]] = None,
-        ttl_seconds: Optional[int] = None,
+        scopes: Iterable[str] | None = None,
+        ttl_seconds: int | None = None,
     ) -> str:
         """Sign a token for ``subject`` carrying exactly these roles.
 

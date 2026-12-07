@@ -126,7 +126,7 @@ def add_items(items, known, props, req, notes):
 
 def field(spec, known):
     """Parse one brace-list item like `entries[] (summary)`, `basedOn?`, `ucosversion per subject`."""
-    m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)(\[\])?(\?)?\s*(?::\s*(.*))?(.*)$", spec.strip(), re.S)
+    m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)(\[\])?(\?)?\s*(?::\s*(.*))?(.*)$", spec.strip(), re.DOTALL)
     if not m:
         return None
     name, arr, opt, typ, rest = m.groups()
@@ -317,7 +317,7 @@ def asyncapi(dom):
     channels, operations, messages = {}, {}, {}
     for ev in dom.get("events") or []:
         t = ev["type"]
-        _, ctx, agg, name, ver = t.split(".")
+        _, _ctx, agg, name, _ver = t.split(".")
         key = re.sub(r"[^A-Za-z0-9]", "_", t)
         payload = brace_object(ev["payload"], known) if str(ev.get("payload", "")).startswith("{") \
             else {"description": str(ev.get("payload", ""))}
