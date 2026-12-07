@@ -16,13 +16,13 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.commercial_intelligence.errors import LicensingError
 from platform.foundation.contracts import content_hash
 from typing import Any
 
 
-class LicenseModel(str, Enum):
+class LicenseModel(StrEnum):
     """The closed licence-model vocabulary."""
 
     PERPETUAL = "perpetual"

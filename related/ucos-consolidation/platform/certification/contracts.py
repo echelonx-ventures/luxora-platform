@@ -46,7 +46,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from platform.certification.errors import CertificationContractError
 from platform.foundation.contracts import (
     Contract,
@@ -88,7 +88,7 @@ ConsoleCriterionSeverity = CriterionSeverity
 ConsoleCriterionStatus = CriterionStatus
 
 
-class CertificationAction(str, Enum):
+class CertificationAction(StrEnum):
     """The governed (read-only) certification-console verbs.
 
     Every action requires only :data:`Permission.READ` on the ``certification-ledger``

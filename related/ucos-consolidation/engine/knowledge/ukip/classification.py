@@ -28,7 +28,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.knowledge.model import KnowledgeAuthority, KnowledgeKind, Lifecycle
@@ -46,7 +46,7 @@ DEFAULT_OWNER = "UCOS-KNOWLEDGE-AUTHORITY"
 DEFAULT_VERSION = "1.0.0"
 
 
-class Facet(str, Enum):
+class Facet(StrEnum):
     """The six facets a complete classification decides."""
 
     KIND = "kind"

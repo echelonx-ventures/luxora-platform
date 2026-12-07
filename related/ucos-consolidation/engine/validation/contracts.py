@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import TYPE_CHECKING, Any
 
 from engine.validation.errors import ValidationSubjectError
@@ -33,21 +33,21 @@ if TYPE_CHECKING:  # pragma: no cover - typing only
 VALIDATION_CONTRACT_VERSION = "1.0.0"
 
 
-class Severity(str, Enum):
+class Severity(StrEnum):
     """Whether a failing check blocks acceptance or is merely advisory."""
 
     BLOCKING = "blocking"
     ADVISORY = "advisory"
 
 
-class CheckStatus(str, Enum):
+class CheckStatus(StrEnum):
     """The outcome of a single validation check."""
 
     PASS = "pass"  # noqa: S105 — enum member, not a credential
     FAIL = "fail"
 
 
-class Verdict(str, Enum):
+class Verdict(StrEnum):
     """The aggregate verdict of a validation report."""
 
     PASS = "pass"  # noqa: S105 — enum member, not a credential

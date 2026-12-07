@@ -820,8 +820,7 @@ def vocabulary_is_not_hardcoded(probe: Probe) -> list[str]:
         for node in ast.walk(tree):
             for literal, how in _vocabulary_decisions(node, members):
                 problems.append(
-                    f"{name} {how} the vocabulary member {literal!r}; it belongs in the "
-                    "declaration"
+                    f"{name} {how} the vocabulary member {literal!r}; it belongs in the declaration"
                 )
     return sorted(problems)
 

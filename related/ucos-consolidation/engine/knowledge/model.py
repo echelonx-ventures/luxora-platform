@@ -23,7 +23,7 @@ future values fail loudly rather than silently, while remaining a single edit
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.knowledge.errors import (
@@ -37,7 +37,7 @@ from engine.knowledge.errors import (
 from engine.uckp.canonical import canonical_json, content_hash
 
 
-class KnowledgeKind(str, Enum):
+class KnowledgeKind(StrEnum):
     """Part 01 — the universal taxonomy of what a canonical object *is*."""
 
     FACT = "fact"
@@ -70,7 +70,7 @@ class KnowledgeKind(str, Enum):
             ) from exc
 
 
-class KnowledgeAuthority(str, Enum):
+class KnowledgeAuthority(StrEnum):
     """Part 02 — the authority tier a canonical object carries (ordered)."""
 
     CONSTITUTIONAL = "constitutional"
@@ -105,7 +105,7 @@ _AUTHORITY_ORDER: dict[KnowledgeAuthority, int] = {
 }
 
 
-class Lifecycle(str, Enum):
+class Lifecycle(StrEnum):
     """Part 12 — the ten canonical lifecycle stages of a knowledge object."""
 
     DRAFT = "draft"
@@ -183,7 +183,7 @@ _ACTIVE_STAGES: frozenset[Lifecycle] = frozenset(
 )
 
 
-class RelationType(str, Enum):
+class RelationType(StrEnum):
     """Part 05 — the canonical, bidirectional knowledge-graph relationship types."""
 
     DEPENDS_ON = "depends-on"

@@ -21,7 +21,7 @@ from __future__ import annotations
 import hashlib
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import ContractRef, content_hash
 from platform.universal_assimilation.errors import (
     AssimilationContractError,
@@ -337,7 +337,7 @@ class AssimilationUnit:
         return content_hash(self.to_dict())
 
 
-class AssimilationState(str, Enum):
+class AssimilationState(StrEnum):
     """The closed, total state machine of assimilation."""
 
     DISCOVERED = "discovered"

@@ -968,9 +968,9 @@ def test_the_real_plan_holds_one_node_per_planning_entity_and_no_other(
     snapshot = engine.state_engine().snapshot()
     planning = {e.subject_id for e in snapshot.entities if is_plan_entity(e)}
     assert {n.node_id for n in plan.nodes} == planning
-    assert len(plan.nodes) < len(
-        snapshot.entities
-    ), "the snapshot holds populations that belong to other authorities"
+    assert len(plan.nodes) < len(snapshot.entities), (
+        "the snapshot holds populations that belong to other authorities"
+    )
     assert set(plan.kinds()) <= set(PLAN_KINDS)
 
 

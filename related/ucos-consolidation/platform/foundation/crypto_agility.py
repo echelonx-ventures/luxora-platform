@@ -28,7 +28,7 @@ from __future__ import annotations
 import hashlib
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.canonical import (
     CCF_DEFAULT_PROFILE,
     CanonicalProfile,
@@ -60,7 +60,7 @@ def _hash_bytes(algorithm: str, data: bytes) -> str:
     return digest.hexdigest()
 
 
-class AlgorithmStatus(str, Enum):
+class AlgorithmStatus(StrEnum):
     """The lifecycle of a registered algorithm (append-only, AIF-L17)."""
 
     ACTIVE = "active"

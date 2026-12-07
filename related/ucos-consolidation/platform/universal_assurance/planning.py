@@ -41,7 +41,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import content_hash
 from platform.universal_assurance.contracts import (
     AssuranceStage,
@@ -69,7 +69,7 @@ FACT_REPOSITORY_TRUTH = "repository_truth"
 REASON_UNSATISFIABLE = "unsatisfiable-obligation"
 
 
-class PlanKind(str, Enum):
+class PlanKind(StrEnum):
     """Which owned planning capability produced a plan."""
 
     VALIDATION = "validation"

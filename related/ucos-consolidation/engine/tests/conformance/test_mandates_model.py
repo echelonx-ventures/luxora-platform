@@ -104,9 +104,9 @@ def test_the_absent_five_are_neither_a_facet_nor_a_module() -> None:
     named for it. Either alone would let a real answer read as missing."""
     facet_names = {facet.value.replace("-", "") for facet in Facet}
     for mandate, concept in CONSTITUTION_ABSENT.items():
-        assert (
-            concept.replace(" ", "") not in facet_names
-        ), f"{mandate}: {concept!r} is declared absent but a facet is named for it"
+        assert concept.replace(" ", "") not in facet_names, (
+            f"{mandate}: {concept!r} is declared absent but a facet is named for it"
+        )
     assert_named_by_nothing("QM-CONST", CONSTITUTION_ABSENT)
 
 
@@ -391,12 +391,12 @@ def test_no_facet_asks_why_or_for_whom() -> None:
     """NON-VACUITY for the other two tiers, and the sharpest statement of the Purpose gap:
     of thirty-three questions the law declares, not one begins with Why."""
     questions = [facet.question.lower() for facet in Facet]
-    assert not [
-        q for q in questions if q.startswith("why")
-    ], "a facet now asks Why; the WHY section is no longer unanswered entire"
-    assert not [
-        q for q in questions if "for whom" in q or "benefit" in q
-    ], "a facet now asks who a thing is for; the beneficiary questions have an answer"
+    assert not [q for q in questions if q.startswith("why")], (
+        "a facet now asks Why; the WHY section is no longer unanswered entire"
+    )
+    assert not [q for q in questions if "for whom" in q or "benefit" in q], (
+        "a facet now asks who a thing is for; the beneficiary questions have an answer"
+    )
 
 
 def test_the_purpose_gap_is_the_same_one_three_other_sections_record() -> None:
@@ -533,9 +533,9 @@ def test_the_three_unanswered_questions_are_normative_future_or_improvement() ->
     this question is answered and the tier is wrong."""
     from engine.tests.conformance.test_mandates_prd import SELF_NEAR_MISS
 
-    assert (
-        "PRD-SELF/SELF-11" in SELF_NEAR_MISS
-    ), "Self Optimizing now exists; QM-HOW/HW-14 has an instrument and must be re-tiered"
+    assert "PRD-SELF/SELF-11" in SELF_NEAR_MISS, (
+        "Self Optimizing now exists; QM-HOW/HW-14 has an instrument and must be re-tiered"
+    )
     assert set(QUESTION_UNANSWERED_2) == {
         "QM-WHAT/WT-06",
         "QM-WHAT/WT-07",
@@ -603,9 +603,9 @@ def test_models_are_the_twenty_the_master_index_declares() -> None:
     )
 
     assert OUTPUT_VIA_SECTION["QM-OUT/OU-05"] == "MI-003"
-    assert (
-        len(UNIVERSAL_MODEL) + len(UNIVERSAL_MODEL_ABSENT) == 20
-    ), "MI-003 no longer accounts for twenty models; the output row rests on that section"
+    assert len(UNIVERSAL_MODEL) + len(UNIVERSAL_MODEL_ABSENT) == 20, (
+        "MI-003 no longer accounts for twenty models; the output row rests on that section"
+    )
 
 
 def test_robots_and_organizations_are_admitted_not_built() -> None:
@@ -619,9 +619,9 @@ def test_robots_and_organizations_are_admitted_not_built() -> None:
     from engine.kernel.kernel import MetaKernel
 
     domains = {label.lower() for label in section("MI-017").values()}
-    assert (
-        "robotics" in domains
-    ), "Robotics is no longer a target domain; the Robots output may be construction after all"
+    assert "robotics" in domains, (
+        "Robotics is no longer a target domain; the Robots output may be construction after all"
+    )
     assert "company" in PROHIBITED_TOKENS, (
         "`company` is no longer refused, so Organizations could be seeded as a concrete "
         "market and this row must be re-decided"
@@ -645,12 +645,12 @@ def test_everything_and_the_future_entries_are_not_outputs() -> None:
     products where the document states a totality and an openness."""
     mandates = section("QM-OUT")
     labels = list(mandates.values())
-    assert (
-        labels[0] == "Everything"
-    ), f"the outputs no longer open with the totality word: {labels[0]!r}"
-    assert (
-        labels[-1] == "Unknown Future Projections"
-    ), f"the outputs no longer close with the openness claim: {labels[-1]!r}"
+    assert labels[0] == "Everything", (
+        f"the outputs no longer open with the totality word: {labels[0]!r}"
+    )
+    assert labels[-1] == "Unknown Future Projections", (
+        f"the outputs no longer close with the openness claim: {labels[-1]!r}"
+    )
     for mandate in OUTPUT_TOTALITY_AND_OPENNESS:
         assert mandate not in OUTPUT_INSTRUMENT
         assert mandate not in OUTPUT_MARKET_SHAPED

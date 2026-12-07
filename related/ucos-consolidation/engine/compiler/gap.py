@@ -13,13 +13,13 @@ stage that raised it, so identical failures produce identical reports.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.compiler.errors import CompilerError
 
 
-class Stage(str, Enum):
+class Stage(StrEnum):
     """The deterministic pipeline stages (IMP-007 §3)."""
 
     PARSE = "parse"

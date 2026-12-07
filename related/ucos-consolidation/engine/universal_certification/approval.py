@@ -18,7 +18,7 @@ of actions over an identical decision reproduces an identical chain of record ha
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.foundation.obs.logging import get_logger
@@ -32,7 +32,7 @@ _logger = get_logger("universal_certification.approval")
 GENESIS_HASH = "0" * 64
 
 
-class ApprovalState(str, Enum):
+class ApprovalState(StrEnum):
     """The lifecycle state of a certificate's approval."""
 
     DRAFT = "draft"
@@ -42,7 +42,7 @@ class ApprovalState(str, Enum):
     WITHDRAWN = "withdrawn"
 
 
-class ApprovalAction(str, Enum):
+class ApprovalAction(StrEnum):
     """A governed approval-workflow transition verb."""
 
     SUBMIT = "submit"

@@ -24,7 +24,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import ContractRef, content_hash
 from platform.universal_ownership.errors import OwnershipContractError
 from typing import Any
@@ -39,7 +39,7 @@ OWNERSHIP_CONTRACT_VERSION = "1.0.0"
 UNASSIGNED_OWNER = "UNASSIGNED"
 
 
-class EvidenceKind(str, Enum):
+class EvidenceKind(StrEnum):
     """The kinds of ownership evidence a provider may produce."""
 
     DECLARED_ASSIGNMENT = "declared-assignment"
@@ -84,7 +84,7 @@ CORROBORATIVE_EVIDENCE_KINDS: tuple[EvidenceKind, ...] = (
 )
 
 
-class OwnershipStanding(str, Enum):
+class OwnershipStanding(StrEnum):
     """The standing of a subject's ownership after determination."""
 
     DECLARED = "declared"
@@ -113,7 +113,7 @@ RULE_SOLE_DECLARATION = "SOLE-CONSTITUTIVE-DECLARATION"
 RULE_CONTEST_SETTLED = "CONTEST-SETTLED-BY-DECLARED-PRECEDENCE"
 
 
-class OwnershipGranularity(str, Enum):
+class OwnershipGranularity(StrEnum):
     """At what grain an owner is named. Declared per project, never assumed.
 
     Some projects hold ownership at the level of a governing **authority**: whichever

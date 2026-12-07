@@ -30,7 +30,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.universal_provider.errors import ProviderConstitutionError
 from typing import Any
 
@@ -50,7 +50,7 @@ PROVIDER_INTERFACE_VERSION = "1.0.0"
 PROVIDER_FRAMEWORK_OWNER = "TERMINAL-04"
 
 
-class ProviderOperation(str, Enum):
+class ProviderOperation(StrEnum):
     """The complete constitutional operation surface (PC-01).
 
     Six operations span every provider concern that has ever been asked of a

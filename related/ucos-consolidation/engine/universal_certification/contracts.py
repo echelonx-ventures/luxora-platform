@@ -28,7 +28,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import TYPE_CHECKING, Any
 
 from engine.uckp.canonical import canonical_json, content_hash
@@ -62,41 +62,41 @@ DISCLOSURE_CHECK_ID = "provisional-state-disclosure"
 # --------------------------------------------------------------------------- #
 
 
-class RuleSeverity(str, Enum):
+class RuleSeverity(StrEnum):
     """Whether a failing certification rule blocks certification or is advisory."""
 
     BLOCKING = "blocking"
     ADVISORY = "advisory"
 
 
-class RuleStatus(str, Enum):
+class RuleStatus(StrEnum):
     """The outcome of a single certification rule."""
 
     PASS = "pass"  # noqa: S105 — enum member, not a credential
     FAIL = "fail"
 
 
-class CertificationStatus(str, Enum):
+class CertificationStatus(StrEnum):
     """The aggregate verdict of a certification determination (fail-closed)."""
 
     CERTIFIED = "certified"
     NOT_CERTIFIED = "not-certified"
 
 
-class CertificationClass(str, Enum):
+class CertificationClass(StrEnum):
     """What a universal certificate attests. It records **readiness only**."""
 
     UNIVERSAL_READINESS = "universal-readiness"
 
 
-class ComplianceStatus(str, Enum):
+class ComplianceStatus(StrEnum):
     """The conformance verdict of a compliance frame or aggregate report."""
 
     CONFORMANT = "conformant"
     NON_CONFORMANT = "non-conformant"
 
 
-class MeasurementComparator(str, Enum):
+class MeasurementComparator(StrEnum):
     """How a measured value is compared to its threshold to decide satisfaction."""
 
     GE = "ge"  # value >= threshold

@@ -35,7 +35,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field, replace
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.knowledge.model import (
@@ -61,7 +61,7 @@ KNOWLEDGE_ID_PREFIX = "UKID"
 KNOWLEDGE_ID_DIGEST_LEN = 12
 
 
-class ProviderKind(str, Enum):
+class ProviderKind(StrEnum):
     """UKIP Part 01 — the open taxonomy of knowledge origins.
 
     Deliberately *kinds*, not providers: the platform admits an unbounded number of

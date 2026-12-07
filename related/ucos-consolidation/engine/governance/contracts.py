@@ -28,7 +28,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import TYPE_CHECKING, Any
 
 from engine.acceptance.contracts import canonical_json, content_hash
@@ -60,7 +60,7 @@ GOVERNANCE_STAGES: tuple[str, ...] = (
 )
 
 
-class GovernanceStatus(str, Enum):
+class GovernanceStatus(StrEnum):
     """The aggregate verdict of a repository governance determination (fail-closed)."""
 
     GOVERNED = "governed"

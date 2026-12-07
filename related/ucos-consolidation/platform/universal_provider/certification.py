@@ -21,7 +21,7 @@ serve. Incomplete evidence is neither treated as failure nor promoted to suffici
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.universal_provider.constitution import (
     PROVIDER_CONSTITUTION_ID,
     PROVIDER_CONSTITUTION_VERSION,
@@ -49,7 +49,7 @@ PROVIDER_CERTIFICATION_STANDARD = "UCOS-PROVIDER-CERTIFICATION-STANDARD"
 SEAL_LENGTH = 16
 
 
-class CertificationTier(str, Enum):
+class CertificationTier(StrEnum):
     """What a certificate attests — and therefore what it permits.
 
     * ``UNIVERSAL``   — every constitutional gate passed. Authorizes activation.

@@ -17,7 +17,7 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.commercial_intelligence.errors import DocumentationError
 from platform.foundation.contracts import content_hash
 from typing import Any
@@ -25,7 +25,7 @@ from typing import Any
 _SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 
 
-class DocumentKind(str, Enum):
+class DocumentKind(StrEnum):
     """The closed business-document vocabulary, in canonical order."""
 
     OVERVIEW = "overview"

@@ -7,21 +7,21 @@
   "evidence_class": "IMPROVEMENT",
   "may_influence_certification": false,
   "observation": {
-    "total_objects": 7178,
+    "total_objects": 8059,
     "by_object_class": {
-      "CONFIGURATION_OBJECT": 40,
-      "DATA_OBJECT": 143,
+      "CONFIGURATION_OBJECT": 88,
+      "DATA_OBJECT": 255,
       "DOCUMENT_ARTIFACT": 1691,
-      "EXCLUDED_DOCUMENT": 2952,
-      "EXECUTABLE_OBJECT": 1387,
-      "TEST_OBJECT": 909,
+      "EXCLUDED_DOCUMENT": 3143,
+      "EXECUTABLE_OBJECT": 1798,
+      "TEST_OBJECT": 1028,
       "TOOLING_OBJECT": 56
     },
     "by_lifecycle": {
-      "AUTHORED": 6765,
+      "AUTHORED": 7646,
       "GENERATED": 413
     },
-    "distinct_owners": 300,
+    "distinct_owners": 349,
     "top_owners": [
       {
         "owner": "00-BOOK/PORTAL",
@@ -33,11 +33,19 @@
       },
       {
         "owner": "engine/tests",
-        "objects": 356
+        "objects": 357
       },
       {
         "owner": "platform/tests",
         "objects": 352
+      },
+      {
+        "owner": "Guidance",
+        "objects": 179
+      },
+      {
+        "owner": "Quality",
+        "objects": 174
       },
       {
         "owner": "service/_evidence",
@@ -54,18 +62,10 @@
       {
         "owner": "application/_evidence",
         "objects": 110
-      },
-      {
-        "owner": "UCOS-USIS-WAVE2",
-        "objects": 102
-      },
-      {
-        "owner": "service",
-        "objects": 92
       }
     ],
     "objects_with_dependencies": 2119,
-    "dependency_edges": 10888,
+    "dependency_edges": 10889,
     "producers_bound_to_outputs": 51,
     "retired_identities": 8
   },

@@ -36,7 +36,7 @@ state, and hold no secret material (SEC-04).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.administration.errors import AdministrationContractError
 from platform.foundation.contracts import (
     Contract,
@@ -56,7 +56,7 @@ ADMINISTRATION_CONTRACT_VERSION = "1.0.0"
 ADMINISTRATION_GROUP = CapabilityGroup.ADMINISTRATION_POLICY
 
 
-class AdministrativeScope(str, Enum):
+class AdministrativeScope(StrEnum):
     """The boundary an administrative action addresses."""
 
     PLATFORM = "platform"
@@ -64,7 +64,7 @@ class AdministrativeScope(str, Enum):
     WORKSPACE = "workspace"
 
 
-class AdministrativeDomain(str, Enum):
+class AdministrativeDomain(StrEnum):
     """The administrative subject area of an action (audit categorization only)."""
 
     CONTEXT = "context"
@@ -80,7 +80,7 @@ class AdministrativeDomain(str, Enum):
     SEARCH = "search"
 
 
-class AdministrativeAction(str, Enum):
+class AdministrativeAction(StrEnum):
     """The operational administrative verbs (each maps to one identity permission)."""
 
     INSPECT = "inspect"
@@ -91,7 +91,7 @@ class AdministrativeAction(str, Enum):
     ACTIVATE = "activate"
 
 
-class OperationalState(str, Enum):
+class OperationalState(StrEnum):
     """The operational lifecycle state an administered resource occupies.
 
     ``decommissioned`` is terminal. This models *operational administration* only —

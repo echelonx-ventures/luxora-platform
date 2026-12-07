@@ -32,7 +32,7 @@ state, and hold no secret material (SEC-04).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import (
     Contract,
     ContractRef,
@@ -52,7 +52,7 @@ PORTAL_CONTRACT_VERSION = "1.0.0"
 PORTAL_HOME_PATH = "/"
 
 
-class PortalSection(str, Enum):
+class PortalSection(StrEnum):
     """The coarse grouping a navigable surface appears under in the portal shell.
 
     The sections encode the mission's distinct navigation categories: the primary
@@ -193,7 +193,7 @@ def default_portal_surfaces() -> tuple[PortalSurface, ...]:
     return tuple(surfaces)
 
 
-class EntityKind(str, Enum):
+class EntityKind(StrEnum):
     """The platform entity types global search spans (acceptance: ≥4 kinds).
 
     Each kind is authorized by exactly one §3.2 capability group (see

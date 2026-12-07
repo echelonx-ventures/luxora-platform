@@ -24,14 +24,14 @@ Design (IMP-007 §5 determinism; SEC-04 secrets by reference; fail-closed):
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import content_hash
 from platform.foundation.identity import Principal
 from platform.identity.errors import SessionError
 from typing import Any
 
 
-class SessionStatus(str, Enum):
+class SessionStatus(StrEnum):
     """The effective status of a session at a given logical time."""
 
     ACTIVE = "active"

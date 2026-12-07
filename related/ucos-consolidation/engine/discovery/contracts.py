@@ -25,7 +25,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.discovery.errors import DiscoveryDimensionError
@@ -39,7 +39,7 @@ from engine.uckp.canonical import canonical_json, content_hash
 DISCOVERY_CONTRACT_VERSION = "1.0.0"
 
 
-class DiscoveryKind(str, Enum):
+class DiscoveryKind(StrEnum):
     """The eight universal discovery dimensions (UCOS-EPIC-003).
 
     Every dimension is discovered *from the registry substrate* — never from

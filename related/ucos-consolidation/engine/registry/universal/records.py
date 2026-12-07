@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.foundation.contracts.contract import Version
@@ -31,7 +31,7 @@ from engine.registry.universal.identity import (
 )
 
 
-class RegistrationState(str, Enum):
+class RegistrationState(StrEnum):
     """The lifecycle state of a single registered version (append-only)."""
 
     ACTIVE = "ACTIVE"
@@ -40,7 +40,7 @@ class RegistrationState(str, Enum):
     RETIRED = "RETIRED"
 
 
-class AuditAct(str, Enum):
+class AuditAct(StrEnum):
     """The governed acts recorded on the append-only audit trail."""
 
     REGISTER = "REGISTER"

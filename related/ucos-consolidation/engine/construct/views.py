@@ -410,8 +410,7 @@ def discover(registry: ConstructRegistry) -> tuple[Construct, ...]:
                 registry,
                 natural_key=discovery_key(registry, construct.identity),
                 opportunity=(
-                    f"{source.opportunity} "
-                    f"[{construct.kind}: {construct.presentation.natural_key}]"
+                    f"{source.opportunity} [{construct.kind}: {construct.presentation.natural_key}]"
                 ),
                 priority=source.priority,
                 impact=source.impact,

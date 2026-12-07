@@ -20,7 +20,7 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.commercial_intelligence.errors import ProductError
 from platform.foundation.contracts import content_hash
 from typing import Any
@@ -32,7 +32,7 @@ SKU_PATTERN = re.compile(r"^[A-Z0-9]+(?:[-.][A-Z0-9]+)*$")
 VERSION_PATTERN = re.compile(r"^\d+\.\d+\.\d+$")
 
 
-class ProductState(str, Enum):
+class ProductState(StrEnum):
     """The closed product lifecycle vocabulary, in lifecycle order."""
 
     PROPOSED = "proposed"

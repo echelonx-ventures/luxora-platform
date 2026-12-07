@@ -138,8 +138,7 @@ def _has_history(authority: EvolutionAuthority, chain: EvolutionChain) -> tuple[
     if missing:
         return False, f"{len(missing)} objects are absent from the history projection"
     return True, (
-        f"{len(rehydrated)} records projected and rehydrated under "
-        f"{authority.history.ledger_home}"
+        f"{len(rehydrated)} records projected and rehydrated under {authority.history.ledger_home}"
     )
 
 

@@ -66,7 +66,7 @@ def _render(report: dict[str, Any]) -> str:
     for law in report["laws"]:
         mark = "  " if law["status"] != REFUSED else "!!"
         lines.append(
-            f"  {mark} {law['law']}  {law['name']:44s} " f"{law['measured']:>6} / {law['ceiling']}"
+            f"  {mark} {law['law']}  {law['name']:44s} {law['measured']:>6} / {law['ceiling']}"
         )
         if law["status"] == REFUSED:
             lines.append(f"       {law['detail']}")

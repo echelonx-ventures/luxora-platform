@@ -26,7 +26,7 @@ import shlex
 import subprocess  # noqa: S404 - declared verification commands, never user input
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from platform.foundation.contracts import content_hash
 from platform.universal_foundation.conformance import (
@@ -44,7 +44,7 @@ CATALOG_DIRNAME = "catalog"
 DEFAULT_FREEZE_FILENAME = "foundation-freeze.json"
 
 
-class CriterionKind(str, Enum):
+class CriterionKind(StrEnum):
     """The kinds of evidence a freeze criterion may be discharged by.
 
     The set is closed on purpose: a criterion whose evidence has no declared kind cannot be
@@ -83,7 +83,7 @@ class CriterionKind(str, Enum):
         raise FoundationFreezeError("criterion kind must be a string", subject=subject)
 
 
-class CriterionVerdict(str, Enum):
+class CriterionVerdict(StrEnum):
     """The outcome of one freeze criterion."""
 
     READY = "READY"

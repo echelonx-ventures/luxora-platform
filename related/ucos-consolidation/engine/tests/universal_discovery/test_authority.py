@@ -301,6 +301,6 @@ def test_the_real_repository_needs_no_authority_of_last_resort() -> None:
 
     omega = surface.build(".")
     last_resort = [a.path for a in omega.artifacts if a.authority_rule == authority.RULE_REPOSITORY]
-    assert (
-        not last_resort
-    ), f"{len(last_resort)} artifacts fell through to the unconditional rule: {last_resort[:10]}"
+    assert not last_resort, (
+        f"{len(last_resort)} artifacts fell through to the unconditional rule: {last_resort[:10]}"
+    )

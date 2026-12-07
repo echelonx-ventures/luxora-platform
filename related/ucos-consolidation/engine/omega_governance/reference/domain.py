@@ -677,8 +677,7 @@ STORAGE_DOMAIN = ReferenceDomain(
         Field(
             "provider",
             "STORAGE_PROVIDER",
-            description="Filesystem, object store, database, "
-            "graph and ledger are registrations.",
+            description="Filesystem, object store, database, graph and ledger are registrations.",
         ),
         Field("locator", "OPAQUE_STRING"),
     ),

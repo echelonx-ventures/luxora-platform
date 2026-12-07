@@ -31,7 +31,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.canonical import CanonicalProfile, content_digest
 from platform.foundation.dependencies import DependencyGraph
 from platform.foundation.errors import DerivationError, DerivationPurityError
@@ -49,7 +49,7 @@ DERIVATION_LEDGER_FORMAT = "ucos-derivation-ledger/1.0.0"
 Deriver = Callable[[Mapping[str, Any]], Any]
 
 
-class InputKind(str, Enum):
+class InputKind(StrEnum):
     """The truth-kind of a derivation input (AX-01 bifurcation of truth)."""
 
     SOURCE = "source"  # raw source material

@@ -26,7 +26,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.foundation.contracts.contract import Contract, Version
@@ -35,14 +35,14 @@ from engine.knowledge.integration.errors import IntentError
 from engine.knowledge.model import KnowledgeAuthority, KnowledgeKind, Lifecycle
 
 
-class Operation(str, Enum):
+class Operation(StrEnum):
     """What a capability intends to do to the canonical corpus."""
 
     CREATE = "create"
     MODIFY = "modify"
 
 
-class DiscoveryPhase(str, Enum):
+class DiscoveryPhase(StrEnum):
     """The constitutional phase that mandates a discovery pass before it proceeds.
 
     Discovery is deterministic and mandatory *before* each of these (Deliverable 2):
@@ -57,7 +57,7 @@ class DiscoveryPhase(str, Enum):
     GOVERNANCE = "governance"
 
 
-class Disposition(str, Enum):
+class Disposition(StrEnum):
     """The reuse-engine determination for an intent (Deliverable 5), ordered.
 
     Creation is the *last resort*: an intent is reused, extended, or composed from
@@ -70,7 +70,7 @@ class Disposition(str, Enum):
     CREATE = "create"
 
 
-class SequenceStage(str, Enum):
+class SequenceStage(StrEnum):
     """The ten ordered stages of the constitutional execution path (final deliverable).
 
     Discover -> Analyze -> Reuse -> Extend -> Compose -> Create (only if necessary)
@@ -89,7 +89,7 @@ class SequenceStage(str, Enum):
     EVOLVE = "evolve"
 
 
-class ConstitutionalLayer(str, Enum):
+class ConstitutionalLayer(StrEnum):
     """Every canonical UCOS layer the UKDA integrates with (Deliverable 1 scope)."""
 
     CONSTITUTION = "constitution"

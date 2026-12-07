@@ -27,7 +27,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.knowledge.cko import DecisionRecord
@@ -61,7 +61,7 @@ ASSIMILATION_VERSION = "1.0.0"
 ASSIMILATOR_ACTOR = "ukip-assimilator"
 
 
-class Disposition(str, Enum):
+class Disposition(StrEnum):
     """What happened to a single contribution."""
 
     HOMED = "homed"

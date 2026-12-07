@@ -28,13 +28,13 @@ reproducible and auditable (OP-C3).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.blueprints.errors import BlueprintAssociationError
 from platform.foundation.contracts import content_hash
 from typing import Any
 
 
-class BlueprintAssociationKind(str, Enum):
+class BlueprintAssociationKind(StrEnum):
     """The typed external references a blueprint may bind **by reference**.
 
     ``WORKSPACE`` / ``PROJECT`` (EPIC-004/005), ``REQUEST`` (EPIC-007),

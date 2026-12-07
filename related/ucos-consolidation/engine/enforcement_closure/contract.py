@@ -436,8 +436,7 @@ def _workflow_defects(name: str, text: str) -> list[str]:
     for job, dependency in needed:
         if dependency not in known:
             found.append(
-                f"{name}: job {job!r} needs {dependency!r}, which this workflow does not "
-                f"declare"
+                f"{name}: job {job!r} needs {dependency!r}, which this workflow does not declare"
             )
     return found
 
@@ -680,15 +679,15 @@ IDENTITY_MUTATIONS: Mapping[
     str, tuple[Callable[[dict[str, Any]], bool], Callable[[dict[str, Any]], None]]
 ] = {
     "flip the first law's blocking flag": (
-        lambda d: isinstance(d.get("laws"), list)
-        and bool(d["laws"])
-        and "blocking" in d["laws"][0],
+        lambda d: (
+            isinstance(d.get("laws"), list) and bool(d["laws"]) and "blocking" in d["laws"][0]
+        ),
         lambda d: d["laws"][0].__setitem__("blocking", not d["laws"][0]["blocking"]),
     ),
     "rewrite the first law's statement": (
-        lambda d: isinstance(d.get("laws"), list)
-        and bool(d["laws"])
-        and "statement" in d["laws"][0],
+        lambda d: (
+            isinstance(d.get("laws"), list) and bool(d["laws"]) and "statement" in d["laws"][0]
+        ),
         lambda d: d["laws"][0].__setitem__(
             "statement", "this law now says something else entirely"
         ),

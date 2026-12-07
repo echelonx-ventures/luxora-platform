@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.commercial_intelligence.contracts import BASIS_POINTS_SCALE, Money, sum_money
 from platform.commercial_intelligence.errors import CustomerError
 from platform.commercial_intelligence.licensing import LicenseRegister
@@ -23,7 +23,7 @@ from platform.foundation.contracts import content_hash
 from typing import Any
 
 
-class CustomerSegment(str, Enum):
+class CustomerSegment(StrEnum):
     """The closed customer-lifecycle segment vocabulary."""
 
     PROSPECT = "prospect"

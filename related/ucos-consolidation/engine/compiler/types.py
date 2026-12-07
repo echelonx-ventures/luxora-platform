@@ -12,12 +12,12 @@ no target semantics beyond the declared blueprint type.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 
 from engine.compiler.errors import CompilationError
 
 
-class DataType(str, Enum):
+class DataType(StrEnum):
     """The closed set of abstract attribute types a BP-DATA blueprint may declare."""
 
     STRING = "string"

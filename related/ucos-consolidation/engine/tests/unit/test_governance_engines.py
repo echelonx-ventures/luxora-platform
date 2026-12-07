@@ -371,9 +371,9 @@ def test_both_stage_call_sites_pass_the_resolved_budget() -> None:
         "a run_stage call site does not pass the resolved budget; one of the two paths "
         "that executes a stage is still deciding its own limit"
     )
-    assert (
-        "            timeout=3600," not in source
-    ), "the subprocess call still carries a hardcoded budget"
+    assert "            timeout=3600," not in source, (
+        "the subprocess call still carries a hardcoded budget"
+    )
 
 
 # --- P0-LIFECYCLE-CLOSURE-001: an absent instrument is refused, not published as zero ---
@@ -451,6 +451,6 @@ def test_nothing_is_emitted_on_the_refusing_path() -> None:
     ).read_text("utf-8")
     run_call = source.index("artifacts = run(")
     assert source.index("except Abort as exc:") > run_call
-    assert source.index("written = [rel(emit(") > source.index(
-        "except Abort as exc:"
-    ), "an emit() precedes the Abort handler, so a refused run can still write"
+    assert source.index("written = [rel(emit(") > source.index("except Abort as exc:"), (
+        "an emit() precedes the Abort handler, so a refused run can still write"
+    )

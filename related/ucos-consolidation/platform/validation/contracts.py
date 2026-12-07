@@ -43,7 +43,7 @@ state, and hold no secret material (SEC-04).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import (
     Contract,
     ContractRef,
@@ -83,7 +83,7 @@ ConsoleSeverity = Severity
 ConsoleCheckStatus = CheckStatus
 
 
-class ValidationAction(str, Enum):
+class ValidationAction(StrEnum):
     """The governed (read-only) validation-console verbs.
 
     Every action requires only :data:`Permission.READ` on the ``validation-explorer``

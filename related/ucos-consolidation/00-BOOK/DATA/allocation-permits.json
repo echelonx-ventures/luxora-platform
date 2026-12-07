@@ -682,6 +682,22 @@
    "expires_at": null,
    "single_use": true,
    "$authorization": "Operator-authorized identity allocation for the BC-4/BC-5 closure pass. Approves the one manifest the read-only --plan path measured (5 files: S-3 authority key, its test, the F-20 adjudication, the S-4 decision record, the amendment authority location). The owner issued the instruction to close the remaining blockers; that instruction is the authorization on record."
+  },
+  {
+   "permit_id": "P-UCOS-UGA-LUXORA-001",
+   "actor": "UCOS-UGA-001 :: uga_engine.py run",
+   "manifest_digest": "3a5badc74c0e5437804bf40ef66c441b0b5e35aa1a1a5b5c0a1ced930eef0bf7",
+   "preimage_digest": "a3f98d8237fea9379e0e80645a2803c55de4811682ea9fe3a36db0a7e4ed6c92",
+   "head": "76c061e26959dfdcc2cdb92e0153a16914416ccd",
+   "scope": {
+    "maps": [
+     "by_object"
+    ],
+    "max_allocations": 881
+   },
+   "expires_at": null,
+   "single_use": true,
+   "$authorization": "Operator-authorized UGA allocation for the 881 anonymous objects in the luxora/ directory (e.g., .dockerignore, .env.example, .euron/commands/*, .euron/evidence/*) that have been tracked in the repository without Universal IDs. Approves the one manifest `uga_engine.py run --plan` measured over head 76c061e2: 881 permanent by_object identifiers, category_seq(CONFIG:40->88, DATAOBJ:149->261, ENGINE:1392->1803, EXDOC:3160->3351, TESTOBJ:909->1028). Scoped to by_object alone. Bound to manifest_digest, preimage_digest and head, so it authorizes this allocation and no other. Single-use."
   }
  ]
 }

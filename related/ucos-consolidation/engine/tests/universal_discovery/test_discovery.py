@@ -124,7 +124,7 @@ def test_a_layer_whose_only_consumer_is_its_own_suite_is_not_a_suite(
             "layer/__init__.py": "",
             "layer/product.py": "def run():\n    return 1\n",
             "layer/tests/test_product.py": (
-                "from layer.product import run\n\n\ndef test_run():\n" "    assert run() == 1\n"
+                "from layer.product import run\n\n\ndef test_run():\n    assert run() == 1\n"
             ),
         }
     )

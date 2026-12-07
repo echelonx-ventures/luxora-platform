@@ -28,7 +28,7 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from platform.commercial_intelligence.errors import CommercialTargetError, MoneyError
 from platform.foundation.contracts import content_hash
 from typing import Any
@@ -53,7 +53,7 @@ BASIS_POINTS_SCALE = 10_000
 _CURRENCY_PATTERN = re.compile(r"^[A-Z]{3}$")
 
 
-class DomainKind(str, Enum):
+class DomainKind(StrEnum):
     """The family a commercial domain belongs to (drives the report's projections)."""
 
     OFFER = "offer"
@@ -62,7 +62,7 @@ class DomainKind(str, Enum):
     ASSURANCE = "assurance"
 
 
-class CommercialDomain(str, Enum):
+class CommercialDomain(StrEnum):
     """The fourteen mandated commercial-intelligence domains, in canonical order."""
 
     MARKETPLACE_INTELLIGENCE = "marketplace_intelligence"
@@ -128,21 +128,21 @@ def domains_of_kind(kind: DomainKind) -> tuple[CommercialDomain, ...]:
     return tuple(d for d in sorted(CommercialDomain, key=lambda x: x.order) if d.kind is kind)
 
 
-class Severity(str, Enum):
+class Severity(StrEnum):
     """Whether a failing finding blocks the verdict or is merely advisory."""
 
     BLOCKING = "blocking"
     ADVISORY = "advisory"
 
 
-class FindingStatus(str, Enum):
+class FindingStatus(StrEnum):
     """The fail-closed outcome of a single commercial check."""
 
     PASS = "pass"  # noqa: S105 — enum member, not a credential
     FAIL = "fail"
 
 
-class Verdict(str, Enum):
+class Verdict(StrEnum):
     """The aggregate verdict of a domain report or commercial report (fail-closed)."""
 
     PASS = "pass"  # noqa: S105 — enum member, not a credential

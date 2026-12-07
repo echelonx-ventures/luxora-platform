@@ -8,14 +8,14 @@
 
 | Object class | Count | Identity authority |
 |---|---:|---|
-| CONFIGURATION_OBJECT | 40 | UCOS-UGA-001 |
-| DATA_OBJECT | 143 | UCOS-UGA-001 |
+| CONFIGURATION_OBJECT | 88 | UCOS-UGA-001 |
+| DATA_OBJECT | 255 | UCOS-UGA-001 |
 | DOCUMENT_ARTIFACT | 1691 | UMB-IMP-001 |
-| EXCLUDED_DOCUMENT | 2952 | UCOS-UGA-001 |
-| EXECUTABLE_OBJECT | 1387 | UCOS-UGA-001 |
-| TEST_OBJECT | 909 | UCOS-UGA-001 |
+| EXCLUDED_DOCUMENT | 3143 | UCOS-UGA-001 |
+| EXECUTABLE_OBJECT | 1798 | UCOS-UGA-001 |
+| TEST_OBJECT | 1028 | UCOS-UGA-001 |
 | TOOLING_OBJECT | 56 | UCOS-UGA-001 |
-| **TOTAL** | **7178** | one shared ledger |
+| **TOTAL** | **8059** | one shared ledger |
 
 ## Invariants
 
@@ -54,10 +54,10 @@
 
 ## Graph
 
-- relationship edges: **40055**
-- dependency edges: **10888**
+- relationship edges: **43580**
+- dependency edges: **10889**
 - producers bound to declared outputs: **51**
-- distinct owners: **300**
+- distinct owners: **349**
 
 ## Corpus impact
 

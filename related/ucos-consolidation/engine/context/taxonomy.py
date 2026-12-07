@@ -30,7 +30,7 @@ Standard library only (TP-04/TP-05); the module holds no runtime state.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.context.errors import LifecycleTransitionError, TaxonomyError
@@ -39,7 +39,7 @@ from engine.context.errors import LifecycleTransitionError, TaxonomyError
 ROOT_TAXON = "CTX-ROOT"
 
 
-class ContextKind(str, Enum):
+class ContextKind(StrEnum):
     """The sixteen universal context kinds (Part 02 §1).
 
     Universal means *always present*: every situation a system reasons about has an
@@ -103,7 +103,7 @@ class ContextKind(str, Enum):
 UNIVERSAL_KINDS: tuple[ContextKind, ...] = tuple(ContextKind)
 
 
-class ContextAuthority(str, Enum):
+class ContextAuthority(StrEnum):
     """The authority a context assertion carries (Part 02 §2, ordered).
 
     Precedence is *explicit and total* so composition never resolves a conflict by
@@ -150,7 +150,7 @@ _AUTHORITY_ORDER: dict[ContextAuthority, int] = {
 }
 
 
-class ContextLifecycle(str, Enum):
+class ContextLifecycle(StrEnum):
     """The lifecycle of a context instance (Part 02 §3) with an enforced graph.
 
     A context is *declared*, then *registered* (given a canonical identity), then
@@ -237,7 +237,7 @@ _ACTIVE_STAGES: frozenset[ContextLifecycle] = frozenset(
 )
 
 
-class ContextRelation(str, Enum):
+class ContextRelation(StrEnum):
     """The canonical relationship types of the context graph (Part 02 §4)."""
 
     CONTAINS = "contains"

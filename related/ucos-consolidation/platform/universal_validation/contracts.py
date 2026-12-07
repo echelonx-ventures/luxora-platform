@@ -27,7 +27,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import content_hash
 from platform.universal_validation.errors import ValidationTargetError
 from typing import Any
@@ -48,7 +48,7 @@ VALIDATION_DASHBOARD_FORMAT = "ucos-universal-validation-dashboard/1.0.0"
 VALIDATION_AUTHORITY = "ENGINEERING-EXECUTION-ONLY"
 
 
-class ValidationDomain(str, Enum):
+class ValidationDomain(StrEnum):
     """The seven universal validation domains, in the mission's canonical order."""
 
     ARCHITECTURE = "architecture"
@@ -80,21 +80,21 @@ class ValidationDomain(str, Enum):
 _DOMAIN_ORDER: dict[ValidationDomain, int] = {d: i for i, d in enumerate(ValidationDomain)}
 
 
-class RuleSeverity(str, Enum):
+class RuleSeverity(StrEnum):
     """Whether a failing rule blocks the verdict or is merely advisory."""
 
     BLOCKING = "blocking"
     ADVISORY = "advisory"
 
 
-class RuleStatus(str, Enum):
+class RuleStatus(StrEnum):
     """The fail-closed outcome of a single validation rule."""
 
     PASS = "pass"  # noqa: S105 — enum member, not a credential
     FAIL = "fail"
 
 
-class EngineVerdict(str, Enum):
+class EngineVerdict(StrEnum):
     """The aggregate verdict of a domain report or a validation report (fail-closed)."""
 
     PASS = "pass"  # noqa: S105 — enum member, not a credential

@@ -244,9 +244,9 @@ def test_an_empty_registry_knows_nothing_and_says_so() -> None:
 def test_the_time_domain_declares_the_capabilities_the_temporal_package_relies_on() -> None:
     assert TIME_DOMAIN.supports(ORDERABLE)
     assert TIME_DOMAIN.supports(ENCODABLE)
-    assert not TIME_DOMAIN.supports(
-        QUANTITATIVE
-    ), "TIME must not claim magnitude: a Lamport counter has order and no duration"
+    assert not TIME_DOMAIN.supports(QUANTITATIVE), (
+        "TIME must not claim magnitude: a Lamport counter has order and no duration"
+    )
 
 
 # ---------------------------------------------------- the refusals a well-formed vocabulary avoids

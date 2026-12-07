@@ -18,7 +18,7 @@ the determined path (RC-4 determinism).
 from __future__ import annotations
 
 import re
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.registry.universal.errors import NamespaceError, RegistrationValidationError
@@ -42,7 +42,7 @@ _NAMESPACE_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]
 _NATURAL_KEY_RE = re.compile(r"^\S+$")
 
 
-class RegistryKind(str, Enum):
+class RegistryKind(StrEnum):
     """The kinds of artifact the Universal Registry Platform governs.
 
     Each kind owns a distinct id ``code`` segment (aligned with existing UCOS

@@ -42,7 +42,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import ContractRef, content_hash
 from platform.universal_foundation.errors import FoundationConstitutionError
 from typing import Any
@@ -65,7 +65,7 @@ FOUNDATION_CONSTITUTION_VERSION = "1.2.0"
 FOUNDATION_CONSTITUTION_AUTHORITY = "Universal Foundation Constitutional Authority"
 
 
-class ConstitutionalDomain(str, Enum):
+class ConstitutionalDomain(StrEnum):
     """The thirteen domains the Universal Foundation Constitution governs.
 
     The set is **closed** — a fourteenth domain is a constitutional amendment, not a
@@ -102,7 +102,7 @@ class ConstitutionalDomain(str, Enum):
         raise FoundationConstitutionError("constitutional domain must be a string", subject=context)
 
 
-class ArticleScope(str, Enum):
+class ArticleScope(StrEnum):
     """Whether an article is proven per capability or once over the whole platform."""
 
     #: Measured against every registered Foundation capability, individually.
@@ -123,7 +123,7 @@ class ArticleScope(str, Enum):
         raise FoundationConstitutionError("article scope must be a string")
 
 
-class MaturityAxis(str, Enum):
+class MaturityAxis(StrEnum):
     """The fourteen axes on which a Foundation capability's maturity is measured.
 
     Each axis is proven by declared gates (:data:`MATURITY_GATES`) rather than asserted, so

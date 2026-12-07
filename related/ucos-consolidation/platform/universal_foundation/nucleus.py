@@ -41,7 +41,7 @@ from __future__ import annotations
 import json
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from platform.foundation.contracts import content_hash
 from platform.universal_foundation.conformance import (
@@ -72,7 +72,7 @@ DEFAULT_NUCLEUS_FILENAME = "foundation-nucleus.json"
 GATE_NUCLEUS_COMPLETE = "FG-17-NUCLEUS-COMPLETE"
 
 
-class FacetResolution(str, Enum):
+class FacetResolution(StrEnum):
     """How one facet of the nucleus contract is discharged."""
 
     #: A named field of the nucleus declaration, required to be non-empty.
@@ -97,7 +97,7 @@ class FacetResolution(str, Enum):
         raise FoundationNucleusError("facet resolution kind must be a string", subject=subject)
 
 
-class FacetVerdict(str, Enum):
+class FacetVerdict(StrEnum):
     """The outcome of resolving one facet against one nucleus."""
 
     #: The declared evidence resolves; the facet is realised.

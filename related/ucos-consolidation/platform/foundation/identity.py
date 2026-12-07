@@ -18,13 +18,13 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import content_hash
 from platform.foundation.errors import PlatformIdentityError
 from typing import Any
 
 
-class Role(str, Enum):
+class Role(StrEnum):
     """The nine EC-2 platform user categories (§3 of the Program)."""
 
     PLATFORM_ADMINISTRATOR = "platform-administrator"
@@ -38,7 +38,7 @@ class Role(str, Enum):
     INTEGRATOR = "integrator"
 
 
-class Permission(str, Enum):
+class Permission(StrEnum):
     """The coarse permission verbs used by the RBAC model (§3.2 of the Program)."""
 
     CREATE = "create"

@@ -458,7 +458,7 @@ def format_report(report: dict) -> str:
     subscript would turn `--plan` and every no-allocation refusal into a KeyError.
     """
     if not report["allocating"]:
-        line = f"identity ledger: no allocation " f"(actor={report['actor']}, total_allocations=0)"
+        line = f"identity ledger: no allocation (actor={report['actor']}, total_allocations=0)"
         return line + _moved_suffix(report)
     if report["total_allocations"]:
         parts = ", ".join(f"{name}+{len(ids)}" for name, ids in sorted(report["allocated"].items()))

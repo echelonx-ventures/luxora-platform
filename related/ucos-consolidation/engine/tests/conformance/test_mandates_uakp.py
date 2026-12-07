@@ -201,9 +201,9 @@ def test_each_homed_universe_has_a_file_that_names_it() -> None:
         text = (repo_root() / home).read_text(encoding="utf-8", errors="ignore")
         label = mandates[mandate]
         head = label.removesuffix(" Universe")
-        assert label in text or (
-            "universe" in text.lower() and head.lower() in text.lower()
-        ), f"{mandate}: {home} is declared the home of {label!r} but never names it"
+        assert label in text or ("universe" in text.lower() and head.lower() in text.lower()), (
+            f"{mandate}: {home} is declared the home of {label!r} but never names it"
+        )
 
 
 def test_each_catalogued_universe_is_a_row_in_the_catalog_under_its_own_name() -> None:
@@ -235,9 +235,9 @@ def test_the_absent_universes_are_absent_from_the_catalog_and_name_a_real_capabi
     known = set(tracked())
     for mandate, capability in UNIVERSE_ABSENT_CAPABILITY_ONLY.items():
         label = mandates[mandate]
-        assert (
-            f"| {label} |" not in catalog
-        ), f"{mandate}: {label!r} is declared absent but the catalog carries a row for it"
+        assert f"| {label} |" not in catalog, (
+            f"{mandate}: {label!r} is declared absent but the catalog carries a row for it"
+        )
         if capability:
             present = capability in known or any(
                 path.startswith(capability.rstrip("/") + "/") for path in known
@@ -346,9 +346,9 @@ def test_every_located_engine_has_a_home_that_exists_and_carries_code() -> None:
         if path.is_dir():
             assert any(path.rglob("*.py")), f"{mandate}: {home} is a directory carrying no code"
         else:
-            assert (
-                path.suffix == ".py"
-            ), f"{mandate}: {home} is not code, so it specifies an engine rather than being one"
+            assert path.suffix == ".py", (
+                f"{mandate}: {home} is not code, so it specifies an engine rather than being one"
+            )
 
 
 def test_the_narrowed_and_specified_engines_name_a_real_instrument() -> None:
@@ -362,9 +362,9 @@ def test_the_narrowed_reasoning_engine_is_really_narrower() -> None:
     config = (repo_root() / "00-BOOK" / "tools" / "config.py").read_text(encoding="utf-8")
     assert "INTEL_QUESTIONS" in config
     assert "Reasoning Engine" in config
-    assert (
-        "Universal Reasoning Engine" not in config
-    ), "a Universal Reasoning Engine is now declared; UAKP-ENG/EN-16 is no longer narrower"
+    assert "Universal Reasoning Engine" not in config, (
+        "a Universal Reasoning Engine is now declared; UAKP-ENG/EN-16 is no longer narrower"
+    )
 
 
 def test_the_absent_engines_are_absent_under_their_own_name() -> None:
@@ -593,9 +593,9 @@ def test_the_storage_shaped_environments_are_names_the_kernel_refuses_to_seed() 
         "`database` is no longer a prohibited token, so nothing stops a storage assumption "
         "being seeded and UAKP-IND/ID-07 is unbound"
     )
-    assert (
-        "cloud" in PROHIBITED_TOKENS
-    ), "`cloud` is no longer a prohibited token, so UAKP-IND/ID-08 is unbound"
+    assert "cloud" in PROHIBITED_TOKENS, (
+        "`cloud` is no longer a prohibited token, so UAKP-IND/ID-08 is unbound"
+    )
 
 
 def test_the_two_environments_dispositioned_create_are_admissions_not_gaps() -> None:
@@ -761,9 +761,9 @@ def test_discover_opportunities_is_mandated_by_no_engine_at_all() -> None:
     """NON-VACUITY for the one step with no engine behind it. If the engine model ever names
     one, this row stops being a hole in the mandate and becomes a hole in the code."""
     engines = {label.lower() for label in section("UAKP-ENG").values()}
-    assert not any(
-        "opportunit" in label for label in engines
-    ), "an opportunity engine is now mandated; UAKP-PO/PO-12 must point at it"
+    assert not any("opportunit" in label for label in engines), (
+        "an opportunity engine is now mandated; UAKP-PO/PO-12 must point at it"
+    )
     steps = section("UAKP-PO")
     assert steps["UAKP-PO/PO-12"] == "Discover opportunities"
 
@@ -1135,9 +1135,9 @@ def test_the_narrowed_stage_and_the_undelivered_stages_name_the_right_tiers() ->
         assert engine in ENGINE_NARROWER, f"{mandate}: {engine} is no longer the narrowed engine"
     unbuilt = set(ENGINE_ABSENT) | set(ENGINE_SPECIFIED_ONLY)
     for mandate, engine in PROCESS_UNDELIVERED.items():
-        assert (
-            engine in unbuilt
-        ), f"{mandate}: {engine} is no longer reported missing, so this stage is delivered"
+        assert engine in unbuilt, (
+            f"{mandate}: {engine} is no longer reported missing, so this stage is delivered"
+        )
 
 
 def test_the_instrument_backed_stage_is_tracked_and_is_not_an_engine() -> None:
@@ -1348,9 +1348,9 @@ def test_every_kept_memory_is_a_tracked_record_and_not_an_engine() -> None:
     for mandate, home in MEMORY_RECORD.items():
         if mandate == "UAKP-MEM/MM-02":
             continue  # operational memory is a DECLARATION about a zone; checked below
-        assert home.endswith(
-            (".json", ".md")
-        ), f"{mandate}: {home} is executable, so this memory is recomputed rather than kept"
+        assert home.endswith((".json", ".md")), (
+            f"{mandate}: {home} is executable, so this memory is recomputed rather than kept"
+        )
 
 
 def test_operational_memory_is_a_declared_zone_rather_than_a_file() -> None:
@@ -1407,9 +1407,9 @@ def test_the_integration_model_is_four_steps_and_eleven_consumers() -> None:
     assert len(mandates) == 15, f"the integration model lists 15, corpus has {len(mandates)}"
     consumers = {m: mandates[m] for m in INTEGRATION_CONSUMERS}
     assert_partitions("UAKP-INTG", mandates, INTEGRATION_STEP, consumers)
-    assert all(
-        label.startswith("Consumer ") for label in consumers.values()
-    ), f"a row tiered as a consumer is not one: {sorted(consumers.values())}"
+    assert all(label.startswith("Consumer ") for label in consumers.values()), (
+        f"a row tiered as a consumer is not one: {sorted(consumers.values())}"
+    )
 
 
 def test_every_integration_step_is_tracked() -> None:
@@ -1458,9 +1458,9 @@ def test_no_consumer_is_seeded_and_none_is_a_prohibited_market_hard_coded() -> N
 
     domains = {label.lower() for label in section("MI-017").values()}
     shared = sorted(labels & domains)
-    assert (
-        len(shared) >= 4
-    ), f"expected the consumer list to overlap the target domains; found {shared}"
+    assert len(shared) >= 4, (
+        f"expected the consumer list to overlap the target domains; found {shared}"
+    )
 
 
 def test_ucos_is_a_consumer_of_this_platform_and_not_its_owner() -> None:
@@ -1559,9 +1559,9 @@ def test_every_mapped_stage_names_a_level_the_lattice_declares() -> None:
     lattice = _maturity_lattice()
     assert len(lattice) == 8, f"the lattice declares {len(lattice)} levels, expected M0..M7"
     for mandate, level in MATURITY_LEVEL.items():
-        assert (
-            level in lattice
-        ), f"{mandate}: the requirement lattice declares no {level}; this mapping is stale"
+        assert level in lattice, (
+            f"{mandate}: the requirement lattice declares no {level}; this mapping is stale"
+        )
     claimed = list(MATURITY_LEVEL.values())
     assert len(claimed) == len(set(claimed)), "one level claimed by two stages"
 
@@ -1574,9 +1574,9 @@ def test_verified_baseline_has_no_level_of_its_own() -> None:
         "M5 is no longer a single level for validated AND verified; UAKP-MAT/MT-07 may have "
         "a level of its own now"
     )
-    assert (
-        MATURITY_COLLAPSED["UAKP-MAT/MT-07"] == MATURITY_LEVEL["UAKP-MAT/MT-06"]
-    ), "the collapsed stage must share the level of the stage it is collapsed into"
+    assert MATURITY_COLLAPSED["UAKP-MAT/MT-07"] == MATURITY_LEVEL["UAKP-MAT/MT-06"], (
+        "the collapsed stage must share the level of the stage it is collapsed into"
+    )
 
 
 def test_the_platform_has_not_reached_the_stage_its_top_level_corresponds_to() -> None:
@@ -1711,12 +1711,12 @@ def test_self_learning_has_neither_a_runner_nor_a_place_to_put_a_result() -> Non
     learn is specified and unbuilt, and the memory that would hold what was learned is
     absent. Either alone would be a gap; both together is why the step cannot be partially
     credited."""
-    assert (
-        "UAKP-ENG/EN-28" in ENGINE_SPECIFIED_ONLY
-    ), "the learning engine is now built; Self Learning has a runner and must be re-tiered"
-    assert (
-        "UAKP-MEM/MM-08" in MEMORY_ABSENT
-    ), "learning memory now exists; Self Learning has somewhere to put a result"
+    assert "UAKP-ENG/EN-28" in ENGINE_SPECIFIED_ONLY, (
+        "the learning engine is now built; Self Learning has a runner and must be re-tiered"
+    )
+    assert "UAKP-MEM/MM-08" in MEMORY_ABSENT, (
+        "learning memory now exists; Self Learning has somewhere to put a result"
+    )
     assert_named_by_nothing("UAKP-SELFEV", SELF_EVOLUTION_ABSENT)
 
 
@@ -1783,9 +1783,9 @@ def test_reasoning_is_narrowed_here_exactly_as_the_engine_model_records() -> Non
     """The join. A second section reaching the same narrowing is corroboration; a
     disagreement would mean one of the two rows is wrong."""
     for mandate, engine in TRUTH_NARROWED.items():
-        assert (
-            engine in ENGINE_NARROWER
-        ), f"{mandate}: {engine} is no longer the narrowed reasoning engine"
+        assert engine in ENGINE_NARROWER, (
+            f"{mandate}: {engine} is no longer the narrowed reasoning engine"
+        )
 
 
 def test_truth_is_revisable_and_this_register_is_the_demonstration() -> None:

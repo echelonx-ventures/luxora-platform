@@ -26,7 +26,7 @@ package branches on a specific nucleus, layer, composition or domain name.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.uckp.canonical import content_hash
@@ -45,7 +45,7 @@ SUPREMACY_CLAUSE = (
 )
 
 
-class StructuralRole(str, Enum):
+class StructuralRole(StrEnum):
     """A **projection** of the CEU classifications, kept as a compatibility surface.
 
     This enum is no longer an authority. Its members are three of the classifications

@@ -75,7 +75,7 @@ def test_the_derived_form_is_never_flagged(tmp_path) -> None:
     """The remedy must not itself be a finding, or the ceiling could never reach zero."""
     remedied = _module(
         tmp_path,
-        "def f(artifact):\n" '    return artifact.artifact_type.name == "PYTHON"\n',
+        'def f(artifact):\n    return artifact.artifact_type.name == "PYTHON"\n',
     )
     assert type_decisions_in(remedied) == ()
 

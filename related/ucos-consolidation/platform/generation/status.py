@@ -24,7 +24,7 @@ records/enacts nothing; it derives.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import content_hash
 from platform.generation.contracts import (
     ExecutionState,
@@ -36,7 +36,7 @@ from platform.generation.errors import RequestStatusError
 from typing import Any
 
 
-class RequestPosture(str, Enum):
+class RequestPosture(StrEnum):
     """The deterministic derived posture of a request (lifecycle + execution)."""
 
     CANCELLED = "cancelled"

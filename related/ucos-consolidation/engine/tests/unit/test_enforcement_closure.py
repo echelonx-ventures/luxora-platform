@@ -999,9 +999,9 @@ def test_being_named_is_strictly_weaker_than_being_witnessed(live_probe: Probe) 
     probe = live_probe
     named_by_nothing = set(contract.engines_without_a_test(probe))
     unwitnessed = set(contract.engines_without_a_refusal_witness(probe))
-    assert (
-        named_by_nothing <= unwitnessed
-    ), "an engine no test names was counted as witnessed, so the witness is not external"
+    assert named_by_nothing <= unwitnessed, (
+        "an engine no test names was counted as witnessed, so the witness is not external"
+    )
 
 
 def test_no_verifier_can_witness_itself(live_probe: Probe) -> None:

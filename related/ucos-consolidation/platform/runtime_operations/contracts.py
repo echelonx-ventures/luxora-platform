@@ -44,7 +44,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from platform.certification.contracts import CertificationConsoleRecord
 from platform.foundation.contracts import (
     Contract,
@@ -73,14 +73,14 @@ ENGINE_RUNTIME_ASSEMBLE_CONTRACT = "engine.runtime.assemble"
 ENGINE_RUNTIME_DEPLOY_CONTRACT = "engine.runtime.deploy"
 
 
-class RuntimeOperationKind(str, Enum):
+class RuntimeOperationKind(StrEnum):
     """The two governed runtime-operation kinds (deploy / rollback of a CERTIFIED unit)."""
 
     DEPLOY = "deploy"
     ROLLBACK = "rollback"
 
 
-class RuntimeOperationAction(str, Enum):
+class RuntimeOperationAction(StrEnum):
     """The governed runtime-operations verbs.
 
     ``DEPLOY`` and ``ROLLBACK`` are the governed operate verbs and require

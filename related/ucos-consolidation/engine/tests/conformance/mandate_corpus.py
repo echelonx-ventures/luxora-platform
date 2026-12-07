@@ -88,9 +88,9 @@ def assert_homes_exist(name: str, homes: dict[str, str]) -> None:
     """A home that does not exist is a guess. Checked against the TRACKED set."""
     known = set(tracked())
     for mandate, home in homes.items():
-        assert home in known or any(
-            path.startswith(home.rstrip("/") + "/") for path in known
-        ), f"{name}/{mandate}: declared home {home!r} is not a tracked path"
+        assert home in known or any(path.startswith(home.rstrip("/") + "/") for path in known), (
+            f"{name}/{mandate}: declared home {home!r} is not a tracked path"
+        )
 
 
 def _path_tokens(path: str) -> set[str]:
@@ -133,8 +133,7 @@ def assert_named_by_nothing(name: str, absent: dict[str, str], *, suffix: str = 
             if path.endswith(suffix) and "/tests/" not in path and words <= _path_tokens(path)
         ]
         assert not found, (
-            f"{name}/{mandate}: {concept!r} is declared absent but a path is named for it: "
-            f"{found}"
+            f"{name}/{mandate}: {concept!r} is declared absent but a path is named for it: {found}"
         )
 
 

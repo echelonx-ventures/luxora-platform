@@ -31,7 +31,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.durable_identity import (
     AdmissionKey,
     DurableIdentity,
@@ -57,7 +57,7 @@ ADMISSION_LEDGER_FORMAT = "ucos-admission-ledger/1.0.0"
 ProjectionVerifier = Callable[[DurableIdentity], bool]
 
 
-class AuthorityStatus(str, Enum):
+class AuthorityStatus(StrEnum):
     """The lifecycle of an admission authority (AIF-L09 serialization domain)."""
 
     ACTIVE = "active"

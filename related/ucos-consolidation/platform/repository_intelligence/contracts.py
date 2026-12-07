@@ -29,7 +29,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import content_hash
 from platform.repository_intelligence.errors import DiscoveryError
 from platform.validation_intelligence.contracts import FindingStatus, Severity, Verdict
@@ -68,7 +68,7 @@ REPOSITORY_INTELLIGENCE_AUTHORITY = "ENGINEERING-EXECUTION-ONLY"
 DERIVED_TRUTH = "NONE (derived truth)"
 
 
-class DiscoveryDimension(str, Enum):
+class DiscoveryDimension(StrEnum):
     """The eight repository-discovery dimensions, in canonical (mission) order."""
 
     REPOSITORY = "repository"
@@ -101,7 +101,7 @@ class DiscoveryDimension(str, Enum):
 _DIMENSION_ORDER: dict[DiscoveryDimension, int] = {d: i for i, d in enumerate(DiscoveryDimension)}
 
 
-class UnitKind(str, Enum):
+class UnitKind(StrEnum):
     """The kind of repository unit discovered by Repository Discovery."""
 
     CODE_ROOT = "code_root"
@@ -111,7 +111,7 @@ class UnitKind(str, Enum):
     ENTRY_POINT = "entry_point"
 
 
-class ReuseProof(str, Enum):
+class ReuseProof(StrEnum):
     """Whether a capability's reuse disposition is *proven* by the substrate.
 
     A reuse directive (``REUSE/COMPOSE`` …) is a *policy*; proof is evidence. A
@@ -125,7 +125,7 @@ class ReuseProof(str, Enum):
     UNPROVEN = "unproven"
 
 
-class EdgeKind(str, Enum):
+class EdgeKind(StrEnum):
     """The kind of relationship a :class:`DependencyEdge` records."""
 
     IMPORTS = "imports"
@@ -133,7 +133,7 @@ class EdgeKind(str, Enum):
     PUBLISHES = "publishes"
 
 
-class RecommendationAction(str, Enum):
+class RecommendationAction(StrEnum):
     """The action a :class:`Recommendation` prescribes (never 'build a duplicate')."""
 
     REUSE = "reuse"
@@ -145,7 +145,7 @@ class RecommendationAction(str, Enum):
     NO_ACTION = "no_action"
 
 
-class Determination(str, Enum):
+class Determination(StrEnum):
     """The fail-closed determination of a repository-intelligence certification."""
 
     CERTIFIED_INTELLIGENT = "CERTIFIED-INTELLIGENT"

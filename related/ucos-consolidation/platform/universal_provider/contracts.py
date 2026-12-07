@@ -24,7 +24,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from platform.universal_provider.constitution import (
     PROVIDER_INTERFACE,
     PROVIDER_INTERFACE_VERSION,
@@ -93,7 +93,7 @@ def _freeze_str_tuple(value: Iterable[str] | None, *, field_name: str) -> tuple[
     return items
 
 
-class ProviderState(str, Enum):
+class ProviderState(StrEnum):
     """Health states a provider may report.
 
     Deliberately coarse: the framework needs to know whether a provider may serve,

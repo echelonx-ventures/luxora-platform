@@ -466,8 +466,7 @@ def test_verify_reports_a_mismatch_as_non_deterministic(
     itself stays real: the CLI still parses, dispatches, renders and returns.
     """
     monkeypatch.setattr(
-        "platform.repository_intelligence.service.RepositoryIntelligenceService"
-        ".verify_determinism",
+        "platform.repository_intelligence.service.RepositoryIntelligenceService.verify_determinism",
         lambda self: {
             "deterministic": False,
             "conclusive": True,
@@ -488,8 +487,7 @@ def test_verify_reports_an_inconclusive_proof(
 ) -> None:
     """A substrate that moved mid-proof is INCONCLUSIVE — not a determinism failure."""
     monkeypatch.setattr(
-        "platform.repository_intelligence.service.RepositoryIntelligenceService"
-        ".verify_determinism",
+        "platform.repository_intelligence.service.RepositoryIntelligenceService.verify_determinism",
         lambda self: {
             "deterministic": False,
             "conclusive": False,

@@ -176,9 +176,9 @@ def test_every_seeded_dimension_is_a_context_kind_under_its_own_name() -> None:
     mandates = section("LYR-L2")
     for mandate, value in CONTEXT_KIND_SEEDED.items():
         assert value in kinds, f"{mandate}: {value!r} is not a recognised context kind"
-        assert (
-            mandates[mandate].lower().startswith(value)
-        ), f"{mandate}: {mandates[mandate]!r} was mapped to {value!r}, which is not its own name"
+        assert mandates[mandate].lower().startswith(value), (
+            f"{mandate}: {mandates[mandate]!r} was mapped to {value!r}, which is not its own name"
+        )
     claimed = list(CONTEXT_KIND_SEEDED.values())
     assert len(claimed) == len(set(claimed)), "one context kind claimed by two dimensions"
 
@@ -191,8 +191,7 @@ def test_the_extensible_dimension_is_genuinely_not_a_seeded_kind() -> None:
     kinds = {kind.value for kind in ContextKind}
     for mandate, value in CONTEXT_KIND_BY_EXTENSION.items():
         assert value not in kinds, (
-            f"{mandate}: {value!r} is now a seeded context kind and is understated as an "
-            "extension"
+            f"{mandate}: {value!r} is now a seeded context kind and is understated as an extension"
         )
 
 
@@ -209,9 +208,9 @@ def test_the_taxonomy_declares_itself_open_and_offers_the_extension_path() -> No
         )
     )
     openness = declaration["openness"]
-    assert (
-        openness["closed_set"] is False
-    ), "UCXI now declares the context kinds a closed set; LYR-L2/CX-14 is unsatisfied"
+    assert openness["closed_set"] is False, (
+        "UCXI now declares the context kinds a closed set; LYR-L2/CX-14 is unsatisfied"
+    )
     assert openness["upper_limit"] is None
     assert "extend" in openness["extension_mechanism"]
     assert hasattr(UNIVERSAL_TAXONOMY, "extend"), (
@@ -243,9 +242,9 @@ def _capability_key(label: str) -> str:
 def test_the_commerce_example_is_thirteen_capabilities() -> None:
     mandates = section("LYR-L4C")
     assert len(mandates) == 13, f"the example lists 13 capabilities, corpus has {len(mandates)}"
-    assert all(
-        label.endswith(" Capability") for label in mandates.values()
-    ), f"a row is not a capability: {sorted(mandates.values())}"
+    assert all(label.endswith(" Capability") for label in mandates.values()), (
+        f"a row is not a capability: {sorted(mandates.values())}"
+    )
 
 
 def test_every_commerce_capability_composes_with_the_kernel_unchanged() -> None:
@@ -360,9 +359,9 @@ def test_every_runtime_understanding_is_a_facet_the_object_carries() -> None:
     fields = {f.name for f in dataclasses.fields(UCKO)}
     for mandate, facet in RUNTIME_UNDERSTANDING.items():
         assert facet in REQUIRED_FACETS, f"{mandate}: {facet} is not required"
-        assert (
-            facet.attribute in fields
-        ), f"{mandate}: no UCKO field carries {facet.value!r}, so the runtime cannot read it"
+        assert facet.attribute in fields, (
+            f"{mandate}: no UCKO field carries {facet.value!r}, so the runtime cannot read it"
+        )
     facets = list(RUNTIME_UNDERSTANDING.values())
     assert len(facets) == len(set(facets)), "one facet claimed by two runtime understandings"
 
@@ -449,13 +448,13 @@ def test_planet_is_representable_and_earth_is_refused() -> None:
     from engine.kernel.compliance import PROHIBITED_TOKENS, kernel_source_fingerprint
     from engine.kernel.kernel import MetaKernel
 
-    assert (
-        "earth" in PROHIBITED_TOKENS
-    ), "`earth` is no longer refused; 'Not only Earth' is no longer enforced by anything"
+    assert "earth" in PROHIBITED_TOKENS, (
+        "`earth` is no longer refused; 'Not only Earth' is no longer enforced by anything"
+    )
     for kind in EXISTENCE_REPRESENTABLE.values():
-        assert (
-            kind.lower() not in PROHIBITED_TOKENS
-        ), f"{kind!r} is now refused, so this kind of existence cannot be represented at all"
+        assert kind.lower() not in PROHIBITED_TOKENS, (
+            f"{kind!r} is now refused, so this kind of existence cannot be represented at all"
+        )
 
     kernel = MetaKernel()
     before = kernel_source_fingerprint()
@@ -566,9 +565,9 @@ def test_the_loop_step_names_the_stage_that_closes_the_cycle() -> None:
     for mandate, stage in EVOLUTION_LIFECYCLE_LOOP.items():
         assert stage in declared, f"{mandate}: UCL declares no stage named {stage!r}"
         assert mandates[mandate] == "Repeat"
-        assert (
-            mandates[mandate] != stage
-        ), "the loop is a verbatim match after all and belongs in the verbatim tier"
+        assert mandates[mandate] != stage, (
+            "the loop is a verbatim match after all and belongs in the verbatim tier"
+        )
 
 
 def test_the_two_instrument_steps_are_not_lifecycle_stages() -> None:
@@ -579,8 +578,7 @@ def test_the_two_instrument_steps_are_not_lifecycle_stages() -> None:
     mandates = section("LYR-L15")
     for mandate in EVOLUTION_LIFECYCLE_INSTRUMENT:
         assert mandates[mandate] not in declared, (
-            f"{mandate}: {mandates[mandate]!r} IS a declared stage and belongs in the "
-            "verbatim tier"
+            f"{mandate}: {mandates[mandate]!r} IS a declared stage and belongs in the verbatim tier"
         )
 
 
@@ -603,9 +601,9 @@ def test_the_capability_layer_is_eight_domains_and_an_openness_claim() -> None:
     mandates = section("LYR-L4")
     assert len(mandates) == 9, f"layer 4 lists 9 capabilities, corpus has {len(mandates)}"
     labels = list(mandates.values())
-    assert (
-        labels[-1] == "Future Capability"
-    ), f"the list no longer ends with the openness claim: {labels[-1]!r}"
+    assert labels[-1] == "Future Capability", (
+        f"the list no longer ends with the openness claim: {labels[-1]!r}"
+    )
 
 
 def test_three_of_them_are_target_domains_the_master_index_already_settles() -> None:
@@ -727,9 +725,9 @@ def test_clis_exist_and_are_not_generated() -> None:
 
     clis = [path for path in tracked() if path.endswith("cli.py") and "/tests/" not in path]
     assert len(clis) >= 5, f"only {len(clis)} CLI modules; the hand-written claim is thin"
-    assert "cli" not in {
-        f.value for f in ArtifactFamily
-    }, "a cli artifact family now exists; LYR-L14/IF-07 is generated and belongs a tier up"
+    assert "cli" not in {f.value for f in ArtifactFamily}, (
+        "a cli artifact family now exists; LYR-L14/IF-07 is generated and belongs a tier up"
+    )
 
 
 def test_the_absent_interfaces_have_no_family_and_no_module() -> None:
@@ -803,9 +801,9 @@ def test_maintaining_consistency_and_preventing_contradictions_are_two_things() 
     """
     from engine.uckp.law import ROOT_LAW
 
-    assert hasattr(
-        ROOT_LAW, "require_coherent"
-    ), "the root law no longer offers a coherence check; KR-02 rests on it"
+    assert hasattr(ROOT_LAW, "require_coherent"), (
+        "the root law no longer offers a coherence check; KR-02 rests on it"
+    )
     assert KERNEL_RESPONSIBILITY["LYR-L0R/KR-02"] != KERNEL_RESPONSIBILITY["LYR-L0R/KR-03"]
     contradiction = (repo_root() / KERNEL_RESPONSIBILITY["LYR-L0R/KR-03"]).read_text(
         encoding="utf-8"
@@ -862,9 +860,9 @@ def test_the_one_name_the_document_offers_as_an_example_is_the_one_fixed() -> No
 
     known = set(tracked())
     for mandate, home in CONTAINER_NAME_FIXED.items():
-        assert any(
-            path.startswith(home + "/") for path in known
-        ), f"{mandate}: {home} is no longer a package; the name may be configurable now"
+        assert any(path.startswith(home + "/") for path in known), (
+            f"{mandate}: {home} is no longer a package; the name may be configurable now"
+        )
 
 
 def test_the_other_five_names_register_with_the_kernel_unchanged() -> None:
@@ -1124,9 +1122,9 @@ def test_interfaces_resolve_through_the_interface_layer() -> None:
     is the section that owns them -- including the finding that the generator families are a
     closed set. Re-locating them here would lose that."""
     assert LAYER_REMAINDER_VIA_SECTION["LYR-L5/US-11"] == "LYR-L14"
-    assert (
-        len(INTERFACE_ABSENT) == 5
-    ), "the interface layer's absent set has changed size; the Layer 5 row rests on it"
+    assert len(INTERFACE_ABSENT) == 5, (
+        "the interface layer's absent set has changed size; the Layer 5 row rests on it"
+    )
 
 
 def test_product_is_refused_and_distribution_has_nothing_to_distribute() -> None:

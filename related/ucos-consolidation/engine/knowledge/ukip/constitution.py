@@ -27,7 +27,7 @@ governs, linked to ``UCKO-PRIN-0001`` and ``UCKO-PRIN-UKI-0001``.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.knowledge.cko import CanonicalKnowledgeObject, DecisionRecord, RejectedOption
@@ -58,7 +58,7 @@ KNOWLEDGE_INTELLIGENCE_DECISION_RECORD_ID = "UKDA-DEC-0003"
 INHERITED_LAWS: tuple[IntegrationLaw, ...] = INTEGRATION_LAWS
 
 
-class KnowledgeCapability(str, Enum):
+class KnowledgeCapability(StrEnum):
     """UKIP Part 02 — the eleven capabilities of Knowledge Intelligence."""
 
     CONSTITUTION = "constitution"
@@ -303,9 +303,9 @@ def _laws_statement() -> str:
     return " ".join(f"{law.law_id}: {law.title}." for law in KNOWLEDGE_LAWS)
 
 
-def constitution_objects() -> (
-    tuple[tuple[CanonicalKnowledgeObject, ...], tuple[DecisionRecord, ...]]
-):
+def constitution_objects() -> tuple[
+    tuple[CanonicalKnowledgeObject, ...], tuple[DecisionRecord, ...]
+]:
     """Project the Knowledge Constitution as canonical knowledge (UKIP-LAW-012).
 
     Additive: the caller merges the result into a base explicitly, and the frozen

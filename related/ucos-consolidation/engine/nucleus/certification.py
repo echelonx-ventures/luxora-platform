@@ -28,7 +28,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.context.location import FrameRegistry, build_frame_registry
@@ -57,7 +57,7 @@ AUTHORITY_VACANCY = "VAC-01/CMG-OQ-02 — Tier-1 Constitutional Authority is VAC
 CERTIFICATE_NAMESPACE = "ucos.certification"
 
 
-class Verdict(str, Enum):
+class Verdict(StrEnum):
     """The verdicts this module can issue. ``FINALIZED`` is deliberately absent."""
 
     NOT_CERTIFIED = "NOT-CERTIFIED"

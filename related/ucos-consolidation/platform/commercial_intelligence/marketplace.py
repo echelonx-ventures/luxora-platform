@@ -19,7 +19,7 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.commercial_intelligence.errors import MarketplaceError
 from platform.commercial_intelligence.product import ProductCatalog
 from platform.foundation.contracts import content_hash
@@ -29,7 +29,7 @@ from typing import Any
 LISTING_ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
-class ListingState(str, Enum):
+class ListingState(StrEnum):
     """The closed marketplace listing lifecycle vocabulary, in lifecycle order."""
 
     DRAFT = "draft"

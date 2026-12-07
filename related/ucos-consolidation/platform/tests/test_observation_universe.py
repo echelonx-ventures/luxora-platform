@@ -220,9 +220,9 @@ def test_an_emitter_that_drops_a_reading_is_refused(tmp_path: Path) -> None:
         assert stripped["readings"], "the evidence surface records no reading"
 
     without_keys = {**emitted, "readings": [{"actuator": "ACT-X"}]}
-    assert not {"residue", "unattributed"} <= set(
-        without_keys["readings"][0]
-    ), "a reading carrying neither residue nor unattributed must not satisfy the guard"
+    assert not {"residue", "unattributed"} <= set(without_keys["readings"][0]), (
+        "a reading carrying neither residue nor unattributed must not satisfy the guard"
+    )
 
 
 def test_every_reference_in_canonical_state_resolves_to_a_real_observation(ledger) -> None:
@@ -329,9 +329,9 @@ def test_obs_001_working_tree_mutation_does_not_change_canonical_identity(tmp_pa
         "determination": "BLUEPRINT NOT CERTIFIED — REPOSITORY MUST STOP",
         "repository": {"dirty_entries": 7},
     }
-    assert rib_engine.canonical_model(clean) == rib_engine.canonical_model(
-        dirty
-    ), "a working-tree mutation moved the canonical projection"
+    assert rib_engine.canonical_model(clean) == rib_engine.canonical_model(dirty), (
+        "a working-tree mutation moved the canonical projection"
+    )
 
 
 def test_obs_001b_a_real_gate_failure_still_closes_the_gate() -> None:

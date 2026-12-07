@@ -20,14 +20,14 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import ContractRef
 from platform.foundation.dependencies import DependencyGraph
 from platform.foundation.errors import CapabilityError
 from typing import Any
 
 
-class CapabilityKind(str, Enum):
+class CapabilityKind(StrEnum):
     """Whether a capability is engine-backed (EC-1) or platform-native."""
 
     ENGINE = "engine"

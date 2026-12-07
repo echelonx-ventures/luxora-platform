@@ -25,7 +25,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import content_hash
 from platform.repository_operations.errors import (
     OperationsConfigError,
@@ -49,7 +49,7 @@ DASHBOARD_FORMAT = "ucos-repository-operations-dashboard/1.0.0"
 OPERATIONS_AUTHORITY = "ENGINEERING-EXECUTION-ONLY"
 
 
-class StageKind(str, Enum):
+class StageKind(StrEnum):
     """The kind of a pipeline stage. Each kind reuses existing canonical machinery."""
 
     #: Run a canonical script/target (``verify.sh`` / ``doctor.sh`` / ``bootstrap.sh`` / make).
@@ -78,7 +78,7 @@ class StageKind(str, Enum):
             ) from exc
 
 
-class StageOutcome(str, Enum):
+class StageOutcome(StrEnum):
     """The fail-closed outcome of a single executed (or resumed) stage."""
 
     PASSED = "passed"
@@ -86,7 +86,7 @@ class StageOutcome(str, Enum):
     SKIPPED = "skipped"  # reused from a checkpoint on a resumed run
 
 
-class OperationsVerdict(str, Enum):
+class OperationsVerdict(StrEnum):
     """The aggregate verdict of a repository operations run (fail-closed)."""
 
     PASS = "pass"  # noqa: S105 — enum member, not a credential

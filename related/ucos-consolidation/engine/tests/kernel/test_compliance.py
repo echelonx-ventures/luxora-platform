@@ -231,9 +231,9 @@ def test_the_uncovered_mandates_are_genuinely_uncovered() -> None:
         key.lower() for key, _instance, _attributes in UNKNOWN_CATEGORIES
     }, "PRD-SC/SC-07 is listed uncovered but an intelligence-model category now exists"
 
-    assert not any(
-        "ai" == token for token in PROHIBITED_TOKENS
-    ), "UAKP-IND/ID-06 is listed uncovered but an AI token is now prohibited"
+    assert not any("ai" == token for token in PROHIBITED_TOKENS), (
+        "UAKP-IND/ID-06 is listed uncovered but an AI token is now prohibited"
+    )
 
     assert "layer" not in PROHIBITED_TOKENS and "layer" not in {
         key.lower() for key, _instance, _attributes in UNKNOWN_CATEGORIES
@@ -283,9 +283,9 @@ def _corpus_section(section: str) -> list[str]:
 
 def test_every_target_domain_is_admitted_by_registration_with_the_kernel_unchanged() -> None:
     domains = _corpus_section("MI-017")
-    assert (
-        len(domains) >= 27
-    ), f"the Master Index lists 27 target domains, corpus has {len(domains)}"
+    assert len(domains) >= 27, (
+        f"the Master Index lists 27 target domains, corpus has {len(domains)}"
+    )
 
     kernel = MetaKernel()
     before_source = kernel_source_fingerprint()
@@ -498,9 +498,9 @@ def test_every_constitutional_object_class_is_admissible_with_the_kernel_unchang
         "into the ontology rather than registered -- the terminal ontology P-001 forbids"
     )
     registered = {obj.natural_key for obj in kernel.metatypes()}
-    assert not (
-        keys - registered
-    ), f"object classes the kernel would not admit: {sorted(keys - registered)}"
+    assert not (keys - registered), (
+        f"object classes the kernel would not admit: {sorted(keys - registered)}"
+    )
     assert len(kernel.metatypes()) == before_count + len(keys)
 
 

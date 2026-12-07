@@ -139,6 +139,6 @@ def test_a_registry_envelope_that_is_not_an_object_yields_no_metadata():
         source = _Envelope()
 
     assert _envelope_field(_Good(), "anything.json", "generated_at") == "2026-01-01"
-    assert (
-        _envelope_field(_Good(), "anything.json", "count") == ""
-    ), "a non-string field is not metadata"
+    assert _envelope_field(_Good(), "anything.json", "count") == "", (
+        "a non-string field is not metadata"
+    )

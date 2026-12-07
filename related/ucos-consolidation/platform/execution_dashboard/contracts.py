@@ -39,7 +39,7 @@ state, and hold no secret material (SEC-04).
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from platform.execution_dashboard.errors import DashboardContractError
 from platform.foundation.contracts import (
     Contract,
@@ -96,7 +96,7 @@ OBSERVED_GENERATION_METRICS: tuple[str, ...] = (
 )
 
 
-class DashboardAction(str, Enum):
+class DashboardAction(StrEnum):
     """The governed (read-only) execution-dashboard verbs.
 
     Every action requires only :data:`Permission.READ` on the ``execution-dashboard``

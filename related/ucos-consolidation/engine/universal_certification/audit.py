@@ -16,7 +16,7 @@ the certified corpus** (DP-03); persistence, if any, is the caller's concern via
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.foundation.obs.logging import get_logger
@@ -29,7 +29,7 @@ _logger = get_logger("universal_certification.audit")
 GENESIS_HASH = "0" * 64
 
 
-class AuditEventType(str, Enum):
+class AuditEventType(StrEnum):
     """The material certification/approval events an audit ledger records."""
 
     CERTIFIED = "certified"

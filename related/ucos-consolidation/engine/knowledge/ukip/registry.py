@@ -31,7 +31,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.knowledge.cko import CanonicalKnowledgeObject, DecisionRecord
@@ -64,7 +64,7 @@ REGISTRY_VERSION = "1.0.0"
 REGISTRY_ACTOR = "ukip-knowledge-registry"
 
 
-class AdmissionOutcome(str, Enum):
+class AdmissionOutcome(StrEnum):
     """What the registry did with a submitted unit."""
 
     REGISTERED = "registered"

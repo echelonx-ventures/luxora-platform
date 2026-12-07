@@ -16,13 +16,13 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.registry.errors import RegistryValidationError
 
 
-class LifecycleStatus(str, Enum):
+class LifecycleStatus(StrEnum):
     """Artifact/volume lifecycle status (artifact.schema.json ``status`` enum)."""
 
     NOT_STARTED = "NOT_STARTED"

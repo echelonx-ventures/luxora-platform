@@ -22,7 +22,7 @@ This module records/enacts nothing; it derives.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.certification.errors import CertificationStatusError
 from platform.foundation.contracts import content_hash
 from typing import Any
@@ -31,7 +31,7 @@ from engine.certification.contracts import CERTIFICATION_AUTHORITY, Certificatio
 from engine.certification.engine import CertificationDecision
 
 
-class CertificationPosture(str, Enum):
+class CertificationPosture(StrEnum):
     """The deterministic derived posture of a certification (a summary of the status)."""
 
     NOT_CERTIFIED = "not-certified"

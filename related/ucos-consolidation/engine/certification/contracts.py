@@ -27,7 +27,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import TYPE_CHECKING, Any
 
 from engine.certification.errors import (
@@ -56,28 +56,28 @@ CERTIFICATION_STANDARD_VERSION = "1.0.0"
 CERTIFICATION_AUTHORITY = "ENGINEERING-EXECUTION-ONLY"
 
 
-class CriterionSeverity(str, Enum):
+class CriterionSeverity(StrEnum):
     """Whether a failing certification criterion blocks certification or is advisory."""
 
     BLOCKING = "blocking"
     ADVISORY = "advisory"
 
 
-class CriterionStatus(str, Enum):
+class CriterionStatus(StrEnum):
     """The outcome of a single certification criterion."""
 
     PASS = "pass"  # noqa: S105 — enum member, not a credential
     FAIL = "fail"
 
 
-class CertificationStatus(str, Enum):
+class CertificationStatus(StrEnum):
     """The aggregate verdict of a certification determination (fail-closed)."""
 
     CERTIFIED = "certified"
     NOT_CERTIFIED = "not-certified"
 
 
-class CertificationClass(str, Enum):
+class CertificationClass(StrEnum):
     """What a certification attests. Certification records **readiness only**."""
 
     ENGINEERING_READINESS = "engineering-readiness"

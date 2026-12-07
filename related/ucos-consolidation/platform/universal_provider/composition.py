@@ -28,7 +28,7 @@ composition degrades in scope rather than failing wholesale (PC-09).
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from enum import Enum
+from enum import StrEnum
 from platform.universal_provider.constitution import (
     PROVIDER_INTERFACE,
     PROVIDER_INTERFACE_VERSION,
@@ -64,7 +64,7 @@ from typing import Any
 PROVIDER_COMPOSITION_VERSION = "1.0.0"
 
 
-class CompositionStrategy(str, Enum):
+class CompositionStrategy(StrEnum):
     """How member results are combined into one composite result."""
 
     FEDERATED = "federated"

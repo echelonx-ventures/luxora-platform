@@ -8,16 +8,16 @@
   "blocking_deviations": [],
   "declared_open": [],
   "proof": {
-    "existence_digest": "d243e9e722158cf555158a37f74b43729db4fd1f9e46bc5ec8cde8e16ff2a78e",
-    "identity_digest": "3b965adaeb86bd843f7947209588918e501de10b33f57b252be19a3c8c7c8bd4",
-    "registry_digest": "fb546bbff169250cd2f816dcc52f2521216e77d2a6a281ff58121141334b3e4f",
-    "graph_digest": "c20c8b1d2d0df9024a62836cc08688cc880fb524f61f3276ac4f47c040f44b2a",
-    "invariant_digest": "d898101a588580840a47cda154e0cfb2825f64dffb43adbac6222a2a4f508908"
+    "existence_digest": "e8fa8658ba0a729e49adbcd1d2ed4b9336bfbc45c98a19980114f3cc73f224ed",
+    "identity_digest": "67316010210b47b47f216a358ec9049b12c1c2714b0abb4f484917738e2db3d5",
+    "registry_digest": "ae52023518abb8b0ed300f70e8e20d912d84ae389a2441d1678e1356b69bd7c5",
+    "graph_digest": "26d1411b4b3c916737b6a2751db19d36d317556dc0681b6e642d3a7aa61dfa81",
+    "invariant_digest": "5620dd15c4721b6002774d0bc1e5e945a98c4e26b5373f23c840925583fbf582"
   },
   "fixed_point_property": "Outputs contain no wall clock, so a second run over an unchanged repository rewrites no byte. Fixed point is checkable by comparison.",
   "scope": {
-    "objects_governed": 7178,
-    "minted_by_this_programme": 5487,
+    "objects_governed": 8059,
+    "minted_by_this_programme": 6368,
     "corpus_bytes_touched": 0
   }
 }

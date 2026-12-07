@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from platform.coverage.errors import CoverageContractError
 from platform.foundation.contracts import ContractRef, content_hash
 from typing import Any
@@ -30,7 +30,7 @@ from typing import Any
 COVERAGE_CONTRACT_VERSION = "1.0.0"
 
 
-class CoverageNodeKind(str, Enum):
+class CoverageNodeKind(StrEnum):
     """The eight authoritative coverage tiers (the Universe→Code spine)."""
 
     UNIVERSE = "universe"
@@ -75,7 +75,7 @@ def edge_kind_label(source: CoverageNodeKind, target: CoverageNodeKind) -> str:
     return f"{source.value}->{target.value}"
 
 
-class CoverageStatus(str, Enum):
+class CoverageStatus(StrEnum):
     """The fail-closed coverage verdict for a node or an aggregate.
 
     ``COVERED`` — a downstream path terminates in runtime evidence and no child is a gap.

@@ -100,9 +100,9 @@ def test_violation_4_governed_analysis_class_structure() -> None:
     keywords = _analysis_keywords()
     assert len(keywords) >= 5, f"the register declares too few analysis keywords: {keywords}"
     for example in examples:
-        assert any(
-            keyword in example.lower() for keyword in keywords
-        ), f"{example!r} matches none of the register's analysis keywords {keywords}"
+        assert any(keyword in example.lower() for keyword in keywords), (
+            f"{example!r} matches none of the register's analysis keywords {keywords}"
+        )
 
     # Validate: grants only mutation ownership
     assert "grants_only_mutation_ownership" in GOVERNED_ANALYSIS_CLASS
@@ -559,22 +559,22 @@ def test_violation_4_extension_constants_match_the_boundary_register() -> None:
     governed_class = {k: v for k, v in declared_class.items() if not k.startswith("$")}
     assert governed_class, "the register declares no governed key for GOVERNED_ANALYSIS"
     for key, declared in governed_class.items():
-        assert (
-            key in GOVERNED_ANALYSIS_CLASS
-        ), f"the register declares GOVERNED_ANALYSIS[{key!r}] and the module omits it"
-        assert (
-            GOVERNED_ANALYSIS_CLASS[key] == declared
-        ), f"GOVERNED_ANALYSIS_CLASS[{key!r}] disagrees with the boundary register"
+        assert key in GOVERNED_ANALYSIS_CLASS, (
+            f"the register declares GOVERNED_ANALYSIS[{key!r}] and the module omits it"
+        )
+        assert GOVERNED_ANALYSIS_CLASS[key] == declared, (
+            f"GOVERNED_ANALYSIS_CLASS[{key!r}] disagrees with the boundary register"
+        )
 
     governed_rule = {k: v for k, v in declared_rule.items() if not k.startswith("$")}
     assert governed_rule, "the register declares no governed key for R-09"
     for key, declared in governed_rule.items():
-        assert (
-            key in GOVERNED_ANALYSIS_RULE
-        ), f"the register declares R-09[{key!r}] and the module omits it"
-        assert (
-            GOVERNED_ANALYSIS_RULE[key] == declared
-        ), f"GOVERNED_ANALYSIS_RULE[{key!r}] disagrees with the boundary register"
+        assert key in GOVERNED_ANALYSIS_RULE, (
+            f"the register declares R-09[{key!r}] and the module omits it"
+        )
+        assert GOVERNED_ANALYSIS_RULE[key] == declared, (
+            f"GOVERNED_ANALYSIS_RULE[{key!r}] disagrees with the boundary register"
+        )
 
 
 def test_violation_4_rule_order_is_ascending_and_total() -> None:
@@ -586,7 +586,7 @@ def test_violation_4_rule_order_is_ascending_and_total() -> None:
     """
     rules = _boundary()["classification_rules"]["rules"]
     precedences = sorted(int(r["precedence"]) for r in rules)
-    assert precedences == list(
-        range(1, len(rules) + 1)
-    ), f"precedence must be a total order 1..{len(rules)}, measured {precedences}"
+    assert precedences == list(range(1, len(rules) + 1)), (
+        f"precedence must be a total order 1..{len(rules)}, measured {precedences}"
+    )
     assert _declared_rule("GOVERNED_ANALYSIS")["precedence"] < _authored_document_precedence()

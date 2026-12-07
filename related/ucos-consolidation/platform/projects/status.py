@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import content_hash
 from platform.projects.contracts import (
     AssociationKind,
@@ -34,7 +34,7 @@ from platform.projects.errors import ProjectStatusError
 from typing import Any
 
 
-class ProjectPosture(str, Enum):
+class ProjectPosture(StrEnum):
     """The deterministic derived posture of a project (lifecycle + associations)."""
 
     ARCHIVED = "archived"

@@ -26,7 +26,7 @@ class TemporalError(Exception):
         self.subject = subject
 
 
-class SystemType(str, enum.Enum):
+class SystemType(enum.StrEnum):
     """The five reference-system families of CMG-000002 §1.1.
 
     ``UNKNOWN`` is not a failure value. The contract declares "Future Unknown Time"
@@ -41,7 +41,7 @@ class SystemType(str, enum.Enum):
     UNKNOWN = "unknown"
 
 
-class Ordering(str, enum.Enum):
+class Ordering(enum.StrEnum):
     """The result of comparing two coordinates.
 
     ``INCOMPARABLE`` exists because of CMG-000002 Law 7: coordinates in different
@@ -55,7 +55,7 @@ class Ordering(str, enum.Enum):
     INCOMPARABLE = "incomparable"
 
 
-class CreationMethod(str, enum.Enum):
+class CreationMethod(enum.StrEnum):
     """How a coordinate's value came to be known (CMG-000002 §2.1 provenance)."""
 
     CLOCK = "clock"

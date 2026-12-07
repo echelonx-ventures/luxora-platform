@@ -283,9 +283,9 @@ def test_a_non_blocking_facet_can_be_absent_without_making_the_artifact_incomple
     recorded as reportable rather than fatal; without the skip that facet would make every
     artifact in the repository incomplete on the commit that introduced it.
     """
-    assert not [
-        f for f in metadata.MANDATED_FACETS if not f.blocking
-    ], "a non-blocking facet now exists; assert it directly instead of synthesising one"
+    assert not [f for f in metadata.MANDATED_FACETS if not f.blocking], (
+        "a non-blocking facet now exists; assert it directly instead of synthesising one"
+    )
 
     reportable = dataclasses.replace(metadata.MANDATED_FACETS[0], blocking=False)
     extended = (reportable, *metadata.MANDATED_FACETS[1:])

@@ -35,7 +35,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import content_hash
 from platform.validation_intelligence.errors import IntelligenceTargetError
 from typing import Any
@@ -57,7 +57,7 @@ COMPLIANCE_REPORT_FORMAT = "ucos-validation-compliance-report/1.0.0"
 INTELLIGENCE_AUTHORITY = "ENGINEERING-EXECUTION-ONLY"
 
 
-class DimensionKind(str, Enum):
+class DimensionKind(StrEnum):
     """The family a dimension belongs to (drives the report's projections)."""
 
     CONSISTENCY = "consistency"
@@ -66,7 +66,7 @@ class DimensionKind(str, Enum):
     COMPLIANCE = "compliance"
 
 
-class IntelligenceDimension(str, Enum):
+class IntelligenceDimension(StrEnum):
     """The seven continuous-validation-intelligence dimensions, in canonical order."""
 
     CROSS_CAPABILITY_CONSISTENCY = "cross_capability_consistency"
@@ -120,21 +120,21 @@ def dimensions_of_kind(kind: DimensionKind) -> tuple[IntelligenceDimension, ...]
     return tuple(d for d in sorted(IntelligenceDimension, key=lambda x: x.order) if d.kind is kind)
 
 
-class Severity(str, Enum):
+class Severity(StrEnum):
     """Whether a failing finding blocks the verdict or is merely advisory."""
 
     BLOCKING = "blocking"
     ADVISORY = "advisory"
 
 
-class FindingStatus(str, Enum):
+class FindingStatus(StrEnum):
     """The fail-closed outcome of a single analysis check."""
 
     PASS = "pass"  # noqa: S105 — enum member, not a credential
     FAIL = "fail"
 
 
-class Verdict(str, Enum):
+class Verdict(StrEnum):
     """The aggregate verdict of a dimension report or intelligence report (fail-closed)."""
 
     PASS = "pass"  # noqa: S105 — enum member, not a credential

@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import ContractRef, content_hash
 from platform.measurement.errors import MeasurementContractError
 from platform.observability.contracts import MetricKind
@@ -31,7 +31,7 @@ UMA_ID = "UCOS-UMA-001"
 MEASUREMENT_CONTRACT_VERSION = "1.0.0"
 
 
-class MeasurementKind(str, Enum):
+class MeasurementKind(StrEnum):
     """The four kinds of measurement the engine produces over Registry Truth."""
 
     ENUMERATION = "enumeration"

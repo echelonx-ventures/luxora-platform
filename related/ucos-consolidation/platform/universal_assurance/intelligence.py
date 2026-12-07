@@ -35,7 +35,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import content_hash
 from platform.universal_assurance.certification import CertificationExecution
 from platform.universal_assurance.contracts import (
@@ -358,7 +358,7 @@ def _reconcile_dimension(
 # --------------------------------------------------------------------------- #
 
 
-class CertificationIntelligenceDimension(str, Enum):
+class CertificationIntelligenceDimension(StrEnum):
     """The seven orthogonal dimensions of certification trustworthiness."""
 
     READINESS = "certification_readiness"

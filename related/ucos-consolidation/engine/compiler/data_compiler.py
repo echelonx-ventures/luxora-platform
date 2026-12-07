@@ -25,7 +25,7 @@ import hashlib
 import json
 import re
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 
 from engine.compiler.errors import CompilationError
 from engine.compiler.ir import Attribute, BlueprintIR, Entity
@@ -39,7 +39,7 @@ _SNAKE_1 = re.compile(r"(.)([A-Z][a-z]+)")
 _SNAKE_2 = re.compile(r"([a-z0-9])([A-Z])")
 
 
-class ArtifactKind(str, Enum):
+class ArtifactKind(StrEnum):
     """The kind of artifact the data compiler emits."""
 
     SQL_SCHEMA = "sql_schema"

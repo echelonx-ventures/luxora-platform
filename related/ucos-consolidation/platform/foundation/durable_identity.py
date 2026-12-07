@@ -38,7 +38,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import content_hash
 from platform.foundation.errors import (
     DurableIdentityError,
@@ -227,7 +227,7 @@ class DurableIdentity:
         return identity
 
 
-class MintState(str, Enum):
+class MintState(StrEnum):
     """The lifecycle of a provisional mint (AIF-L13 prepare/commit/abort)."""
 
     PREPARED = "prepared"

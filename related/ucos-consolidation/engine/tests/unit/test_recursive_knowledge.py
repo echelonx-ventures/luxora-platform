@@ -1017,9 +1017,11 @@ DECLARATION_FORGERIES = {
         "residual relation is not declared",
     ),
     "profile_requirements_are_enforced": (
-        lambda d: d["profiles"]["seed"][0]
-        .setdefault("required_attributes", [])
-        .append("an_attribute_nothing_reads"),
+        lambda d: (
+            d["profiles"]["seed"][0]
+            .setdefault("required_attributes", [])
+            .append("an_attribute_nothing_reads")
+        ),
         "which nothing can read",
     ),
     "no_state_is_terminal": (
@@ -1071,9 +1073,9 @@ def test_every_law_refuses_a_declaration_that_violates_it(law: str) -> None:
     mutate, expected = DECLARATION_FORGERIES[law]
     violations = getattr(contract, law)(_forged(mutate))
     assert violations, f"{law} accepted a declaration that violates it"
-    assert any(
-        expected in str(item) for item in violations
-    ), f"{law} refused, but for a different reason than the forgery: {violations[:2]}"
+    assert any(expected in str(item) for item in violations), (
+        f"{law} refused, but for a different reason than the forgery: {violations[:2]}"
+    )
 
 
 # --- three laws forged by emptying the ledger ----------------------------------------------
@@ -1120,11 +1122,11 @@ def test_l27_refuses_a_pipeline_that_permits_a_skip(probe, monkeypatch: pytest.M
     monkeypatch.setattr(
         subjects,
         "advance",
-        lambda store, identity, *, to_stage, basis: real(
-            store, identity, to_stage=to_stage, basis=basis
-        )
-        if _in_order(store, identity, to_stage)
-        else store.get(identity),
+        lambda store, identity, *, to_stage, basis: (
+            real(store, identity, to_stage=to_stage, basis=basis)
+            if _in_order(store, identity, to_stage)
+            else store.get(identity)
+        ),
     )
     violations = contract.learning_pipeline_cannot_be_bypassed(probe)
     assert violations
@@ -1150,11 +1152,11 @@ def test_l05_refuses_a_gap_that_closes_without_its_criteria(
     monkeypatch.setattr(
         subjects,
         "close_gap",
-        lambda store, identity, *, basis, actor: real(
-            store, identity, basis=basis, actor=actor, _force=True
-        )
-        if "_force" in real.__code__.co_varnames
-        else store.get(identity),
+        lambda store, identity, *, basis, actor: (
+            real(store, identity, basis=basis, actor=actor, _force=True)
+            if "_force" in real.__code__.co_varnames
+            else store.get(identity)
+        ),
     )
     violations = contract.gap_closure_and_review_are_governed(probe)
     assert violations

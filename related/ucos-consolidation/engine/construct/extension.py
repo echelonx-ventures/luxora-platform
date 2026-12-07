@@ -168,8 +168,7 @@ def extended_with_reality_state(
     undeclared = requested - acts
     if undeclared:
         raise ExtensionError(
-            f"reality state {identifier!r} permits undeclared acts: "
-            f"{', '.join(sorted(undeclared))}"
+            f"reality state {identifier!r} permits undeclared acts: {', '.join(sorted(undeclared))}"
         )
     onward = tuple(str(item) for item in successors)
     if not onward:

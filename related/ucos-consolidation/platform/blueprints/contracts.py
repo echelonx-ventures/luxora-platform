@@ -38,7 +38,7 @@ state, and hold no secret material (SEC-04).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.blueprints.errors import BlueprintContractError
 from platform.blueprints.metadata import EMPTY_METADATA, BlueprintMetadata
 from platform.foundation.contracts import (
@@ -62,7 +62,7 @@ BLUEPRINT_AUTHORING_GROUP = CapabilityGroup.BLUEPRINT_AUTHORING
 BLUEPRINT_CATALOG_GROUP = CapabilityGroup.BLUEPRINT_CATALOG
 
 
-class BlueprintFamily(str, Enum):
+class BlueprintFamily(StrEnum):
     """The six frozen ``05-GENERATION`` generation families (recorded, not computed).
 
     The non-reversible chain Data → Event → API → Workflow → Service → Application
@@ -79,7 +79,7 @@ class BlueprintFamily(str, Enum):
     APPLICATION = "application"
 
 
-class BlueprintStatus(str, Enum):
+class BlueprintStatus(StrEnum):
     """The lifecycle states a blueprint occupies (``retired`` is terminal).
 
     ``draft`` (authored/imported) → ``validated`` (structurally validated + classified
@@ -95,7 +95,7 @@ class BlueprintStatus(str, Enum):
     RETIRED = "retired"
 
 
-class BlueprintAction(str, Enum):
+class BlueprintAction(StrEnum):
     """The governed blueprint verbs (each mapped to a required group + permission)."""
 
     AUTHOR = "author"

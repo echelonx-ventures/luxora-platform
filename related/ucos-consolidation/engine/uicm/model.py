@@ -29,7 +29,7 @@ from __future__ import annotations
 import json
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
@@ -77,7 +77,7 @@ class ClosureStateError(ClosureError):
     """Raised when a state is unknown or a transition is not declared."""
 
 
-class ClosureState(str, Enum):
+class ClosureState(StrEnum):
     """The six states a closure cell may occupy.
 
     The order of definition is the lifecycle order, and it is meaningful: a cell begins

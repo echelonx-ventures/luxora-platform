@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.blueprints.associations import (
     BlueprintAssociation,
     BlueprintAssociationKind,
@@ -33,7 +33,7 @@ from platform.foundation.contracts import content_hash
 from typing import Any
 
 
-class BlueprintPosture(str, Enum):
+class BlueprintPosture(StrEnum):
     """The deterministic derived posture of a blueprint (lifecycle + traceability)."""
 
     RETIRED = "retired"

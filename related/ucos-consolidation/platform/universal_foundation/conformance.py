@@ -39,7 +39,7 @@ import tomllib
 from abc import ABC, abstractmethod
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from platform.foundation.contracts import ContractRef, content_hash
 from platform.foundation.errors import PlatformError
@@ -103,7 +103,7 @@ ARTIFACT_WRITE_CALLS: tuple[str, ...] = (
 )
 
 
-class Verdict(str, Enum):
+class Verdict(StrEnum):
     """The outcome of one probe. There is deliberately no fourth, softer value."""
 
     #: The article is satisfied by observed evidence.
@@ -272,7 +272,7 @@ class ReplayDeclaration:
         }
 
 
-class FacetStatus(str, Enum):
+class FacetStatus(StrEnum):
     """How a declared nucleus facet stands. There is deliberately no third, softer value."""
 
     #: The facet is realised, and the declaration names the evidence that realises it.

@@ -30,7 +30,7 @@ import importlib
 import json
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from platform.foundation.contracts import content_hash
 from platform.universal_foundation.conformance import (
@@ -64,7 +64,7 @@ GATE_NO_PARALLEL_AUTHORITY = "FG-15-NO-PARALLEL-AUTHORITY"
 GATE_ONE_MEASUREMENT = "FG-16-ONE-MEASUREMENT"
 
 
-class ConvergenceRelation(str, Enum):
+class ConvergenceRelation(StrEnum):
     """How a subordinate surface now stands to the canonical owner of its model."""
 
     #: Still present, and must reach the canonical owner rather than answer for itself.

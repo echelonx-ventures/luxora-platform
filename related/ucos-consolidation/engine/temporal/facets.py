@@ -29,7 +29,7 @@ from engine.temporal.coordinate import TemporalCoordinate, TemporalError, Validi
 from engine.temporal.operations import Ordering, TemporalRegistry, compare
 
 
-class TemporalFacet(str, enum.Enum):
+class TemporalFacet(enum.StrEnum):
     """The eight time facets every identity may carry.
 
     ``RESTORATION`` is included even though the knowledge lifecycle currently has no

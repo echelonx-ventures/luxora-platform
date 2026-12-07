@@ -23,7 +23,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.knowledge.model import content_hash
@@ -34,7 +34,7 @@ from engine.knowledge.ukip.errors import ProvenanceError
 GENESIS = "0" * 64
 
 
-class Stage(str, Enum):
+class Stage(StrEnum):
     """The canonical provenance stages, in the order they must occur."""
 
     OBSERVED = "observed"

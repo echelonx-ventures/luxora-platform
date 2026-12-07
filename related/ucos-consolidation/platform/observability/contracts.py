@@ -23,7 +23,7 @@ state, and record no secret material (SEC-04).
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import (
     Contract,
     ContractRef,
@@ -36,7 +36,7 @@ from platform.observability.errors import ObservabilityContractError
 OBSERVABILITY_CONTRACT_VERSION = "1.0.0"
 
 
-class MetricKind(str, Enum):
+class MetricKind(StrEnum):
     """The three supported metric kinds."""
 
     COUNTER = "counter"
@@ -44,7 +44,7 @@ class MetricKind(str, Enum):
     HISTOGRAM = "histogram"
 
 
-class Severity(str, Enum):
+class Severity(StrEnum):
     """Ordered severity levels shared by structured logs and alerts.
 
     Ordering (ascending) is ``DEBUG < INFO < WARNING < ERROR < CRITICAL`` and is used
@@ -76,7 +76,7 @@ _SEVERITY_ORDER: dict[Severity, int] = {
 }
 
 
-class HealthStatus(str, Enum):
+class HealthStatus(StrEnum):
     """The fail-closed health verdict for a check or an aggregate report."""
 
     HEALTHY = "healthy"

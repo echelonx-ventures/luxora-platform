@@ -25,7 +25,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import ContractRef, content_hash
 from platform.universal_generator.errors import GenerationPlanError, GenerationTargetError
 from typing import Any
@@ -37,7 +37,7 @@ UNG_ID = "UCOS-UNG-001"
 GENERATION_CONTRACT_VERSION = "1.0.0"
 
 
-class ArtifactKind(str, Enum):
+class ArtifactKind(StrEnum):
     """What an artifact *is*, independently of what language or format carries it.
 
     The set is closed because it is the constitutional shape of a nucleus, not a file-type

@@ -15,12 +15,12 @@ is registration, and registration must never require an amendment.
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 from engine.uckp.errors import FacetError
 
 
-class Facet(str, Enum):
+class Facet(StrEnum):
     """The universal facets every UCKO carries."""
 
     IDENTITY = "identity"

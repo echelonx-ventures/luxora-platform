@@ -15,7 +15,7 @@ It is fail-closed: any blocking criterion failure yields ``NOT_CERTIFIED``.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.knowledge.cko import CanonicalKnowledgeObject
@@ -28,7 +28,7 @@ KNOWLEDGE_CERTIFICATION_STANDARD = "UCOS-UKDA-KNOWLEDGE-CERTIFICATION-STANDARD"
 KNOWLEDGE_CERTIFICATION_STANDARD_VERSION = "1.0.0"
 
 
-class CertStatus(str, Enum):
+class CertStatus(StrEnum):
     """The shared certification vocabulary (UKDA and UKIP mean the same by the same words).
 
     ``DENIED`` and ``INCOMPLETE`` refine ``NOT_CERTIFIED`` for callers that must

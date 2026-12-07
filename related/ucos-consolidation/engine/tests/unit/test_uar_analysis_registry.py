@@ -121,9 +121,9 @@ def test_projection_accounts_for_every_declared_analysis(engine: Any, declaratio
     rendered = json.loads(engine._generate())
     assert rendered["total_analyses"] == len(declaration["analyses"])
     counted = sum(rendered["by_kind"].values())
-    assert counted == len(
-        declaration["analyses"]
-    ), "the by-kind projection does not account for every declared analysis"
-    assert sum(rendered["by_owner"].values()) == len(
-        declaration["analyses"]
-    ), "the by-owner projection does not account for every declared analysis"
+    assert counted == len(declaration["analyses"]), (
+        "the by-kind projection does not account for every declared analysis"
+    )
+    assert sum(rendered["by_owner"].values()) == len(declaration["analyses"]), (
+        "the by-owner projection does not account for every declared analysis"
+    )

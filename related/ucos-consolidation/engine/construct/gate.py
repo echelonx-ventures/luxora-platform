@@ -79,8 +79,7 @@ def _render_fault(message: str) -> str:
         [
             "UNIVERSAL CONSTRUCT FOUNDATION — FAULT",
             "-" * 78,
-            "  Expected: a readable, coherent UCON-000001 declaration and sixteen "
-            "computable laws.",
+            "  Expected: a readable, coherent UCON-000001 declaration and sixteen computable laws.",
             f"  Detected: {message}",
             "",
             "  No verdict was reached. This is NOT a pass and NOT a refusal.",

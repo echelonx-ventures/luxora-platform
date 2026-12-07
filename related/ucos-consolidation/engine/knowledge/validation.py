@@ -24,7 +24,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from collections.abc import Iterable
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import Any, ClassVar
 
 from engine.knowledge.intelligence import KnowledgeIntelligence
@@ -32,17 +32,17 @@ from engine.knowledge.model import KnowledgeKind
 from engine.knowledge.store import KnowledgeBase
 
 
-class Severity(str, Enum):
+class Severity(StrEnum):
     BLOCKING = "blocking"
     ADVISORY = "advisory"
 
 
-class CheckStatus(str, Enum):
+class CheckStatus(StrEnum):
     PASS = "pass"  # noqa: S105 — enum member, not a credential
     FAIL = "fail"
 
 
-class Verdict(str, Enum):
+class Verdict(StrEnum):
     VALID = "valid"
     NOT_VALID = "not-valid"
 

@@ -84,7 +84,7 @@ def bounded_suffixes(graph: ImpactGraph) -> tuple[str, ...]:
     return tuple(sorted(measured)) or FALLBACK_BOUNDED_SUFFIXES
 
 
-class Scope(str, enum.Enum):
+class Scope(enum.StrEnum):
     """How much verification a change requires.
 
     Ordered by breadth. :meth:`widen` keeps the strongest requirement, so combining

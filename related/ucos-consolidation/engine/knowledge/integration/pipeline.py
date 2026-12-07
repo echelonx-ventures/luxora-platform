@@ -25,7 +25,7 @@ gating. It is deterministic: identical bases and intents yield identical decisio
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.knowledge.certification import KnowledgeCertifier
@@ -52,7 +52,7 @@ from engine.knowledge.store import KnowledgeBase
 from engine.knowledge.validation import validate_base
 
 
-class Outcome(str, Enum):
+class Outcome(StrEnum):
     """The terminal outcome of a constitutional pipeline run."""
 
     CREATED = "created"
@@ -63,7 +63,7 @@ class Outcome(str, Enum):
     BLOCKED = "blocked"
 
 
-class StageStatus(str, Enum):
+class StageStatus(StrEnum):
     DONE = "done"
     BLOCKED = "blocked"
     SKIPPED = "skipped"

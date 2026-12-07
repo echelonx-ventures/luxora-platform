@@ -175,7 +175,9 @@ def _git(repo: Path, *args: str) -> str:
     return proc.stdout
 
 
-def load_register(repo: Path, register_path: Path | None = None) -> tuple[dict[str, str], tuple[str, ...]]:
+def load_register(
+    repo: Path, register_path: Path | None = None
+) -> tuple[dict[str, str], tuple[str, ...]]:
     """Read the exclusion register into ``rule -> class``, plus any structural errors."""
     if register_path is not None:
         path = register_path
@@ -259,7 +261,12 @@ def _classify(rule: str, register: Mapping[str, str]) -> str | None:
     return None
 
 
-def measure(repo: Path, *, generated: Iterable[str] = (), register_path: Path | None = None) -> ContaminationReport:
+def measure(
+    repo: Path,
+    *,
+    generated: Iterable[str] = (),
+    register_path: Path | None = None,
+) -> ContaminationReport:
     """Measure contamination over the ignored-inclusive filesystem.
 
     ``generated`` names paths a producer legitimately rewrites on every run — a programme's

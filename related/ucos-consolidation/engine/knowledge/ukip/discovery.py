@@ -28,7 +28,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.knowledge.model import (
@@ -57,7 +57,7 @@ def tokenize(text: str) -> tuple[str, ...]:
     return tuple(_TOKEN.findall(text.lower()))
 
 
-class Verdict(str, Enum):
+class Verdict(StrEnum):
     """The determination a discover-before-create query returns."""
 
     REUSE = "reuse"

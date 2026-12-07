@@ -30,7 +30,7 @@ import hashlib
 import hmac
 from collections.abc import Mapping
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import canonical_json
 from platform.foundation.errors import SignatureError, TrustChainError, TrustError
 from typing import Any
@@ -58,7 +58,7 @@ def _canonical_bytes(statement: Mapping[str, Any]) -> bytes:
     return canonical_json(statement).encode("utf-8")
 
 
-class KeyStatus(str, Enum):
+class KeyStatus(StrEnum):
     """The lifecycle status of a trust key (append-only, forward-only — AIF-L17)."""
 
     ACTIVE = "active"

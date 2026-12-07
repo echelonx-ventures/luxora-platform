@@ -31,7 +31,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from fnmatch import fnmatchcase
 from platform.foundation.contracts import ContractRef, content_hash
 from platform.universal_truth.errors import TruthContractError
@@ -44,7 +44,7 @@ URTF_ID = "UCOS-URTF-001"
 TRUTH_CONTRACT_VERSION = "1.0.0"
 
 
-class TruthClass(str, Enum):
+class TruthClass(StrEnum):
     """The constitutional classes of Repository Truth (project independent)."""
 
     CANONICAL = "canonical"
@@ -91,7 +91,7 @@ AUTHORITATIVE_TRUTH_CLASSES: tuple[TruthClass, ...] = (
 )
 
 
-class SelectorKind(str, Enum):
+class SelectorKind(StrEnum):
     """How a declared selector matches a locator. Data-declared, never hardcoded."""
 
     ROOT = "root"

@@ -18,7 +18,7 @@ import json
 import os
 import re
 from collections.abc import Mapping
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
@@ -38,7 +38,7 @@ _TRUE = frozenset({"1", "true", "yes", "on"})
 _FALSE = frozenset({"0", "false", "no", "off"})
 
 
-class Environment(str, Enum):
+class Environment(StrEnum):
     """The five parity environments (DE-03)."""
 
     DEVELOPMENT = "development"

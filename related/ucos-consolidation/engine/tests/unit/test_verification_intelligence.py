@@ -919,9 +919,9 @@ def test_B_a_changed_command_is_a_different_key_and_a_miss(
         key = input_digest(stage, substrates, contract=mutated)
         assert key is not None
         assert key != original, f"a changed command produced the same key: {mutated}"
-        assert (
-            lookup(str(tmp_path), stage.stage_id, key) is None
-        ), "a changed command reached a result it never produced"
+        assert lookup(str(tmp_path), stage.stage_id, key) is None, (
+            "a changed command reached a result it never produced"
+        )
 
 
 def test_C_argument_order_is_significant(constitution, substrates) -> None:
@@ -1037,7 +1037,7 @@ def test_an_unresolvable_contract_refuses_the_key_rather_than_guessing(
     """Unknown widens. A label the script does not declare exactly once has no contract."""
     stage, _ = _reusable_keyable(constitution, substrates)
     assert execution_contract(stage.label, source="") is None
-    duplicated = f'run_stage "{stage.label}" a\n' f'run_stage "{stage.label}" b\n'
+    duplicated = f'run_stage "{stage.label}" a\nrun_stage "{stage.label}" b\n'
     assert execution_contract(stage.label, source=duplicated) is None
     unbalanced = f'run_stage "{stage.label}" "never-closed\n'
     assert execution_contract(stage.label, source=unbalanced) is None
@@ -1419,9 +1419,9 @@ def test_the_floor_refuses_an_interpreter_that_cannot_measure_it(tmp_path) -> No
 
     assert code == 2, "an unmeasurable floor is a FAULT (2), never a test failure (1)"
     assert "cannot import pytest_cov" in out.getvalue()
-    assert (
-        "shard" not in out.getvalue().lower().split("cannot import")[0]
-    ), "the refusal must come BEFORE any shard is spawned"
+    assert "shard" not in out.getvalue().lower().split("cannot import")[0], (
+        "the refusal must come BEFORE any shard is spawned"
+    )
 
     # Without the floor the plugin is not needed, so the same interpreter must NOT be refused
     # here — requiring it would reject developer runs that would have worked.
@@ -2090,9 +2090,9 @@ def test_running_the_tests_leaves_nothing_in_the_repository(tmp_path) -> None:
         stream=io.StringIO(),
     )
     left = sorted(set(os.listdir(tmp_path)) - set(before))
-    assert not [
-        name for name in left if name.startswith("uvi-")
-    ], f"the run left working directories behind: {left}"
+    assert not [name for name in left if name.startswith("uvi-")], (
+        f"the run left working directories behind: {left}"
+    )
 
 
 def test_the_evidence_store_is_excluded_from_the_tracked_tree(constitution) -> None:
@@ -2382,20 +2382,20 @@ def test_a_moved_suite_is_still_collected_rather_than_silently_dropped(tmp_path)
         capture_output=True,
     )
     clear_derived_scope_cache()
-    assert collection_roots(str(root)) == (
-        "elsewhere",
-    ), "the suite moved and discovery did not follow it, so this test proves nothing"
+    assert collection_roots(str(root)) == ("elsewhere",), (
+        "the suite moved and discovery did not follow it, so this test proves nothing"
+    )
 
     registry = build_test_registry(load_substrates(str(root)), str(root))
-    assert (
-        "elsewhere/checks/test_a.py" in registry.paths
-    ), "the moved test was dropped from the run, which is the defect FAIL WIDE exists to prevent"
-    assert (
-        "engine/tests/test_a.py" not in registry.paths
-    ), "a registry entry for a file that no longer exists was projected as collectible"
-    assert (
-        "elsewhere/checks/test_a.py" in registry.unregistered
-    ), "the moved test carries a registration it never received"
+    assert "elsewhere/checks/test_a.py" in registry.paths, (
+        "the moved test was dropped from the run, which is the defect FAIL WIDE exists to prevent"
+    )
+    assert "engine/tests/test_a.py" not in registry.paths, (
+        "a registry entry for a file that no longer exists was projected as collectible"
+    )
+    assert "elsewhere/checks/test_a.py" in registry.unregistered, (
+        "the moved test carries a registration it never received"
+    )
 
 
 def test_a_registry_that_projects_nothing_is_still_a_fault(tmp_path, monkeypatch) -> None:
@@ -2655,9 +2655,9 @@ def test_the_ci_matrix_is_built_from_the_plan_and_not_from_the_worker_count() ->
     # Stated as "imports no plan constructor" rather than "does not mention build_plan",
     # because the step's own comment names build_plan while explaining why it must not call
     # it, and an assertion that cannot tell prose from code would forbid the explanation.
-    assert (
-        "verification_intelligence.plan import" not in text
-    ), "the workflow must not construct a plan of its own"
+    assert "verification_intelligence.plan import" not in text, (
+        "the workflow must not construct a plan of its own"
+    )
 
     # The topology is declared rather than inherited from whichever runner was allocated,
     # so the plan job and the shard jobs cannot partition differently.
@@ -3129,9 +3129,9 @@ def test_a_met_floor_returns_zero_and_relays_what_the_tool_said(tmp_path, monkey
     body = stream.getvalue()
     assert "TOTAL   100%" in body
     assert "CoverageWarning" in body
-    assert (
-        calls[1][-1] == "--fail-under=0"
-    ), "the xml step must not evaluate the floor a second time"
+    assert calls[1][-1] == "--fail-under=0", (
+        "the xml step must not evaluate the floor a second time"
+    )
 
 
 def test_a_file_that_is_not_shard_data_is_not_read_as_a_shard(tmp_path) -> None:

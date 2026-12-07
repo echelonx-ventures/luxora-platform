@@ -30,7 +30,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import Any, ClassVar
 
 from engine.acceptance.errors import (
@@ -65,21 +65,21 @@ REQUIRED_TRACE_STAGES: tuple[str, ...] = (
 )
 
 
-class GateSeverity(str, Enum):
+class GateSeverity(StrEnum):
     """Whether a failing acceptance gate blocks acceptance or is merely advisory."""
 
     BLOCKING = "blocking"
     ADVISORY = "advisory"
 
 
-class GateStatus(str, Enum):
+class GateStatus(StrEnum):
     """The outcome of a single acceptance gate."""
 
     PASS = "pass"  # noqa: S105 — enum member, not a credential
     FAIL = "fail"
 
 
-class AcceptanceStatus(str, Enum):
+class AcceptanceStatus(StrEnum):
     """The aggregate verdict of a repository acceptance determination (fail-closed)."""
 
     ACCEPTED = "accepted"

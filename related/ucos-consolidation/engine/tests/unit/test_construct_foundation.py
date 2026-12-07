@@ -2203,9 +2203,9 @@ def test_the_identity_covers_every_parsed_field_except_the_declared_exclusions(
 
 def test_a_stale_exclusion_is_refused(declaration: Declaration) -> None:
     """The other direction. An exclusion matching no field may silently widen later."""
-    assert set(DIGEST_EXCLUSIONS) <= {
-        field.name for field in dataclasses.fields(declaration)
-    }, "an exclusion names a field this declaration no longer has"
+    assert set(DIGEST_EXCLUSIONS) <= {field.name for field in dataclasses.fields(declaration)}, (
+        "an exclusion names a field this declaration no longer has"
+    )
 
 
 def test_an_in_memory_extension_moves_the_identity(declaration: Declaration) -> None:
@@ -2295,7 +2295,7 @@ def test_every_law_check_is_named_by_this_suite() -> None:
     source = Path(__file__).read_text(encoding="utf-8")
     unnamed = sorted(name for name in LAW_CHECKS if name not in source)
     assert not unnamed, (
-        "law checks this suite never names, so nothing shows they can fail: " f"{unnamed}"
+        f"law checks this suite never names, so nothing shows they can fail: {unnamed}"
     )
 
 

@@ -98,7 +98,7 @@ def execute_evolution(
         refusals.append("the object is anonymous")
 
     execution_record = (
-        f"authorised via {mutation_path} behind {phase.gate.command} " f"under {phase.authority}"
+        f"authorised via {mutation_path} behind {phase.gate.command} under {phase.authority}"
         if not refusals
         else f"refused: {'; '.join(refusals)}"
     )

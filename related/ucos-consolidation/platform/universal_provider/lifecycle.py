@@ -23,7 +23,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.universal_provider.contracts import canonical_json, content_hash
 from platform.universal_provider.errors import ProviderLifecycleError
 from typing import Any
@@ -35,7 +35,7 @@ PROVIDER_LIFECYCLE_VERSION = "1.0.0"
 GENESIS_HASH = "0" * 64
 
 
-class ProviderPhase(str, Enum):
+class ProviderPhase(StrEnum):
     """The lifecycle phases a provider passes through.
 
     * ``DECLARED``   — a descriptor exists; nothing has been accepted yet.

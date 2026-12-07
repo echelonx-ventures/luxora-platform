@@ -128,9 +128,9 @@ def test_the_gateway_does_not_touch_the_filesystem() -> None:
             for node in ast.walk(tree)
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
         }
-        assert not (
-            called & forbidden_calls
-        ), f"engine/constitution/{module} calls {sorted(called & forbidden_calls)}"
+        assert not (called & forbidden_calls), (
+            f"engine/constitution/{module} calls {sorted(called & forbidden_calls)}"
+        )
 
 
 def test_exclusion_is_governed_by_a_register_not_by_the_exclusion_mechanism(boundary: dict) -> None:

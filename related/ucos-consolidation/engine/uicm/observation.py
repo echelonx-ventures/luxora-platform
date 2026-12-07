@@ -77,7 +77,7 @@ def observation_id(capability: Capability, dimension: DimensionDeclaration, revi
     """
     if revision < 1:
         raise ObservationError("observation revision is 1-based")
-    return f"{OBSERVATION_PREFIX}-{capability.short_id}-" f"{dimension.ordinal:02d}-r{revision:02d}"
+    return f"{OBSERVATION_PREFIX}-{capability.short_id}-{dimension.ordinal:02d}-r{revision:02d}"
 
 
 @dataclass(frozen=True, slots=True)

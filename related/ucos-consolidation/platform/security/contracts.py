@@ -30,7 +30,7 @@ state, and embed no secret material (SEC-04 / RR-07).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import (
     Contract,
     ContractRef,
@@ -47,7 +47,7 @@ from typing import Any
 SECURITY_CLASSIFICATION_CONTRACT_VERSION = "1.0.0"
 
 
-class ClassificationKind(str, Enum):
+class ClassificationKind(StrEnum):
     """The subject-layer security classification record types (reused verbatim).
 
     These are the evaluative, non-enforcing record types the four subject-layer
@@ -74,7 +74,7 @@ L7_BOUND_KINDS: frozenset[ClassificationKind] = frozenset(
 )
 
 
-class SubjectLayer(str, Enum):
+class SubjectLayer(StrEnum):
     """The four subject-layer security architectures that own the classification vocabulary."""
 
     DATA = "DATA-014"
@@ -241,7 +241,7 @@ def default_security_classification_contracts() -> tuple[Contract, ...]:
 SECURITY_INTELLIGENCE_CONTRACT_VERSION = "1.0.0"
 
 
-class FindingKind(str, Enum):
+class FindingKind(StrEnum):
     """The security-intelligence entity kinds (finding.schema.json ``finding_kind``).
 
     Reused verbatim from the physical finding schema and UKB-ADV-005 §2; no new kind
@@ -258,7 +258,7 @@ class FindingKind(str, Enum):
     AUDIT_EVIDENCE = "AUDIT_EVIDENCE"
 
 
-class Severity(str, Enum):
+class Severity(StrEnum):
     """Finding severity (finding.schema.json ``severity`` enum)."""
 
     CRITICAL = "CRITICAL"
@@ -268,7 +268,7 @@ class Severity(str, Enum):
     INFO = "INFO"
 
 
-class FindingState(str, Enum):
+class FindingState(StrEnum):
     """Finding lifecycle state (finding.schema.json ``state`` enum)."""
 
     OPEN = "OPEN"
@@ -278,7 +278,7 @@ class FindingState(str, Enum):
     FALSE_POSITIVE = "FALSE_POSITIVE"
 
 
-class RollupState(str, Enum):
+class RollupState(StrEnum):
     """The evidence-derived security roll-up state (UKB-ADV-005 §4).
 
     A member of the corpus signal-state vocabulary so the security dimension rolls up
@@ -370,7 +370,7 @@ def default_security_intelligence_contracts() -> tuple[Contract, ...]:
 SECURITY_REGISTRY_CONTRACT_VERSION = "1.0.0"
 
 
-class RegistryKind(str, Enum):
+class RegistryKind(StrEnum):
     """The seven constitutional security registries (ARCH-SECURITY-001 §17).
 
     Reused verbatim from the constitution; no eighth registry is introduced
@@ -509,7 +509,7 @@ def default_security_observability_contracts() -> tuple[Contract, ...]:
 SECURITY_CERTIFICATION_CONTRACT_VERSION = "1.0.0"
 
 
-class CertificationClass(str, Enum):
+class CertificationClass(StrEnum):
     """The seven security certification classes (ARCH-SECURITY-001 §18)."""
 
     IDENTITY = "identity-certification"
@@ -521,14 +521,14 @@ class CertificationClass(str, Enum):
     GOVERNANCE = "governance-certification"
 
 
-class CertificationDecision(str, Enum):
+class CertificationDecision(StrEnum):
     """A record-only, evidence-derived certification decision (fail-closed)."""
 
     CERTIFIED = "CERTIFIED"
     NOT_CERTIFIED = "NOT_CERTIFIED"
 
 
-class ControlFacet(str, Enum):
+class ControlFacet(StrEnum):
     """The seven facets every security control must carry or generation fails (§19)."""
 
     IDENTITY = "identity-model"
@@ -610,7 +610,7 @@ def default_security_certification_contracts() -> tuple[Contract, ...]:
 SECURITY_ZONE_CONTRACT_VERSION = "1.0.0"
 
 
-class SecurityZone(str, Enum):
+class SecurityZone(StrEnum):
     """The five UMB-015 protection zones (most → least privileged)."""
 
     CORE = "ZONE-0"
@@ -653,7 +653,7 @@ CANON_ZONES: frozenset[SecurityZone] = frozenset(
 )
 
 
-class SecurityControl(str, Enum):
+class SecurityControl(StrEnum):
     """The seven UMB-015 controls (§2)."""
 
     ACCESS = "access-control"

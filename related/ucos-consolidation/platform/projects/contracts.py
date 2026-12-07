@@ -37,7 +37,7 @@ state, and hold no secret material (SEC-04).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import (
     Contract,
     ContractRef,
@@ -58,7 +58,7 @@ PROJECT_CONTRACT_VERSION = "1.0.0"
 PROJECT_GROUP = CapabilityGroup.WORKSPACE_PROJECT_LIFECYCLE
 
 
-class ProjectStatus(str, Enum):
+class ProjectStatus(StrEnum):
     """The lifecycle states a project occupies (``archived`` is terminal)."""
 
     ACTIVE = "active"
@@ -67,7 +67,7 @@ class ProjectStatus(str, Enum):
     ARCHIVED = "archived"
 
 
-class AssociationKind(str, Enum):
+class AssociationKind(StrEnum):
     """The typed external work references a project may bind **by reference**.
 
     Published for downstream consumption: EPIC-006 (Blueprint Catalog) binds via
@@ -81,7 +81,7 @@ class AssociationKind(str, Enum):
     ARTIFACT = "artifact"
 
 
-class ProjectAction(str, Enum):
+class ProjectAction(StrEnum):
     """The governed project verbs (each mapped to a required RBAC permission)."""
 
     CREATE_PROJECT = "create-project"

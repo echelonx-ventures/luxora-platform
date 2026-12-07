@@ -43,7 +43,7 @@ state, and hold no secret material (SEC-04).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.blueprints.contracts import BlueprintFamily
 from platform.foundation.contracts import (
     Contract,
@@ -68,7 +68,7 @@ GENERATION_REQUEST_GROUP = CapabilityGroup.GENERATION_REQUESTS
 RequestFamily = BlueprintFamily
 
 
-class RequestStatus(str, Enum):
+class RequestStatus(StrEnum):
     """The lifecycle states a generation request occupies.
 
     ``submitted`` (received) → ``validating`` (structural/governance pre-checks) →
@@ -89,7 +89,7 @@ class RequestStatus(str, Enum):
     CANCELLED = "cancelled"
 
 
-class ExecutionState(str, Enum):
+class ExecutionState(StrEnum):
     """The derived execution posture of a request (a pure function of lifecycle state)."""
 
     PENDING = "pending"
@@ -100,7 +100,7 @@ class ExecutionState(str, Enum):
     ABORTED = "aborted"
 
 
-class RequestAction(str, Enum):
+class RequestAction(StrEnum):
     """The governed generation-request verbs (each mapped to a required RBAC permission)."""
 
     SUBMIT = "submit"

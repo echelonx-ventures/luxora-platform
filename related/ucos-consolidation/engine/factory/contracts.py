@@ -21,14 +21,14 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 #: The semantic version of the Factory Layer contract surface (AR-03/PL-05).
 FACTORY_CONTRACT_VERSION = "1.0.0"
 
 
-class GenerationStatus(str, Enum):
+class GenerationStatus(StrEnum):
     """The outcome status of a generation request."""
 
     #: The compiler and runtime produced real, certified artifacts.

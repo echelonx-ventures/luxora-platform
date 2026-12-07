@@ -570,9 +570,9 @@ def test_the_measurement_has_exactly_one_implementation() -> None:
         fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == name)
         called = {ast.unparse(n.func) for n in ast.walk(fn) if isinstance(n, ast.Call)}
         assert "build_manifest" in called, f"{name}() no longer routes through build_manifest"
-        assert (
-            "allocation_report" not in called
-        ), f"{name}() calls allocation_report directly, bypassing the shared manifest"
+        assert "allocation_report" not in called, (
+            f"{name}() calls allocation_report directly, bypassing the shared manifest"
+        )
 
 
 # =======================================================================================
@@ -706,9 +706,9 @@ def test_a_concurrent_write_inside_the_verification_window_is_refused(
         LA.commit(path, after, actor="test", writer=_writer, permit=permit_id)
 
     on_disk = json.loads(Path(path).read_text(encoding="utf-8"))
-    assert (
-        "z.py" in on_disk["by_object"]
-    ), "a permanent identifier already persisted by another writer was destroyed"
+    assert "z.py" in on_disk["by_object"], (
+        "a permanent identifier already persisted by another writer was destroyed"
+    )
 
 
 def test_a_single_writer_is_unaffected_by_the_recheck(tmp_path: Path) -> None:
@@ -1438,9 +1438,9 @@ def test_a_missing_permit_is_a_verified_no_allocation_claim_not_an_omission() ->
     class _Args:
         permit = None
 
-    assert (
-        authorization(_Args()) is LA.NO_ALLOCATION
-    ), "a missing permit must become the VERIFIED no-allocation claim, never None"
+    assert authorization(_Args()) is LA.NO_ALLOCATION, (
+        "a missing permit must become the VERIFIED no-allocation claim, never None"
+    )
 
     class _WithPermit:
         permit = "P-EXPLICIT"

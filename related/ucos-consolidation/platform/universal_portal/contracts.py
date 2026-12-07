@@ -29,7 +29,7 @@ identities of the underlying platform/engine services (never their internals).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.administration.contracts import ADMINISTRATION_CONTRACTS
 from platform.certification.contracts import CERTIFICATION_CONSOLE_CONTRACTS
 from platform.coverage.contracts import COVERAGE_CONTRACTS
@@ -62,7 +62,7 @@ ENGINE_KNOWLEDGE_CONTRACT = "knowledge.ukda"
 _ENGINE_CONTRACT_VERSION = "1.0.0"
 
 
-class ApplicationSection(str, Enum):
+class ApplicationSection(StrEnum):
     """The coarse grouping a Universal Portal application appears under."""
 
     ADMINISTRATION = "administration"
@@ -72,7 +72,7 @@ class ApplicationSection(str, Enum):
     DOCUMENTATION = "documentation"
 
 
-class PortalApplication(str, Enum):
+class PortalApplication(StrEnum):
     """The eight Terminal-T8 Universal Portal surfaces."""
 
     ADMINISTRATION_PORTAL = "administration-portal"

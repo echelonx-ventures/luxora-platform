@@ -639,8 +639,7 @@ def _render_certification_report(report: GateReport, register: Register) -> str:
                 ("runs certified", f"{certified}/{len(report.runs)}"),
                 (
                     "gate obligations satisfied",
-                    f"{len(report.obligations) - len(report.failures)}"
-                    f"/{len(report.obligations)}",
+                    f"{len(report.obligations) - len(report.failures)}/{len(report.obligations)}",
                 ),
                 ("blocking invariants unmet", ", ".join(blocking_unmet) or "none"),
                 (

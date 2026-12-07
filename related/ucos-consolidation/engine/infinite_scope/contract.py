@@ -756,8 +756,7 @@ def _population_literals(repo: str, consumer: ExerciseConsumer) -> tuple[str, ..
                         break
                 if any(token in trail or token in subject for token in consumer.population_tokens):
                     found.append(
-                        f"{relpath}:{inner.lineno} binds {value} to {subject!r} "
-                        f"(in {node.name})"
+                        f"{relpath}:{inner.lineno} binds {value} to {subject!r} (in {node.name})"
                     )
     return tuple(found)
 

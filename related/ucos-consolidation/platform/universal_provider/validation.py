@@ -30,7 +30,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from platform.universal_provider.constitution import (
     PROVIDER_CONSTITUTION_ID,
@@ -71,7 +71,7 @@ MUTATING_EFFECT_ACTIONS: frozenset[str] = frozenset(
 )
 
 
-class GateStatus(str, Enum):
+class GateStatus(StrEnum):
     """The outcome of one gate."""
 
     PASS = "pass"  # noqa: S105 - a gate verdict, not a credential
@@ -79,14 +79,14 @@ class GateStatus(str, Enum):
     INDETERMINATE = "indeterminate"
 
 
-class GateSeverity(str, Enum):
+class GateSeverity(StrEnum):
     """Whether a failing gate blocks certification."""
 
     BLOCKING = "blocking"
     ADVISORY = "advisory"
 
 
-class ValidationStatus(str, Enum):
+class ValidationStatus(StrEnum):
     """The aggregate verdict over all gates."""
 
     PASSED = "passed"

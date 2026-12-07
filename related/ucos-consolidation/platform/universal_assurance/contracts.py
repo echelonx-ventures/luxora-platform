@@ -30,7 +30,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import content_hash
 from platform.universal_assurance.errors import AssuranceSubjectError
 from platform.universal_validation.contracts import ValidationDomain, ValidationTarget
@@ -55,7 +55,7 @@ DETERMINATION_ASSURED = "ASSURED"
 DETERMINATION_NOT_ASSURED = "NOT-ASSURED"
 
 
-class AssuranceStage(str, Enum):
+class AssuranceStage(StrEnum):
     """The ten owned assurance capabilities, in the mission's canonical order."""
 
     VALIDATION_PLANNING = "validation-planning"
@@ -90,7 +90,7 @@ class AssuranceStage(str, Enum):
 _STAGE_ORDER: dict[AssuranceStage, int] = {s: i for i, s in enumerate(AssuranceStage)}
 
 
-class ObligationKind(str, Enum):
+class ObligationKind(StrEnum):
     """What a policy obligation binds to in the reused platform."""
 
     #: A rule in :mod:`platform.universal_validation.rules` (reused executor).
@@ -110,28 +110,28 @@ class ObligationKind(str, Enum):
 _KIND_ORDER: dict[ObligationKind, int] = {k: i for i, k in enumerate(ObligationKind)}
 
 
-class Severity(str, Enum):
+class Severity(StrEnum):
     """Whether an unsatisfied obligation blocks the verdict or is merely advisory."""
 
     BLOCKING = "blocking"
     ADVISORY = "advisory"
 
 
-class Outcome(str, Enum):
+class Outcome(StrEnum):
     """The fail-closed outcome of a single obligation, criterion, or metric."""
 
     PASS = "pass"  # noqa: S105 — enum member, not a credential
     FAIL = "fail"
 
 
-class Verdict(str, Enum):
+class Verdict(StrEnum):
     """The aggregate verdict of a stage or of a whole assurance run (fail-closed)."""
 
     PASS = "pass"  # noqa: S105 — enum member, not a credential
     FAIL = "fail"
 
 
-class GateStatus(str, Enum):
+class GateStatus(StrEnum):
     """Whether the assurance gate is open (all blocking obligations discharged)."""
 
     OPEN = "OPEN"

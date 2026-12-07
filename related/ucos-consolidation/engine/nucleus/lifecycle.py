@@ -32,7 +32,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from engine.foundation.composition.ordering import (
@@ -50,7 +50,7 @@ LIFECYCLE_ID = "UCL-000001"
 LIFECYCLE_VERSION = "1.0.0"
 
 
-class StageStatus(str, Enum):
+class StageStatus(StrEnum):
     """The outcome of one stage. There is no ``UNKNOWN``: silence is not a status."""
 
     SATISFIED = "satisfied"

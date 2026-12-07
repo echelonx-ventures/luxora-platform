@@ -19,7 +19,7 @@ This module records/enacts nothing; it derives.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import content_hash
 from platform.runtime_operations.contracts import RuntimeOperationKind, RuntimeOperationRecord
 from platform.runtime_operations.errors import RuntimeOperationStatusError
@@ -31,7 +31,7 @@ from engine.runtime.disclosure import disclosure_present
 _ENGINEERING_EXECUTION_ONLY = "ENGINEERING-EXECUTION-ONLY"
 
 
-class RuntimeOperationPosture(str, Enum):
+class RuntimeOperationPosture(StrEnum):
     """The deterministic derived posture of a governed runtime operation."""
 
     DEPLOY_GOVERNED = "deploy-governed"

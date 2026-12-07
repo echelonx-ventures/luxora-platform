@@ -980,11 +980,7 @@ def test_an_assignment_this_reader_cannot_name_binds_no_symbol(tmp_path: Path) -
     module does not carry."""
     module = tmp_path / "unnameable.py"
     module.write_text(
-        "class Holder:\n"
-        "    named = 1\n"
-        "    first, second = 2, 3\n"
-        "\n\n"
-        "holder = Holder()\n",
+        "class Holder:\n    named = 1\n    first, second = 2, 3\n\n\nholder = Holder()\n",
         encoding="utf-8",
     )
     bound = module_symbols(module)

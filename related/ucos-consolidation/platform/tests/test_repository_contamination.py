@@ -281,9 +281,9 @@ def test_no_canonical_field_counts_excluded_entries() -> None:
     report = ContaminationReport(
         excluded=(ExcludedPath(path="a", rule="__pycache__/", classification="CACHE"),)
     )
-    assert (
-        "excluded_entries" not in report.as_dict()
-    ), "as_dict() serializes a count of ignored filesystem entries into canonical output"
+    assert "excluded_entries" not in report.as_dict(), (
+        "as_dict() serializes a count of ignored filesystem entries into canonical output"
+    )
 
 
 def test_live_rib_json_carries_no_environmental_count() -> None:

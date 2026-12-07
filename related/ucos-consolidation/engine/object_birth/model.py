@@ -276,8 +276,7 @@ class BirthContract:
         )
         if self.stages and flips != 1:
             problems.append(
-                f"identity_exists flips {flips} time(s); "
-                "identity must come into being exactly once"
+                f"identity_exists flips {flips} time(s); identity must come into being exactly once"
             )
         if self.stages and self.stages[0].identity_exists:
             problems.append("the first stage already holds identity, so nothing precedes existence")

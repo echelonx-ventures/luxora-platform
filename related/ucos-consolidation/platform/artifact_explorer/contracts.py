@@ -34,7 +34,7 @@ state, and hold no secret material (SEC-04).
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from platform.artifact_explorer.errors import ArtifactContractError
 from platform.blueprints.contracts import BlueprintFamily
 from platform.foundation.contracts import (
@@ -56,7 +56,7 @@ ARTIFACT_EXPLORER_GROUP = CapabilityGroup.ARTIFACT_EXPLORER
 ArtifactFamily = BlueprintFamily
 
 
-class ExplorerAction(str, Enum):
+class ExplorerAction(StrEnum):
     """The governed (read-only) artifact-explorer verbs.
 
     Every action requires only :data:`Permission.READ` on the ``artifact-explorer``

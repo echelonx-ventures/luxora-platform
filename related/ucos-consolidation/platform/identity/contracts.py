@@ -26,7 +26,7 @@ runtime state and no secret material (SEC-04).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import (
     Contract,
     ContractRef,
@@ -42,7 +42,7 @@ from typing import Any
 IDENTITY_CONTRACT_VERSION = "1.0.0"
 
 
-class CapabilityGroup(str, Enum):
+class CapabilityGroup(StrEnum):
     """The sixteen capability-group rows of the §3.2 RBAC matrix.
 
     Access is granted to a :class:`~platform.foundation.identity.Role` and evaluated
@@ -68,7 +68,7 @@ class CapabilityGroup(str, Enum):
     API_ACCESS = "api-access"
 
 
-class Decision(str, Enum):
+class Decision(StrEnum):
     """The fail-closed authorization effect."""
 
     PERMIT = "permit"

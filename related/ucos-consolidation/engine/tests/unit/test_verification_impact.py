@@ -567,9 +567,9 @@ OMEGA_NEW = "UCOS-Ω∞-NEW.md"
 def _assert_unescaped(paths) -> None:
     """No quoted or octal-escaped path may survive into a change set."""
     assert not any(p.startswith('"') for p in paths), f"a quoted path survived: {paths}"
-    assert not any(
-        "\\316" in p or "\\342" in p for p in paths
-    ), f"an octal-escaped path survived: {paths}"
+    assert not any("\\316" in p or "\\342" in p for p in paths), (
+        f"an octal-escaped path survived: {paths}"
+    )
 
 
 def test_a_non_ascii_changed_file_is_detected_under_its_real_path(scratch_repo) -> None:

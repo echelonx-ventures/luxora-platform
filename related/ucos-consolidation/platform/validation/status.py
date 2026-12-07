@@ -17,7 +17,7 @@ This module records/enacts nothing; it derives.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from platform.foundation.contracts import content_hash
 from platform.validation.errors import ValidationStatusError
 from typing import Any
@@ -25,7 +25,7 @@ from typing import Any
 from engine.validation.contracts import ValidationReport
 
 
-class ValidationPosture(str, Enum):
+class ValidationPosture(StrEnum):
     """The deterministic derived posture of a validation (a summary of the verdict)."""
 
     REJECTED = "rejected"

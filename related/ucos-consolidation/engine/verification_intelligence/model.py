@@ -26,21 +26,21 @@ class VerificationIntelligenceError(Exception):
     """
 
 
-class Selection(str, enum.Enum):
+class Selection(enum.StrEnum):
     """How much of the suite a mode runs."""
 
     IMPACT = "IMPACT"
     WHOLE_SUITE = "WHOLE_SUITE"
 
 
-class Coverage(str, enum.Enum):
+class Coverage(enum.StrEnum):
     """Whether a mode evaluates the coverage floor."""
 
     NOT_EVALUATED = "NOT_EVALUATED"
     FLOOR_90 = "FLOOR_90"
 
 
-class Action(str, enum.Enum):
+class Action(enum.StrEnum):
     """What the plan says to do with one declared stage.
 
     ``RUN`` is the default for anything the plan cannot classify, which is why the

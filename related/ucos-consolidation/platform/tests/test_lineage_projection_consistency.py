@@ -92,9 +92,9 @@ def test_the_f1_subjects_carry_the_declared_parent_and_a_dependency() -> None:
         outgoing = {(e["type"], e["to"]) for e in edges if e["from"] == uid}
         parents = {to for kind, to in outgoing if kind == "Parent"}
         depends = {to for kind, to in outgoing if kind == "Depends-On"}
-        assert parents == {
-            by_uid[uid]["parent"]
-        }, f"{uid} projects {parents}, declared parent is {by_uid[uid]['parent']}"
+        assert parents == {by_uid[uid]["parent"]}, (
+            f"{uid} projects {parents}, declared parent is {by_uid[uid]['parent']}"
+        )
         assert depends, f"{uid} declares a Depends-On that the projection does not carry"
 
 

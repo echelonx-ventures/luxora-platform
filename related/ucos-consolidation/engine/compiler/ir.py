@@ -26,7 +26,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 
 from engine.compiler.errors import ParseError
 from engine.compiler.types import DataType
@@ -35,7 +35,7 @@ from engine.compiler.types import DataType
 IR_VERSION = "1.0.0"
 
 
-class BlueprintFamily(str, Enum):
+class BlueprintFamily(StrEnum):
     """The six registered blueprint families plus the API contract family.
 
     IMP-007 §2 — the compiler compiles these families and only these. EPIC-003
@@ -64,7 +64,7 @@ class BlueprintFamily(str, Enum):
             ) from exc
 
 
-class CertificationStatus(str, Enum):
+class CertificationStatus(StrEnum):
     """Certification posture a blueprint declares for itself.
 
     IMP-007 §14/§16 — only ``CERTIFIED`` blueprints are compiled. Every other
@@ -89,7 +89,7 @@ class CertificationStatus(str, Enum):
             ) from exc
 
 
-class RelationshipKind(str, Enum):
+class RelationshipKind(StrEnum):
     """Cardinality of a data relationship between blueprints."""
 
     ONE_TO_ONE = "one_to_one"

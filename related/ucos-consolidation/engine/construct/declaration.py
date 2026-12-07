@@ -441,8 +441,7 @@ class Declaration:
             for successor in spec.successors:
                 if successor not in declared_reality:
                     problems.append(
-                        f"reality state {spec.identifier}: names undeclared successor "
-                        f"{successor!r}"
+                        f"reality state {spec.identifier}: names undeclared successor {successor!r}"
                     )
             if spec.ceu_binding is None and not spec.binding_gap:
                 problems.append(

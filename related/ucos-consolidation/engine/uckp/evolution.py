@@ -34,14 +34,14 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 
 from engine.uckp.canonical import content_hash
 from engine.uckp.errors import EvolutionError
 from engine.uckp.vocabulary import Term, Vocabulary
 
 
-class EvolutionStage(str, Enum):
+class EvolutionStage(StrEnum):
     """The fifteen stages of the perpetual constitutional cycle."""
 
     OBSERVE = "observe"

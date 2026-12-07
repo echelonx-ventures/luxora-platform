@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 
 from engine.uckp.canonical import content_hash
 from engine.uckp.errors import UCKPValidationError
@@ -36,7 +36,7 @@ from engine.uckp.ucko import UCKO
 NEAR_DUPLICATE_SIMILARITY = 0.85
 
 
-class ReasoningKind(str, Enum):
+class ReasoningKind(StrEnum):
     """The thirteen ways the universe reasons about itself."""
 
     DEPENDENCY = "dependency"
