@@ -190,6 +190,9 @@ jobs:
   non_vacuity:
     name: UCOS-OMEGA-001 non-vacuity (the gate can close, and discovery can refuse)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: related/ucos-consolidation
     steps:
       - uses: actions/checkout@v4
         with:
@@ -206,7 +209,6 @@ jobs:
           # vacuously true over an empty world, so an empty answer would convert "this
           # repository is ungoverned" into "this repository is fully governed".
           mkdir -p /tmp/empty && cd /tmp/empty && git init -q
-          cd "$GITHUB_WORKSPACE"
           set +e
           python3 -m engine.universal_discovery --root /tmp/empty
           status=$?
