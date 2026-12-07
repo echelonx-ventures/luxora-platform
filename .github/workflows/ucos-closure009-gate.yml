@@ -91,10 +91,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      # Reported, not blocking. Assimilation is measured at 25.878% FULLY assimilated with
-      # 0 NOT assimilated: the gate is the standing measurement of how far realisation has
-      # to go, and marking it blocking today would only mean the workflow is permanently red
-      # while implementation continues. It becomes blocking when the measurement says it can.
+      # Blocking (owner decision, 7 December 2026: zero bypass). These two gates ran with
+      # continue-on-error, so the workflow stayed green while the engine itself printed
+      # "implementation SHALL NOT continue". Measured that day: 488 of 550 requirements
+      # FULLY assimilated, 62 partially, and 12 baseline preconditions (BC-01..BC-12)
+      # unproven. The workflow now shows that state as it is, and turns green only when the
+      # measurement does.
 
       # The gate below READS artifacts .gitignore excludes as "regenerated each run", and
       # nothing in this workflow regenerated them: on a fresh clone they do not exist. UCL
@@ -104,12 +106,10 @@ jobs:
       # a prerequisite generated after the gate that consumes it is not a prerequisite.
       - name: Generate the declared prerequisites (knowledge · determinism · closure 1-3)
         run: env PYTHON=python3 bash scripts/generate-prerequisites.sh
-      - name: Assimilation gate (reported)
-        continue-on-error: true
+      - name: Assimilation gate
         run: python3 00-MASTER/UAKOS-CLOSURE-009/requirement_engine.py --gate
 
-      - name: Baseline precondition gate (reported)
-        continue-on-error: true
+      - name: Baseline precondition gate
         run: python3 00-MASTER/UAKOS-CLOSURE-009/requirement_engine.py --baseline-gate
 
       - name: Publish the assimilation registers

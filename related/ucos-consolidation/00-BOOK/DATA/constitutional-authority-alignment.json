@@ -1804,11 +1804,6 @@
               "owner": "Operations"
             },
             {
-              "path": "setup-preflight.js",
-              "owner": "Operations",
-              "basis": "runs scripts/preflight.js, owned by Operations"
-            },
-            {
               "path": ".gitignore",
               "owner": "Quality"
             }

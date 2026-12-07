@@ -4,7 +4,6 @@
 #   - every staged .js file outside related/ still parses (node --check)
 #   - no SQL string in server.js or lib/ carries JavaScript (test/audit-gate.js --sql-only;
 #     the regression of 6-7 December 2026, which reached CI because nothing checked it locally)
-# Bypass a single commit with: git commit --no-verify
 set -e
 ROOT="$(git rev-parse --show-toplevel)"
 node "$ROOT/scripts/size-guard.js" --staged

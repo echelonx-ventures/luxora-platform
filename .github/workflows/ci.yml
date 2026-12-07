@@ -80,32 +80,11 @@ jobs:
       - name: The platform on Postgres
         run: CHROME_PATH=$(command -v google-chrome || command -v chromium) PG_CHECK_URL=postgres://postgres:ci-scram-password@127.0.0.1:5432/postgres npm run check:postgres
 
-  # ── the UCOS engine (related/ucos-consolidation), Python ───────────────
-  python-tests:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    # Per philosophy: if it works for the floor version (3.12), it works for greater.
-    # Testing only 3.12 avoids redundant matrix runs and CI minutes.
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      # the engine's own canonical path (ENVIRONMENT-SETUP.md): its pinned .ec1-venv, then the
-      # generated inputs its gates read (git-ignored, so a fresh checkout never has them)
-      - name: Bootstrap the engine's environment (.ec1-venv, pinned dev toolchain)
-        working-directory: related/ucos-consolidation
-        run: UCOS_PYTHON="$(command -v python3)" ./bootstrap.sh && ./.ec1-venv/bin/python -m pip install -q pytest-timeout
-      - name: Generate prerequisites
-        working-directory: related/ucos-consolidation
-        run: PYTHON="$PWD/.ec1-venv/bin/python" bash scripts/generate-prerequisites.sh
-      # --no-cov: this job runs one slice of the suite (engine/tests/unit), and pyproject's
-      # 90% floor is a property of the WHOLE suite. Measured against a slice it reads ~36% and
-      # fails for a miss that other tests cover. The floor is not lowered or skipped: it is
-      # evaluated exactly once, over every shard combined, by "UCOS engine · EC-1 CI" (combine).
-      - name: Python unit tests
-        working-directory: related/ucos-consolidation
-        run: ./.ec1-venv/bin/python -m pytest engine/tests/unit -q -p no:warnings --timeout=120 --no-cov
+  # The UCOS engine's Python suite is not run here. "UCOS engine · EC-1 CI" runs the WHOLE
+  # suite through ./verify.sh --full, with the 90% coverage floor evaluated once over all
+  # shards combined. A job here ran only engine/tests/unit, could not meet a floor that
+  # belongs to the whole suite, and needed --no-cov to pass: a duplicate that had to switch
+  # its own measurement off. Removed 7 December 2026 (zero bypass).
 
   # The second implementation tracker of 2 December (tracker-sync, gate-check and their scripts) was
   # removed in WP-1b by the owner's decision of 5 December 2026: implementation work is tracked by the

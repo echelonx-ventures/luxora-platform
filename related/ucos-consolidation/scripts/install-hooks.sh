@@ -11,8 +11,7 @@
 # No new tooling, no venv activation, no dependency on PATH.
 #
 # The hook is intentionally the *fast* subset (lint + format-check, no test run) so
-# it does not slow every commit; run ./verify.sh for the full gate. Bypass a single
-# commit with `git commit --no-verify`.
+# it does not slow every commit; run ./verify.sh for the full gate.
 #
 # This script only writes into .git/hooks (a local, untracked location); it never
 # touches source, generated registers, or the certified corpus.
@@ -78,7 +77,6 @@ cat > "$HOOK" <<'HOOK_EOF'
 # UCOS-MANAGED-HOOK — installed by scripts/install-hooks.sh. Do not edit by hand;
 # re-run the installer to update. Fast additive gate: ruff lint + format check and the
 # Universal ID gate, via the canonical .ec1-venv (no activation).
-# Bypass with: git commit --no-verify
 set -euo pipefail
 repo="$(git rev-parse --show-toplevel)"
 cd "$repo"
@@ -104,5 +102,4 @@ HOOK_EOF
 chmod +x "$HOOK"
 ucos_ok "Installed UCOS pre-commit hook -> $HOOK"
 ucos_log "It runs: ruff lint + ruff format --check, then the Universal ID gate."
-ucos_log "Bypass a single commit with: git commit --no-verify"
 ucos_log "Uninstall with: ./scripts/install-hooks.sh --uninstall"
