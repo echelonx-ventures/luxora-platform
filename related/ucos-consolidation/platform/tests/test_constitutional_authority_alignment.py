@@ -54,6 +54,7 @@ def _resolve_instrument_path(instrument: str) -> Path:
         return Path(uga_abs(instrument))
     return REPO / instrument
 
+
 ALIGNMENT_INVARIANTS = (
     "CAA-INV-01",
     "CAA-INV-02",

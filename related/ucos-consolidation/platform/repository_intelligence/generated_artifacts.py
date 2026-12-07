@@ -48,6 +48,8 @@ from pathlib import Path
 from platform.repository_intelligence import evidence_universe, validation_records
 
 from engine.omega_infinite.git_provider import GitDiscoveryProvider
+from engine.omega_infinite.git_provider import _run as _git_run
+from engine.omega_infinite.provider import ProviderError
 
 REGISTRY_PATH = "00-BOOK/DATA/generated-artifact-registry.json"
 
@@ -414,18 +416,10 @@ def reconcile_owner_view(repo: Path, owner: str, engine_view: Iterable[str]) -> 
     Both the registry and the engine view are expected to be git-root-relative paths.
     The registry stores consolidation-relative paths, so we convert them here.
     """
-    import subprocess
+    # the one git call site (git_provider._run) owns quoting and failure handling
     try:
-        git_root = Path(
-            subprocess.run(
-                ["git", "rev-parse", "--show-toplevel"],
-                cwd=repo,
-                capture_output=True,
-                text=True,
-                check=True,
-            ).stdout.strip()
-        ).resolve()
-    except (subprocess.CalledProcessError, OSError):
+        git_root = Path(_git_run(str(repo), "rev-parse", "--show-toplevel").strip()).resolve()
+    except ProviderError:
         git_root = repo.resolve()
 
     repo_resolved = repo.resolve()
