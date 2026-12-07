@@ -215,9 +215,10 @@ jobs:
           # THE MOST DANGEROUS DEFECT THIS PROGRAMME COULD HAVE. Every Ω invariant is
           # vacuously true over an empty world, so an empty answer would convert "this
           # repository is ungoverned" into "this repository is fully governed".
-          mkdir -p /tmp/empty && cd /tmp/empty && git init -q
+          # Create empty git repo at /tmp/empty (without cd'ing there)
+          mkdir -p /tmp/empty && git -C /tmp/empty init -q
           set +e
-          # Run from the engine directory so the module is importable, but pass --root /tmp/empty
+          # Run from engine directory (working-directory) with --root pointing to empty repo
           python3 -m engine.universal_discovery --root /tmp/empty
           status=$?
           set -e
