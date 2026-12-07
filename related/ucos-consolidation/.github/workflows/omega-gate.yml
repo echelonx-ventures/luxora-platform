@@ -210,6 +210,7 @@ jobs:
           # repository is ungoverned" into "this repository is fully governed".
           mkdir -p /tmp/empty && cd /tmp/empty && git init -q
           set +e
+          # Run from the engine directory so the module is importable, but pass --root /tmp/empty
           python3 -m engine.universal_discovery --root /tmp/empty
           status=$?
           set -e
@@ -218,6 +219,7 @@ jobs:
             exit 1
           fi
           echo "empty population correctly FAULTED"
+        working-directory: related/ucos-consolidation
 
       - name: A tightened bound closes the gate
         run: |
