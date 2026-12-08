@@ -626,6 +626,13 @@
                 "shows": {
                   "v": "universes"
                 }
+              },
+              {
+                "key": "goip-fabrics",
+                "label": "\ud83e\uddeb GOIP Fabric Editors",
+                "shows": {
+                  "v": "goip-fabrics"
+                }
               }
             ]
           }

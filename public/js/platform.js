@@ -3785,6 +3785,10 @@ const VIEWFNS = {
   taxonomy: () => vTaxonomy(),
   brands: () => vBrands(),
   "capability-tree": () => vCapabilityTree(),
+  "meta-lists": () => vMetaLists(),
+  presets: () => vPresets(),
+  "goip-fabrics": () => vGoipFabrics(),
+  "goip-registry": () => vGoipRegistry(),
   /* the Data Studio: a universe's Records button hands the entity over through
      __entityJump; consume it here and replay the preset click in WIREFNS, once the
      Load button actually exists in the DOM. */
@@ -3842,7 +3846,14 @@ const WIREFNS = {
   padmins: () => wirePAdmins(),
   roles: () => wireRoles(),
   users: () => { wireG(); wireUsers(); },
+  "goip-fabrics": () => wireGoipFabrics(),
 };
+
+function wireGoipFabrics() {
+  document.querySelectorAll("[data-gfabric]").forEach(card => {
+    card.onclick = () => { view = "goip-registry"; history.pushState(null, "", "?name=" + encodeURIComponent(card.dataset.gfabric)); render(); };
+  });
+}
 let gOn = "";
 async function render() {
   /* a search belongs to the screen it was typed on */
@@ -5655,6 +5666,140 @@ function presetNewModal() {
     document.body.removeChild(m);
     await show("presets");
   };
+}
+
+/* ═══════════════════ GOIP FABRIC EDITORS — 30+ registries across 9 fabrics ═══════════════════
+   Every GOIP vocabulary is a meta_lists row. This surface groups them by fabric
+   (Constitution, Context, Capability, Benefit, Distribution, Attribution,
+   Funding/Settlement, Intelligence, Governance, Graph, Experience/Access,
+   Commercialization) and provides CRUD per registry. */
+async function vGoipFabrics() {
+  await gMeta();
+  const canWrite = !P.allowed || P.allowed.includes("*") || P.allowed.includes("goip");
+  const { fabrics } = await api("/platform/goip/fabrics").catch(() => ({ fabrics: {} }));
+  const fabricKeys = Object.keys(fabrics);
+  const cards = fabricKeys.map(fk => {
+    const f = fabrics[fk];
+    const regCount = f.registries.reduce((sum, r) => sum + r.count, 0);
+    return `<div class="p-card" style="cursor:pointer" data-gfabric="${esc(fk)}">
+      <div style="font-size:1.2em">${esc(f.label)}</div>
+      <div class="p-tag">${f.registries.length} registries · ${regCount} total entries</div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">${f.registries.map(r => `<span class="a-chip" style="font-size:10px">${esc(r.name)}: ${r.count}</span>`).join("")}</div>
+    </div>`;
+  }).join("");
+  return gBar("GOIP Fabric Editors", "🏗️", "The GOIP Ω∞ constitutional fabrics — each fabric groups related registries from meta_lists. Click a fabric to browse and edit its registries.", 2)
+    + `<div class="p-panel" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">${cards || '<div class="p-empty">No fabrics discovered.</div>'}</div>`;
+}
+
+/* Browse one GOIP registry (a meta_lists table) with full CRUD */
+async function vGoipRegistry() {
+  await gMeta();
+  const canWrite = !P.allowed || P.allowed.includes("*") || P.allowed.includes("goip");
+  const name = new URLSearchParams(window.location.search).get("name");
+  if (!name) return `<div class="p-empty">No registry name provided.</div>`;
+  const enc = encodeURIComponent(name);
+  const [{ items, list }, rec] = await Promise.all([
+    api("/platform/goip/registries/" + enc).catch(() => ({ items: [], list: null })),
+    api("/platform/goip/registries/" + enc + "/recommend", "POST", { label: "" }).catch(() => ({ item: {} }))
+  ]);
+  const shape = (rec && rec.item) || {};
+  const keys = Object.keys(shape);
+  const cell = v => Array.isArray(v) ? "[" + v.length + "]"
+    : (v && typeof v === "object") ? "{…}"
+    : String(v == null ? "" : v).slice(0, 60);
+  const itemRows = (items || []).map((it, i) => {
+    const obj = it && typeof it === "object" ? it : { key: String(it) };
+    return `<tr><td><b>${esc(String(obj.key != null ? obj.key : ""))}</b></td>
+      <td>${keys.filter(k => k !== "key").map(k => `<span class="p-tag" style="margin-right:4px">${esc(k)}: ${esc(cell(obj[k]))}</span>`).join("") || '<span class="p-tag">—</span>'}</td>
+      <td style="white-space:nowrap">
+        ${canWrite ? `<button class="p-btn sm" data-gregedit="${i}">Edit</button>
+        <button class="p-btn sm danger" data-gregdel="${esc(String(obj.key != null ? obj.key : ""))}">✕</button>` : ""}
+      </td></tr>`;
+  }).join("") || '<tr><td colspan="3" class="p-empty">No entries yet — add the first below.</td></tr>';
+  const html = gBar(`${esc((list && list.name) || name)}`, "📋", `Registry <code>${esc(name)}</code> — ${items?.length || 0} entries · form scaffolded from live shape (${keys.length} fields)`, 2)
+    + `<div class="p-panel"><div class="p-scroll-x"><table class="p-table"><thead><tr><th>Key</th><th>Fields</th><th></th></tr></thead>
+      <tbody id="goipRows">${itemRows}</tbody></table></div>
+      ${canWrite ? `<div style="display:flex;gap:8px;align-items:center;margin-top:10px">
+        <button class="p-btn primary sm" id="goipAdd">＋ Add entry</button>
+        <span class="p-tag">${(items || []).length} entries · form scaffolded from the live shape (${keys.length} fields)</span></div>` : ""}
+    </div>`;
+  setTimeout(() => {
+    if (!canWrite) return;
+    const refreshRows = () => {
+      api("/platform/goip/registries/" + enc).then(({ items: its }) => {
+        document.querySelector("#goipRows").innerHTML = (its || []).map((it, i) => {
+          const obj = it && typeof it === "object" ? it : { key: String(it) };
+          return `<tr><td><b>${esc(String(obj.key != null ? obj.key : ""))}</b></td>
+            <td>${keys.filter(k => k !== "key").map(k => `<span class="p-tag" style="margin-right:4px">${esc(k)}: ${esc(cell(obj[k]))}</span>`).join("") || '<span class="p-tag">—</span>'}</td>
+            <td style="white-space:nowrap">
+              <button class="p-btn sm" data-gregedit="${i}">Edit</button>
+              <button class="p-btn sm danger" data-gregdel="${esc(String(obj.key != null ? obj.key : ""))}">✕</button></td></tr>`;
+        }).join("") || '<tr><td colspan="3" class="p-empty">No entries yet — add the first below.</td></tr>';
+        wireRows();
+      }).catch(err => console.error("[tolerated failure] js/platform.js", err));
+    };
+    const entryForm = prefill => {
+      const f = document.createElement("div");
+      f.className = "p-modal";
+      f.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1100;display:flex;align-items:center;justify-content:center;padding:16px";
+      f.innerHTML = `<div class="p-modal-box" style="max-width:560px;max-height:86vh;overflow:auto">
+        <div class="p-modal-head"><h3>${prefill ? "Edit" : "Add"} · ${esc((list && list.name) || name)}</h3><button data-rfclose>✕</button></div>
+        <div class="p-form">
+        ${keys.map(k => `<label><span>${esc(k)} ${k === "key" ? "*" : ""}</span>
+          <input data-rf="${esc(k)}" value="${esc(String(prefill && prefill[k] != null ? (typeof prefill[k] === "object" ? JSON.stringify(prefill[k]) : prefill[k]) : (shape[k] != null ? shape[k] : "")))}"
+          ${k === "key" && prefill ? "disabled" : ""} placeholder="${k === "key" ? "snake_case_key" : ""}"></label>`).join("")}
+        ${keys.length ? "" : '<p class="p-tag">This registry has no items yet — a key and name are a good start.</p>'}
+        <label><span>Reset all fields from a label (auto-recommend)</span>
+          <span style="display:flex;gap:6px"><input id="rfLabel" placeholder="Hybrid Marketplace" style="flex:1">
+          <button class="p-btn sm" id="rfRec" type="button">✨ Recommend</button></span></label>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px"><button class="p-btn primary" id="rfSave">${prefill ? "Save changes" : "Add entry"}</button></div></div>`;
+      document.body.appendChild(f);
+      const close = () => { try { document.body.removeChild(f); } catch (e) { console.error("[tolerated failure] js/platform.js", e); } };
+      f.addEventListener("click", e => { if (e.target === f) close(); });
+      f.querySelector("[data-rfclose]").onclick = close;
+      f.querySelector("#rfRec").onclick = async () => {
+        const label = f.querySelector("#rfLabel").value.trim();
+        const { item } = await api("/platform/goip/registries/" + enc + "/recommend", "POST", { label });
+        if (item) for (const k of keys) {
+          const el = f.querySelector(`[data-rf="${esc(k)}"]`);
+          if (el && !el.disabled && item[k] != null) el.value = typeof item[k] === "object" ? JSON.stringify(item[k]) : item[k];
+        }
+      };
+      f.querySelector("#rfSave").onclick = async () => {
+        const item = {};
+        for (const k of keys) {
+          const el = f.querySelector(`[data-rf="${esc(k)}"]`);
+          let v = el ? el.value : "";
+          if (shape[k] === "number") v = v === "" ? 0 : Number(v);
+          else if (shape[k] === "boolean") v = /^(1|true|yes|on)$/i.test(v);
+          else if (shape[k] === "array" || shape[k] === "object") { try { v = JSON.parse(v); } catch (e) { console.error("[tolerated failure] js/platform.js", e); v = shape[k] === "array" ? [] : {}; } }
+          item[k] = v;
+        }
+        if (!item.key) return toast("An entry needs a key");
+        const r = await api("/platform/goip/registries/" + enc, "POST", { item });
+        if (r.error) return toast(r.error);
+        close();
+        toast("Entry saved · " + item.key);
+        refreshRows();
+      };
+    };
+    const wireRows = () => {
+      document.querySelectorAll("[data-gregdel]").forEach(b => b.onclick = async () => {
+        const r = await api("/platform/goip/registries/" + enc + "/" + encodeURIComponent(b.dataset.gregdel), "DELETE", {});
+        if (r.error) return toast(r.error);
+        toast("Entry removed");
+        refreshRows();
+      });
+      document.querySelectorAll("[data-gregedit]").forEach(b => b.onclick = () => {
+        const it = (items || [])[Number(b.dataset.gregedit)];
+        entryForm(it && typeof it === "object" ? it : { key: String(it) });
+      });
+    };
+    wireRows();
+    document.querySelector("#goipAdd").onclick = () => entryForm(null);
+  }, 0);
+  return html;
 }
 
 async function vRoles() {
