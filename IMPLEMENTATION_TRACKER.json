@@ -176,7 +176,7 @@
       "phase": 1,
       "priority": "P1",
       "title": "Store Console — Capability Composer",
-      "files": ["public/console.html", "public/js/console.js", "public/js/admin/capabilities.js"],
+      "files": ["public/console.html", "public/js/console.js", "public/js/admin/capabilities.js", "lib/capabilities.js", "lib/routes/modules.js", "lib/seed/capabilities.json"],
       "status": "IN_PROGRESS",
       "assignee": "Console Team",
       "started": "2026-12-08",
@@ -184,10 +184,10 @@
       "acceptanceCriteria": "Drag-drop atom browser; preset builder; dependency graph; enable/disable with preview",
       "effort": "LARGE (4-6 weeks)",
       "blockers": ["GAP-P0-003"],
-      "notes": "T1: Drag-drop Atom Browser with domain categorization, search, filters by preset/tenant/platform, enable/disable toggle, parameter editor modal, preset quick-apply, and archetype creation from current composition",
+      "notes": "T1: Drag-drop Atom Browser with domain categorization, search, filters by preset/tenant/platform, enable/disable toggle, parameter editor modal, preset quick-apply, and archetype creation from current composition. T2: Preset Builder with Visual Composition, Dependency Graph (DAG), Circular Dependency Detection - completed with 9 backend dependency functions, SVG-based DAG visualizer, drag-drop canvas, auto-resolve, topological sort, preset save/load",
       "tasks": [
         { "id": "T1", "title": "Drag-drop Atom Browser: Categorized by domain; search; filter by preset/tenant/platform", "status": "DONE", "assignee": "Console Team", "dependsOn": [], "completed": "2026-12-08" },
-        { "id": "T2", "title": "Preset Builder: Visual composition; dependency graph (DAG); circular dependency detection", "status": "NOT_STARTED", "assignee": "", "dependsOn": ["T1"] },
+        { "id": "T2", "title": "Preset Builder: Visual composition; dependency graph (DAG); circular dependency detection", "status": "DONE", "assignee": "Console Team", "dependsOn": ["T1"], "completed": "2026-12-08" },
         { "id": "T3", "title": "Enable/Disable Preview: Simulate capability resolution for current tenant; show effective params", "status": "NOT_STARTED", "assignee": "", "dependsOn": ["T2"] },
         { "id": "T4", "title": "Version History: Track preset assignments over time; rollback to previous composition", "status": "NOT_STARTED", "assignee": "", "dependsOn": ["T2"] },
         { "id": "T5", "title": "Bulk Operations: Apply preset to multiple stores; export/import capability configs", "status": "NOT_STARTED", "assignee": "", "dependsOn": ["T2"] }
@@ -840,7 +840,7 @@
   "summary": {
     "totalGaps": 144,
     "byPhase": { "0": 5, "1": 7, "2": 8, "3": 6, "4": 10 },
-    "byStatus": { "NOT_STARTED": 114, "IN_PROGRESS": 3, "IN_REVIEW": 0, "DONE": 27, "BLOCKED": 0 },
+    "byStatus": { "NOT_STARTED": 113, "IN_PROGRESS": 3, "IN_REVIEW": 0, "DONE": 28, "BLOCKED": 0 },
     "byPriority": { "P0": 5, "P1": 7, "P2": 8, "P3": 6, "LOW": 10 },
     "byEffort": { "SMALL": 10, "MEDIUM": 20, "LARGE": 114 }
   }
