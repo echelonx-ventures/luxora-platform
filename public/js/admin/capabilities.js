@@ -1,5 +1,6 @@
-/* LUXORA Platform — Store Console: Capability Composer (GAP-P1-002 T1)
-   Drag-drop Atom Browser: Categorized by domain; search; filter by preset/tenant/platform */
+/* LUXORA Platform — Store Console: Capability Composer (GAP-P1-002 T1, T2)
+   T1: Drag-drop Atom Browser: Categorized by domain; search; filter by preset/tenant/platform
+   T2: Preset Builder: Visual composition; dependency graph (DAG); circular dependency detection */
 "use strict";
 
 /* ---------- CAPABILITIES COMPOSER VIEW ---------- */
@@ -31,6 +32,15 @@ async function vCapabilities() {
       <span class="badge published">${onCount} of ${catalog.length} capabilities active</span>
       ${composition.preset ? `<span class="p-tag">Archetype: <b>${esc(composition.preset)}</b> <button class="p-btn sm" data-cap-preset-clear>Clear</button></span>` : '<span class="p-tag">Composed capability-by-capability</span>'}
     </div>
+
+    <!-- Mode Tabs: Composer | Preset Builder -->
+    <div class="cap-mode-tabs" style="display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--p-border);padding-bottom:8px">
+      <button class="cap-mode-tab p-btn sm active" data-mode="composer">🧩 Atom Browser</button>
+      <button class="cap-mode-tab p-btn sm" data-mode="preset-builder">📦 Preset Builder</button>
+    </div>
+
+    <!-- Composer Panel (T1) -->
+    <div id="capModeComposer" class="cap-mode-panel">
 
     <!-- Toolbar -->
     <div class="cap-toolbar" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:12px;background:var(--p-bg);border-radius:8px;border:1px solid var(--p-border)">
@@ -103,6 +113,12 @@ async function vCapabilities() {
         <button class="p-btn primary" id="capNewPresetSave" style="align-self:flex-start">Create Archetype</button>
       </div>
     </details>
+    </div>
+
+    <!-- Preset Builder Panel (T2) -->
+    <div id="capModePresetBuilder" class="cap-mode-panel" style="display:none">
+      ${renderPresetBuilder(catalog, presets)}
+    </div>
   </div>`;
 }
 
@@ -246,7 +262,171 @@ async function openCapParams(key) {
   };
 }
 
-/* ---------- WIRE EVENTS ---------- */
+/* ---------- PRESET BUILDER (T2) ---------- */
+function renderPresetBuilder(catalog, presets) {
+  const domainLabels = {
+    marketplace: "🏪 Marketplace",
+    fintech: "💳 Fintech",
+    qc: "⚡ Quick-Commerce",
+    trade: "🤝 Trade & B2B",
+    storefront: "🛍️ Storefront",
+    mobility: "🚗 Mobility",
+    operations: "⚙️ Operations",
+    shopper: "👤 Shopper"
+  };
+
+  return `
+  <div class="p-panel">
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
+      <h3 style="margin:0">📦 Preset Builder</h3>
+      <span class="p-tag">Visual composition with dependency graph (DAG)</span>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="pb-toolbar" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:12px;background:var(--p-bg);border-radius:8px;border:1px solid var(--p-border)">
+      <div style="flex:1;min-width:240px">
+        <label style="display:flex;gap:8px;align-items:center">
+          <span class="p-tag">Search</span>
+          <input type="search" id="pbSearch" placeholder="Filter capabilities by name, key, domain…" style="flex:1;padding:8px 12px;border:1px solid var(--p-border);border-radius:6px;background:var(--p-bg);color:var(--p-text)">
+        </label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <label style="display:flex;gap:6px;align-items:center;cursor:pointer">
+          <input type="checkbox" id="pbFilterOn" checked> <span class="p-tag">Show ON</span>
+        </label>
+        <label style="display:flex;gap:6px;align-items:center;cursor:pointer">
+          <input type="checkbox" id="pbFilterOff" checked> <span class="p-tag">Show OFF</span>
+        </label>
+        <label style="display:flex;gap:6px;align-items:center;cursor:pointer">
+          <input type="checkbox" id="pbFilterStorefront"> <span class="p-tag">Storefront only</span>
+        </label>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px">
+        <select id="pbSort" style="padding:8px 12px;border:1px solid var(--p-border);border-radius:6px;background:var(--p-bg);color:var(--p-text)">
+          <option value="domain">Sort by Domain</option>
+          <option value="label">Sort by Label</option>
+          <option value="key">Sort by Key</option>
+          <option value="state">Sort by State (ON first)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Split View: Palette | Canvas -->
+    <div style="display:grid;grid-template-columns:360px 1fr;gap:16px;height:calc(100vh - 380px);min-height:500px">
+      <!-- Left: Capability Palette -->
+      <div class="pb-palette" style="border:1px solid var(--p-border);border-radius:8px;overflow:hidden;display:flex;flex-direction:column">
+        <div style="padding:12px;border-bottom:1px solid var(--p-border);background:var(--p-bg);font-weight:600">🧩 Capability Palette</div>
+        <div id="pbPalette" style="flex:1;overflow:auto;padding:8px">
+          ${renderPresetPalette(catalog, {})}
+        </div>
+      </div>
+
+      <!-- Right: Canvas + Inspector -->
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <!-- Canvas Toolbar -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding:12px;background:var(--p-bg);border-radius:8px;border:1px solid var(--p-border)">
+          <button class="p-btn primary" id="pbValidate">✓ Validate Dependencies</button>
+          <button class="p-btn" id="pbAutoResolve">🔧 Auto-Resolve</button>
+          <button class="p-btn" id="pbTopoSort">📊 Topological Sort</button>
+          <button class="p-btn danger" id="pbClearCanvas">🗑 Clear Canvas</button>
+          <span style="margin-left:auto;padding-top:4px" class="p-tag" id="pbStatus">0 capabilities on canvas</span>
+        </div>
+
+        <!-- Canvas (DAG Visualizer) -->
+        <div style="flex:1;border:1px solid var(--p-border);border-radius:8px;overflow:hidden;position:relative;background:var(--p-bg)">
+          <div id="pbCanvas" style="width:100%;height:100%;min-height:300px;position:relative">
+            <svg id="pbSvg" style="width:100%;height:100%"></svg>
+            <div id="pbNodes" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none"></div>
+          </div>
+          <div id="pbEmpty" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:var(--p-muted);pointer-events:none">
+            <div style="font-size:48px;margin-bottom:8px">📦</div>
+            <div>Drag capabilities from the palette to build your preset</div>
+            <div style="font-size:12px;margin-top:4px">Dependencies will auto-connect</div>
+          </div>
+        </div>
+
+        <!-- Inspector / Preset Meta -->
+        <div id="pbInspector" style="border:1px solid var(--p-border);border-radius:8px;overflow:hidden;display:none">
+          <div style="padding:12px;border-bottom:1px solid var(--p-border);background:var(--p-bg);font-weight:600">📝 Preset Details</div>
+          <div style="padding:16px;display:flex;flex-direction:column;gap:12px">
+            <input id="pbPresetKey" placeholder="Preset Key (e.g. blend_my_custom)" style="padding:10px;border:1px solid var(--p-border);border-radius:6px;background:var(--p-bg);color:var(--p-text)">
+            <input id="pbPresetLabel" placeholder="Preset Label (e.g. My Custom Blend)" style="padding:10px;border:1px solid var(--p-border);border-radius:6px;background:var(--p-bg);color:var(--p-text)">
+            <textarea id="pbPresetDesc" placeholder="Description" rows="2" style="padding:10px;border:1px solid var(--p-border);border-radius:6px;background:var(--p-bg);color:var(--p-text)"></textarea>
+            <div style="display:flex;gap:8px;justify-content:flex-end">
+              <button class="p-btn" id="pbCancelEdit">Cancel</button>
+              <button class="p-btn primary" id="pbSavePreset">Save Preset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Validation Results -->
+        <div id="pbValidation" style="border:1px solid var(--p-border);border-radius:8px;overflow:hidden;display:none">
+          <div style="padding:12px;border-bottom:1px solid var(--p-border);background:var(--p-bg);font-weight:600">✓ Validation Results</div>
+          <div id="pbValidationContent" style="padding:16px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Existing Presets List -->
+    <details class="p-panel" style="margin-top:24px">
+      <summary class="p-tag" style="cursor:pointer;font-weight:600">📚 Existing Presets (${presets.length})</summary>
+      <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap">
+        ${presets.map(p => `
+          <button class="p-btn" data-pb-preset-load="${esc(p.key)}" style="min-width:200px;text-align:left">
+            <strong>${esc(p.label)}</strong><br><code style="font-size:11px">${esc(p.key)}</code>
+            <span class="p-tag" style="margin-top:4px;display:block">${Object.keys(p.capabilities || {}).length} capabilities</span>
+          </button>
+        `).join("")}
+      </div>
+    </details>
+  </div>`;
+}
+
+function renderPresetPalette(catalog, selectedKeys) {
+  const domainLabels = {
+    marketplace: "🏪 Marketplace",
+    fintech: "💳 Fintech",
+    qc: "⚡ Quick-Commerce",
+    trade: "🤝 Trade & B2B",
+    storefront: "🛍️ Storefront",
+    mobility: "🚗 Mobility",
+    operations: "⚙️ Operations",
+    shopper: "👤 Shopper"
+  };
+
+  const domains = [...new Set(catalog.map(c => c.domain))].sort();
+  let lastDomain = null;
+
+  return catalog.map(c => {
+    const isSelected = selectedKeys[c.key];
+    const deps = c.depends_on || [];
+    const depCount = deps.length;
+
+    let domainHeader = "";
+    if (c.domain !== lastDomain) {
+      lastDomain = c.domain;
+      domainHeader = `<div class="pb-domain-header" style="margin:12px 0 6px;padding:6px 10px;background:var(--p-bg);border-radius:4px;border:1px solid var(--p-border);font-size:12px;font-weight:600">${domainLabels[c.domain] || "◈ " + c.domain}</div>`;
+    }
+
+    return `${domainHeader}
+    <div class="pb-atom ${isSelected ? "selected" : ""}" data-key="${esc(c.key)}" data-domain="${esc(c.domain)}" draggable="true" style="display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid ${isSelected ? "var(--p-primary)" : "var(--p-border)"};border-radius:6px;margin-bottom:6px;background:${isSelected ? "rgba(99,102,241,0.1)" : "var(--p-bg)"};transition:all 0.15s;cursor:grab" title="${esc(c.description || "")}">
+      <span class="pb-atom-icon" style="font-size:18px;min-width:28px">${c.icon || "▪"}</span>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;gap:6px;align-items:center;font-size:13px">
+          <strong>${esc(c.label)}</strong>
+          <code style="font-size:10px;color:var(--p-muted)">${esc(c.key)}</code>
+        </div>
+        <div style="display:flex;gap:4px;margin-top:2px;font-size:10px">
+          ${depCount > 0 ? `<span class="p-tag" style="background:var(--p-amber);color:#111;font-size:9px">↳ ${depCount} dep${depCount > 1 ? "s" : ""}</span>` : ''}
+          ${c.settings_atom ? '<span class="p-tag" style="background:var(--p-teal);color:white;font-size:9px">storefront</span>' : ''}
+        </div>
+      </div>
+      <button class="p-btn sm ${isSelected ? "danger" : "primary"}" data-pb-toggle="${esc(c.key)}" style="padding:2px 8px;font-size:11px">${isSelected ? "Remove" : "Add"}</button>
+    </div>`;
+  }).join("") || `<div class="p-empty" style="padding:40px;text-align:center;color:var(--p-muted)">No capabilities match your filters</div>`;
+}
+
+/* ---------- PARAMETER EDITOR MODAL ---------- */
 function wireCapabilities() {
   // Domain tabs
   $$(".cap-domain-tab").forEach(btn => {
@@ -396,5 +576,651 @@ vCapabilities = async function() {
   __capData = await api("/capabilities");
   return html;
 };
+
+/* ---------- PRESET BUILDER STATE & LOGIC ---------- */
+let pbState = {
+  catalog: [],
+  selectedKeys: new Set(),
+  nodePositions: new Map(), // key -> {x, y}
+  dependencies: new Map(), // key -> Set of dependency keys
+  dependents: new Map(), // key -> Set of dependent keys
+  dragState: null
+};
+
+function initPresetBuilder(data) {
+  pbState.catalog = data.catalog || [];
+  pbState.selectedKeys.clear();
+  pbState.nodePositions.clear();
+  pbState.dependencies.clear();
+  pbState.dependents.clear();
+
+  // Build dependency maps from catalog
+  for (const c of pbState.catalog) {
+    const deps = c.depends_on || [];
+    pbState.dependencies.set(c.key, new Set(deps));
+    for (const dep of deps) {
+      if (!pbState.dependents.has(dep)) pbState.dependents.set(dep, new Set());
+      pbState.dependents.get(dep).add(c.key);
+    }
+  }
+}
+
+function wirePresetBuilder() {
+  // Mode tabs
+  $$(".cap-mode-tab").forEach(btn => {
+    btn.onclick = () => {
+      $$(".cap-mode-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const mode = btn.dataset.mode;
+      $("#capModeComposer").style.display = mode === "composer" ? "block" : "none";
+      $("#capModePresetBuilder").style.display = mode === "preset-builder" ? "block" : "none";
+      if (mode === "preset-builder" && !window.__pbInitialized) {
+        initPresetBuilder(window.__capData);
+        renderPresetPaletteView();
+        window.__pbInitialized = true;
+      }
+    };
+  });
+
+  // Palette search & filters
+  const pbRefresh = debounce(renderPresetPaletteView, 150);
+  $("#pbSearch")?.addEventListener("input", pbRefresh);
+  $("#pbFilterOn")?.addEventListener("change", pbRefresh);
+  $("#pbFilterOff")?.addEventListener("change", pbRefresh);
+  $("#pbFilterStorefront")?.addEventListener("change", pbRefresh);
+  $("#pbSort")?.addEventListener("change", pbRefresh);
+
+  // Canvas toolbar
+  $("#pbValidate")?.addEventListener("click", validatePreset);
+  $("#pbAutoResolve")?.addEventListener("click", autoResolveDependencies);
+  $("#pbTopoSort")?.addEventListener("click", showTopologicalSort);
+  $("#pbClearCanvas")?.addEventListener("click", clearCanvas);
+
+  // Inspector buttons
+  $("#pbCancelEdit")?.addEventListener("click", () => {
+    $("#pbInspector").style.display = "none";
+  });
+  $("#pbSavePreset")?.addEventListener("click", savePresetFromBuilder);
+
+  // Preset load buttons
+  $$("[data-pb-preset-load]").forEach(btn => {
+    btn.onclick = async () => {
+      await loadPreset(btn.dataset.pbPresetLoad);
+    };
+  });
+
+  // Setup drag & drop for palette atoms
+  setupPaletteDragDrop();
+  setupCanvasDropZone();
+}
+
+function debounce(fn, ms) {
+  let t;
+  return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+}
+
+function renderPresetPaletteView() {
+  const catalog = pbState.catalog;
+  const searchQuery = ($("#pbSearch")?.value || "").toLowerCase();
+  const showOn = $("#pbFilterOn")?.checked !== false;
+  const showOff = $("#pbFilterOff")?.checked !== false;
+  const storefrontOnly = $("#pbFilterStorefront")?.checked === true;
+  const sortBy = $("#pbSort")?.value || "domain";
+
+  let filtered = catalog.filter(c => {
+    if (searchQuery) {
+      const hay = `${c.key} ${c.label} ${c.description || ""} ${c.domain}`.toLowerCase();
+      if (!hay.includes(searchQuery)) return false;
+    }
+    const isOn = pbState.selectedKeys.has(c.key) || (c.on && !pbState.selectedKeys.has(c.key));
+    if (!showOn && isOn) return false;
+    if (!showOff && !isOn) return false;
+    if (storefrontOnly && !c.settings_atom) return false;
+    return true;
+  });
+
+  if (sortBy === "label") filtered.sort((a, b) => a.label.localeCompare(b.label));
+  else if (sortBy === "key") filtered.sort((a, b) => a.key.localeCompare(b.key));
+  else if (sortBy === "state") filtered.sort((a, b) => (pbState.selectedKeys.has(b.key) ? 1 : 0) - (pbState.selectedKeys.has(a.key) ? 1 : 0));
+  else filtered.sort((a, b) => (a.domain.localeCompare(b.domain) || a.label.localeCompare(b.label)));
+
+  $("#pbPalette").innerHTML = renderPresetPalette(filtered, Object.fromEntries([...pbState.selectedKeys].map(k => [k, true])));
+  wirePaletteButtons();
+}
+
+function wirePaletteButtons() {
+  $$("#pbPalette [data-pb-toggle]").forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const key = btn.dataset.pbToggle;
+      toggleCapabilityOnCanvas(key);
+    };
+  });
+
+  // Make atoms draggable
+  $$("#pbPalette .pb-atom").forEach(atom => {
+    atom.addEventListener("dragstart", handleDragStart);
+    atom.addEventListener("dragend", handleDragEnd);
+    atom.addEventListener("click", (e) => {
+      if (e.target.tagName !== "BUTTON") {
+        const key = atom.dataset.key;
+        toggleCapabilityOnCanvas(key);
+      }
+    });
+  });
+}
+
+function toggleCapabilityOnCanvas(key) {
+  if (pbState.selectedKeys.has(key)) {
+    pbState.selectedKeys.delete(key);
+    // Also remove dependents that would become orphaned? No, let user decide.
+  } else {
+    pbState.selectedKeys.add(key);
+    // Auto-add hard dependencies
+    autoAddDependencies(key);
+  }
+  renderPresetPaletteView();
+  renderCanvas();
+  updateStatus();
+}
+
+function autoAddDependencies(key) {
+  const deps = pbState.dependencies.get(key) || new Set();
+  for (const dep of deps) {
+    if (!pbState.selectedKeys.has(dep)) {
+      pbState.selectedKeys.add(dep);
+      autoAddDependencies(dep); // Recursive for transitive deps
+    }
+  }
+}
+
+function setupPaletteDragDrop() {
+  // Already handled by dragstart/dragend on atoms
+}
+
+function handleDragStart(e) {
+  const atom = e.target.closest(".pb-atom");
+  if (!atom) return;
+  const key = atom.dataset.key;
+  pbState.dragState = { key, source: "palette" };
+  e.dataTransfer.effectAllowed = "copy";
+  e.dataTransfer.setData("text/plain", key);
+  atom.classList.add("dragging");
+}
+
+function handleDragEnd(e) {
+  const atom = e.target.closest(".pb-atom");
+  if (atom) atom.classList.remove("dragging");
+  pbState.dragState = null;
+}
+
+function setupCanvasDropZone() {
+  const canvas = $("#pbCanvas");
+  if (!canvas) return;
+
+  canvas.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "copy";
+    canvas.classList.add("drag-over");
+  });
+
+  canvas.addEventListener("dragleave", (e) => {
+    if (!canvas.contains(e.relatedTarget)) {
+      canvas.classList.remove("drag-over");
+    }
+  });
+
+  canvas.addEventListener("drop", (e) => {
+    e.preventDefault();
+    canvas.classList.remove("drag-over");
+    const key = e.dataTransfer.getData("text/plain");
+    if (key && pbState.catalog.some(c => c.key === key)) {
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      addNodeToCanvas(key, x, y);
+    }
+  });
+}
+
+function addNodeToCanvas(key, x, y) {
+  if (pbState.selectedKeys.has(key)) return; // Already on canvas
+  pbState.selectedKeys.add(key);
+  autoAddDependencies(key);
+  // Position the new node at drop location
+  if (x && y) {
+    pbState.nodePositions.set(key, { x, y });
+  }
+  renderPresetPaletteView();
+  renderCanvas();
+  updateStatus();
+  $("#pbInspector").style.display = "block";
+}
+
+function renderCanvas() {
+  const canvas = $("#pbCanvas");
+  const svg = $("#pbSvg");
+  const nodesContainer = $("#pbNodes");
+  const empty = $("#pbEmpty");
+
+  if (!canvas || !svg || !nodesContainer) return;
+
+  const keys = [...pbState.selectedKeys];
+  if (keys.length === 0) {
+    empty.style.display = "block";
+    svg.innerHTML = "";
+    nodesContainer.innerHTML = "";
+    return;
+  }
+  empty.style.display = "none";
+
+  const rect = canvas.getBoundingClientRect();
+  const width = rect.width || 600;
+  const height = rect.height || 400;
+
+  svg.setAttribute("width", width);
+  svg.setAttribute("height", height);
+  svg.innerHTML = "";
+
+  // Compute positions for nodes without positions (simple force-directed layout)
+  computeLayout(keys, width, height);
+
+  // Draw edges first (so they appear behind nodes)
+  for (const key of keys) {
+    const deps = pbState.dependencies.get(key) || new Set();
+    for (const dep of deps) {
+      if (pbState.selectedKeys.has(dep)) {
+        drawEdge(svg, key, dep);
+      }
+    }
+  }
+
+  // Draw nodes
+  nodesContainer.innerHTML = "";
+  for (const key of keys) {
+    const cap = pbState.catalog.find(c => c.key === key);
+    if (!cap) continue;
+    const pos = pbState.nodePositions.get(key) || { x: 100, y: 100 };
+    const nodeEl = createNodeElement(cap, pos);
+    nodesContainer.appendChild(nodeEl);
+  }
+}
+
+function computeLayout(keys, width, height) {
+  // Simple topological layout - place nodes in layers based on dependency depth
+  const depths = new Map();
+  const visited = new Set();
+
+  function getDepth(key) {
+    if (depths.has(key)) return depths.get(key);
+    if (visited.has(key)) return 0; // Cycle protection
+    visited.add(key);
+    const deps = pbState.dependencies.get(key) || new Set();
+    let maxDepth = 0;
+    for (const dep of deps) {
+      if (pbState.selectedKeys.has(dep)) {
+        maxDepth = Math.max(maxDepth, getDepth(dep) + 1);
+      }
+    }
+    visited.delete(key);
+    depths.set(key, maxDepth);
+    return maxDepth;
+  }
+
+  for (const key of keys) {
+    getDepth(key);
+  }
+
+  // Group by depth
+  const layers = new Map();
+  let maxDepth = 0;
+  for (const [key, depth] of depths) {
+    if (!layers.has(depth)) layers.set(depth, []);
+    layers.get(depth).push(key);
+    maxDepth = Math.max(maxDepth, depth);
+  }
+
+  // Position nodes
+  const padding = 60;
+  const layerHeight = Math.max(100, (height - 2 * padding) / (maxDepth + 1));
+  const nodeWidth = 180;
+  const nodeHeight = 80;
+
+  for (const [depth, layerKeys] of layers) {
+    const y = padding + depth * layerHeight;
+    const totalWidth = layerKeys.length * (nodeWidth + 40) - 40;
+    const startX = Math.max(padding, (width - totalWidth) / 2);
+
+    layerKeys.forEach((key, i) => {
+      const x = startX + i * (nodeWidth + 40);
+      // Only set position if not already positioned (e.g., from drag-drop)
+      if (!pbState.nodePositions.has(key)) {
+        pbState.nodePositions.set(key, { x, y });
+      }
+    });
+  }
+}
+
+function drawEdge(svg, fromKey, toKey) {
+  const fromPos = pbState.nodePositions.get(fromKey);
+  const toPos = pbState.nodePositions.get(toKey);
+  if (!fromPos || !toPos) return;
+
+  const nodeWidth = 180;
+  const nodeHeight = 80;
+
+  // Calculate edge from bottom of dependency to top of dependent
+  const x1 = toPos.x + nodeWidth / 2;
+  const y1 = toPos.y + nodeHeight;
+  const x2 = fromPos.x + nodeWidth / 2;
+  const y2 = fromPos.y;
+
+  const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  line.setAttribute("x1", x1);
+  line.setAttribute("y1", y1);
+  line.setAttribute("x2", x2);
+  line.setAttribute("y2", y2);
+  line.setAttribute("stroke", "var(--p-border)");
+  line.setAttribute("stroke-width", "2");
+  line.setAttribute("marker-end", "url(#arrowhead)");
+  line.style.pointerEvents = "none";
+  svg.appendChild(line);
+
+  // Add arrowhead marker if not exists
+  if (!svg.querySelector("#arrowhead")) {
+    const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+    const marker = document.createElementNS("http://www.w3.org/2000/svg", "marker");
+    marker.setAttribute("id", "arrowhead");
+    marker.setAttribute("markerWidth", "10");
+    marker.setAttribute("markerHeight", "7");
+    marker.setAttribute("refX", "9");
+    marker.setAttribute("refY", "3.5");
+    marker.setAttribute("orient", "auto");
+    const polygon = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+    polygon.setAttribute("points", "0 0, 10 3.5, 0 7");
+    polygon.setAttribute("fill", "var(--p-border)");
+    marker.appendChild(polygon);
+    defs.appendChild(marker);
+    svg.prepend(defs);
+  }
+}
+
+function createNodeElement(cap, pos) {
+  const nodeWidth = 180;
+  const nodeHeight = 80;
+  const isSelected = pbState.selectedKeys.has(cap.key);
+  const deps = pbState.dependencies.get(cap.key) || new Set();
+  const missingDeps = [...deps].filter(d => !pbState.selectedKeys.has(d));
+  const hasMissingDeps = missingDeps.length > 0;
+
+  const el = document.createElement("div");
+  el.className = "pb-canvas-node";
+  el.dataset.key = cap.key;
+  el.style.cssText = `
+    position:absolute;
+    left:${pos.x}px;
+    top:${pos.y}px;
+    width:${nodeWidth}px;
+    min-height:${nodeHeight}px;
+    background:var(--p-bg);
+    border:2px solid ${hasMissingDeps ? "var(--p-danger)" : (isSelected ? "var(--p-primary)" : "var(--p-border)")};
+    border-radius:8px;
+    padding:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    cursor:move;
+    z-index:10;
+    transition:box-shadow 0.15s, border-color 0.15s;
+  `;
+
+  el.innerHTML = `
+    <div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px">
+      <span style="font-size:20px;min-width:28px">${cap.icon || "▪"}</span>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;gap:6px;align-items:center;font-size:12px;font-weight:600">
+          ${esc(cap.label)}
+        </div>
+        <code style="font-size:10px;color:var(--p-muted)">${esc(cap.key)}</code>
+      </div>
+      ${hasMissingDeps ? `<span class="p-tag" style="background:var(--p-danger);color:white;font-size:9px" title="Missing: ${missingDeps.join(', ')}">⚠ ${missingDeps.length} missing</span>` : ''}
+    </div>
+    <div style="display:flex;gap:4px;font-size:10px;flex-wrap:wrap">
+      ${[...deps].filter(d => pbState.selectedKeys.has(d)).slice(0, 3).map(d => {
+        const depCap = pbState.catalog.find(c => c.key === d);
+        return `<span class="p-tag" style="background:var(--p-indigo);color:white;font-size:8px">${esc(depCap?.label || d)}</span>`;
+      }).join("")}
+      ${deps.size > 3 ? `<span class="p-tag" style="font-size:8px">+${deps.size - 3} more</span>` : ''}
+    </div>
+  `;
+
+  // Make node draggable within canvas
+  let dragOffset = null;
+  el.addEventListener("mousedown", (e) => {
+    if (e.target.tagName === "BUTTON" || e.target.tagName === "SPAN") return;
+    e.preventDefault();
+    dragOffset = { x: e.clientX - pos.x, y: e.clientY - pos.y };
+    el.style.zIndex = "100";
+    el.style.boxShadow = "0 4px 16px rgba(0,0,0,0.2)";
+    document.addEventListener("mousemove", onDrag);
+    document.addEventListener("mouseup", onDragEnd);
+  });
+
+  function onDrag(e) {
+    if (!dragOffset) return;
+    const canvas = $("#pbCanvas");
+    const rect = canvas.getBoundingClientRect();
+    const x = Math.max(0, Math.min(rect.width - nodeWidth, e.clientX - rect.left - dragOffset.x));
+    const y = Math.max(0, Math.min(rect.height - nodeHeight, e.clientY - rect.top - dragOffset.y));
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    pbState.nodePositions.set(cap.key, { x, y });
+    renderCanvas(); // Redraw edges
+  }
+
+  function onDragEnd() {
+    dragOffset = null;
+    el.style.zIndex = "10";
+    el.style.boxShadow = "0 2px 8px rgba(0,0,0,0.1)";
+    document.removeEventListener("mousemove", onDrag);
+    document.removeEventListener("mouseup", onDragEnd);
+  }
+
+  // Click to select/show inspector
+  el.addEventListener("click", (e) => {
+    if (!dragOffset) {
+      showInspector(cap.key);
+    }
+  });
+
+  return el;
+}
+
+function showInspector(key) {
+  const cap = pbState.catalog.find(c => c.key === key);
+  if (!cap) return;
+  // For now just show the preset meta inspector
+  $("#pbInspector").style.display = "block";
+}
+
+function updateStatus() {
+  const status = $("#pbStatus");
+  if (status) {
+    status.textContent = `${pbState.selectedKeys.size} capabilities on canvas`;
+  }
+}
+
+async function validatePreset() {
+  const capabilities = {};
+  for (const key of pbState.selectedKeys) {
+    capabilities[key] = { enabled: true, params: {} };
+  }
+
+  try {
+    const result = await api("/capabilities/preset/validate", "POST", { capabilities });
+    showValidationResult(result);
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+function showValidationResult(result) {
+  const container = $("#pbValidationContent");
+  const panel = $("#pbValidation");
+  if (!container || !panel) return;
+
+  panel.style.display = "block";
+
+  let html = "";
+  if (result.valid) {
+    html = `<div style="color:var(--p-success);font-weight:600">✓ All dependencies satisfied. No circular dependencies detected.</div>`;
+  } else {
+    html = `<div style="color:var(--p-danger);font-weight:600">✗ Validation failed</div>`;
+    if (result.missing?.length) {
+      html += `<div style="margin-top:12px"><strong>Missing hard dependencies:</strong><ul>`;
+      for (const m of result.missing) {
+        const cap = pbState.catalog.find(c => c.key === m.dependsOn);
+        html += `<li>${m.capability} requires <strong>${m.dependsOn}</strong> (${cap?.label || ""})</li>`;
+      }
+      html += `</ul></div>`;
+    }
+    if (result.circular?.length) {
+      html += `<div style="margin-top:12px"><strong>Circular dependencies detected:</strong><ul>`;
+      for (const c of result.circular) {
+        html += `<li><code>${c}</code></li>`;
+      }
+      html += `</ul></div>`;
+    }
+  }
+  container.innerHTML = html;
+}
+
+async function autoResolveDependencies() {
+  const capabilities = {};
+  for (const key of pbState.selectedKeys) {
+    capabilities[key] = { enabled: true, params: {} };
+  }
+
+  try {
+    const result = await api("/capabilities/preset/resolve", "POST", { capabilities });
+    // Add resolved capabilities to canvas
+    for (const key of Object.keys(result.capabilities)) {
+      if (!pbState.selectedKeys.has(key)) {
+        pbState.selectedKeys.add(key);
+      }
+    }
+    renderPresetPaletteView();
+    renderCanvas();
+    updateStatus();
+    toast(`Auto-resolved: added ${Object.keys(result.capabilities).length - capabilities.length} missing dependencies`);
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+async function showTopologicalSort() {
+  const keys = [...pbState.selectedKeys];
+  if (keys.length === 0) return toast("No capabilities on canvas");
+
+  try {
+    const result = await api("/capabilities/sort", "GET", null, { keys: keys.join(",") });
+    const container = $("#pbValidationContent");
+    const panel = $("#pbValidation");
+    if (!container || !panel) return;
+
+    panel.style.display = "block";
+
+    let html = `<div style="font-weight:600;margin-bottom:8px">📊 Topological Sort Order</div>`;
+    if (result.cycle?.length) {
+      html += `<div style="color:var(--p-danger);margin-bottom:8px">⚠ Cycle detected involving: ${result.cycle.map(k => `<code>${k}</code>`).join(", ")}</div>`;
+    }
+    html += `<ol style="font-family:monospace;font-size:13px;line-height:1.8">`;
+    for (let i = 0; i < result.sorted.length; i++) {
+      const key = result.sorted[i];
+      const cap = pbState.catalog.find(c => c.key === key);
+      html += `<li>${i + 1}. <strong>${esc(cap?.label || key)}</strong> (<code>${key}</code>)</li>`;
+    }
+    html += `</ol>`;
+    container.innerHTML = html;
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+function clearCanvas() {
+  if (!confirm("Clear all capabilities from the canvas?")) return;
+  pbState.selectedKeys.clear();
+  pbState.nodePositions.clear();
+  renderPresetPaletteView();
+  renderCanvas();
+  updateStatus();
+  $("#pbInspector").style.display = "none";
+  $("#pbValidation").style.display = "none";
+}
+
+async function loadPreset(presetKey) {
+  try {
+    const data = await api("/capabilities");
+    const preset = (data.presets || []).find(p => p.key === presetKey);
+    if (!preset) return toast("Preset not found");
+
+    pbState.selectedKeys.clear();
+    pbState.nodePositions.clear();
+    for (const key of Object.keys(preset.capabilities || {})) {
+      pbState.selectedKeys.add(key);
+    }
+    renderPresetPaletteView();
+    renderCanvas();
+    updateStatus();
+    $("#pbInspector").style.display = "block";
+    $("#pbPresetKey").value = preset.key;
+    $("#pbPresetLabel").value = preset.label;
+    $("#pbPresetDesc").value = preset.description || "";
+    toast(`Loaded preset: ${preset.label}`);
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+async function savePresetFromBuilder() {
+  const key = $("#pbPresetKey")?.value?.trim();
+  const label = $("#pbPresetLabel")?.value?.trim();
+  const desc = $("#pbPresetDesc")?.value?.trim();
+
+  if (!key) return toast("Give the preset a key");
+
+  const capabilities = {};
+  for (const k of pbState.selectedKeys) {
+    capabilities[k] = { enabled: true, params: {} };
+  }
+
+  if (!Object.keys(capabilities).length) return toast("No capabilities on canvas");
+
+  // Validate first
+  const validation = await api("/capabilities/preset/validate", "POST", { capabilities });
+  if (!validation.valid) {
+    if (!confirm("Preset has missing dependencies or circular references. Save anyway?")) return;
+  }
+
+  try {
+    await api("/capabilities/preset", "POST", { key, label: label || key, description: desc, capabilities, universes: [] });
+    toast(`Preset '${key}' saved`);
+    $("#pbInspector").style.display = "none";
+    render(); // Refresh to show new preset in list
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+/* Extend wireCapabilities to also wire preset builder */
+const originalWireCapabilities = wireCapabilities;
+wireCapabilities = function() {
+  originalWireCapabilities();
+  wirePresetBuilder();
+};
+
+/* Helper: escape HTML */
+function esc(str) {
+  if (str == null) return "";
+  return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
 
 screen("capabilities", { render: vCapabilities, wire: wireCapabilities });

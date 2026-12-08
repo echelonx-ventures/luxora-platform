@@ -6,6 +6,7 @@
    "domain": "marketplace",
    "icon": "🏆",
    "description": "Multiple sellers compete for one product's featured offer. The winner is the best composite of price, fulfilment speed and seller trust — each weight is tunable here.",
+   "depends_on": ["seller_health"],
    "params": {
     "price_weight": {
      "type": "number",
@@ -48,6 +49,7 @@
    "domain": "marketplace",
    "icon": "❤️",
    "description": "Account health: defect, cancellation and late-shipment rates roll into a score that decides the tier and suspension.",
+   "depends_on": [],
    "params": {
     "odr_weight": {
      "type": "number",
@@ -92,6 +94,7 @@
    "domain": "marketplace",
    "icon": "🛡️",
    "description": "A buyer may raise a claim against a seller; a claim resolved in the buyer's favour credits the buyer from the ledger.",
+   "depends_on": ["escrow"],
    "params": {
     "auto_dispute_escrow": {
      "type": "bool",
@@ -111,6 +114,7 @@
    "domain": "marketplace",
    "icon": "⚡",
    "description": "Fulfilment grading: each grade carries a dispatch SLA in hours.",
+   "depends_on": ["seller_health"],
    "params": {
     "sla_hours": {
      "type": "json",
@@ -136,6 +140,7 @@
    "domain": "marketplace",
    "icon": "📦",
    "description": "Sellers ship units to a fulfilment centre; receiving closes the inbound and adds the units to FC inventory.",
+   "depends_on": ["smart_fulfilment"],
    "params": {
     "default_status": {
      "type": "text",
@@ -150,6 +155,7 @@
    "domain": "fintech",
    "icon": "💸",
    "description": "Raise a collect request against a payer VPA; settlement credits the single wallet ledger.",
+   "depends_on": [],
    "params": {
     "new_handle_status": {
      "type": "text",
@@ -174,6 +180,7 @@
    "domain": "fintech",
    "icon": "▦",
    "description": "Issue QR records from the registry's kinds; a scan is counted and (optionally) a payment completed.",
+   "depends_on": [],
    "params": {
     "default_kind": {
      "type": "text",
@@ -188,6 +195,7 @@
    "domain": "fintech",
    "icon": "🔗",
    "description": "Issue a tokenised link that credits the owner's wallet when paid. Single-use by default.",
+   "depends_on": ["qr_pay"],
    "params": {
     "expiry_days": {
      "type": "number",
@@ -207,6 +215,7 @@
    "domain": "fintech",
    "icon": "🔁",
    "description": "Register an auto-debit mandate and charge it up to its cap. Subscriptions ride on this.",
+   "depends_on": ["qr_pay"],
    "params": {
     "default_frequency": {
      "type": "text",
@@ -226,6 +235,7 @@
    "domain": "fintech",
    "icon": "🔒",
    "description": "Hold funds at order time and release to the seller only on confirmation. Trade assurance composes this capability.",
+   "depends_on": [],
    "params": {
     "dispute_freezes": {
      "type": "bool",
@@ -245,6 +255,7 @@
    "domain": "fintech",
    "icon": "✂️",
    "description": "Divide a payment across parties at order time. The parts must sum to the total, or the ledger would drift.",
+   "depends_on": ["escrow"],
    "params": {
     "tolerance": {
      "type": "number",
@@ -264,6 +275,7 @@
    "domain": "fintech",
    "icon": "🪪",
    "description": "Identity verification that gates credit: BNPL and loans require the full tier.",
+   "depends_on": [],
    "params": {
     "full_tier_status": {
      "type": "text",
@@ -283,6 +295,7 @@
    "domain": "fintech",
    "icon": "💳",
    "description": "A KYC-gated credit account that generates an EMI schedule on each spend.",
+   "depends_on": ["kyc"],
    "params": {
     "default_tenure_months": {
      "type": "number",
@@ -302,6 +315,7 @@
    "domain": "fintech",
    "icon": "🏦",
    "description": "Apply, approve and disburse credit. The EMI is computed from the principal, tenure and rate.",
+   "depends_on": ["kyc"],
    "params": {
     "default_tenure_months": {
      "type": "number",
@@ -321,6 +335,7 @@
    "domain": "fintech",
    "icon": "🏦",
    "description": "Queue a payout to a bank account or VPA and process it through the configured gateway.",
+   "depends_on": ["escrow"],
    "params": {
     "default_status": {
      "type": "text",
@@ -391,6 +406,7 @@
    "domain": "qc",
    "icon": "⚡",
    "description": "Dark stores, serviceability, delivery slots and proof-of-delivery OTP. The promise is the store's own advertised minutes plus prep time.",
+   "depends_on": ["store_inventory"],
    "params": {
     "default_promise_minutes": {
      "type": "number",
@@ -425,6 +441,7 @@
    "domain": "qc",
    "icon": "📍",
    "description": "Per-store stock pinning so a dark store cannot oversell. Safety stock is held back from the sellable count.",
+   "depends_on": [],
    "params": {
     "reserve_at_pin": {
      "type": "bool",
@@ -444,6 +461,7 @@
    "domain": "qc",
    "icon": "🧺",
    "description": "Batch orders onto one rider for one slot and close delivery with an OTP handshake.",
+   "depends_on": ["instant_delivery"],
    "params": {
     "release_slot_on_delivery": {
      "type": "bool",
@@ -463,6 +481,7 @@
    "domain": "trade",
    "icon": "🤝",
    "description": "Order-level escrow with milestones: funds release to the seller only when the buyer confirms receipt.",
+   "depends_on": ["escrow"],
    "params": {
     "assurance_fee_pct": {
      "type": "number",
@@ -488,6 +507,7 @@
    "domain": "trade",
    "icon": "🥇",
    "description": "Paid supplier memberships with a verification level that drives storefront badges.",
+   "depends_on": ["company_verification"],
    "params": {
     "default_tier": {
      "type": "text",
@@ -502,6 +522,7 @@
    "domain": "trade",
    "icon": "🔍",
    "description": "An audit of a supplier's identity and export record; approval stamps badges and activates the membership.",
+   "depends_on": [],
    "params": {
     "approval_activates_membership": {
      "type": "bool",
@@ -558,6 +579,7 @@
    "domain": "trade",
    "icon": "💬",
    "description": "Suppliers quote against a buyer's RFQ; quotes rank by unit price then lead time. Accepting one closes the rest.",
+   "depends_on": ["trade_assurance"],
    "params": {
     "rank_by": {
      "type": "json",
@@ -925,6 +947,7 @@
    "domain": "mobility",
    "icon": "📈",
    "description": "A multiplier raised by active surge zones and by the live demand/supply ratio, capped by configuration.",
+   "depends_on": ["ride_hailing"],
    "params": {
     "surge_cap_multiplier": {
      "type": "number",
@@ -960,6 +983,7 @@
    "domain": "mobility",
    "icon": "🛰️",
    "description": "Match a request to the nearest idle driver of the requested kind, with a search radius, ETA construction and auto-dispatch.",
+   "depends_on": ["fleet_management"],
    "params": {
     "auto_dispatch": {
      "type": "bool",
@@ -1002,6 +1026,7 @@
    "domain": "mobility",
    "icon": "🚙",
    "description": "Drivers and vehicles: onboarding, online/offline state, vehicle kinds, maintenance state and the health that dispatch ranks on.",
+   "depends_on": [],
    "params": {
     "driver_kinds": {
      "type": "json",
@@ -1027,6 +1052,7 @@
    "domain": "operations",
    "icon": "🧑‍💼",
    "description": "Employees, attendance and the payroll run: base + overtime + allowances, less configured deductions and tax, pro-rated by worked days.",
+   "depends_on": [],
    "params": {
     "standard_hours_per_day": {
      "type": "number",
@@ -1068,6 +1094,7 @@
    "domain": "operations",
    "icon": "🛒",
    "description": "Purchase requests with lines and an approval gate: below the threshold a request self-approves, above it a sign-off is required before the status can advance.",
+   "depends_on": ["workforce"],
    "params": {
     "approval_threshold": {
      "type": "number",
@@ -1087,6 +1114,7 @@
    "domain": "operations",
    "icon": "🏭",
    "description": "Work orders consuming a bill of materials, completing at a configured yield with a configured scrap loss, and posting the finished good to inventory.",
+   "depends_on": ["procurement"],
    "params": {
     "yield_pct": {
      "type": "number",
@@ -1113,6 +1141,7 @@
    "domain": "operations",
    "icon": "📐",
    "description": "Projects, tasks and time-logging that accrues to a project's spend at a configured internal cost rate, plus the approval chain gating operational actions.",
+   "depends_on": ["workforce"],
    "params": {
     "internal_cost_per_hour": {
      "type": "number",
@@ -1302,6 +1331,7 @@
    "domain": "marketplace",
    "icon": "📢",
    "description": "Sellers' ads compete in a second-price auction for slots in search results and other surfaces, targeted by keyword and paid per click, thousand impressions or sale. Budgets and schedules are enforced.",
+   "depends_on": ["buy_box"],
    "params": {
     "slots": {
      "type": "number",
