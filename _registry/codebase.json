@@ -894,6 +894,11 @@
       "note": "the Modules and capabilities domain's store-console screens"
     },
     {
+      "path": "public/js/admin/capabilities.js",
+      "owner": "Experience",
+      "note": "the Capability Composer domain's store-console screens"
+    },
+    {
       "path": "public/js/admin/order.js",
       "owner": "Experience",
       "note": "the Orders domain's store-console screens"
@@ -2019,6 +2024,38 @@
     {
       "path": "lib/routes/cko.js",
       "owner": "Integration"
+    },
+    {
+      "path": "lib/horizontal.js",
+      "owner": "Integration"
+    },
+    {
+      "path": "lib/telemetry.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "lib/tracing.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "scripts/auto-rollback.js",
+      "owner": "Quality"
+    },
+    {
+      "path": "scripts/canary-validate.js",
+      "owner": "Quality"
+    },
+    {
+      "path": "scripts/monitor-replica-lag.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "scripts/setup-logical-replication.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "scripts/setup-pitr.js",
+      "owner": "Operations"
     }
   ]
 }

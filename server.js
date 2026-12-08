@@ -22,12 +22,12 @@ const zlib = require("zlib");
 const telemetry = require("./lib/telemetry.js");
 telemetry.initTelemetry().catch(e => console.error("[telemetry] init error:", e.message));
 
-const { run, get, all, masterTenant } = require("./lib/db.js");
+const { run, get, all, masterTenant, readJson } = require("./lib/db.js");
 const api = require("./lib/api.js");
 const { apiVersionMiddleware } = require("./lib/api.js");
 const metrics = require("./lib/metrics.js");
 const sec = require("./lib/security.js");
-sec.initDb({ get, run, all });
+sec.initDb({ get, run, all, readJson });
 const idem = require("./lib/idempotency.js");
 const mfa = require("./lib/mfa.js");
 require("./lib/modules.js").ensureBaselines();

@@ -189,7 +189,7 @@
         { "id": "T1", "title": "Drag-drop Atom Browser: Categorized by domain; search; filter by preset/tenant/platform", "status": "DONE", "assignee": "Console Team", "dependsOn": [], "completed": "2026-12-08" },
         { "id": "T2", "title": "Preset Builder: Visual composition; dependency graph (DAG); circular dependency detection", "status": "DONE", "assignee": "Console Team", "dependsOn": ["T1"], "completed": "2026-12-08" },
         { "id": "T3", "title": "Enable/Disable Preview: Simulate capability resolution for current tenant; show effective params", "status": "DONE", "assignee": "Console Team", "dependsOn": ["T2"], "completed": "2026-12-08" },
-        { "id": "T4", "title": "Version History: Track preset assignments over time; rollback to previous composition", "status": "NOT_STARTED", "assignee": "", "dependsOn": ["T2"] },
+        { "id": "T4", "title": "Version History: Track preset assignments over time; rollback to previous composition", "status": "DONE", "assignee": "Console Team", "dependsOn": ["T2"], "completed": "2026-12-08" },
         { "id": "T5", "title": "Bulk Operations: Apply preset to multiple stores; export/import capability configs", "status": "NOT_STARTED", "assignee": "", "dependsOn": ["T2"] }
       ]
     },
@@ -840,7 +840,7 @@
   "summary": {
     "totalGaps": 144,
     "byPhase": { "0": 5, "1": 7, "2": 8, "3": 6, "4": 10 },
-    "byStatus": { "NOT_STARTED": 113, "IN_PROGRESS": 3, "IN_REVIEW": 0, "DONE": 28, "BLOCKED": 0 },
+    "byStatus": { "NOT_STARTED": 112, "IN_PROGRESS": 3, "IN_REVIEW": 0, "DONE": 29, "BLOCKED": 0 },
     "byPriority": { "P0": 5, "P1": 7, "P2": 8, "P3": 6, "LOW": 10 },
     "byEffort": { "SMALL": 10, "MEDIUM": 20, "LARGE": 114 }
   }

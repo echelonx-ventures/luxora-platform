@@ -32,11 +32,13 @@ async function vCapabilities() {
       <span class="badge published">${onCount} of ${catalog.length} capabilities active</span>
       ${composition.preset ? `<span class="p-tag">Archetype: <b>${esc(composition.preset)}</b> <button class="p-btn sm" data-cap-preset-clear>Clear</button></span>` : '<span class="p-tag">Composed capability-by-capability</span>'}
     </div>
+    <p class="p-tag" style="margin-bottom:16px">The configurable platform — every capability is an atom, every platform a composition.</p>
 
-    <!-- Mode Tabs: Composer | Preset Builder -->
+    <!-- Mode Tabs: Composer | Preset Builder | Version History -->
     <div class="cap-mode-tabs" style="display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--p-border);padding-bottom:8px">
       <button class="cap-mode-tab p-btn sm active" data-mode="composer">🧩 Atom Browser</button>
       <button class="cap-mode-tab p-btn sm" data-mode="preset-builder">📦 Preset Builder</button>
+      <button class="cap-mode-tab p-btn sm" data-mode="version-history">🕐 Version History</button>
     </div>
 
     <!-- Composer Panel (T1) -->
@@ -139,6 +141,11 @@ async function vCapabilities() {
     <div id="capModePresetBuilder" class="cap-mode-panel" style="display:none">
       ${renderPresetBuilder(catalog, presets)}
     </div>
+
+    <!-- Version History Panel (T4) -->
+    <div id="capModeVersionHistory" class="cap-mode-panel" style="display:none">
+      ${renderVersionHistory(data.composition?.tenant_id || data.tenant_id)}
+    </div>
   </div>`;
 }
 
@@ -199,7 +206,7 @@ function renderCapList(catalog, compCaps, presetMap, domainFilter, searchQuery, 
     if (isEdited) sourceBadges.push('<span class="badge draft">edited</span>');
 
     const paramsHtml = paramCount > 0 ? `
-      <button class="p-btn sm" data-cap-params="${esc(c.key)}" title="View/Edit ${paramCount} parameter${paramCount > 1 ? "s" : ""}">⚙ ${paramCount}</button>
+      <button class="p-btn sm" data-capcfg="${esc(c.key)}" data-cap-params="${esc(c.key)}" title="View/Edit ${paramCount} parameter${paramCount > 1 ? "s" : ""}">⚙ ${paramCount}</button>
     ` : '<span class="p-tag">no params</span>';
 
     return `${domainHeader}
@@ -216,7 +223,7 @@ function renderCapList(catalog, compCaps, presetMap, domainFilter, searchQuery, 
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         ${paramsHtml}
-        <button class="p-btn sm ${c.on ? "danger" : "primary"}" data-cap-toggle="${esc(c.key)}">${c.on ? "Disable" : "Enable"}</button>
+        <button class="p-btn sm ${c.on ? "danger" : "primary"}" data-cap-toggle="${esc(c.key)}" data-captoggle="${esc(c.key)}">${c.on ? "Disable" : "Enable"}</button>
       </div>
     </div>`;
   }).join("") || `<div class="p-empty" style="padding:40px;text-align:center">No capabilities match your filters</div>`;
@@ -1434,7 +1441,294 @@ const originalWireCapabilities = wireCapabilities;
 wireCapabilities = function() {
   originalWireCapabilities();
   wirePresetBuilder();
+  wireVersionHistory();
 };
+
+/* ---------- VERSION HISTORY (T4) ---------- */
+function renderVersionHistory(tenantId) {
+  if (!tenantId) {
+    return `
+    <div class="p-panel">
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
+        <h3 style="margin:0">🕐 Version History</h3>
+        <span class="p-tag">Track preset assignments and capability changes over time</span>
+      </div>
+      <div class="p-empty" style="padding:40px;text-align:center;color:var(--p-muted)">
+        Select a store to view its version history
+      </div>
+    </div>`;
+  }
+
+  return `
+  <div class="p-panel">
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
+      <h3 style="margin:0">🕐 Version History</h3>
+      <span class="p-tag">Track preset assignments and capability changes over time</span>
+    </div>
+
+    <!-- Stats Summary -->
+    <div id="vhStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px">
+      <div class="p-panel" style="padding:16px;text-align:center">
+        <div id="vhTotalCount" style="font-size:28px;font-weight:700;color:var(--p-primary)">—</div>
+        <div style="font-size:12px;color:var(--p-muted)">Total Events</div>
+      </div>
+      <div class="p-panel" style="padding:16px;text-align:center">
+        <div id="vhLatestEvent" style="font-size:14px;font-weight:600;color:var(--p-text)">—</div>
+        <div style="font-size:12px;color:var(--p-muted)">Latest Event</div>
+      </div>
+      <div class="p-panel" style="padding:16px;text-align:center">
+        <div id="vhPresetAssigns" style="font-size:28px;font-weight:700;color:var(--p-indigo)">—</div>
+        <div style="font-size:12px;color:var(--p-muted)">Preset Assignments</div>
+      </div>
+      <div class="p-panel" style="padding:16px;text-align:center">
+        <div id="vhCapChanges" style="font-size:28px;font-weight:700;color:var(--p-amber)">—</div>
+        <div style="font-size:12px;color:var(--p-muted)">Capability Toggles</div>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="vh-toolbar" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:12px;background:var(--p-bg);border-radius:8px;border:1px solid var(--p-border)">
+      <div style="flex:1;min-width:240px">
+        <label style="display:flex;gap:8px;align-items:center">
+          <span class="p-tag">Filter by Event Type</span>
+          <select id="vhFilterType" style="flex:1;padding:8px 12px;border:1px solid var(--p-border);border-radius:6px;background:var(--p-bg);color:var(--p-text)">
+            <option value="">All Events</option>
+            <option value="preset_assign">Preset Assigned</option>
+            <option value="preset_unassign">Preset Unassigned</option>
+            <option value="capability_enable">Capability Enabled</option>
+            <option value="capability_disable">Capability Disabled</option>
+            <option value="capability_param">Parameter Changed</option>
+            <option value="bulk_apply">Bulk Apply</option>
+            <option value="rollback">Rollback</option>
+          </select>
+        </label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <label style="display:flex;gap:6px;align-items:center;cursor:pointer">
+          <input type="checkbox" id="vhAutoRefresh" checked> <span class="p-tag">Auto-refresh (30s)</span>
+        </label>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px">
+        <button class="p-btn primary" id="vhRefresh">↻ Refresh Now</button>
+      </div>
+    </div>
+
+    <!-- Version History List -->
+    <div id="vhList" class="vh-list" style="max-height:600px;overflow:auto;border:1px solid var(--p-border);border-radius:8px;background:var(--p-bg)">
+      <div style="padding:20px;text-align:center;color:var(--p-muted)">Loading version history…</div>
+    </div>
+
+    <!-- Rollback Confirmation Modal (injected dynamically) -->
+  </div>`;
+}
+
+/* format date for display */
+function formatDate(dateStr) {
+  if (!dateStr) return "—";
+  const d = new Date(dateStr);
+  return d.toLocaleString(undefined, { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+}
+
+/* get event type label and color */
+function getEventTypeInfo(eventType) {
+  const map = {
+    preset_assign: { label: "📦 Preset Assigned", color: "var(--p-indigo)", icon: "📦" },
+    preset_unassign: { label: "📤 Preset Unassigned", color: "var(--p-purple)", icon: "📤" },
+    capability_enable: { label: "✓ Capability Enabled", color: "var(--p-success)", icon: "✓" },
+    capability_disable: { label: "✕ Capability Disabled", color: "var(--p-danger)", icon: "✕" },
+    capability_param: { label: "⚙ Parameter Changed", color: "var(--p-amber)", icon: "⚙" },
+    bulk_apply: { label: "📋 Bulk Apply", color: "var(--p-teal)", icon: "📋" },
+    rollback: { label: "↩ Rollback", color: "var(--p-primary)", icon: "↩" }
+  };
+  return map[eventType] || { label: eventType, color: "var(--p-muted)", icon: "•" };
+}
+
+/* render a single version history entry */
+function renderHistoryEntry(entry, tenantId) {
+  const info = getEventTypeInfo(entry.event_type);
+  const prev = entry.previous_state || {};
+  const next = entry.new_state || {};
+  const prevCaps = prev.capabilities || {};
+  const nextCaps = next.capabilities || {};
+
+  // Count changes
+  let changes = 0;
+  const allKeys = new Set([...Object.keys(prevCaps), ...Object.keys(nextCaps)]);
+  for (const key of allKeys) {
+    const p = prevCaps[key];
+    const n = nextCaps[key];
+    if (!p && n?.enabled) changes++; // enabled
+    else if (p?.enabled && !n?.enabled) changes++; // disabled
+    else if (p?.enabled && n?.enabled) {
+      // check param changes
+      const pParams = JSON.stringify(p.params || {});
+      const nParams = JSON.stringify(n.params || {});
+      if (pParams !== nParams) changes++;
+    }
+  }
+
+  // Check for preset change
+  let presetInfo = "";
+  if (entry.preset_key) {
+    presetInfo = `<div style="margin-top:4px"><span class="p-tag" style="background:var(--p-indigo);color:white">Preset: ${esc(entry.preset_key)}</span></div>`;
+  }
+
+  // Build changes summary
+  let changesHtml = "";
+  if (changes > 0) {
+    changesHtml = `<div style="margin-top:8px;font-size:12px;color:var(--p-muted)">${changes} capability${changes > 1 ? "s" : ""} changed</div>`;
+  }
+
+  // Actor
+  const actorHtml = entry.actor ? `<div style="font-size:11px;color:var(--p-muted)">by ${esc(entry.actor)}</div>` : "";
+
+  // Notes
+  const notesHtml = entry.notes ? `<div style="margin-top:6px;font-size:12px;color:var(--p-text);padding:8px;background:rgba(255,255,255,0.05);border-radius:4px;border-left:3px solid ${info.color}">${esc(entry.notes)}</div>` : "";
+
+  // Rollback button (only for non-rollback events, and not the latest if we're already at latest)
+  const rollbackBtn = entry.event_type !== "rollback" ? `
+    <button class="p-btn sm vh-rollback-btn" data-version-id="${entry.id}" data-tenant-id="${tenantId}" style="margin-top:8px;padding:6px 12px;font-size:11px" title="Rollback to this version">
+      ↩ Rollback to this version
+    </button>
+  ` : "";
+
+  return `
+  <div class="vh-entry" data-id="${entry.id}" style="border-bottom:1px solid var(--p-border);padding:16px;transition:background 0.15s" onmouseover="this.style.background='rgba(255,255,255,0.02')" onmouseout="this.style.background=''">
+    <div style="display:flex;gap:12px;align-items:flex-start">
+      <div style="width:40px;height:40px;border-radius:50%;background:${info.color}20;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">${info.icon}</div>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
+          <strong style="color:${info.color}">${info.label}</strong>
+          <span style="font-size:12px;color:var(--p-muted);font-family:monospace">${formatDate(entry.created_at)}</span>
+          ${actorHtml}
+        </div>
+        ${presetInfo}
+        ${changesHtml}
+        ${notesHtml}
+        ${rollbackBtn}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* load and render version history */
+async function loadVersionHistory(tenantId) {
+  const listEl = $("#vhList");
+  if (!listEl) return;
+
+  try {
+    const params = new URLSearchParams();
+    const filterType = $("#vhFilterType")?.value;
+    if (filterType) params.set("event_type", filterType);
+    params.set("limit", "100");
+    params.set("offset", "0");
+
+    const data = await api("/capabilities/history?" + params.toString());
+    const history = data.history || [];
+    const stats = data.stats || {};
+
+    // Update stats
+    $("#vhTotalCount").textContent = stats.total || 0;
+    $("#vhPresetAssigns").textContent = (stats.byType?.preset_assign || 0) + (stats.byType?.preset_unassign || 0);
+    $("#vhCapChanges").textContent = (stats.byType?.capability_enable || 0) + (stats.byType?.capability_disable || 0) + (stats.byType?.capability_param || 0);
+    if (stats.latest) {
+      const info = getEventTypeInfo(stats.latest.event_type);
+      $("#vhLatestEvent").innerHTML = `${info.icon} ${info.label} · ${formatDate(stats.latest.created_at)}`;
+    }
+
+    // Render history
+    if (history.length === 0) {
+      listEl.innerHTML = `<div class="p-empty" style="padding:40px;text-align:center;color:var(--p-muted)">No version history for this store</div>`;
+      return;
+    }
+
+    listEl.innerHTML = history.map(entry => renderHistoryEntry(entry, tenantId)).join("");
+
+    // Wire rollback buttons
+    $$(".vh-rollback-btn").forEach(btn => {
+      btn.onclick = async () => {
+        const versionId = Number(btn.dataset.versionId);
+        const tid = Number(btn.dataset.tenantId);
+        if (!confirm("Are you sure you want to rollback to this version? This will revert all capability changes made after this point.")) return;
+
+        try {
+          const result = await api("/capabilities/rollback", "POST", { version_id: versionId });
+          toast("Rolled back successfully");
+          loadVersionHistory(tid);
+          // Also refresh the main view
+          render();
+        } catch (e) {
+          toast(e.message);
+        }
+      };
+    });
+  } catch (e) {
+    listEl.innerHTML = `<div style="padding:20px;color:var(--p-danger);text-align:center">Failed to load history: ${esc(e.message)}</div>`;
+  }
+}
+
+/* wire version history tab */
+function wireVersionHistory() {
+  // Mode tab for version history
+  $$(".cap-mode-tab[data-mode='version-history']").forEach(btn => {
+    btn.onclick = () => {
+      $$(".cap-mode-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      $$(".cap-mode-panel").forEach(p => p.style.display = "none");
+      const panel = $("#capModeVersionHistory");
+      if (panel) panel.style.display = "block";
+
+      // Load history when tab is shown
+      const data = window.__capData;
+      if (data) {
+        const tenantId = data.composition?.tenant_id || data.tenant_id;
+        loadVersionHistory(tenantId);
+      }
+    };
+  });
+
+  // Refresh button
+  $("#vhRefresh")?.addEventListener("click", () => {
+    const data = window.__capData;
+    if (data) {
+      const tenantId = data.composition?.tenant_id || data.tenant_id;
+      loadVersionHistory(tenantId);
+    }
+  });
+
+  // Filter change
+  $("#vhFilterType")?.addEventListener("change", () => {
+    const data = window.__capData;
+    if (data) {
+      const tenantId = data.composition?.tenant_id || data.tenant_id;
+      loadVersionHistory(tenantId);
+    }
+  });
+
+  // Auto-refresh
+  let vhAutoRefreshTimer = null;
+  function setupAutoRefresh() {
+    const checkbox = $("#vhAutoRefresh");
+    if (!checkbox) return;
+    if (vhAutoRefreshTimer) clearInterval(vhAutoRefreshTimer);
+    if (checkbox.checked) {
+      vhAutoRefreshTimer = setInterval(() => {
+        const panel = $("#capModeVersionHistory");
+        if (panel && panel.style.display !== "none") {
+          const data = window.__capData;
+          if (data) {
+            const tenantId = data.composition?.tenant_id || data.tenant_id;
+            loadVersionHistory(tenantId);
+          }
+        }
+      }, 30000);
+    }
+  }
+  $("#vhAutoRefresh")?.addEventListener("change", setupAutoRefresh);
+
+  // Initial setup when panel becomes visible
+  // We'll trigger this in the mode tab click handler
+}
 
 /* Helper: escape HTML */
 function esc(str) {

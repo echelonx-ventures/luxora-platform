@@ -5945,10 +5945,10 @@ async function vCapabilities() {
       <td>${esc(c.description || "")}</td>
       <td class="num">${Object.keys(c.params || {}).length}</td>
       <td>${(c.sections || []).map(s => `<span class="p-tag">${esc(s)}</span>`).join(" ") || '<span class="p-tag" style="opacity:.55">—</span>'}</td>
-      <td><span class="a-chip ${c.enabled ? "" : "danger"}">${c.enabled ? "ON" : "OFF"}</span></td>
+      <td><span class="a-chip ${c.enabled ? "" : "danger"}" data-captoggle="${esc(c.key)}">${c.enabled ? "ON" : "OFF"}</span></td>
       <td>${c.seeded_from === "operator" ? '<span class="a-chip">operator-authored</span>' : `<span class="a-chip" style="opacity:.55">seeded ${esc(c.seeded_from || "cap_v1")}</span>`}</td>
       <td style="white-space:nowrap">
-        <button class="p-btn sm" data-capedit="${esc(c.key)}">Edit</button>
+        <button class="p-btn sm" data-capcfg="${esc(c.key)}" data-capedit="${esc(c.key)}">Edit</button>
         ${c.seeded_from === "operator" ? `<button class="p-btn sm danger" data-capdel="${esc(c.key)}">✕</button>` : ""}
       </td>
     </tr>`).join("") || '<tr><td colspan="8" class="p-empty">No capabilities discovered yet.</td></tr>';
@@ -5957,7 +5957,7 @@ async function vCapabilities() {
         <span class="p-tag">${capabilities?.length || 0} atoms · ${Object.values(capabilities || {}).filter(c => c.seeded_from === "operator").length} operator-authored</span>
         <button class="p-btn sm primary" id="capNew">＋ New atom</button>
       </div>` : "")
-    + `<div class="p-panel"><h2>⚛️ Capability Atoms</h2>
+    + `<div class="p-panel"><p class="p-tag">The configurable platform — every capability is an atom, every platform a composition.</p><h2>⚛️ Capability Atoms</h2>
     <div class="p-scroll-x"><table class="p-table"><thead><tr><th>Key</th><th>Label</th><th>Description</th><th class="num">Params</th><th>Sections</th><th>Platform</th><th>Ownership</th><th></th></tr></thead>
     <tbody>${rows}</tbody></table></div></div>`;
 }

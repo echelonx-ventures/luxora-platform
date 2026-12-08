@@ -29,7 +29,7 @@
 | **Code** | `lib/entity.js`, `lib/meta.js`, `lib/parity-registries.js`, `lib/registry.js`, `lib/canonical.js`, `lib/ucos.js`, `lib/ucos-registry.js`, `lib/ucos-foundations.js`, `lib/ucos-universes.js`, `lib/ucos-domain.js`, `lib/ucos-catalog.js`, `lib/ucos-completeness.js`, `lib/kernel.js`, `lib/store-attributes.js`, `lib/platform-master.js`, `lib/routes/kernel.js`, `lib/seed/entity.json`, `lib/seed/kernel.json`, `lib/seed/meta.json`, `lib/seed/parity-registries.json`, `lib/seed/ucos.json`, `lib/seed/benchmarks.json`, `scripts/benchmarks.js` |
 | **Managed in** | `_registry/domains.json` → `D-REG` |
 
-**Live routes (95)** — what the platform serves today for this domain:
+**Live routes (105)** — what the platform serves today for this domain:
 
 - `GET /api/platform/attributes`
 - `POST /api/platform/attributes`
@@ -71,9 +71,19 @@
 - `POST /api/platform/registries/:name`
 - `POST /api/platform/registries/:name/recommend`
 - `DELETE /api/platform/registries/:name/:key`
+- `GET /api/platform/meta-lists`
+- `GET /api/platform/meta-lists/:name`
+- `POST /api/platform/meta-lists/:name`
+- `POST /api/platform/meta-lists/:name/recommend`
+- `DELETE /api/platform/meta-lists/:name/:key`
 - `GET /api/admin/entity-usage`
 - `GET /api/admin/entity-meta`
 - `PUT /api/admin/entity-meta`
+- `GET /api/platform/ucos/domains`
+- `GET /api/platform/ucos/primitives`
+- `GET /api/platform/ucos/terms`
+- `GET /api/platform/ucos/alignment`
+- `GET /api/platform/ucos/all`
 - `GET /api/ucii/domains`
 - `POST /api/ucii/domains`
 - `GET /api/ucii/knowledge`

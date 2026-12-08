@@ -36,7 +36,7 @@
 | **Code** | `lib/trials.js`, `lib/fees.js`, `lib/tips.js`, `lib/deliverables.js`, `lib/health-records.js`, `lib/cases.js`, `lib/billing.js`, `lib/routes/offer.js`, `lib/offers.js`, `lib/grants.js`, `lib/coupons.js`, `lib/vouchers.js`, `lib/giftcards.js`, `lib/goip.js`, `lib/shipping.js`, `lib/logistics.js`, `lib/fin.js`, `lib/fintech.js`, `lib/marketplace.js`, `lib/marketplace-ext.js`, `lib/lists.js`, `lib/alerts.js`, `lib/pickup.js`, `lib/richcontent.js`, `lib/brandreg.js`, `lib/lineterms.js`, `lib/options.js`, `lib/bookings.js`, `lib/astro.js`, `lib/seed/astro.json`, `lib/listings.js`, `lib/negotiation.js`, `lib/auctions.js`, `lib/conversations.js`, `lib/groupbuy.js`, `lib/routes/groupbuy.js`, `lib/routes/coupon.js`, `lib/routes/giftcard.js`, `lib/routes/advertising.js`, `lib/routes/affiliate.js`, `lib/routes/cart.js`, `lib/routes/marketplace.js`, `lib/routes/order.js`, `lib/routes/price_discovery.js`, `lib/routes/returns.js`, `lib/routes/shipping.js`, `lib/routes/subscriptions.js`, `lib/routes/trade.js`, `lib/substitutions.js`, `lib/affiliate.js`, `lib/advertising.js`, `lib/seed/advertising.json`, `lib/trade.js`, `lib/qcommerce.js`, `lib/mobility.js`, `lib/operations.js`, `lib/recurring.js`, `lib/ugc.js`, `lib/gcatalog.js`, `lib/seed/goip.json`, `lib/seed/offers.json`, `lib/seed/coupons.json`, `lib/seed/vouchers.json`, `lib/seed/giftcards.json`, `lib/stock.js`, `lib/product-counts.js`, `lib/returns.js`, `lib/order-records.js`, `lib/seed/order-records.json`, `lib/row-records.js`, `lib/seed/row-records.json`, `lib/purchasing.js`, `lib/seed/purchasing.json`, `lib/routes/purchasing.js`, `public/js/admin/purchasing.js`, `lib/mrp.js`, `lib/seed/mrp.json`, `lib/routes/mrp.js`, `public/js/admin/mrp.js`, `lib/seed/sample-catalogue.json`, `lib/features.js`, `lib/seed/features.json`, `lib/delivery-windows.js`, `lib/serviceable-areas.js`, `lib/size-guides.js`, `lib/preorders.js`, `lib/invoices.js`, `lib/orders.js` |
 | **Managed in** | `_registry/domains.json` → `D-BIZ` |
 
-**Live routes (444)** — what the platform serves today for this domain:
+**Live routes (449)** — what the platform serves today for this domain:
 
 - `GET /api/marketplace/sponsored`
 - `GET /api/marketplace/ads`
@@ -205,6 +205,11 @@
 - `POST /api/admin/serialized/bulk`
 - `GET /api/admin/transfers`
 - `POST /api/admin/transfers`
+- `GET /api/platform/goip/fabrics`
+- `GET /api/platform/goip/registries/:name`
+- `POST /api/platform/goip/registries/:name`
+- `POST /api/platform/goip/registries/:name/recommend`
+- `DELETE /api/platform/goip/registries/:name/:key`
 - `POST /api/marketplace/onboarding`
 - `POST /api/marketplace/onboarding/:id/review`
 - `GET /api/marketplace/offers/:productId`

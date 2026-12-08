@@ -51,6 +51,10 @@
     {"path": "_superseded/UCOS-Constitutional-Addendum.original.md", "status": "superseded", "owner": "Constitutional Authority", "supersededBy": "UCOS-Constitutional-Addendum.md"},
     {"path": "_superseded/UCOS-Constitutional-Master-Architecture.original.md", "status": "superseded", "owner": "Constitutional Authority", "supersededBy": "UCOS-Constitutional-Master-Architecture.md"},
     {"path": "_superseded/UCRS-Zero-Hardcoding-Constitution.original.md", "status": "superseded", "owner": "Constitutional Authority", "supersededBy": "UCRS-Zero-Hardcoding-Constitution.md"},
-    {"path": "_superseded/configure-branding.md", "status": "superseded", "owner": "Experience", "supersededBy": "USER_MANUAL.md §E11"}
+    {"path": "_superseded/configure-branding.md", "status": "superseded", "owner": "Experience", "supersededBy": "USER_MANUAL.md §E11"},
+  {"path": "DELIVERABLES_GAPS_REPORT.md", "status": "living-record", "owner": "Audit", "note": "gap analysis report mapping deliverables to implementation status"},
+  {"path": "IMPLEMENTATION_PLAN.md", "status": "living-record", "owner": "Audit", "note": "step-by-step implementation plan with phases, gaps, and effort estimates"},
+  {"path": "LAUNCH_CHECKLIST.md", "status": "living-record", "owner": "Quality", "note": "production launch checklist with criteria per phase"},
+  {"path": "PROJECT_TASK_LIST.md", "status": "living-record", "owner": "Audit", "note": "consolidated task list across all gaps and phases"}
   ]
 }

@@ -264,6 +264,7 @@ CREATE TABLE platform_capabilities (
   position INTEGER DEFAULT 0,
   seeded_from TEXT,                     /* self-heal marker, never clobbers an edit */
   edited INTEGER DEFAULT 0,             /* 1 once an operator owns this row */
+  depends_on TEXT NOT NULL DEFAULT '[]', /* JSON array of capability keys this capability depends on */
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX ix_pcap_domain ON platform_capabilities(domain, enabled);
@@ -3067,3 +3068,28 @@ CREATE TABLE cluster_keyring (
 CREATE TABLE login_attempts (
   key TEXT PRIMARY KEY, fails INTEGER NOT NULL DEFAULT 0, until INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL
 );
+
+-- ── no owning domain (claim these in _registry/business-domains.json) ────────────────────────────
+CREATE TABLE capability_dependencies (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  capability TEXT NOT NULL,            /* the dependent capability */
+  depends_on TEXT NOT NULL,            /* the capability it depends on */
+  type TEXT NOT NULL DEFAULT 'hard',   /* 'hard' (required) | 'soft' (recommended) | 'conflict' (mutually exclusive) */
+  UNIQUE(capability, depends_on)
+);
+CREATE INDEX ix_capdeps_cap ON capability_dependencies(capability);
+CREATE INDEX ix_capdeps_dep ON capability_dependencies(depends_on);
+CREATE TABLE capability_version_history (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  tenant_id INTEGER NOT NULL,
+  event_type TEXT NOT NULL,              /* 'preset_assign' | 'preset_unassign' | 'capability_enable' | 'capability_disable' | 'capability_param' | 'bulk_apply' | 'rollback' */
+  preset_key TEXT,                       /* preset involved (if applicable) */
+  capability_key TEXT,                   /* capability involved (if applicable) */
+  previous_state TEXT,                   /* JSON: previous composition/params */
+  new_state TEXT,                        /* JSON: new composition/params */
+  actor TEXT,                            /* who made the change (admin email, system, etc.) */
+  notes TEXT,                            /* human-readable description */
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX ix_capver_tenant ON capability_version_history(tenant_id, created_at);
+CREATE INDEX ix_capver_type ON capability_version_history(event_type, created_at);

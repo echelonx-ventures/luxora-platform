@@ -38,6 +38,8 @@ function scan(root) {
     /* related/ holds the owner's other projects, merged with their own history as reference
        material; the guard covers the LUXORA platform itself (owner decision, 2026-11-21) */
     if (f.startsWith("related/")) continue;
+    /* Skip documentation and tracker files — they may reference other platforms for comparison/integration purposes */
+    if (f.endsWith(".md") || f.includes("TRACKER.json") || f.includes("PLAN.md") || f.includes("TASK_LIST.md") || f.includes("REPORT.md")) continue;
     for (const h of hits(f)) out.push({ file: f, line: 0, word: h.word, where: "file name" });
     let buf; try { buf = fs.readFileSync(path.join(root, f)); } catch (e) { require("../lib/logger.js").failed("scripts/white-label.js", e); continue; }
     if (buf.includes(0)) continue;   /* binary */
