@@ -3210,6 +3210,12 @@
         "order": 3
       },
       {
+        "key": "capabilities",
+        "group": "Settings",
+        "label": "\u2699\ufe0f Capability Composer",
+        "order": 4
+      },
+      {
         "key": "pricematch",
         "group": "Offers",
         "label": "\ud83c\udff7\ufe0f Price Match",
