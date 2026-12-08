@@ -1455,6 +1455,8 @@ document.addEventListener("click", async e => {
     }
     const regopen = e.target.closest("[data-regopen]");
     if (regopen) return registryEditor(regopen.dataset.regopen);
+    const mlopen = e.target.closest("[data-mlopen]");
+    if (mlopen) return metaListEditor(mlopen.dataset.mlopen);
     const edit = e.target.closest("[data-tedit]");
     if (edit) return tenantModal(Number(edit.dataset.tedit));
     if (e.target.id === "newPlan") {
@@ -1695,6 +1697,32 @@ document.addEventListener("click", async e => {
       $$("#auditTbl tbody tr").forEach(tr => tr.style.display = tr.textContent.toLowerCase().includes(q) ? "" : "none");
     }
   } catch (err) { toast(err.message); }
+});
+
+/* --- Capability & Preset click handlers (attached once, survive view changes) --- */
+document.addEventListener("click", e => {
+  if (e.target.id === "capNew") return capabilityNewModal();
+  if (e.target.id === "psNew") return presetNewModal();
+  const capedit = e.target.closest("[data-capedit]");
+  if (capedit) return capabilityEditor(capedit.dataset.capedit);
+  const capdel = e.target.closest("[data-capdel]");
+  if (capdel) {
+    if (!confirm("Delete this operator-authored capability? It must not be enabled on any store.")) return;
+    api("/platform/capabilities/" + encodeURIComponent(capdel.dataset.capdel), "DELETE").then(() => {
+      toast("Capability deleted"); show("capabilities");
+    }).catch(err => toast(err.message));
+    return;
+  }
+  const psedit = e.target.closest("[data-psedit]");
+  if (psedit) return presetEditor(psedit.dataset.psedit);
+  const psdel = e.target.closest("[data-psdel]");
+  if (psdel) {
+    if (!confirm("Delete this preset?")) return;
+    api("/platform/presets/" + encodeURIComponent(psdel.dataset.psdel), "DELETE").then(() => {
+      toast("Preset deleted"); show("presets");
+    }).catch(err => toast(err.message));
+    return;
+  }
 });
 
 async function vAI() {
@@ -5200,6 +5228,433 @@ async function registryEditor(name) {
   };
   wireRows();
   m.querySelector("#regAdd").onclick = () => entryForm(null);
+}
+
+/* ═══════════════════ META LISTS BROWSER — CRUD for 100+ meta_lists ═══════════════════
+   Every vocabulary the platform reads — countries, currencies, tax_modes, providers,
+   deployModes, industries, statuses, roles, providerKinds, and 90+ more — is a row
+   in meta_lists. This browser discovers them from the table itself, so a list created
+   by any engine (or a future seed) is authorable here the moment it exists. The add/edit
+   form is scaffolded from the list's recommended entry (its inferred shape), so the
+   authoring form never depends on a schema written in code.
+   AUTO-RECOMMEND: an entry's fields are scaffolded from the live entries' own shape —
+   the API infers the keys and their types from the data.
+   AUTO-UPGRADE: a row an operator has edited is marked operator-owned; a corpus upgrade
+   only ADDS canonical entries the list lacks, never reverts an edit. */
+async function vMetaLists() {
+  await gMeta();
+  const canWrite = !P.allowed || P.allowed.includes("*") || P.allowed.includes("meta-lists");
+  const { lists } = await api("/platform/meta-lists").catch(() => ({ lists: [] }));
+  const rows = (lists || []).map(l => `<tr>
+      <td><b>${esc(l.name)}</b> <code style="font-size:10px">${esc(l.key)}</code></td>
+      <td>${esc(l.description || "")}</td>
+      <td class="num">${l.count}</td>
+      <td>${l.edited ? '<span class="a-chip">operator-owned</span>' : '<span class="a-chip" style="opacity:.55">seeded floor</span>'}</td>
+      <td><code style="font-size:10px">${esc(l.category || "—")}</code></td>
+      <td style="white-space:nowrap"><button class="p-btn sm primary" data-mlopen="${esc(l.key)}">Edit entries</button></td>
+    </tr>`).join("") || '<tr><td colspan="6" class="p-empty">No meta lists discovered yet.</td></tr>';
+  return gBar("Meta Lists Browser", "📋", "Every vocabulary the platform reads is a <code>meta_lists</code> row discovered from the table itself. Add an entry and every form select, engine read and registration walk obeys it on the next request.", 1)
+    + (canWrite ? `<div class="p-panel" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px">
+        <span class="p-tag">${lists?.length || 0} lists · form scaffolded from live shape</span>
+      </div>` : "")
+    + `<div class="p-panel"><h2>📋 Meta Lists</h2>
+    <div class="p-scroll-x"><table class="p-table"><thead><tr><th>List</th><th>Description</th><th class="num">Entries</th><th>Ownership</th><th>Category</th><th></th></tr></thead>
+    <tbody>${rows}</tbody></table></div></div>`;
+}
+
+/* the entry editor for one meta list: items as rows, add/edit/delete. The add/edit form is
+   scaffolded from the list's recommended entry (its inferred shape), so a list whose
+   shape changes in the data is reflected here without a code change. */
+async function metaListEditor(key) {
+  const enc = encodeURIComponent(key);
+  const [{ items, list }, rec] = await Promise.all([
+    api("/platform/meta-lists/" + enc),
+    api("/platform/meta-lists/" + enc + "/recommend", "POST", { label: "" }).catch(() => ({ item: {} }))
+  ]);
+  const shape = (rec && rec.item) || {};
+  const keys = Object.keys(shape);
+  const cell = v => Array.isArray(v) ? "[" + v.length + "]"
+    : (v && typeof v === "object") ? "{…}"
+    : String(v == null ? "" : v).slice(0, 60);
+  const itemRows = (items || []).map((it, i) => {
+    const obj = it && typeof it === "object" ? it : { key: String(it) };
+    return `<tr><td><b>${esc(String(obj.key != null ? obj.key : ""))}</b></td>
+      <td>${keys.filter(k => k !== "key").map(k => `<span class="p-tag" style="margin-right:4px">${esc(k)}: ${esc(cell(obj[k]))}</span>`).join("") || '<span class="p-tag">—</span>'}</td>
+      <td style="white-space:nowrap">
+        <button class="p-btn sm" data-mledit="${i}">Edit</button>
+        <button class="p-btn sm danger" data-mldel="${esc(String(obj.key != null ? obj.key : ""))}">✕</button></td></tr>`;
+  }).join("") || '<tr><td colspan="3" class="p-empty">No entries yet — add the first below.</td></tr>';
+  const m = modal(`<div class="p-modal-head"><h3>📋 ${esc((list && list.name) || key)}</h3><button data-mclose>✕</button></div>
+    <div class="p-scroll-x" style="max-height:46vh;overflow:auto;margin-bottom:12px"><table class="p-table"><thead><tr><th>Key</th><th>Fields</th><th></th></tr></thead>
+      <tbody id="mlRows">${itemRows}</tbody></table></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <button class="p-btn primary sm" id="mlAdd">＋ Add entry</button>
+      <span class="p-tag">${(items || []).length} entries · form scaffolded from the live shape (${keys.length} fields)</span></div>`);
+  const refreshRows = () => {
+    api("/platform/meta-lists/" + enc).then(({ items: its }) => {
+      m.querySelector("#mlRows").innerHTML = (its || []).map((it, i) => {
+        const obj = it && typeof it === "object" ? it : { key: String(it) };
+        return `<tr><td><b>${esc(String(obj.key != null ? obj.key : ""))}</b></td>
+          <td>${keys.filter(k => k !== "key").map(k => `<span class="p-tag" style="margin-right:4px">${esc(k)}: ${esc(cell(obj[k]))}</span>`).join("") || '<span class="p-tag">—</span>'}</td>
+          <td style="white-space:nowrap">
+            <button class="p-btn sm" data-mledit="${i}">Edit</button>
+            <button class="p-btn sm danger" data-mldel="${esc(String(obj.key != null ? obj.key : ""))}">✕</button></td></tr>`;
+      }).join("") || '<tr><td colspan="3" class="p-empty">No entries yet — add the first below.</td></tr>';
+      wireRows();
+    }).catch(err => console.error("[tolerated failure] js/platform.js", err));
+  };
+  const entryForm = prefill => {
+    const f = document.createElement("div");
+    f.className = "p-modal";
+    f.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1100;display:flex;align-items:center;justify-content:center;padding:16px";
+    f.innerHTML = `<div class="p-modal-box" style="max-width:560px;max-height:86vh;overflow:auto">
+      <div class="p-modal-head"><h3>${prefill ? "Edit" : "Add"} · ${esc((list && list.name) || key)}</h3><button data-rfclose>✕</button></div>
+      <div class="p-form">
+      ${keys.map(k => `<label><span>${esc(k)} ${k === "key" ? "*" : ""}</span>
+        <input data-rf="${esc(k)}" value="${esc(String(prefill && prefill[k] != null ? (typeof prefill[k] === "object" ? JSON.stringify(prefill[k]) : prefill[k]) : (shape[k] != null ? shape[k] : "")))}"
+        ${k === "key" && prefill ? "disabled" : ""} placeholder="${k === "key" ? "snake_case_key" : ""}"></label>`).join("")}
+      ${keys.length ? "" : '<p class="p-tag">This list has no items yet — a key and name are a good start.</p>'}
+      <label><span>Reset all fields from a label (auto-recommend)</span>
+        <span style="display:flex;gap:6px"><input id="rfLabel" placeholder="United States" style="flex:1">
+        <button class="p-btn sm" id="rfRec" type="button">✨ Recommend</button></span></label>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="p-btn primary" id="rfSave">${prefill ? "Save changes" : "Add entry"}</button></div></div>`;
+    document.body.appendChild(f);
+    const close = () => { try { document.body.removeChild(f); } catch (e) { console.error("[tolerated failure] js/platform.js", e); } };
+    f.addEventListener("click", e => { if (e.target === f) close(); });
+    f.querySelector("[data-rfclose]").onclick = close;
+    f.querySelector("#rfRec").onclick = async () => {
+      const label = f.querySelector("#rfLabel").value.trim();
+      const { item } = await api("/platform/meta-lists/" + enc + "/recommend", "POST", { label });
+      if (item) for (const k of keys) {
+        const el = f.querySelector(`[data-rf="${esc(k)}"]`);
+        if (el && !el.disabled && item[k] != null) el.value = typeof item[k] === "object" ? JSON.stringify(item[k]) : item[k];
+      }
+    };
+    f.querySelector("#rfSave").onclick = async () => {
+      const item = {};
+      for (const k of keys) {
+        const el = f.querySelector(`[data-rf="${esc(k)}"]`);
+        let v = el ? el.value : "";
+        if (shape[k] === "number") v = v === "" ? 0 : Number(v);
+        else if (shape[k] === "boolean") v = /^(1|true|yes|on)$/i.test(v);
+        else if (shape[k] === "array" || shape[k] === "object") { try { v = JSON.parse(v); } catch (e) { console.error("[tolerated failure] js/platform.js", e); v = shape[k] === "array" ? [] : {}; } }
+        item[k] = v;
+      }
+      if (!item.key) return toast("An entry needs a key");
+      const r = await api("/platform/meta-lists/" + enc, "POST", { item });
+      if (r.error) return toast(r.error);
+      close();
+      toast("Entry saved · " + item.key);
+      refreshRows();
+    };
+  };
+  const wireRows = () => {
+    m.querySelectorAll("[data-mldel]").forEach(b => b.onclick = async () => {
+      const r = await api("/platform/meta-lists/" + enc + "/" + encodeURIComponent(b.dataset.mldel), "DELETE", {});
+      if (r.error) return toast(r.error);
+      toast("Entry removed");
+      refreshRows();
+    });
+    m.querySelectorAll("[data-mledit]").forEach(b => b.onclick = () => {
+      const it = (items || [])[Number(b.dataset.mledit)];
+      entryForm(it && typeof it === "object" ? it : { key: String(it) });
+    });
+  };
+  wireRows();
+  m.querySelector("#mlAdd").onclick = () => entryForm(null);
+}
+
+/* ═══════════════════ CAPABILITY ATOM BROWSER — 122+ atoms, params, sections, deps ═══════════════════
+   Every capability atom the platform reads — buy_box, trade_assurance, qr_pay, instant_delivery…
+   — is a row in platform_capabilities. This browser discovers them from the table itself, so an atom
+   an operator defines in the console is browsable here the moment it exists. Params are typed and
+   declared (number/bool/text/json); the platform switch is here; sections it lights are declared.
+   PRESETS: named, reusable capability blends (rows, not code). An operator composes a platform
+   by picking a preset or switching atoms individually. */
+async function vCapabilities() {
+  await gMeta();
+  const canWrite = !P.allowed || P.allowed.includes("*") || P.allowed.includes("capabilities");
+  const { capabilities } = await api("/platform/capabilities").catch(() => ({ capabilities: [] }));
+  const rows = (capabilities || []).map(c => `<tr>
+      <td><b>${esc(c.key)}</b> <code style="font-size:10px">${esc(c.domain)}</code></td>
+      <td>${esc(c.label)}</td>
+      <td>${esc(c.description || "")}</td>
+      <td class="num">${Object.keys(c.params || {}).length}</td>
+      <td>${(c.sections || []).map(s => `<span class="p-tag">${esc(s)}</span>`).join(" ") || '<span class="p-tag" style="opacity:.55">—</span>'}</td>
+      <td><span class="a-chip ${c.enabled ? "" : "danger"}">${c.enabled ? "ON" : "OFF"}</span></td>
+      <td>${c.seeded_from === "operator" ? '<span class="a-chip">operator-authored</span>' : `<span class="a-chip" style="opacity:.55">seeded ${esc(c.seeded_from || "cap_v1")}</span>`}</td>
+      <td style="white-space:nowrap">
+        <button class="p-btn sm" data-capedit="${esc(c.key)}">Edit</button>
+        ${c.seeded_from === "operator" ? `<button class="p-btn sm danger" data-capdel="${esc(c.key)}">✕</button>` : ""}
+      </td>
+    </tr>`).join("") || '<tr><td colspan="8" class="p-empty">No capabilities discovered yet.</td></tr>';
+  return gBar("Capability Atom Browser", "⚛️", "Every individually switchable, individually tunable function of the platform is a <code>platform_capabilities</code> row discovered from the table itself. An atom an operator defines is browsable here the moment it exists. Params are typed; enable/disable is per-tenant; the platform switch and declared sections are here.", 1)
+    + (canWrite ? `<div class="p-panel" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px">
+        <span class="p-tag">${capabilities?.length || 0} atoms · ${Object.values(capabilities || {}).filter(c => c.seeded_from === "operator").length} operator-authored</span>
+        <button class="p-btn sm primary" id="capNew">＋ New atom</button>
+      </div>` : "")
+    + `<div class="p-panel"><h2>⚛️ Capability Atoms</h2>
+    <div class="p-scroll-x"><table class="p-table"><thead><tr><th>Key</th><th>Label</th><th>Description</th><th class="num">Params</th><th>Sections</th><th>Platform</th><th>Ownership</th><th></th></tr></thead>
+    <tbody>${rows}</tbody></table></div></div>`;
+}
+
+/* the atom editor: params, platform switch, sections. A seeded atom can be disabled
+   platform-wide and retitled; an operator-authored one can also be deleted when unused. */
+async function capabilityEditor(key) {
+  const enc = encodeURIComponent(key);
+  const cap = await api("/platform/capabilities/" + enc).catch(() => null);
+  if (!cap) return toast("Capability not found");
+  const canWrite = !P.allowed || P.allowed.includes("*") || P.allowed.includes("capabilities");
+  const isOperator = cap.seeded_from === "operator";
+  const paramRows = Object.entries(cap.params || {}).map(([pk, p]) => `<tr>
+    <td><code>${esc(pk)}</code></td>
+    <td>${esc(p.label)}</td>
+    <td>${esc(p.type)}</td>
+    <td>${esc(p.default != null ? String(p.default) : "")}</td>
+    <td>${esc(p.unit || "")}</td>
+  </tr>`).join("") || '<tr><td colspan="5" class="p-empty">No params declared.</td></tr>';
+  const sectionTags = (cap.sections || []).map(s => `<span class="p-tag">${esc(s)}</span>`).join(" ") || '<span class="p-tag" style="opacity:.55">—</span>';
+  const m = modal(`<div class="p-modal-head"><h3>⚛️ ${esc(cap.key)}</h3><button data-mclose>✕</button></div>
+    <div class="p-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;padding:8px 0">
+      ${canWrite ? `
+      <label><span>Label</span><input id="capLabel" value="${esc(cap.label)}" placeholder="Buy-box competition"></label>
+      <label><span>Domain</span><input id="capDomain" value="${esc(cap.domain)}" placeholder="marketplace"></label>
+      <label><span>Icon</span><input id="capIcon" value="${esc(cap.icon || "▪")}" maxlength="4" placeholder="🏆"></label>
+      <label><span>Platform switch</span><select id="capEnabled"><option value="1" ${cap.enabled ? "selected" : ""}>ON</option><option value="0" ${!cap.enabled ? "selected" : ""}>OFF</option></select></label>
+      <label><span>Description</span><input id="capDesc" value="${esc(cap.description || "")}" placeholder="Multiple sellers compete for one product's featured offer..."></label>
+      ` : `
+      <label><span>Label</span><input id="capLabel" value="${esc(cap.label)}" disabled></label>
+      <label><span>Domain</span><input id="capDomain" value="${esc(cap.domain)}" disabled></label>
+      <label><span>Icon</span><input id="capIcon" value="${esc(cap.icon || "▪")}" disabled></label>
+      <label><span>Platform switch</span><select id="capEnabled" disabled><option value="1" ${cap.enabled ? "selected" : ""}>ON</option><option value="0" ${!cap.enabled ? "selected" : ""}>OFF</option></select></label>
+      <label><span>Description</span><input id="capDesc" value="${esc(cap.description || "")}" disabled></label>
+      `}
+      <label style="grid-column:1/-1"><span>Sections it lights <span class="p-tag">${(cap.sections || []).length}</span></span>
+        <input id="capSections" value="${esc((cap.sections || []).join(", "))}" ${!canWrite ? "disabled" : ""} placeholder="Marketplace, Marketplace Ops"></label>
+    </div>
+    <h4>Params <span class="p-tag">${Object.keys(cap.params || {}).length}</span> <span style="font-weight:400;font-size:11px">(declared types: number/bool/text/json)</span></h4>
+    <div class="p-scroll-x"><table class="p-table"><thead><tr><th>Key</th><th>Label</th><th>Type</th><th>Default</th><th>Unit</th></tr></thead>
+    <tbody id="capParamRows">${paramRows}</tbody></table></div>
+    ${canWrite ? `<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="p-btn sm primary" id="capSave">Save atom</button>
+      ${isOperator ? `<button class="p-btn sm danger" id="capDelete">Delete atom</button>` : ""}
+    </div>` : ""}`);
+
+  if (canWrite) {
+    m.querySelector("#capSave").onclick = async () => {
+      const payload = {
+        label: m.querySelector("#capLabel").value.trim(),
+        domain: m.querySelector("#capDomain").value.trim() || "custom",
+        icon: (m.querySelector("#capIcon").value || "▪").slice(0, 4),
+        enabled: m.querySelector("#capEnabled").value === "1",
+        description: m.querySelector("#capDesc").value.trim(),
+        sections: m.querySelector("#capSections").value.split(",").map(s => s.trim()).filter(Boolean)
+      };
+      const res = await api("/platform/capabilities/" + enc, "POST", payload).catch(e => ({ error: String(e) }));
+      if (res.error) return toast("Failed: " + res.error);
+      toast("Capability saved");
+      document.body.removeChild(m);
+      await show("capabilities");
+    };
+    if (isOperator) {
+      m.querySelector("#capDelete").onclick = async () => {
+        if (!confirm("Delete this operator-authored capability? It must not be enabled on any store.")) return;
+        const res = await api("/platform/capabilities/" + enc, "DELETE").catch(e => ({ error: String(e) }));
+        if (res.error) return toast("Failed: " + res.error);
+        toast("Capability deleted");
+        document.body.removeChild(m);
+        await show("capabilities");
+      };
+    }
+  }
+}
+
+/* new atom modal */
+function capabilityNewModal() {
+  const m = modal(`<div class="p-modal-head"><h3>⚛️ New capability atom</h3><button data-mclose>✕</button></div>
+    <div class="p-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;padding:8px 0">
+      <label><span>Key <span class="a-chip">required</span></span><input id="ncapKey" placeholder="snake_case_key" maxlength="80"></label>
+      <label><span>Label <span class="a-chip">required</span></span><input id="ncapLabel" placeholder="Buy-box competition"></label>
+      <label><span>Domain</span><input id="ncapDomain" value="custom" placeholder="marketplace"></label>
+      <label><span>Icon</span><input id="ncapIcon" value="▪" maxlength="4" placeholder="🏆"></label>
+      <label><span>Description</span><input id="ncapDesc" placeholder="What this capability does..."></label>
+      <label style="grid-column:1/-1"><span>Sections it lights</span><input id="ncapSections" placeholder="Marketplace, Marketplace Ops"></label>
+      <label style="grid-column:1/-1"><span>Params (JSON: key → {type, default, label, unit?})</span>
+        <textarea id="ncapParams" rows="6" style="font-family:monospace;font-size:12px" placeholder='{"price_weight":{"type":"number","default":0.6,"label":"Price weight","unit":"0-1"}}'></textarea></label>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="p-btn primary" id="ncapCreate">Create atom</button></div>`);
+  m.querySelector("#ncapCreate").onclick = async () => {
+    const key = m.querySelector("#ncapKey").value.trim();
+    const label = m.querySelector("#ncapLabel").value.trim();
+    if (!key || !label) return toast("Key and label required");
+    let params = {};
+    try {
+      const raw = m.querySelector("#ncapParams").value.trim();
+      if (raw) params = JSON.parse(raw);
+    } catch (e) {
+      return toast("Params must be valid JSON");
+    }
+    const payload = {
+      key, label,
+      domain: m.querySelector("#ncapDomain").value.trim() || "custom",
+      icon: (m.querySelector("#ncapIcon").value || "▪").slice(0, 4),
+      description: m.querySelector("#ncapDesc").value.trim(),
+      sections: m.querySelector("#ncapSections").value.split(",").map(s => s.trim()).filter(Boolean),
+      params
+    };
+    const res = await api("/platform/capabilities", "POST", payload).catch(e => ({ error: String(e) }));
+    if (res.error) return toast("Failed: " + res.error);
+    toast("Capability created");
+    document.body.removeChild(m);
+    await show("capabilities");
+  };
+}
+
+/* presets browser */
+async function vPresets() {
+  await gMeta();
+  const canWrite = !P.allowed || P.allowed.includes("*") || P.allowed.includes("capabilities");
+  const { presets } = await api("/platform/presets").catch(() => ({ presets: [] }));
+  const rows = (presets || []).map(p => `<tr>
+    <td><b>${esc(p.key)}</b></td>
+    <td>${esc(p.label)}</td>
+    <td>${esc(p.description || "")}</td>
+    <td class="num">${Object.keys(p.capabilities || {}).length}</td>
+    <td>${(p.universes || []).map(u => `<span class="p-tag">${esc(u)}</span>`).join(" ") || '<span class="p-tag" style="opacity:.55">—</span>'}</td>
+    <td style="white-space:nowrap">
+      <button class="p-btn sm" data-psedit="${esc(p.key)}">Edit</button>
+      <button class="p-btn sm danger" data-psdel="${esc(p.key)}">✕</button>
+    </td>
+  </tr>`).join("") || '<tr><td colspan="6" class="p-empty">No presets yet.</td></tr>';
+  return gBar("Capability Presets", "🧬", "A preset is a named, reusable capability blend — a row, not code. An operator composes a platform by picking a preset or switching atoms individually. Presets seed the universes a new store opens with.", 1)
+    + (canWrite ? `<div class="p-panel" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px">
+        <span class="p-tag">${presets?.length || 0} presets</span>
+        <button class="p-btn sm primary" id="psNew">＋ New preset</button>
+      </div>` : "")
+    + `<div class="p-panel"><h2>🧬 Capability Presets</h2>
+    <div class="p-scroll-x"><table class="p-table"><thead><tr><th>Key</th><th>Label</th><th>Description</th><th class="num">Atoms</th><th>Universes</th><th></th></tr></thead>
+    <tbody>${rows}</tbody></table></div></div>`;
+}
+
+function presetEditor(key) {
+  const enc = encodeURIComponent(key);
+  api("/platform/presets").then(({ presets }) => {
+    const p = (presets || []).find(x => x.key === key) || { key, label: key, description: "", capabilities: {}, universes: [] };
+    const allCaps = window.__allCapabilities || [];
+    const capKeys = Object.keys(p.capabilities || {});
+    const rows = allCaps.map(c => {
+      const enabled = capKeys.includes(c.key);
+      const params = (p.capabilities || {})[c.key] || {};
+      const paramStr = Object.entries(params).map(([pk, pv]) => `${pk}:${JSON.stringify(pv)}`).join(", ");
+      return `<label class="p-cap-preset"><span>${esc(c.key)} <span class="p-tag">${esc(c.domain)}</span></span>
+        <input type="checkbox" ${enabled ? "checked" : ""} data-cap="${esc(c.key)}">
+        <input type="text" value="${esc(paramStr)}" placeholder="param:value,..." style="flex:1;margin-left:8px;font-size:11px" data-cap-params="${esc(c.key)}">
+      </label>`;
+    }).join("");
+    const m = modal(`<div class="p-modal-head"><h3>🧬 ${esc(p.key)}</h3><button data-mclose>✕</button></div>
+      <div class="p-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;padding:8px 0">
+        <label><span>Key</span><input id="psKey" value="${esc(p.key)}" disabled></label>
+        <label><span>Label</span><input id="psLabel" value="${esc(p.label)}"></label>
+        <label><span>Description</span><input id="psDesc" value="${esc(p.description || "")}"></label>
+        <label><span>Universes (comma-separated)</span><input id="psUniverses" value="${esc((p.universes || []).join(", "))}"></label>
+      </div>
+      <h4>Capabilities <span class="p-tag">${allCaps.length}</span></h4>
+      <div style="max-height:320px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px;padding:4px">
+        ${rows}
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="p-btn primary" id="psSave">Save preset</button></div>`);
+    m.querySelector("#psSave").onclick = async () => {
+      const capabilities = {};
+      m.querySelectorAll("[data-cap]").forEach(cb => {
+        if (cb.checked) {
+          const k = cb.dataset.cap;
+          const paramStr = m.querySelector(`[data-cap-params="${k}"]`).value.trim();
+          let params = {};
+          if (paramStr) {
+            try {
+              const pairs = paramStr.split(",").map(s => s.trim()).filter(Boolean);
+              for (const pair of pairs) {
+                const [pk, pv] = pair.split(":");
+                if (pk && pv) params[pk.trim()] = JSON.parse(pv.trim());
+              }
+            } catch (e) {
+              // ignore invalid params
+            }
+          }
+          capabilities[k] = { enabled: true, params };
+        }
+      });
+      const payload = {
+        key: p.key,
+        label: m.querySelector("#psLabel").value.trim(),
+        description: m.querySelector("#psDesc").value.trim(),
+        capabilities,
+        universes: m.querySelector("#psUniverses").value.split(",").map(s => s.trim()).filter(Boolean)
+      };
+      const res = await api("/platform/presets", "POST", payload).catch(e => ({ error: String(e) }));
+      if (res.error) return toast("Failed: " + res.error);
+      toast("Preset saved");
+      document.body.removeChild(m);
+      await show("presets");
+    };
+  }).catch(e => console.error("[tolerated failure] js/platform.js", e));
+}
+
+function presetNewModal() {
+  const m = modal(`<div class="p-modal-head"><h3>🧬 New preset</h3><button data-mclose>✕</button></div>
+    <div class="p-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;padding:8px 0">
+      <label><span>Key <span class="a-chip">required</span></span><input id="npsKey" placeholder="snake_case_key" maxlength="80"></label>
+      <label><span>Label <span class="a-chip">required</span></span><input id="npsLabel" placeholder="Quick-commerce platform"></label>
+      <label><span>Description</span><input id="npsDesc" placeholder="A preset for quick-commerce stores..."></label>
+      <label><span>Universes (comma-separated)</span><input id="npsUniverses" placeholder="mobility, operations"></label>
+    </div>
+    <h4>Capabilities</h4>
+    <div id="npsCaps" style="max-height:320px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px;padding:4px">
+      <span class="p-tag">Loading…</span>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="p-btn primary" id="npsCreate">Create preset</button></div>`);
+  api("/platform/capabilities").then(({ capabilities }) => {
+    const allCaps = capabilities || [];
+    m.querySelector("#npsCaps").innerHTML = allCaps.map(c => `<label class="p-cap-preset"><span>${esc(c.key)} <span class="p-tag">${esc(c.domain)}</span></span>
+      <input type="checkbox" data-cap="${esc(c.key)}">
+      <input type="text" placeholder="param:value,..." style="flex:1;margin-left:8px;font-size:11px" data-cap-params="${esc(c.key)}">
+    </label>`).join("");
+  }).catch(e => console.error("[tolerated failure] js/platform.js", e));
+  m.querySelector("#npsCreate").onclick = async () => {
+    const key = m.querySelector("#npsKey").value.trim();
+    const label = m.querySelector("#npsLabel").value.trim();
+    if (!key || !label) return toast("Key and label required");
+    const capabilities = {};
+    m.querySelectorAll("[data-cap]").forEach(cb => {
+      if (cb.checked) {
+        const k = cb.dataset.cap;
+        const paramStr = m.querySelector(`[data-cap-params="${k}"]`).value.trim();
+        let params = {};
+        if (paramStr) {
+          try {
+            const pairs = paramStr.split(",").map(s => s.trim()).filter(Boolean);
+            for (const pair of pairs) {
+              const [pk, pv] = pair.split(":");
+              if (pk && pv) params[pk.trim()] = JSON.parse(pv.trim());
+            }
+          } catch (e) {}
+        }
+        capabilities[k] = { enabled: true, params };
+      }
+    });
+    const payload = {
+      key, label,
+      description: m.querySelector("#npsDesc").value.trim(),
+      capabilities,
+      universes: m.querySelector("#npsUniverses").value.split(",").map(s => s.trim()).filter(Boolean)
+    };
+    const res = await api("/platform/presets", "POST", payload).catch(e => ({ error: String(e) }));
+    if (res.error) return toast("Failed: " + res.error);
+    toast("Preset created");
+    document.body.removeChild(m);
+    await show("presets");
+  };
 }
 
 async function vRoles() {
