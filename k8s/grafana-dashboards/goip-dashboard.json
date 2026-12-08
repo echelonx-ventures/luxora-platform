@@ -1,0 +1,95 @@
+{
+  "dashboard": {
+    "title": "LUXORA - GOIP SLO Dashboard",
+    "tags": ["luxora", "goip", "slo"],
+    "timezone": "utc",
+    "panels": [
+      {
+        "id": 1,
+        "title": "GOIP Chain Stage Latency (p50/p95/p99)",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "histogram_quantile(0.50, sum(rate(goip_chain_stage_duration_seconds_bucket{job=\"luxora\"}[5m])) by (le, stage))", "legendFormat": "p50 {{stage}}"},
+          {"expr": "histogram_quantile(0.95, sum(rate(goip_chain_stage_duration_seconds_bucket{job=\"luxora\"}[5m])) by (le, stage))", "legendFormat": "p95 {{stage}}"},
+          {"expr": "histogram_quantile(0.99, sum(rate(goip_chain_stage_duration_seconds_bucket{job=\"luxora\"}[5m])) by (le, stage))", "legendFormat": "p99 {{stage}}"}
+        ],
+        "yAxes": [{"format": "s", "label": "Duration"}],
+        "thresholds": [{"value": 0.5, "colorMode": "critical", "label": "SLO: 500ms"}]
+      },
+      {
+        "id": 2,
+        "title": "GOIP Chain Success Rate",
+        "type": "stat",
+        "gridPos": {"x": 12, "y": 0, "w": 6, "h": 8},
+        "targets": [
+          {"expr": "sum(rate(goip_chain_completions_total{job=\"luxora\",result=\"success\"}[5m])) / sum(rate(goip_chain_completions_total{job=\"luxora\"}[5m]))", "legendFormat": "Success Rate"}
+        ],
+        "fieldConfig": {"defaults": {"unit": "percentunit", "thresholds": {"mode": "absolute", "steps": [{"value": 0.99, "color": "green"}, {"value": 0.95, "color": "yellow"}, {"value": 0, "color": "red"}]}}}
+      },
+      {
+        "id": 3,
+        "title": "GOIP Stage Failure Rate",
+        "type": "graph",
+        "gridPos": {"x": 18, "y": 0, "w": 6, "h": 8},
+        "targets": [
+          {"expr": "sum(rate(goip_chain_failures_total{job=\"luxora\"}[5m])) by (stage) / sum(rate(goip_chain_attempts_total{job=\"luxora\"}[5m])) by (stage)", "legendFormat": "{{stage}}"}
+        ],
+        "yAxes": [{"format": "percentunit", "label": "Failure Rate"}],
+        "thresholds": [{"value": 0.05, "colorMode": "critical", "label": "SLO: 5%"}]
+      },
+      {
+        "id": 4,
+        "title": "GOIP Offers in Flight (by Stage)",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "sum(goip_offers_in_flight{job=\"luxora\"}) by (stage)", "legendFormat": "{{stage}}"}
+        ],
+        "yAxes": [{"format": "short", "label": "Offers"}]
+      },
+      {
+        "id": 5,
+        "title": "GOIP Settlement Latency",
+        "type": "graph",
+        "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "histogram_quantile(0.99, sum(rate(goip_settlement_duration_seconds_bucket{job=\"luxora\"}[5m])) by (le, funding_source))", "legendFormat": "p99 {{funding_source}}"}
+        ],
+        "yAxes": [{"format": "s", "label": "Settlement Duration"}],
+        "thresholds": [{"value": 30, "colorMode": "critical", "label": "SLO: 30s"}]
+      },
+      {
+        "id": 6,
+        "title": "GOIP Intelligence Engine Decisions",
+        "type": "piechart",
+        "gridPos": {"x": 0, "y": 16, "w": 6, "h": 8},
+        "targets": [
+          {"expr": "sum(increase(goip_intelligence_decisions_total{job=\"luxora\"}[1h])) by (engine, decision)", "legendFormat": "{{engine}}: {{decision}}"}
+        ]
+      },
+      {
+        "id": 7,
+        "title": "GOIP Benefit Distribution",
+        "type": "graph",
+        "gridPos": {"x": 6, "y": 16, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "sum(rate(goip_benefit_distributed_total{job=\"luxora\"}[5m])) by (benefit_type)", "legendFormat": "{{benefit_type}}"}
+        ],
+        "yAxes": [{"format": "short", "label": "Benefits/min"}]
+      },
+      {
+        "id": 8,
+        "title": "GOIP Attribution Accuracy",
+        "type": "stat",
+        "gridPos": {"x": 18, "y": 16, "w": 6, "h": 8},
+        "targets": [
+          {"expr": "sum(rate(goip_attribution_confirmed_total{job=\"luxora\"}[5m])) / sum(rate(goip_attribution_total{job=\"luxora\"}[5m]))", "legendFormat": "Attribution Accuracy"}
+        ],
+        "fieldConfig": {"defaults": {"unit": "percentunit", "thresholds": {"mode": "absolute", "steps": [{"value": 0.95, "color": "green"}, {"value": 0.90, "color": "yellow"}, {"value": 0, "color": "red"}]}}}
+      }
+    ],
+    "time": {"from": "now-1h", "to": "now"},
+    "refresh": "30s"
+  }
+}

@@ -6,7 +6,7 @@
 let buOpen = null;
 async function vBudgets() {
   const r = await api("/admin/budgets");
-  const b = buOpen ? await api("/admin/budgets/" + buOpen).catch(() => null) : null, rep = b ? await api("/admin/budgets/" + buOpen + "/report").catch(() => null) : null;
+  const b = buOpen ? await api("/admin/budgets/" + buOpen).catch(err => { console.error("[tolerated failure] js/admin/budgets.js", err); return null; }) : null, rep = b ? await api("/admin/budgets/" + buOpen + "/report").catch(err => { console.error("[tolerated failure] js/admin/budgets.js", err); return null; }) : null;
   const m = n => (+n || 0).toFixed(2);
   const acc = r.accounts.map(a => `<option value="${esc(a.code)}">${esc(a.code)} · ${esc(a.name)}</option>`).join("");
   const detail = b ? `<div class="a-card"><h3><code>${esc(b.budget.ref)}</code> ${esc(b.budget.name)} · ${b.budget.year} · ${esc(b.budget.currency)} ${coBadge(b.budget.status)}</h3>

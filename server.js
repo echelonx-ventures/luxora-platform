@@ -17,6 +17,11 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const zlib = require("zlib");
+
+// Initialize OpenTelemetry early
+const telemetry = require("./lib/telemetry.js");
+telemetry.initTelemetry().catch(e => console.error("[telemetry] init error:", e.message));
+
 const { run, get, all, masterTenant } = require("./lib/db.js");
 const api = require("./lib/api.js");
 const { apiVersionMiddleware } = require("./lib/api.js");
@@ -28,6 +33,19 @@ const mfa = require("./lib/mfa.js");
 require("./lib/modules.js").ensureBaselines();
 try { require("./lib/identity.js").ensureIdentityTemplates(); } catch (e) { console.error("identity templates seed:", e.message); }
 try { require("./lib/env.js").boot(); } catch (e) { console.error("env boot:", e.message); }
+
+// Set up logger with trace context
+const logger = require("./lib/logger.js");
+const originalRequestLogger = logger.requestLogger;
+logger.requestLogger = function(req, res, next) {
+  // Extract trace context from W3C TraceContext headers
+  const traceparent = req.headers["traceparent"];
+  if (traceparent) {
+    const [version, traceId, parentId, flags] = traceparent.split("-");
+    logger.setTraceContext({ traceId, spanId: parentId, traceFlags: flags });
+  }
+  return originalRequestLogger(req, res, next);
+};
 
 const PORT = Number(process.env.PORT || 8787);
 const PUB = path.join(__dirname, "public");
@@ -121,7 +139,9 @@ function keySession(req, url, cookies) {
 }
 
 function safeJoin(root, urlPath) {
-  let dec; try { dec = decodeURIComponent(urlPath.split("?")[0]); } catch (e) { return null; }
+  /* a path a client sent that is not valid percent-encoding is answered as not found, not logged:
+     anyone can send one, so logging it would let a client fill the error log */
+  let dec; try { dec = decodeURIComponent(urlPath.split("?")[0]); } catch (e) { if (!(e instanceof URIError)) throw e; return null; }
   const p = path.normalize(path.join(root, dec));
   return p === root || p.startsWith(root + path.sep) ? p : null;
 }
@@ -231,7 +251,7 @@ const handler = async (req, res) => {
   catch (e) { res.writeHead(400, { "Content-Type": "text/plain" }); return res.end("Bad Request"); }
   const t0 = Date.now();
   let cookies;
-  try { cookies = parseCookies(req.headers.cookie); } catch (e) { cookies = {}; }
+  try { cookies = parseCookies(req.headers.cookie); } catch (e) { require("./lib/logger.js").failed("server.js", e); cookies = {}; }
   const clientIp = clientIpOf(req);
   req.__ip = clientIp;
   const rid = String(req.headers["x-request-id"] || "");
@@ -246,6 +266,17 @@ const handler = async (req, res) => {
     metrics.record(tenant, req.method, url.pathname, res.statusCode, Date.now() - t0);
     if (process.env.LX_LOG === "json") console.log(JSON.stringify({ ts: new Date().toISOString(), lvl: res.statusCode >= 500 ? "error" : "info", trace: req.__trace, tenant, method: req.method, path: url.pathname, status: res.statusCode, ms: Date.now() - t0 }));
     else console.log(`${req.method.padEnd(6)} [t${tenant}] ${url.pathname.padEnd(34)} ${res.statusCode} ${Date.now() - t0}ms ${req.__trace ? "#" + String(req.__trace).slice(0, 8) : ""}`);
+
+    // End OpenTelemetry request span
+    if (req.__otelSpan) {
+      req.__otelSpan.setAttribute("http.status_code", res.statusCode);
+      if (res.statusCode >= 500) {
+        req.__otelSpan.setStatus({ code: require("@opentelemetry/api").SpanStatusCode.ERROR, message: `HTTP ${res.statusCode}` });
+      } else {
+        req.__otelSpan.setStatus({ code: require("@opentelemetry/api").SpanStatusCode.OK });
+      }
+      req.__otelSpan.end();
+    }
   });
   try {
     if (url.pathname.startsWith("/api/")) {
@@ -255,7 +286,8 @@ const handler = async (req, res) => {
       if (req.method === "POST" && /^\/api\/(auth\/(password|mfa|email|sso)|platform\/mfa)/.test(url.pathname) && !authLimiter(clientIp + ":prove")) { res.writeHead(429, { "Content-Type": "application/json", "Retry-After": "30" }); return res.end(JSON.stringify({ error: "Too many authentication attempts — slow down" })); }
       const origin = req.headers.origin || req.headers.referer;
       if (["POST", "PUT", "DELETE"].includes(req.method) && origin) {
-        let oh; try { oh = new URL(origin).host; } catch (e) { oh = ""; }
+        /* an Origin header that is not a URL matches no host, so the request is refused below */
+        let oh; try { oh = new URL(origin).host; } catch (e) { if (!(e instanceof TypeError)) throw e; oh = ""; }
         if (oh && oh !== req.headers.host) { res.writeHead(403, { "Content-Type": "application/json" }); return res.end(JSON.stringify({ error: "Cross-origin mutation rejected" })); }
       }
       /* a store's systems call the API with a store key as the Bearer token (the key an MCP client
@@ -273,6 +305,22 @@ const handler = async (req, res) => {
       if (!session) return api.bad(res, "No store configured", 500);
       res.__tenantId = session.tenant.id;
       if (!sec.checkTenant(session.tenant.id)) { res.writeHead(429, { "Content-Type": "application/json", "Retry-After": "5" }); return res.end(JSON.stringify({ error: "Rate limit exceeded for your store" })); }
+
+      // OpenTelemetry: Start request span
+      const requestSpan = telemetry.startSpan("http.request", {
+        "http.method": req.method,
+        "http.route": url.pathname,
+        "http.target": url.pathname + url.search,
+        "http.scheme": sec.httpsRequest(req) ? "https" : "http",
+        "http.host": req.headers.host,
+        "http.user_agent": req.headers["user-agent"],
+        "luxora.tenant_id": session.tenant.id,
+        "luxora.session_id": session.sid
+      }, { kind: 2 }); // SpanKind.SERVER = 2
+      req.__otelSpan = requestSpan;
+
+      // Inject trace context into response headers for correlation
+      telemetry.injectTraceContext(res);
 
       /* L2: CSRF double-submit for cookie-carrying mutations. The azc cookie is
          sent with any response to a request that did not carry this session's token,
@@ -361,7 +409,7 @@ const handler = async (req, res) => {
        instance answers 503 so traffic moves away before it closes). /healthz is liveness only. */
     if (url.pathname === "/readyz") {
       let ready = !shuttingDown, why = shuttingDown ? "shutting down" : null;
-      if (ready) { try { get("SELECT 1 x"); if (!masterTenant()) { ready = false; why = "no master deployment"; } } catch (e) { ready = false; why = "database unavailable"; } }
+      if (ready) { try { get("SELECT 1 x"); if (!masterTenant()) { ready = false; why = "no master deployment"; } } catch (e) { require("./lib/logger.js").failed("server.js", e); ready = false; why = "database unavailable"; } }
       res.writeHead(ready ? 200 : 503, { "Content-Type": "application/json", "Cache-Control": "no-store" });
       return res.end(JSON.stringify(ready ? { ready: true } : { ready: false, reason: why }));
     }
@@ -431,7 +479,7 @@ function prodCredentialGuard() {
     try {
       const ver = row.kdf_version || "v1";
       return sec.kdfVerify(password, row.salt, row.hash, ver, ver === "v1" ? "" : context);
-    } catch (e) { return true; }
+    } catch (e) { require("./lib/logger.js").failed("server.js", e); return true; }
   };
   const platformEmail = String(process.env.PLATFORM_EMAIL || "platform@luxora.shop").toLowerCase();
   const adminEmail = String(process.env.ADMIN_EMAIL || "admin@luxora.shop").toLowerCase();
@@ -474,13 +522,13 @@ function shutdown(sig) {
 /* expired idempotency keys are swept hourly (they were only ever deleted lazily on lookup) */
 /* each job on a clock runs on one server of several per period (lib/cluster.js once) */
 const CL = require("./lib/cluster.js");
-setInterval(() => { try { CL.once("idempotency", 3600 * 1000, () => idem.purge()); } catch (e) { } }, 3600 * 1000).unref();
+setInterval(() => { try { CL.once("idempotency", 3600 * 1000, () => idem.purge()); } catch (e) { require("./lib/logger.js").failed("server.js", e); } }, 3600 * 1000).unref();
 /* what has expired is cleared, and proven store addresses are looked up again */
 setInterval(() => CL.once("hourly", 3600 * 1000, () => {
   try { require("./lib/session-sweep.js").sweep(); } catch (e) { console.error("session sweep:", e.message); }
-  try { require("./lib/ops-alerts.js").checkBackups(); } catch (e) { }
+  try { require("./lib/ops-alerts.js").checkBackups(); } catch (e) { require("./lib/logger.js").failed("server.js", e); }
   /* sign-in failures not seen for a day are forgotten */
-  try { run("DELETE FROM login_attempts WHERE at<? AND until<?", Date.now() - 86400000, Date.now()); } catch (e) { }
+  try { run("DELETE FROM login_attempts WHERE at<? AND until<?", Date.now() - 86400000, Date.now()); } catch (e) { require("./lib/logger.js").failed("server.js", e); }
   require("./lib/store-domains.js").recheck().catch(e => console.error("domain check:", e.message));
 }), 3600 * 1000).unref();
 /* live payments whose webhook never came are looked up with their gateway on a cadence */
@@ -494,7 +542,7 @@ require("./lib/price-book.js").start();
   const t = setTimeout(() => {
     /* each engine with a clock: alerts re-checked, pickup parcels and booking holds expired,
        offers expired, auctions opened and closed, group buys settled, sellers' proceeds released */
-    if (mins > 0) CL.once("shoppers", mins * 60000, () => { for (const m of ["alerts", "pickup", "bookings", "negotiation", "auctions", "groupbuy", "listings", "trials", "options", "wallet", "giftcards", "campaigns", "consulting", "assets", "trips", "journeys", "recommendations"]) { try { const r = require("./lib/" + m + ".js").sweepAll(); if (r && r.catch) r.catch(e => console.error(m + " sweep:", e.message)); } catch (e) { } }
+    if (mins > 0) CL.once("shoppers", mins * 60000, () => { for (const m of ["alerts", "pickup", "bookings", "negotiation", "auctions", "groupbuy", "listings", "trials", "options", "wallet", "giftcards", "campaigns", "consulting", "assets", "trips", "journeys", "recommendations"]) { try { const r = require("./lib/" + m + ".js").sweepAll(); if (r && r.catch) r.catch(e => console.error(m + " sweep:", e.message)); } catch (e) { require("./lib/logger.js").failed("server.js", e); } }
     require("./lib/features.js").sweepAll().catch(e => console.error("feature sweep:", e.message)); });
     shopperSweep();
   }, Math.max(1, mins > 0 ? mins : 15) * 60000);
@@ -532,8 +580,8 @@ listenServer.listen(PORT, () => {
   /* optional multi-node Redis queue worker (config-driven; off unless queue=redis and LX_WORKER≠0) */
   try { const cfg = require("./lib/config.js"), ad = require("./lib/adapters.js");
     if (cfg.driverOf("queue") === "redis" && process.env.LX_WORKER !== "0") { const w = ad.startWorker(cfg.get("queue"), {}); if (w.active) console.log("   ⚙️  Redis queue worker: RUNNING"); }
-    if (cfg.driverOf("db") === "postgres") { const a = ad.build("db", cfg.get("db")); if (a.configured) a.ping().then(r => console.log("   🐘 postgres " + (r.ok ? "reachable" : "unreachable: " + r.error))).catch(() => { }); }
-  } catch (e) { }
+    if (cfg.driverOf("db") === "postgres") { const a = ad.build("db", cfg.get("db")); if (a.configured) a.ping().then(r => console.log("   🐘 postgres " + (r.ok ? "reachable" : "unreachable: " + r.error))).catch(err => require("./lib/logger.js").failed("server.js", err)); }
+  } catch (e) { require("./lib/logger.js").failed("server.js", e); }
 
   /* queue processors. A scheduled report due in production is enqueued (lib/dashboards.js
      runDue) and executed HERE — this used to look the report up and log "generated"

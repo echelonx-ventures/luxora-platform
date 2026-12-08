@@ -1,0 +1,95 @@
+{
+  "dashboard": {
+    "title": "LUXORA - Wallet SLO Dashboard",
+    "tags": ["luxora", "wallet", "slo"],
+    "timezone": "utc",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Wallet Operation Latency (p50/p95/p99)",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "histogram_quantile(0.50, sum(rate(wallet_op_duration_seconds_bucket{job=\"luxora\"}[5m])) by (le, operation))", "legendFormat": "p50 {{operation}}"},
+          {"expr": "histogram_quantile(0.95, sum(rate(wallet_op_duration_seconds_bucket{job=\"luxora\"}[5m])) by (le, operation))", "legendFormat": "p95 {{operation}}"},
+          {"expr": "histogram_quantile(0.99, sum(rate(wallet_op_duration_seconds_bucket{job=\"luxora\"}[5m])) by (le, operation))", "legendFormat": "p99 {{operation}}"}
+        ],
+        "yAxes": [{"format": "s", "label": "Duration"}],
+        "thresholds": [{"value": 0.1, "colorMode": "critical", "label": "SLO: 100ms"}]
+      },
+      {
+        "id": 2,
+        "title": "Wallet Balance Drift (CRITICAL)",
+        "type": "stat",
+        "gridPos": {"x": 12, "y": 0, "w": 6, "h": 8},
+        "targets": [
+          {"expr": "sum(wallet_drift_total{job=\"luxora\"}) by (tenant, currency)", "legendFormat": "{{tenant}}:{{currency}}"}
+        ],
+        "fieldConfig": {"defaults": {"thresholds": {"mode": "absolute", "steps": [{"value": 0, "color": "green"}, {"value": 1, "color": "red"}]}}}
+      },
+      {
+        "id": 3,
+        "title": "Wallet Operation Success Rate",
+        "type": "stat",
+        "gridPos": {"x": 18, "y": 0, "w": 6, "h": 8},
+        "targets": [
+          {"expr": "sum(rate(wallet_ops_total{job=\"luxora\",result=\"success\"}[5m])) / sum(rate(wallet_ops_total{job=\"luxora\"}[5m]))", "legendFormat": "Success Rate"}
+        ],
+        "fieldConfig": {"defaults": {"unit": "percentunit", "thresholds": {"mode": "absolute", "steps": [{"value": 0.9999, "color": "green"}, {"value": 0.999, "color": "yellow"}, {"value": 0, "color": "red"}]}}}
+      },
+      {
+        "id": 4,
+        "title": "Wallet Holds Active",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "sum(wallet_holds_active{job=\"luxora\"}) by (holder_type)", "legendFormat": "{{holder_type}}"}
+        ],
+        "yAxes": [{"format": "short", "label": "Active Holds"}]
+      },
+      {
+        "id": 5,
+        "title": "Wallet Posting Volume (Debits/Credits)",
+        "type": "graph",
+        "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "sum(rate(wallet_postings_total{job=\"luxora\",entry_type=\"debit\"}[5m])) by (currency)", "legendFormat": "Debits {{currency}}"},
+          {"expr": "sum(rate(wallet_postings_total{job=\"luxora\",entry_type=\"credit\"}[5m])) by (currency)", "legendFormat": "Credits {{currency}}"}
+        ],
+        "yAxes": [{"format": "short", "label": "Postings/min"}]
+      },
+      {
+        "id": 6,
+        "title": "Wallet Idempotency Conflicts",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 16, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "sum(rate(wallet_idempotency_conflicts_total{job=\"luxora\"}[5m])) by (holder_key)", "legendFormat": "{{holder_key}}"}
+        ],
+        "yAxes": [{"format": "short", "label": "Conflicts/min"}]
+      },
+      {
+        "id": 7,
+        "title": "Wallet Shard Distribution",
+        "type": "piechart",
+        "gridPos": {"x": 12, "y": 16, "w": 6, "h": 8},
+        "targets": [
+          {"expr": "sum(wallet_holders_by_shard{job=\"luxora\"}) by (shard_id)", "legendFormat": "Shard {{shard_id}}"}
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Wallet Reconciliation Status",
+        "type": "table",
+        "gridPos": {"x": 18, "y": 16, "w": 6, "h": 8},
+        "targets": [
+          {"expr": "wallet_reconciliation_last_run_timestamp{job=\"luxora\"}", "legendFormat": "Last Run", "format": "time"},
+          {"expr": "wallet_reconciliation_drift_detected{job=\"luxora\"}", "legendFormat": "Drift Detected", "format": "short"},
+          {"expr": "wallet_reconciliation_duration_seconds{job=\"luxora\"}", "legendFormat": "Duration (s)", "format": "short"}
+        ]
+      }
+    ],
+    "time": {"from": "now-1h", "to": "now"},
+    "refresh": "30s"
+  }
+}

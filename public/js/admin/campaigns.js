@@ -6,8 +6,8 @@
 let cmpOpen = null;
 async function vCampaigns() {
   const [r, cos] = await Promise.all([api("/admin/campaigns"), api("/admin/crm/companies").catch(() => ({ companies: [] }))]);
-  const open = cmpOpen ? await api("/admin/campaigns/" + cmpOpen).catch(() => null) : null, c = open && open.campaign;
-  const pv = c && c.actions.includes("send") ? await api("/admin/campaigns/" + c.id + "/preview").catch(() => null) : null;
+  const open = cmpOpen ? await api("/admin/campaigns/" + cmpOpen).catch(err => { console.error("[tolerated failure] js/admin/campaigns.js", err); return null; }) : null, c = open && open.campaign;
+  const pv = c && c.actions.includes("send") ? await api("/admin/campaigns/" + c.id + "/preview").catch(err => { console.error("[tolerated failure] js/admin/campaigns.js", err); return null; }) : null;
   const detail = c ? `<div class="a-card"><h3>${esc(c.ref)} · ${esc(c.name)} ${coBadge(c.status)}</h3>
     <p class="a-sub">${esc(c.channel)} · <span class="a-chip">${c.sent} sent</span> <span class="a-chip">${c.skipped} skipped</span> <span class="a-chip">${c.failed} failed</span> <span class="a-chip">${c.unsubscribed} unsubscribed</span>${c.opened != null ? ` <span class="a-chip">${c.opened} opened${c.openRate != null ? " · " + c.openRate + "%" : ""}</span> <span class="a-chip">${c.clicked} clicked${c.clickRate != null ? " · " + c.clickRate + "%" : ""}</span>` : ""}${c.left ? ` <span class="p-tag">${c.left} still to go</span>` : ""}</p>
     ${pv ? `<p class="a-sub"><b>${pv.reach}</b> people would get it now. ${Object.entries(pv.skipped).map(([k, n]) => `<span class="p-tag">${n} skipped: ${esc(k)}</span>`).join(" ")}</p>` : ""}
@@ -50,7 +50,7 @@ let jrOpen = null, jrSteps = null;
 const jrBlank = () => ({ wait_minutes: 0, channel: "email", subject: "", body: "" });
 async function vJourneys() {
   const r = await api("/admin/journeys");
-  const open = jrOpen ? await api("/admin/journeys/" + jrOpen).catch(() => null) : null, j = open && open.journey;
+  const open = jrOpen ? await api("/admin/journeys/" + jrOpen).catch(err => { console.error("[tolerated failure] js/admin/campaigns.js", err); return null; }) : null, j = open && open.journey;
   if (!jrSteps) jrSteps = [jrBlank()];
   const chOpts = v => r.channels.map(k => `<option value="${esc(k)}"${k === v ? " selected" : ""}>${esc(k)}</option>`).join("");
   const many = jrSteps.length > 1, room = jrSteps.length < r.maxSteps;

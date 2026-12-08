@@ -40,7 +40,7 @@ function linkify(m) {
     return '<a href="' + s + '" style="text-decoration:underline">' + (s.indexOf("platform") >= 0 ? "Platform console" : "Store console") + " →</a>";
   });
 }
-function money(n) { const d = (TT && TT.commerce && TT.commerce.decimals != null) ? TT.commerce.decimals : 2; try { return new Intl.NumberFormat(TT.commerce.locale, { style: "currency", currency: TT.commerce.currency, minimumFractionDigits: d, maximumFractionDigits: d }).format(+n); } catch (e) { return ((TT && TT.commerce && TT.commerce.symbol) || "") + (+n).toFixed(d); } }
+function money(n) { const d = (TT && TT.commerce && TT.commerce.decimals != null) ? TT.commerce.decimals : 2; try { return new Intl.NumberFormat(TT.commerce.locale, { style: "currency", currency: TT.commerce.currency, minimumFractionDigits: d, maximumFractionDigits: d }).format(+n); } catch (e) { console.error("[tolerated failure] js/admin.js", e); return ((TT && TT.commerce && TT.commerce.symbol) || "") + (+n).toFixed(d); } }
 let toastT;
 function toast(msg) {
   let t = $("#ptoast");
@@ -85,7 +85,7 @@ let SM = null;
 let AI_CAPS = [], OFFER_SCOPES = [];
 /* each declared list's default row and the platform currency (lib/defaults.js, served by /api/meta) */
 let DFLT = { lists: {} };
-async function loadSM() { if (!SM) { try { const m = await api("/meta"); SM = m.stateMachines || {}; DFLT = m.defaults || DFLT; } catch (e) { SM = {}; } } return SM; }
+async function loadSM() { if (!SM) { try { const m = await api("/meta"); SM = m.stateMachines || {}; DFLT = m.defaults || DFLT; } catch (e) { console.error("[tolerated failure] js/admin.js", e); SM = {}; } } return SM; }
 const dfl = list => (DFLT.lists || {})[list] || "";
 const smIs = (m, st, tag) => !!(SM && SM[m] && SM[m].states[st] && SM[m].states[st].tags.includes(tag));
 const smFirst = (m, tag) => { const ss = (SM && SM[m] && SM[m].states) || {}; return Object.keys(ss).find(k => ss[k].tags.includes(tag)); };
@@ -421,7 +421,7 @@ function validateRow(row, def) {
   }
   return errors;
 }
-async function entityRows(key) { try { return (await api("/meta/entity/" + key)).rows; } catch (e) { return []; } }
+async function entityRows(key) { try { return (await api("/meta/entity/" + key)).rows; } catch (e) { console.error("[tolerated failure] js/admin.js", e); return []; } }
 async function refOptions(key, f) {
   const rows = await entityRows(key);
   return rows.map(r => {
@@ -500,7 +500,7 @@ function wireEditors(fields, row, registry) {
     const ed = host && EDITORS[host.dataset.editor];
     if (!ed) continue;
     let val = row[f.key];
-    if (typeof val === "string") { try { val = JSON.parse(val); } catch (e) { val = ed.empty(); } }
+    if (typeof val === "string") { try { val = JSON.parse(val); } catch (e) { console.error("[tolerated failure] js/admin.js", e); val = ed.empty(); } }
     formEditors[f.key] = ed.mount(host, val, registry);
   }
 }
@@ -733,7 +733,7 @@ document.addEventListener("click", async e => {
     if (act && act.dataset.act === "co-mktperf") {
       const rows = await api("/meta/entity/seller", {});
       let n = 0;
-      for (const s of (rows.rows || [])) { try { await api("/marketplace/performance/" + s.id, "POST", {}); n++; } catch (e) { } }
+      for (const s of (rows.rows || [])) { try { await api("/marketplace/performance/" + s.id, "POST", {}); n++; } catch (e) { console.error("[tolerated failure] js/admin.js", e); } }
       toast(`Health recomputed for ${n} seller(s)`); render();
     }
     if (nb) openForm(nb.dataset.new, null, render);
@@ -814,7 +814,7 @@ document.addEventListener("click", async e => {
 
 /* ---------- render ---------- */
 /* ---------- serialized / contracts / tenders (custom screens over the entity engine) ---------- */
-const pj = (x, d) => { try { return JSON.parse(x == null || x === "" ? (d || "null") : x); } catch (e) { return d == null ? null : JSON.parse(d); } };
+const pj = (x, d) => { try { return JSON.parse(x == null || x === "" ? (d || "null") : x); } catch (e) { console.error("[tolerated failure] js/admin.js", e); return d == null ? null : JSON.parse(d); } };
 
 
 
@@ -909,7 +909,7 @@ document.addEventListener("click", e => { const close = e.target.closest("[data-
         try {
           const r = await api("/auth/token-exchange", "POST", { token: t });
           if (r.ok) { boot(); return; }
-        } catch (e) { /* expired or issued for another store → fall through to the form */ }
+        } catch (e) { /* expired or issued for another store → fall through to the form */ console.error("[tolerated failure] js/admin.js", e); }
       }
       const already = sess.user ? `<p class="m-help">Signed in as <b>${esc(sess.user.email)}</b> — a customer account, not a store admin. <a href="#" id="swAcct">Sign out</a></p>` : "";
       $("#app").innerHTML = `<div class="p-login"><div class="p-login-box"><h1>LUXORA</h1><p>Store Console</p>${already}
@@ -921,7 +921,7 @@ document.addEventListener("click", e => { const close = e.target.closest("[data-
         <p class="hint"><a href="/reset.html${TT ? "?store=" + encodeURIComponent(TT.tenant.slug) : ""}">Forgot your password?</a></p>
         <p class="hint">Store console for ${esc(TT ? TT.tenant.slug : "this store")} · Platform owner? <a href="/console.html?scope=platform">Platform console →</a> · <a href="/index.html">← Storefront</a></p></div></div>`;
       const sw = $("#swAcct"); if (sw) sw.onclick = async e => { e.preventDefault(); await api("/auth/logout", "POST"); boot(); };
-      api("/hint").then(h => { const el = $("#lfHint"); if (el && h.demo && h.email) el.innerHTML = "This store's admin: <code>" + esc(h.email) + "</code>" + (h.password ? " / <code>" + esc(h.password) + "</code>" : ""); }).catch(() => { });
+      api("/hint").then(h => { const el = $("#lfHint"); if (el && h.demo && h.email) el.innerHTML = "This store's admin: <code>" + esc(h.email) + "</code>" + (h.password ? " / <code>" + esc(h.password) + "</code>" : ""); }).catch(err => console.error("[tolerated failure] js/admin.js", err));
       $("#lf").onsubmit = async e => {
         e.preventDefault();
         try { await api("/auth/login", "POST", { email: $("#le").value, password: $("#lp").value }); boot(); }

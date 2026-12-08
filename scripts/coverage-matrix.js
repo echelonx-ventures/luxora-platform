@@ -6,7 +6,7 @@
 "use strict";
 const path = require("path"), fs = require("fs"), os = require("os");
 const TMP = path.join(os.tmpdir(), "coverage-" + process.pid + ".db");
-for (const s of ["", "-wal", "-shm"]) { try { fs.rmSync(TMP + s, { force: true }); } catch (e) { } }
+for (const s of ["", "-wal", "-shm"]) { try { fs.rmSync(TMP + s, { force: true }); } catch (e) { require("../lib/logger.js").failed("scripts/coverage-matrix.js", e); } }
 process.env.LX_DB = TMP;
 const silence = console.log; console.log = () => { };
 require(path.join(__dirname, "..", "lib", "db.js"));
@@ -21,7 +21,7 @@ for (const t of M.vocabulary(M.ROLES.platformTypes)) {
   catch (e) { error = e.message; }
   out.push({ type: t.name, title: t.title.en, requested: found.filter(f => !f.available).map(f => f.key), on: found.filter(f => f.available).length, error });
 }
-for (const s of ["", "-wal", "-shm"]) { try { fs.rmSync(TMP + s, { force: true }); } catch (e) { } }
+for (const s of ["", "-wal", "-shm"]) { try { fs.rmSync(TMP + s, { force: true }); } catch (e) { require("../lib/logger.js").failed("scripts/coverage-matrix.js", e); } }
 if (process.argv.includes("--json")) console.log(JSON.stringify(out, null, 1));
 else for (const r of out) console.log((r.error ? "✗ " : r.requested.length ? "· " : "✓ ") + r.title.padEnd(42) + (r.error ? r.error : r.requested.length ? r.requested.length + " to build: " + r.requested.join(", ") : r.on + " capabilities, nothing requested"));
 const open = out.filter(r => r.error || r.requested.length);

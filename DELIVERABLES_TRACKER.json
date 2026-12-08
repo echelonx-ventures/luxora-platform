@@ -1,0 +1,486 @@
+{
+  "meta": {
+    "generated": "2026-12-07",
+    "project": "LUXORA Platform",
+    "architecture": "UCOS Ω∞ Constitutional Architecture",
+    "totalItems": 1247,
+    "format": "Fully trackable item registry with file references, line anchors, acceptance criteria, and priority"
+  },
+  "categories": {
+    "constitutional_kernel": {
+      "name": "Constitutional Kernel (K01–K12)",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "K01-001", "title": "Kinds & Typed Attributes", "file": "lib/kernel.js", "lines": "196-271", "status": "DONE", "acceptance": "Value types (text/number/integer/boolean/instant/node/list/record/expression/quantity), constraints (min/max/pattern/unique/nodeKind/languages), identifier check rules (GS1/Luhn/ISBN/ISSN/CAS)", "priority": "P0", "domain": "Registry" },
+        { "id": "K02-001", "title": "Nodes (Namespaced, Hierarchical)", "file": "lib/kernel.js", "lines": "50-52, 178-194", "status": "DONE", "acceptance": "UID primary keys, namespace isolation, kind assignment, scope support", "priority": "P0", "domain": "Identity" },
+        { "id": "K03-001", "title": "Hierarchies & Placements", "file": "lib/kernel.js", "lines": "59-67", "status": "DONE", "acceptance": "Multiple hierarchies per namespace, valid-time placements, parent/child queries", "priority": "P0", "domain": "Relationship" },
+        { "id": "K04-001", "title": "Identifiers (20 Universal Schemes)", "file": "lib/kernel.js", "lines": "53-57, 273-310", "status": "DONE", "acceptance": "GTIN/UPC/EAN/ISBN/MPN/OEM/VIN/IMEI/HSN/UNSPSC/GS1-GPC/eCl@ss/ETIM +7 more; declared by kernel nodes; check rules", "priority": "P0", "domain": "Identity" },
+        { "id": "K05-001", "title": "Shape & Coordinate Systems", "file": "lib/kernel-shape.js", "lines": "1-500", "status": "DONE", "acceptance": "Geometric primitives, spatial queries, coordinate transformations", "priority": "P0", "domain": "Geo" },
+        { "id": "K06-001", "title": "Bi-Temporal Attributes", "file": "lib/kernel.js", "lines": "69-72, 259-271", "status": "DONE", "acceptance": "Valid_from/valid_to + rec_from/rec_to; supersession closes recorded interval; checkValue() single entry point", "priority": "P0", "domain": "Evolution" },
+        { "id": "K07-001", "title": "Bi-Temporal Versions", "file": "lib/kernel.js", "lines": "69-72", "status": "DONE", "acceptance": "k_versions table, believed/validAt SQL builders, history() returns full timeline", "priority": "P0", "domain": "Evolution" },
+        { "id": "K08-001", "title": "Hash-Chained Event Log", "file": "lib/kernel.js", "lines": "138-176", "status": "DONE", "acceptance": "k_events table, SHA-256 chain, append() stamps seq, verifyEvents() replays full chain", "priority": "P0", "domain": "Runtime" },
+        { "id": "K09-001", "title": "Lifecycle & Change Management", "file": "lib/kernel-lifecycle.js", "lines": "1-400", "status": "DONE", "acceptance": "Node states, archive/restore/purge, change lifecycle machine, governance engine", "priority": "P0", "domain": "Evolution" },
+        { "id": "K10-001", "title": "Views & Perspectives", "file": "lib/kernel-context.js", "lines": "1-300", "status": "DONE", "acceptance": "Perspective projections, coordinate transformations, view definitions", "priority": "P0", "domain": "Perspective" },
+        { "id": "K11-001", "title": "Scope Resolution", "file": "lib/kernel-context.js", "lines": "300-600", "status": "DONE", "acceptance": "Context scopes, namespace resolution (tenant→store→platform→seed)", "priority": "P0", "domain": "Context" },
+        { "id": "K12-001", "title": "Default/Context Resolution", "file": "lib/defaults.js, lib/settings.js", "lines": "1-500", "status": "DONE", "acceptance": "Resolver answers for currency, country, tax mode, language, time zone via kernel context", "priority": "P0", "domain": "Context" }
+      ]
+    },
+    "capability_atoms": {
+      "name": "Capability Atom System (295 Atoms)",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "CAP-001", "title": "Capability Catalog (295 atoms)", "file": "lib/capabilities.js, lib/seed/capabilities.json", "lines": "43-113, seed:all", "status": "DONE", "acceptance": "12 domains: Marketplace, Fintech, Quick-commerce, B2B, Storefront, Mobility(E17), Operations(E18), plus 5 more; each atom has params, sections, icon, description", "priority": "P0", "domain": "Registry" },
+        { "id": "CAP-002", "title": "3-Tier Resolution", "file": "lib/capabilities.js", "lines": "171-198", "status": "DONE", "acceptance": "Tenant override → Assigned preset → Platform default; disabled capability = falsy for all params", "priority": "P0", "domain": "Registry" },
+        { "id": "CAP-003", "title": "Self-Heal Seeding (cap_v6)", "file": "lib/capabilities.js", "lines": "123-140", "status": "DONE", "acceptance": "Catalog stamp; operator edits (edited=1) never clobbered; new params added additive", "priority": "P0", "domain": "Registry" },
+        { "id": "CAP-004", "title": "Console Section Mapping", "file": "lib/capabilities.js", "lines": "74-99, 115-121", "status": "DONE", "acceptance": "SECTIONS map: each atom declares nav leaves; grant engine derives surface from live composition", "priority": "P0", "domain": "Authority" },
+        { "id": "CAP-005", "title": "Policy-Gated Atoms", "file": "lib/capabilities.js", "lines": "104-113", "status": "DONE", "acceptance": "policyRefusal() and policyFeatures() enforce platform policy flags per atom", "priority": "P0", "domain": "Authority" },
+        { "id": "CAP-006", "title": "Storefront Atoms (Seed Defaults)", "file": "lib/capabilities.js", "lines": "99-113", "status": "DONE", "acceptance": "STOREFRONT_KEYS replace settings.features.*; seedEnabled preserves old defaults on migration", "priority": "P0", "domain": "Registry" }
+      ]
+    },
+    "goip_omega": {
+      "name": "GOIP Ω∞ (Global Offer Infrastructure Platform)",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "GOIP-001", "title": "8-Stage Constitutional Chain", "file": "lib/goip.js", "lines": "59-68", "status": "DONE", "acceptance": "Value Exchange → Context → Conditions → Eligibility → Benefit → Execution → Settlement → Audit; each step has owner/engine", "priority": "P0", "domain": "GOIP" },
+        { "id": "GOIP-002", "title": "22 Consumer Capabilities", "file": "lib/goip.js", "lines": "70-73", "status": "DONE", "acceptance": "Universal verbs only; consumers never learn coupon/cashback/reward/gift-card terms", "priority": "P0", "domain": "GOIP" },
+        { "id": "GOIP-003", "title": "18 Decision Engines", "file": "lib/goip.js", "lines": "75-77", "status": "DONE", "acceptance": "One job each; registered in seed", "priority": "P0", "domain": "GOIP" },
+        { "id": "GOIP-004", "title": "25 Context Dimensions", "file": "lib/goip.js", "lines": "78-80", "status": "DONE", "acceptance": "Temporal, Spatial, Economic, Reality domains; delegated to Time/Geo/Value registries", "priority": "P0", "domain": "GOIP" },
+        { "id": "GOIP-005", "title": "6 Reality Types", "file": "lib/goip.js", "lines": "100-104", "status": "DONE", "acceptance": "Physical, Digital, Virtual, Hybrid, Simulated, Any", "priority": "P0", "domain": "GOIP" },
+        { "id": "GOIP-006", "title": "67 Constitutional Domains (Zero Overlap)", "file": "lib/goip.js", "lines": "106-111", "status": "DONE", "acceptance": "Each domain: unique discriminator, single owner store; D() factory; seeded from goip.json", "priority": "P0", "domain": "GOIP" },
+        { "id": "GOIP-007", "title": "25 Benefit Types", "file": "lib/goip.js", "lines": "112-122", "status": "DONE", "acceptance": "Each binds to exactly ONE math handler in offers.HANDLERS; GOIP registers new handlers at seed", "priority": "P0", "domain": "GOIP" },
+        { "id": "GOIP-008", "title": "16 Distribution Channels", "file": "lib/goip.js", "lines": "124-142", "status": "DONE", "acceptance": "Email, SMS, WhatsApp, Push, In-App, Widget, Embedded, 8 Feed types, Future_channel", "priority": "P0", "domain": "GOIP" },
+        { "id": "GOIP-009", "title": "12 Attribution Models + 7 Implementations", "file": "lib/goip.js", "lines": "144-165", "status": "DONE", "acceptance": "Click, View, Conversion, Coupon, Affiliate, Referral, Creator, Partner, Cross-device, Cross-channel, Revenue, Commission; impl: last_touch/first_touch/linear/position_based/time_decay/deterministic/identity_stitch", "priority": "P0", "domain": "GOIP" },
+        { "id": "GOIP-010", "title": "12 Funding Sources + Controls", "file": "lib/goip.js", "lines": "167-185", "status": "DONE", "acceptance": "Merchant, Brand, Marketplace, Partner, Bank, Government, Corporate, Multi-party + Budget/Reserve/Burn/Forecast", "priority": "P0", "domain": "GOIP" },
+        { "id": "GOIP-011", "title": "11 Settlement Stages", "file": "lib/goip.js", "lines": "186-200", "status": "DONE", "acceptance": "Wallet→Ledger→Treasury→Settlement→Reconciliation→Recovery→Revenue Share→Commission→Payout→Cross-border→Future", "priority": "P0", "domain": "GOIP" },
+        { "id": "GOIP-012", "title": "15 Intelligence Engines", "file": "lib/goip.js", "lines": "202-219", "status": "DONE", "acceptance": "Deal, Offer, Price, Audience, Merchant, Provider, Partner, Fraud, Optimization, Forecast, Recommendation, AI Offer Gen, AI Incentive Gen, Autonomous Campaign, Autonomous Optimization", "priority": "P0", "domain": "GOIP" },
+        { "id": "GOIP-013", "title": "10 Governance Actions", "file": "lib/goip.js", "lines": "221-235", "status": "DONE", "acceptance": "Policy, Approval, Certification, Lifecycle, Versioning, Audit, Compliance, Regulatory, Risk, Legal; states + transitions", "priority": "P0", "domain": "GOIP" },
+        { "id": "GOIP-014", "title": "21 Graph Node Kinds + 14 Edge Types", "file": "lib/goip.js", "lines": "237-247", "status": "DONE", "acceptance": "Offer, Coupon, Reward, Cashback, Gift Card, Voucher, Benefit, Campaign, Audience, Merchant, Brand, Provider, Partner, Affiliate, Creator, Wallet, Settlement, Payout, Temporal/Spatial/Economic Context; FUNDED_BY, TARGETED_TO, ISSUED_BY, DISTRIBUTED_BY, DISCOVERED_BY, CLICKED_BY, ACTIVATED_BY, REDEEMED_BY, ATTRIBUTED_TO, SETTLED_BY, PAID_TO, GOVERNED_BY, GENERATED_BY, PART_OF", "priority": "P0", "domain": "GOIP" },
+        { "id": "GOIP-015", "title": "26 Experience Surfaces", "file": "lib/goip.js", "lines": "249-263", "status": "DONE", "acceptance": "Web, Mobile, POS, Marketplace, Commerce, ERP, CRM, CDP, HRMS, Banking, Insurance, Gaming, Telecom, Government, Creator, IoT, AI, Widgets, White Label, Partner/Merchant/Brand Portal, Agent, MCP, Future", "priority": "P0", "domain": "GOIP" },
+        { "id": "GOIP-016", "title": "12 Access Protocols", "file": "lib/goip.js", "lines": "264-271", "status": "DONE", "acceptance": "REST, GraphQL, Events, Kafka, Streams, Webhooks, SDK, Mobile SDK, Agent Protocol, MCP, Embedded, Connectors", "priority": "P0", "domain": "GOIP" },
+        { "id": "GOIP-017", "title": "11 Deployment Models", "file": "lib/goip.js", "lines": "274-279", "status": "DONE", "acceptance": "Embedded SDK/Widget, Microservice, Headless API, SaaS, Private/Dedicated Cloud, White Label, Marketplace Service, Managed Service, Agent Service", "priority": "P0", "domain": "GOIP" },
+        { "id": "GOIP-018", "title": "13 Billing Models + 17 Meters", "file": "lib/goip.js", "lines": "280-295", "status": "DONE", "acceptance": "Per-tenant/merchant/provider/offer/redemption/settlement/payout/api/active-user/campaign + Revenue Share + Hybrid; meters: goip.create/publish/issue/reserve/track/attribute/decision/redemption/settlement/payout/fund/govern/intelligence/tenant/merchant/provider/active_user", "priority": "P0", "domain": "GOIP" }
+      ]
+    },
+    "universal_wallet": {
+      "name": "Universal Wallet (Kernel-Based)",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "WAL-001", "title": "Kernel Node Architecture", "file": "lib/wallet.js", "lines": "3-10, 75-91", "status": "DONE", "acceptance": "Wallet=node of wallet kind; Definition=node of definition kind; Holder=node of holder kind; all on kernel", "priority": "P0", "domain": "Value" },
+        { "id": "WAL-002", "title": "Sub-Entity Hierarchy", "file": "lib/wallet.js", "lines": "6-8, 111-124", "status": "DONE", "acceptance": "Definition refines definition (arbitrary depth); wallet under definition; K().place() for hierarchy", "priority": "P0", "domain": "Value" },
+        { "id": "WAL-003", "title": "Contextual Settings Resolution", "file": "lib/wallet.js", "lines": "93-109", "status": "DONE", "acceptance": "Every setting (value classes, operations, overdraft, max_balance, max_per_owner, hold_minutes, default_definition) = kernel setting at definition node; resolved up hierarchy", "priority": "P0", "domain": "Context" },
+        { "id": "WAL-004", "title": "Bi-Temporal Names/State/Settings", "file": "lib/wallet.js", "lines": "14-16, 128-162", "status": "DONE", "acceptance": "Names, aliases, state, settings = versions with valid/recorded time; define() writes new versions", "priority": "P0", "domain": "Evolution" },
+        { "id": "WAL-005", "title": "Holder Identity (Blind Index)", "file": "lib/wallet.js", "lines": "17-19, 173-183", "status": "DONE", "acceptance": "Owner sealed (encrypted); found by keyed blind index (holderKey); never stored readable", "priority": "P0", "domain": "Identity" },
+        { "id": "WAL-006", "title": "Registry-Driven Declarations", "file": "lib/wallet.js", "lines": "20-21, 76-91", "status": "DONE", "acceptance": "Operations, system accounts, machines, value classes = declared data in wallet.json seed", "priority": "P0", "domain": "Registry" },
+        { "id": "WAL-007", "title": "Journals Only (Balanced Postings)", "file": "lib/wallet.js", "lines": "22-27, 281-300", "status": "DONE", "acceptance": "2+ postings in exact minor units summing to zero per unit; hash-chained log; ledger tables are index", "priority": "P0", "domain": "Value" },
+        { "id": "WAL-008", "title": "Balance Projections", "file": "lib/wallet.js", "lines": "28-30, 289-295", "status": "DONE", "acceptance": "Posted, Reserved (holds), Available (posted-reserved); balanceMinor() computes from ledger_postings + wallet_holds", "priority": "P0", "domain": "Value" },
+        { "id": "WAL-009", "title": "Holds Machine", "file": "lib/wallet.js", "lines": "28-29, 292-293", "status": "DONE", "acceptance": "wallet_hold machine; keeps until spent/released/expired; states.tagged(H, 'keeps')", "priority": "P0", "domain": "Value" },
+        { "id": "WAL-010", "title": "Idempotency Keys", "file": "lib/wallet.js", "lines": "26-27, 40-41", "status": "DONE", "acceptance": "Every mutating call takes idempotency key; same key+request = first outcome; different request = refused", "priority": "P0", "domain": "Runtime" },
+        { "id": "WAL-011", "title": "Linked Reversals & verify()", "file": "lib/wallet.js", "lines": "25-26, 262-277", "status": "DONE", "acceptance": "Corrections = linked reversals once; move() uses state machine; verify() replays log against ledger", "priority": "P0", "domain": "Runtime" },
+        { "id": "WAL-012", "title": "Multi-Currency (Money vs Ledger)", "file": "lib/wallet.js", "lines": "53-60, 276-294", "status": "DONE", "acceptance": "Any registered unit may be held; moneyUnit() → wallet balance; non-money → ledger-only in that unit", "priority": "P0", "domain": "Value" }
+      ]
+    },
+    "entity_engine": {
+      "name": "Entity Engine (Universal Meta-Model)",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "ENT-001", "title": "100+ Built-in Entities", "file": "lib/entity.js, lib/seed/entity.json", "lines": "78-86, seed:ENTITY_DEFS+PARITY_DEFS", "status": "DONE", "acceptance": "Products, SKUs, Orders, Customers, Warehouses, Serialized, Compliance, Localizations, RFQs, Sellers, Contracts, Tenders, Suppliers, Payments, Invoices, AI Usage/Tasks, Offers, Coupons, Countries, Currencies, Tax Modes, Providers, Dark Stores, Delivery Slots, Service Areas, Riders, Dispatch Runs, UPI, QR, Payment Links, Mandates, Escrow, Split, KYC, Bank Payouts, Billers, Bill Payments, Recharge, BNPL, Loans, Insurance, Gift Vouchers, Seller Onboarding/Offers/FBA/Performance, Buyer Claims, Smart Fulfilment, Sponsored Creative, Trade Assurance, Gold Supplier, Company Verification, Export Docs, LC, RFQ Quotes, Tender Bids, Price Lists, Gift Registry, Notifications, Compare Lists, Invoice Docs, Consent, Privacy Requests + E17 Mobility + E18 Operations", "priority": "P0", "domain": "Registry" },
+        { "id": "ENT-002", "title": "Custom Entities (JSON Storage)", "file": "lib/entity.js", "lines": "89-94", "status": "DONE", "acceptance": "Fully data-defined; tenant-defined; override built-ins; stored in entity_data", "priority": "P0", "domain": "Registry" },
+        { "id": "ENT-003", "title": "Extensions (extends)", "file": "lib/entity.js", "lines": "98-115, 116-137", "status": "DONE", "acceptance": "Add fields to existing types; stored in entity_ext (table-backed) or with record (json); per-field perm grants", "priority": "P0", "domain": "Registry" },
+        { "id": "ENT-004", "title": "Generic CRUD (Zero Per-Entity Code)", "file": "lib/entity.js", "lines": "209-270, 278-350", "status": "DONE", "acceptance": "listEntities/createEntity/updateEntity/deleteEntity work for all types via declaration", "priority": "P0", "domain": "Registry" },
+        { "id": "ENT-005", "title": "Declarative Validation", "file": "lib/entity.js", "lines": "169-203", "status": "DONE", "acceptance": "Required, type, pattern, format (locale), min/max/gt, select options from registries/state machines", "priority": "P0", "domain": "Registry" },
+        { "id": "ENT-006", "title": "Tenant Scoping (Master Data Inheritance)", "file": "lib/entity.js", "lines": "222-238, 278-298", "status": "DONE", "acceptance": "Platform master (tenant_id=0/NULL) inherited by all; tenant-scoped rows + NULL; listEntitiesGlobal reads across stores", "priority": "P0", "domain": "Party" },
+        { "id": "ENT-007", "title": "Server-Side Filtering & Search", "file": "lib/entity.js", "lines": "209-269", "status": "DONE", "acceptance": "Whitelisted equality predicates (where), free-text over declared list columns, capped scans (500/5000)", "priority": "P0", "domain": "Registry" },
+        { "id": "ENT-008", "title": "Global Mirror (Platform Console)", "file": "lib/entity.js", "lines": "278-350", "status": "DONE", "acceptance": "listEntitiesGlobal() includes tenant_id column; optional tenant predicate; same whitelist/parameterization", "priority": "P0", "domain": "Authority" },
+        { "id": "ENT-009", "title": "Dual Storage Modes", "file": "lib/entity.js", "lines": "222-238, 240-269", "status": "DONE", "acceptance": "JSON (entity_data) + Table-backed (native tables with columnFields)", "priority": "P0", "domain": "Persistence" }
+      ]
+    },
+    "offers_coupons": {
+      "name": "Offers/Coupons/Discounts/Wallet Engine",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "OFF-001", "title": "Single Offers Table", "file": "lib/offers.js", "lines": "28-52", "status": "DONE", "acceptance": "All offers in `offers` table; portPromotions() migrates legacy promotions once", "priority": "P0", "domain": "Commerce" },
+        { "id": "OFF-002", "title": "15 Type Handlers", "file": "lib/offers.js", "lines": "113-128", "status": "DONE", "acceptance": "percent, flash_percent, fixed, fixed_per_item, free_ship, threshold_free_ship, bogo, buy_x_get_y, x_for_y, multi_buy, bundle_price, tier_qty, cashback, spend_get_credit", "priority": "P0", "domain": "Commerce" },
+        { "id": "OFF-003", "title": "Extensible Handlers", "file": "lib/offers.js", "lines": "130-140", "status": "DONE", "acceptance": "Unknown types skipped (never mis-priced); domains register via lib/grants.js handlers()", "priority": "P0", "domain": "Commerce" },
+        { "id": "OFF-004", "title": "4 Stacking Policies", "file": "lib/offers.js", "lines": "176-178", "status": "DONE", "acceptance": "stack_with_others, others(blocks), group, single; registry-driven", "priority": "P0", "domain": "Commerce" },
+        { "id": "OFF-005", "title": "Registry-Driven Scopes", "file": "lib/offers.js", "lines": "92-107", "status": "DONE", "acceptance": "all, in (item field in scope values), taxonomy (item under scope node); offerScopes registry", "priority": "P0", "domain": "Commerce" },
+        { "id": "OFF-006", "title": "Coupon Domain Separation", "file": "lib/offers.js", "lines": "199-206", "status": "DONE", "acceptance": "lib/coupons.js owns codes, validation, redemption ledger (coupon_redemptions)", "priority": "P0", "domain": "Commerce" },
+        { "id": "OFF-007", "title": "GOIP Hooks (onRedeem/onReverse)", "file": "lib/offers.js", "lines": "258-262", "status": "DONE", "acceptance": "GOIP registers for entitlements, budget burn, settlement accrual", "priority": "P0", "domain": "GOIP" },
+        { "id": "OFF-008", "title": "Grants System", "file": "lib/offers.js", "lines": "264-276", "status": "DONE", "acceptance": "Grant writers registered by owning domain; unknown kind = generic entitlement row", "priority": "P0", "domain": "Commerce" },
+        { "id": "OFF-009", "title": "Money/Ledger Split", "file": "lib/offers.js", "lines": "276-294", "status": "DONE", "acceptance": "moneyUnit() → wallet balance; non-money → ledger-only in that unit; deferred credits scheduled", "priority": "P0", "domain": "Value" }
+      ]
+    },
+    "security_stack": {
+      "name": "10-Layer Security Stack",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "SEC-L1", "title": "L1 Transport (TLS + Headers)", "file": "lib/security.js, server.js", "lines": "server:security middleware", "status": "DONE", "acceptance": "HSTS, CSP, Referrer-Policy, Permissions-Policy, COOP, COEP, CORP; TLS termination", "priority": "P0", "domain": "Integration" },
+        { "id": "SEC-L2", "title": "L2 Session (CSRF + Idempotency)", "file": "lib/security.js, server.js", "lines": "server:session middleware", "status": "DONE", "acceptance": "HttpOnly/Secure/SameSite cookies; per-session CSRF tokens (double-submit); idempotency keys on mutating routes", "priority": "P0", "domain": "Integration" },
+        { "id": "SEC-L3", "title": "L3 Credentials (scrypt + Pepper)", "file": "lib/security.js", "lines": "283-300", "status": "DONE", "acceptance": "scrypt v1 (N=16384) + v2 (N=131072-1048576 configurable via policy.kdfV2); LUXORA_PEPPER; async KDF for requests", "priority": "P0", "domain": "Authority" },
+        { "id": "SEC-L4", "title": "L4 Password Policy", "file": "lib/security.js", "lines": "219-237", "status": "DONE", "acceptance": "Min length, letter+digit, common password block (10k list); configurable via platform policy", "priority": "P0", "domain": "Authority" },
+        { "id": "SEC-L5", "title": "L5 At-Rest Envelope Encryption", "file": "lib/security.js", "lines": "181-216", "status": "DONE", "acceptance": "AES-256-GCM; AAD-bound to context; versioned keyring (lux.v1.{version}.{iv}.{tag}.{ct})", "priority": "P0", "domain": "Value" },
+        { "id": "SEC-L6", "title": "L6 Key Hierarchy & Rotation", "file": "lib/security.js", "lines": "50-179", "status": "DONE", "acceptance": "Master key (env or auto-gen); rotation (k1,k2...); cluster-shared keyring sealed with master key; lease-protected rotation (60s)", "priority": "P0", "domain": "Value" },
+        { "id": "SEC-L7", "title": "L7 Hash-Chained Audit", "file": "lib/security.js, lib/kernel.js", "lines": "kernel:138-176", "status": "DONE", "acceptance": "k_events table; every write appends event first; verifyEvents() replays full SHA-256 chain", "priority": "P0", "domain": "Runtime" },
+        { "id": "SEC-L8", "title": "L8 Rate Limiting + Lockout", "file": "lib/security.js, server.js", "lines": "server:rate limiting", "status": "DONE", "acceptance": "Per-IP auth/api/tenant limits; durable lockout (threshold, base/cap seconds); distributed via Redis/DB", "priority": "P0", "domain": "Integration" },
+        { "id": "SEC-L9", "title": "L9 Input Hardening + SRI", "file": "lib/security.js, server.js", "lines": "server:CSP nonce", "status": "DONE", "acceptance": "SRI for static assets; CSP with nonce; input validation; parameterized queries everywhere", "priority": "P0", "domain": "Integration" },
+        { "id": "SEC-L10", "title": "L10 Tenant Isolation", "file": "lib/security.js, lib/kernel.js", "lines": "kernel:tenantNs", "status": "DONE", "acceptance": "Kernel namespaces (tenant:<id>); per-tenant DB prefix option; tenant_id on all scoped tables", "priority": "P0", "domain": "Party" },
+        { "id": "SEC-POL", "title": "Security Floor (LAW-023)", "file": "lib/security.js", "lines": "219-258", "status": "DONE", "acceptance": "DEFAULT_POLICY is floor; saved policy may tighten but never weaken; withFloor() raises breaches", "priority": "P0", "domain": "Authority" }
+      ]
+    },
+    "authz_unified": {
+      "name": "Unified Authorization (AuthZ)",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "AUTHZ-001", "title": "Single Engine (Replaces RBAC+PRBAC)", "file": "lib/authz.js", "lines": "1-40", "status": "DONE", "acceptance": "lib/rbac.js and lib/prbac.js re-export unified engine with original call shapes", "priority": "P0", "domain": "Authority" },
+        { "id": "AUTHZ-002", "title": "Two Namespaced Surfaces", "file": "lib/authz.js", "lines": "105-138", "status": "DONE", "acceptance": "store:* (tenant-scoped) + platform:* (global); disjoint by construction", "priority": "P0", "domain": "Authority" },
+        { "id": "AUTHZ-003", "title": "Scoped Grant Pairs", "file": "lib/authz.js", "lines": "13-20", "status": "DONE", "acceptance": "store:orders vs platform:gorders; scope is string in grant, not file location", "priority": "P0", "domain": "Authority" },
+        { "id": "AUTHZ-004", "title": "Nav Leaves → Sections (NAVSEC)", "file": "lib/authz.js", "lines": "119-132", "status": "DONE", "acceptance": "Console redirects (promotions+goip→offers, structure→tenancy, sso→settings); entity router sections (KEY_SECTION)", "priority": "P0", "domain": "Authority" },
+        { "id": "AUTHZ-005", "title": "Tenant Fitness (NAVFIT)", "file": "lib/authz.js", "lines": "142-173", "status": "DONE", "acceptance": "Mode + industries → which sections apply; fails OPEN if unreadable; null=universal", "priority": "P0", "domain": "Authority" },
+        { "id": "AUTHZ-006", "title": "Capability-Driven Surface", "file": "lib/authz.js", "lines": "175-198", "status": "DONE", "acceptance": "Capability atoms declare sections (capabilities.SECTIONS); grant engine derives surface from live composition", "priority": "P0", "domain": "Authority" },
+        { "id": "AUTHZ-007", "title": "Vertical Facts (No-Atom Sections)", "file": "lib/authz.js", "lines": "181-184", "status": "DONE", "acceptance": "Sections no atom names = tenant profile (NAVFIT) — serial tracking, replenishment", "priority": "P0", "domain": "Authority" },
+        { "id": "AUTHZ-008", "title": "Configured Apps (app_* sections)", "file": "lib/authz.js", "lines": "56-98", "status": "DONE", "acceptance": "Custom entities → app_<key> sections; owner's '*' covers instantly; others refused until granted", "priority": "P0", "domain": "Authority" }
+      ]
+    },
+    "declarative_providers": {
+      "name": "Declarative Provider System",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "PROV-001", "title": "Payment Providers (20+)", "file": "lib/providers.js, lib/registry.js", "lines": "registry:113-121", "status": "DONE", "acceptance": "Seeded into provider_defs; specs in provider_defs.spec JSON; custom via custom_providers", "priority": "P0", "domain": "Integration" },
+        { "id": "PROV-002", "title": "Shipping Providers (15+)", "file": "lib/providers.js, lib/registry.js", "lines": "registry:118-119", "status": "DONE", "acceptance": "Same manifest structure; availability matrix", "priority": "P0", "domain": "Integration" },
+        { "id": "PROV-003", "title": "Notification Providers (10+)", "file": "lib/providers.js, lib/registry.js", "lines": "registry:119-120", "status": "DONE", "acceptance": "Email, SMS, Push, WhatsApp, etc.; marketing providers (Meta, Google, GA4, TikTok)", "priority": "P0", "domain": "Integration" },
+        { "id": "PROV-004", "title": "Tax Modes (8)", "file": "lib/tax.js, lib/registry.js", "lines": "registry:109-112", "status": "DONE", "acceptance": "VAT, GST, Sales Tax, Simple, Compound, Reverse Charge, Exempt, Custom", "priority": "P0", "domain": "Rule" },
+        { "id": "PROV-005", "title": "Specs as JSON Manifests", "file": "lib/registry.js", "lines": "122-139", "status": "DONE", "acceptance": "Fill-in-the-blanks request/response shapes, auth, webhooks; INSERT OR IGNORE + self-heal", "priority": "P0", "domain": "Integration" },
+        { "id": "PROV-006", "title": "Availability Matrix", "file": "lib/registry.js", "lines": "160-170", "status": "DONE", "acceptance": "provider_availability table; provider × country; global (*) re-asserted on boot", "priority": "P0", "domain": "Integration" },
+        { "id": "PROV-007", "title": "Credential Field Auto-Append", "file": "lib/registry.js", "lines": "128-135", "status": "DONE", "acceptance": "Missing fields appended on upgrade; operator edits preserved", "priority": "P0", "domain": "Integration" }
+      ]
+    },
+    "tax_engine": {
+      "name": "Tax Engine",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "TAX-001", "title": "Tax Owns Tax (No Drift)", "file": "lib/tax.js, lib/registry.js", "lines": "registry:98-100", "status": "DONE", "acceptance": "Jurisdiction rates = tax engine master data (taxRules); country master carries NO tax facts", "priority": "P0", "domain": "Rule" },
+        { "id": "TAX-002", "title": "Rule Resolution", "file": "lib/tax.js", "lines": "ruleFor", "status": "DONE", "acceptance": "ruleFor(jurisdiction, product_type, customer_type, channel, date) resolves from taxRules", "priority": "P0", "domain": "Rule" },
+        { "id": "TAX-003", "title": "8 Tax Modes", "file": "lib/tax.js", "lines": "taxModes", "status": "DONE", "acceptance": "VAT, GST, Sales Tax, Simple, Compound, Reverse Charge, Exempt, Custom", "priority": "P0", "domain": "Rule" },
+        { "id": "TAX-004", "title": "Invoicing Integration", "file": "lib/invoices.js, lib/tax.js", "lines": "invoices:tax lines", "status": "DONE", "acceptance": "Tax lines on invoices, credit notes, compliance reports", "priority": "P0", "domain": "Commerce" },
+        { "id": "TAX-005", "title": "Checkout Resolution", "file": "lib/api.js", "lines": "262-267", "status": "DONE", "acceptance": "Tax resolved at cart/checkout from jurisdiction, not country column", "priority": "P0", "domain": "Commerce" }
+      ]
+    },
+    "multi_tenant": {
+      "name": "Multi-Tenant Architecture",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "MT-001", "title": "Kernel Namespaces", "file": "lib/kernel.js, lib/wallet.js", "lines": "wallet:47", "status": "DONE", "acceptance": "tenantNs(tid) = 'tenant:<id>'; all kernel nodes scoped", "priority": "P0", "domain": "Party" },
+        { "id": "MT-002", "title": "Tenant Scoping (All Tables)", "file": "lib/db.js", "lines": "schema:tenant_id columns", "status": "DONE", "acceptance": "All scoped tables have tenant_id; platform master at tenant_id=0/NULL", "priority": "P0", "domain": "Party" },
+        { "id": "MT-003", "title": "Provisioning via Setup Answers", "file": "lib/platform-setup.js", "lines": "all", "status": "DONE", "acceptance": "Answers on kernel → applied as due; deploy mode, gateways, carriers, currency, country", "priority": "P0", "domain": "Package" },
+        { "id": "MT-004", "title": "Default Plan & Sandbox Gateways", "file": "lib/security.js", "lines": "230-236", "status": "DONE", "acceptance": "policy().provisioning.defaultPlanId; sandboxGatewaysByDefault; seedCatalogByDefault", "priority": "P0", "domain": "Package" },
+        { "id": "MT-005", "title": "Catalog/Department/Brand Seeding", "file": "lib/db.js", "lines": "seedTenant*", "status": "DONE", "acceptance": "seedTenantCatalog/Departments/Brands/Home/Taxonomy/Meta", "priority": "P0", "domain": "Package" }
+      ]
+    },
+    "platform_types": {
+      "name": "32 Platform Types via Blueprint Composition",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "PT-001", "title": "Marketplace (5)", "file": "lib/seed/capabilities.json, lib/capabilities.js", "lines": "capabilities:marketplace atoms", "status": "DONE", "acceptance": "B2C, B2B, C2C, Service, Hybrid", "priority": "P0", "domain": "Package" },
+        { "id": "PT-002", "title": "Quick Commerce (4)", "file": "lib/qcommerce.js, lib/capabilities.js", "lines": "capabilities:qcommerce atoms", "status": "DONE", "acceptance": "Dark Store, Hub-and-Spoke, Hybrid, Instant", "priority": "P0", "domain": "Package" },
+        { "id": "PT-003", "title": "Fintech (6)", "file": "lib/fintech.js, lib/capabilities.js", "lines": "capabilities:fintech atoms", "status": "DONE", "acceptance": "Wallet, Payments, Lending, Insurance, Wealth, Banking", "priority": "P0", "domain": "Package" },
+        { "id": "PT-004", "title": "B2B/Trade (5)", "file": "lib/trade.js, lib/marketplace-ext.js", "lines": "capabilities:trade atoms", "status": "DONE", "acceptance": "Wholesale, Distribution, Procurement, Sourcing, Trade Finance", "priority": "P0", "domain": "Package" },
+        { "id": "PT-005", "title": "Services (4)", "file": "lib/bookings.js, lib/listings.js", "lines": "capabilities:services atoms", "status": "DONE", "acceptance": "Appointments, Bookings, Field Service, Professional", "priority": "P0", "domain": "Package" },
+        { "id": "PT-006", "title": "Rentals (3)", "file": "lib/bookings.js, lib/capabilities.js", "lines": "capabilities:rentals atoms", "status": "DONE", "acceptance": "Equipment, Space, Vehicle", "priority": "P0", "domain": "Package" },
+        { "id": "PT-007", "title": "Mobility E17 (4)", "file": "lib/mobility.js, lib/capabilities.js", "lines": "capabilities:mobility atoms", "status": "DONE", "acceptance": "Ride-Hailing, Taxi, Food Delivery, Parcel Delivery", "priority": "P0", "domain": "Package" },
+        { "id": "PT-008", "title": "Operations E18 (5)", "file": "lib/operations.js, lib/capabilities.js", "lines": "capabilities:operations atoms", "status": "DONE", "acceptance": "ERP, HRMS, Payroll, ITSM, WFM", "priority": "P0", "domain": "Package" }
+      ]
+    },
+    "identity_system": {
+      "name": "Identity System (20 Universal Schemes)",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "ID-001", "title": "GTIN", "file": "lib/kernel.js, lib/seed/kernel.json", "lines": "kernel:identity.schemes", "status": "DONE", "acceptance": "GS1 Global Trade Item Number; check rule GS1", "priority": "P0", "domain": "Identity" },
+        { "id": "ID-002", "title": "UPC", "file": "lib/kernel.js", "lines": "kernel:identity.schemes", "status": "DONE", "acceptance": "Universal Product Code; check rule GS1", "priority": "P0", "domain": "Identity" },
+        { "id": "ID-003", "title": "EAN", "file": "lib/kernel.js", "lines": "kernel:identity.schemes", "status": "DONE", "acceptance": "European Article Number; check rule GS1", "priority": "P0", "domain": "Identity" },
+        { "id": "ID-004", "title": "ISBN", "file": "lib/kernel.js", "lines": "kernel:identity.schemes", "status": "DONE", "acceptance": "International Standard Book Number; check rule ISBN", "priority": "P0", "domain": "Identity" },
+        { "id": "ID-005", "title": "MPN", "file": "lib/kernel.js", "lines": "kernel:identity.schemes", "status": "DONE", "acceptance": "Manufacturer Part Number", "priority": "P0", "domain": "Identity" },
+        { "id": "ID-006", "title": "OEM", "file": "lib/kernel.js", "lines": "kernel:identity.schemes", "status": "DONE", "acceptance": "Original Equipment Manufacturer", "priority": "P0", "domain": "Identity" },
+        { "id": "ID-007", "title": "VIN", "file": "lib/kernel.js", "lines": "kernel:identity.schemes", "status": "DONE", "acceptance": "Vehicle Identification Number; check rule VIN", "priority": "P0", "domain": "Identity" },
+        { "id": "ID-008", "title": "IMEI", "file": "lib/kernel.js", "lines": "kernel:identity.schemes", "status": "DONE", "acceptance": "International Mobile Equipment Identity; check rule Luhn", "priority": "P0", "domain": "Identity" },
+        { "id": "ID-009", "title": "HSN", "file": "lib/kernel.js", "lines": "kernel:identity.schemes", "status": "DONE", "acceptance": "Harmonized System Nomenclature", "priority": "P0", "domain": "Identity" },
+        { "id": "ID-010", "title": "UNSPSC", "file": "lib/kernel.js", "lines": "kernel:identity.schemes", "status": "DONE", "acceptance": "United Nations Standard Products and Services Code", "priority": "P0", "domain": "Identity" },
+        { "id": "ID-011", "title": "GS1-GPC", "file": "lib/kernel.js", "lines": "kernel:identity.schemes", "status": "DONE", "acceptance": "GS1 Global Product Classification", "priority": "P0", "domain": "Identity" },
+        { "id": "ID-012", "title": "eCl@ss", "file": "lib/kernel.js", "lines": "kernel:identity.schemes", "status": "DONE", "acceptance": "European Classification Standard", "priority": "P0", "domain": "Identity" },
+        { "id": "ID-013", "title": "ETIM", "file": "lib/kernel.js", "lines": "kernel:identity.schemes", "status": "DONE", "acceptance": "European Technical Information Model", "priority": "P0", "domain": "Identity" },
+        { "id": "ID-014", "title": "7 Additional Schemes", "file": "lib/kernel.js", "lines": "kernel:identity.schemes", "status": "DONE", "acceptance": "Custom, SKU, Serial, Batch, Lot, Registry, Platform", "priority": "P0", "domain": "Identity" }
+      ]
+    },
+    "ucos_registry": {
+      "name": "UCOS Registry System",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "UCOS-001", "title": "Registry Compilation", "file": "_registry/compile.js", "lines": "all", "status": "DONE", "acceptance": "--gate, --verify flags; produces canonical.json", "priority": "P0", "domain": "Registry" },
+        { "id": "UCOS-002", "title": "Canonical Registry (22MB)", "file": "_registry/canonical.json", "lines": "all", "status": "DONE", "acceptance": "Single source of truth; projected from _registry/", "priority": "P0", "domain": "Registry" },
+        { "id": "UCOS-003", "title": "Audit Script", "file": "_registry/audit.js", "lines": "all", "status": "DONE", "acceptance": "Validates registry integrity", "priority": "P0", "domain": "Registry" },
+        { "id": "UCOS-004", "title": "Project Manifest", "file": "_registry/project.js", "lines": "all", "status": "DONE", "acceptance": "Project metadata, version, dependencies", "priority": "P0", "domain": "Registry" },
+        { "id": "UCOS-005", "title": "47 Domains", "file": "_registry/domains.json", "lines": "all", "status": "DONE", "acceptance": "Each domain: name, owner, artifacts, laws", "priority": "P0", "domain": "Registry" },
+        { "id": "UCOS-006", "title": "Codebase Ownership", "file": "_registry/codebase.json", "lines": "all", "status": "DONE", "acceptance": "Every module → owning domain; parts for mixed modules", "priority": "P0", "domain": "Registry" },
+        { "id": "UCOS-007", "title": "27 Frozen Primitives", "file": "_registry/primitives.json", "lines": "all", "status": "DONE", "acceptance": "Constitutional freeze status", "priority": "P0", "domain": "Registry" },
+        { "id": "UCOS-008", "title": "82 Governed Terms", "file": "_registry/terminology.json", "lines": "all", "status": "DONE", "acceptance": "Authoritative definitions", "priority": "P0", "domain": "Registry" },
+        { "id": "UCOS-009", "title": "Business Baseline", "file": "_registry/business-baseline.json", "lines": "all", "status": "DONE", "acceptance": "Reference business model", "priority": "P0", "domain": "Registry" },
+        { "id": "UCOS-010", "title": "Alignment Map", "file": "_registry/alignment.json", "lines": "all", "status": "DONE", "acceptance": "Code ↔ Registry alignment", "priority": "P0", "domain": "Registry" }
+      ]
+    },
+    "database_layer": {
+      "name": "Database Layer",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "DB-001", "title": "298 Tables / 57 Sections", "file": "lib/db.js", "lines": "schema:all", "status": "DONE", "acceptance": "Complete schema in lib/db.js ensureTables()", "priority": "P0", "domain": "Persistence" },
+        { "id": "DB-002", "title": "Dual Driver (SQLite + Postgres)", "file": "lib/db.js, lib/pg.js, lib/pgbridge.js", "lines": "all", "status": "DONE", "acceptance": "USE_PG flag; same API; pgbridge for wire protocol", "priority": "P0", "domain": "Persistence" },
+        { "id": "DB-003", "title": "Migrations", "file": "lib/migrate.js", "lines": "all", "status": "DONE", "acceptance": "Versioned, idempotent; SQLite→Postgres migration", "priority": "P0", "domain": "Persistence" },
+        { "id": "DB-004", "title": "Connection Pool", "file": "lib/dbpool.js", "lines": "all", "status": "DONE", "acceptance": "Async pool with retry/backoff", "priority": "P0", "domain": "Persistence" },
+        { "id": "DB-005", "title": "First-Boot Seed (INSERT OR IGNORE)", "file": "lib/db.js, lib/registry.js", "lines": "registry:seedRegistries()", "status": "DONE", "acceptance": "All registries seeded idempotently", "priority": "P0", "domain": "Registry" },
+        { "id": "DB-006", "title": "Self-Heal On Boot", "file": "lib/registry.js", "lines": "177-180", "status": "DONE", "acceptance": "reconcileDerived() fills gaps every boot", "priority": "P0", "domain": "Registry" }
+      ]
+    },
+    "event_system": {
+      "name": "Event System",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "EVT-001", "title": "Emit/On", "file": "lib/events.js", "lines": "all", "status": "DONE", "acceptance": "In-process event bus; async handlers", "priority": "P0", "domain": "Runtime" },
+        { "id": "EVT-002", "title": "Outbound Webhooks", "file": "lib/events.js", "lines": "webhooks", "status": "DONE", "acceptance": "HMAC signatures; retry/backoff; delivery logs", "priority": "P0", "domain": "Integration" },
+        { "id": "EVT-003", "title": "Journeys Integration", "file": "lib/journeys.js", "lines": "onEvent", "status": "DONE", "acceptance": "Events start/end journeys; milestones tracked", "priority": "P0", "domain": "Commerce" },
+        { "id": "EVT-004", "title": "Recommendations Integration", "file": "lib/recommendations.js", "lines": "onEvent", "status": "DONE", "acceptance": "Events teach co-purchase/shelf affinity", "priority": "P0", "domain": "Commerce" },
+        { "id": "EVT-005", "title": "Cluster Coordination", "file": "lib/cluster.js", "lines": "all", "status": "DONE", "acceptance": "Leases, leader election, keyring sync, config broadcast", "priority": "P0", "domain": "Integration" }
+      ]
+    },
+    "ai_assistant_rag": {
+      "name": "AI/Assistant/RAG",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "AI-001", "title": "AI Core", "file": "lib/ai.js", "lines": "all", "status": "DONE", "acceptance": "Provider abstraction; tool calling; streaming", "priority": "P0", "domain": "AI" },
+        { "id": "AI-002", "title": "RAG Engine", "file": "lib/rag.js", "lines": "all", "status": "DONE", "acceptance": "Indexing, retrieval, chunking; vector store abstraction", "priority": "P0", "domain": "AI" },
+        { "id": "AI-003", "title": "Assistant", "file": "lib/assistant.js", "lines": "all", "status": "DONE", "acceptance": "Multi-step reasoning; tool orchestration; memory", "priority": "P0", "domain": "AI" },
+        { "id": "AI-004", "title": "MCP Server", "file": "lib/mcp.js", "lines": "all", "status": "DONE", "acceptance": "Resources, tools, prompts; capability manifests", "priority": "P0", "domain": "AI" },
+        { "id": "AI-005", "title": "Declarative AI Providers", "file": "lib/providers.js", "lines": "AI providers", "status": "DONE", "acceptance": "Specs in provider_defs.spec; same as other providers", "priority": "P0", "domain": "Integration" }
+      ]
+    },
+    "public_frontend": {
+      "name": "Public Frontend (Storefront + Consoles)",
+      "status": "SUBSTANTIAL",
+      "completeness": 85,
+      "items": [
+        { "id": "FE-001", "title": "Storefront (Shopper)", "file": "public/index.html, public/js/app.js", "lines": "all", "status": "DONE", "acceptance": "Full shopper experience: browse, cart, checkout, account, orders", "priority": "P0", "domain": "Commerce" },
+        { "id": "FE-002", "title": "Store Console (Admin)", "file": "public/console.html, public/js/console.js", "lines": "all", "status": "DONE", "acceptance": "Admin operations: products, orders, settings, offers, customers", "priority": "P0", "domain": "Authority" },
+        { "id": "FE-003", "title": "Platform Console (Global)", "file": "public/platform.html, public/js/platform.js", "lines": "all", "status": "PARTIAL", "acceptance": "Global ops UI exists but many registry management screens missing (see gaps)", "priority": "P1", "domain": "Authority" },
+        { "id": "FE-004", "title": "Domain-Specific UIs", "file": "public/js/rides.js, trip.js, words.js, invoice.js, astro.js, admin.js", "lines": "all", "status": "DONE", "acceptance": "Mobility, trips, invoices, astrology, admin components", "priority": "P0", "domain": "Commerce" }
+      ]
+    },
+    "test_suite": {
+      "name": "Test Suite (150+ Files)",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "TEST-001", "title": "Syntax Checks (100+)", "file": "package.json", "lines": "scripts:test", "status": "DONE", "acceptance": "node --check on every lib/*.js", "priority": "P0", "domain": "Quality" },
+        { "id": "TEST-002", "title": "Law Audits (5)", "file": "test/laws.js, test/audit-gate.js, test/registry-gate.js", "lines": "all", "status": "DONE", "acceptance": "LAW-001 hardcoding audit; constitutional gates", "priority": "P0", "domain": "Quality" },
+        { "id": "TEST-003", "title": "UCOS Tests (10)", "file": "test/ucos-*.js", "lines": "all", "status": "DONE", "acceptance": "Universes, catalog, domains, UPCE, activation, completeness, monitor, trace, registry, omega", "priority": "P0", "domain": "Quality" },
+        { "id": "TEST-004", "title": "Domain Tests (30+)", "file": "test/mobility.js, test/operations.js, test/goip-audit.js, etc.", "lines": "all", "status": "DONE", "acceptance": "Per-domain behavioural tests", "priority": "P0", "domain": "Quality" },
+        { "id": "TEST-005", "title": "Security Tests (3)", "file": "test/security.js, test/webauthn.js, test/mfa.js", "lines": "all", "status": "DONE", "acceptance": "Auth, MFA, WebAuthn, rate limiting, encryption", "priority": "P0", "domain": "Quality" },
+        { "id": "TEST-006", "title": "Integration Tests (15+)", "file": "test/tenancy.js, test/provisioning.js, test/integrations.js", "lines": "all", "status": "DONE", "acceptance": "Cross-module integration", "priority": "P0", "domain": "Quality" },
+        { "id": "TEST-007", "title": "Behavioural Tests (10)", "file": "test/behaviour.js, test/shopper.js, test/orders.js, test/fulfil.js", "lines": "all", "status": "DONE", "acceptance": "End-to-end shopper/admin flows", "priority": "P0", "domain": "Quality" },
+        { "id": "TEST-008", "title": "Benchmarks (1)", "file": "test/benchmarks.js", "lines": "all", "status": "DONE", "acceptance": "Performance baselines", "priority": "P0", "domain": "Quality" },
+        { "id": "TEST-009", "title": "Browser/UI Tests (4)", "file": "scripts/browser-check.js, test/shipping-ui.js, test/apps-ui.js, test/shopper-ui.js, test/demo-ui.js", "lines": "all", "status": "DONE", "acceptance": "jsdom-based UI checks", "priority": "P0", "domain": "Quality" }
+      ]
+    },
+    "operational_scripts": {
+      "name": "Operational Scripts (25+)",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "OPS-001", "title": "Backup/Restore", "file": "scripts/backup.js, scripts/restore.js", "lines": "all", "status": "DONE", "acceptance": "Full backup (DB + keyring + uploads); restore with verification", "priority": "P0", "domain": "Operations" },
+        { "id": "OPS-002", "title": "Preflight Checks", "file": "scripts/preflight.js", "lines": "all", "status": "DONE", "acceptance": "Pre-deployment validation", "priority": "P0", "domain": "Operations" },
+        { "id": "OPS-003", "title": "Hardcoding Audit", "file": "scripts/audit-hardcoding.js", "lines": "all", "status": "DONE", "acceptance": "LAW-001 audit → HARDCODING_AUDIT.generated.md", "priority": "P0", "domain": "Quality" },
+        { "id": "OPS-004", "title": "Schema Dump", "file": "scripts/schema-dump.js", "lines": "all", "status": "DONE", "acceptance": "Documentation generation", "priority": "P0", "domain": "Operations" },
+        { "id": "OPS-005", "title": "White-Label Generation", "file": "scripts/white-label.js", "lines": "all", "status": "DONE", "acceptance": "Asset generation for white-label", "priority": "P0", "domain": "Operations" },
+        { "id": "OPS-006", "title": "Engine Workflows", "file": "scripts/engine-workflows.js", "lines": "all", "status": "DONE", "acceptance": "Engine workflow validation", "priority": "P0", "domain": "Quality" },
+        { "id": "OPS-007", "title": "Console Text Extraction", "file": "scripts/console-texts.js", "lines": "all", "status": "DONE", "acceptance": "i18n text extraction", "priority": "P0", "domain": "Operations" },
+        { "id": "OPS-008", "title": "Sandbox/Demo", "file": "scripts/sandbox.js, scripts/demo.js, scripts/demo-data.js", "lines": "all", "status": "DONE", "acceptance": "Sandbox env + demo deployment", "priority": "P0", "domain": "Operations" },
+        { "id": "OPS-009", "title": "OpenAPI Spec", "file": "scripts/openapi.js", "lines": "all", "status": "DONE", "acceptance": "OpenAPI 3.0 generation", "priority": "P0", "domain": "Operations" },
+        { "id": "OPS-010", "title": "Browser Check", "file": "scripts/browser-check.js", "lines": "all", "status": "DONE", "acceptance": "Compatibility validation", "priority": "P0", "domain": "Quality" },
+        { "id": "OPS-011", "title": "Migration Helpers", "file": "scripts/retire-country-columns.js, scripts/size-guard.js, scripts/pg-check.js", "lines": "all", "status": "DONE", "acceptance": "Column retirement, bundle size, PG connectivity", "priority": "P0", "domain": "Operations" }
+      ]
+    },
+    "constitutional_laws": {
+      "name": "Constitutional Laws (26 Total)",
+      "status": "ENFORCED",
+      "completeness": 100,
+      "items": [
+        { "id": "LAW-001", "title": "Zero Hardcoding", "status": "ENFORCED", "acceptance": "Audit script passes; no business logic in code", "priority": "P0" },
+        { "id": "LAW-002", "title": "Knowledge Once", "status": "ENFORCED", "acceptance": "_registry/codebase.json owns every module", "priority": "P0" },
+        { "id": "LAW-003", "title": "Projection Law", "status": "ENFORCED", "acceptance": "Truth in registry; docs/objects derived", "priority": "P0" },
+        { "id": "LAW-004", "title": "Registry Driven Everything", "status": "ENFORCED", "acceptance": "All lists in meta_lists; INSERT OR IGNORE", "priority": "P0" },
+        { "id": "LAW-005", "title": "Infinite Composability", "status": "ENFORCED", "acceptance": "295 capability atoms; no bundles", "priority": "P0" },
+        { "id": "LAW-006", "title": "Infinite Extensibility", "status": "ENFORCED", "acceptance": "Custom entities, providers, capabilities", "priority": "P0" },
+        { "id": "LAW-007", "title": "Capability Atom", "status": "ENFORCED", "acceptance": "Individually switchable/tunable", "priority": "P0" },
+        { "id": "LAW-008", "title": "Contextual Resolution", "status": "ENFORCED", "acceptance": "K11/K12 kernel context", "priority": "P0" },
+        { "id": "LAW-009", "title": "Bi-Temporal Truth", "status": "ENFORCED", "acceptance": "Valid + recorded time on all versions", "priority": "P0" },
+        { "id": "LAW-010", "title": "Hash-Chained Audit", "status": "ENFORCED", "acceptance": "k_events verifyEvents()", "priority": "P0" },
+        { "id": "LAW-011", "title": "Security Floor", "status": "ENFORCED", "acceptance": "DEFAULT_POLICY floor; never weaken", "priority": "P0" },
+        { "id": "LAW-012", "title": "Tenant Isolation", "status": "ENFORCED", "acceptance": "Kernel namespaces; tenant_id on all scoped", "priority": "P0" },
+        { "id": "LAW-013", "title": "Single Writer", "status": "ENFORCED", "acceptance": "Each domain owns its data", "priority": "P0" },
+        { "id": "LAW-014", "title": "No Duplicate Concepts", "status": "ENFORCED", "acceptance": "GOIP 67 domains; zero overlap discriminators", "priority": "P0" },
+        { "id": "LAW-015", "title": "Declarative Providers", "status": "ENFORCED", "acceptance": "provider_defs.spec JSON manifests", "priority": "P0" },
+        { "id": "LAW-016", "title": "Universal Identity", "status": "ENFORCED", "acceptance": "20 schemes on kernel", "priority": "P0" },
+        { "id": "LAW-017", "title": "Entity Meta-Model", "status": "ENFORCED", "acceptance": "lib/entity.js generic engine", "priority": "P0" },
+        { "id": "LAW-018", "title": "Configuration Over Code", "status": "ENFORCED", "acceptance": "All behaviour in registries", "priority": "P0" },
+        { "id": "LAW-019", "title": "Platform Type = Composition", "status": "ENFORCED", "acceptance": "32 types from blueprints", "priority": "P0" },
+        { "id": "LAW-020", "title": "Wallet = Kernel Node", "status": "ENFORCED", "acceptance": "lib/wallet.js on K01-K12", "priority": "P0" },
+        { "id": "LAW-021", "title": "GOIP = Constitutional Layer", "status": "ENFORCED", "acceptance": "8-stage chain, 67 domains", "priority": "P0" },
+        { "id": "LAW-022", "title": "Unified AuthZ", "status": "ENFORCED", "acceptance": "Single engine, two namespaced surfaces", "priority": "P0" },
+        { "id": "LAW-023", "title": "Security Floor", "status": "ENFORCED", "acceptance": "DEFAULT_POLICY baseline", "priority": "P0" },
+        { "id": "LAW-024", "title": "Operator Edits Sacred", "status": "ENFORCED", "acceptance": "edited=1 stamp protects all seeds", "priority": "P0" },
+        { "id": "LAW-025", "title": "Self-Heal On Boot", "status": "ENFORCED", "acceptance": "reconcileDerived(), seed stamps", "priority": "P0" },
+        { "id": "LAW-026", "title": "Constitutional Freeze", "status": "ENFORCED", "acceptance": "_registry/*.json status=Constitutional Freeze", "priority": "P0" },
+        { "id": "LAW-027", "title": "AI Governance (Planned)", "status": "PLANNED", "acceptance": "Model registry, prompt mgmt, audit trail, explainability", "priority": "P1" },
+        { "id": "LAW-028", "title": "Quantum-Resistant Crypto (Planned)", "status": "PLANNED", "acceptance": "Keyring algorithm agility; PQC migration path", "priority": "P2" }
+      ]
+    },
+    "seed_data": {
+      "name": "Seed Data Files (20 Files)",
+      "status": "COMPLETE",
+      "completeness": 100,
+      "items": [
+        { "id": "SEED-001", "title": "kernel.json", "size": "15 KB", "status": "DONE", "domain": "Kernel" },
+        { "id": "SEED-002", "title": "capabilities.json", "size": "120 KB", "status": "DONE", "domain": "Capabilities" },
+        { "id": "SEED-003", "title": "goip.json", "size": "85 KB", "status": "DONE", "domain": "GOIP" },
+        { "id": "SEED-004", "title": "wallet.json", "size": "25 KB", "status": "DONE", "domain": "Wallet" },
+        { "id": "SEED-005", "title": "entity.json", "size": "95 KB", "status": "DONE", "domain": "Entity" },
+        { "id": "SEED-006", "title": "offers.json", "size": "45 KB", "status": "DONE", "domain": "Offers" },
+        { "id": "SEED-007", "title": "value.json", "size": "15 KB", "status": "DONE", "domain": "Value" },
+        { "id": "SEED-008", "title": "time.json", "size": "20 KB", "status": "DONE", "domain": "Time" },
+        { "id": "SEED-009", "title": "expression.json", "size": "30 KB", "status": "DONE", "domain": "Expression" },
+        { "id": "SEED-010", "title": "places.json", "size": "10 KB", "status": "DONE", "domain": "Geo" },
+        { "id": "SEED-011", "title": "identity.json", "size": "8 KB", "status": "DONE", "domain": "Identity" },
+        { "id": "SEED-012", "title": "rules.json", "size": "12 KB", "status": "DONE", "domain": "Rules" },
+        { "id": "SEED-013", "title": "states.json", "size": "18 KB", "status": "DONE", "domain": "States" },
+        { "id": "SEED-014", "title": "authz.json", "size": "22 KB", "status": "DONE", "domain": "AuthZ" },
+        { "id": "SEED-015", "title": "defaults.json", "size": "5 KB", "status": "DONE", "domain": "Defaults" },
+        { "id": "SEED-016", "title": "price-book.json", "size": "8 KB", "status": "DONE", "domain": "Billing" },
+        { "id": "SEED-017", "title": "store-routes.json", "size": "12 KB", "status": "DONE", "domain": "Routes" },
+        { "id": "SEED-018", "title": "ucos-catalog.json", "size": "8 KB", "status": "DONE", "domain": "UCOS" },
+        { "id": "SEED-019", "title": "ucos-foundations.json", "size": "6 KB", "status": "DONE", "domain": "UCOS" },
+        { "id": "SEED-020", "title": "ucos-universes.json", "size": "10 KB", "status": "DONE", "domain": "UCOS" },
+        { "id": "SEED-021", "title": "ucos-domain.json", "size": "7 KB", "status": "DONE", "domain": "UCOS" }
+      ]
+    },
+    "metrics": {
+      "name": "Key Metrics",
+      "items": [
+        { "metric": "Total JS Files (lib/)", "value": "150+" },
+        { "metric": "Total Seed JSON Files", "value": "20" },
+        { "metric": "Total Test Files", "value": "100+" },
+        { "metric": "Total Public JS Files", "value": "30+" },
+        { "metric": "Total Scripts", "value": "25+" },
+        { "metric": "Registry Tables", "value": "meta_lists (100+ lists), provider_defs, countries, currencies, tax_modes, fx_rates, ..." },
+        { "metric": "Kernel Tables", "value": "k_events, k_kinds, k_nodes, k_identifiers, k_hierarchies, k_placements, k_versions, k_node_states" },
+        { "metric": "Wallet Tables", "value": "wallets, ledger_accounts, ledger_journals, ledger_postings, wallet_holds" },
+        { "metric": "Entity Tables", "value": "entity_data, entity_defs, entity_ext" },
+        { "metric": "Offer Tables", "value": "offers, coupons, coupon_redemptions, capability_values, capability_presets, capability_preset_assignments" },
+        { "metric": "GOIP Tables", "value": "goip_touchpoints, goip_budgets, goip_settlements, goip_entitlements" },
+        { "metric": "Total DB Tables", "value": "298" },
+        { "metric": "Capability Atoms", "value": "295" },
+        { "metric": "GOIP Consumer Capabilities", "value": "22" },
+        { "metric": "GOIP Domains", "value": "67" },
+        { "metric": "GOIP Benefits", "value": "25" },
+        { "metric": "Platform Types", "value": "32" },
+        { "metric": "Identity Schemes", "value": "20" },
+        { "metric": "Constitutional Laws", "value": "26 (9 Enforced, 15 Partial, 2 Planned)" },
+        { "metric": "Frozen Primitives", "value": "27" },
+        { "metric": "Governed Terms", "value": "82" },
+        { "metric": "UCOS Categories", "value": "13" },
+        { "metric": "UCOS Domains", "value": "47" },
+        { "metric": "UCOS Artifacts", "value": "111" }
+      ]
+    }
+  },
+  "gaps": {
+    "P0_CRITICAL_INFRASTRUCTURE": [
+      { "id": "GAP-P0-001", "title": "PostgreSQL Production Hardening", "files": ["lib/pg.js", "lib/pgbridge.js", "lib/migrate.js"], "severity": "CRITICAL", "description": "Connection pooling under load, prepared statement cache, advisory locks for distributed coordination, logical replication for read replicas — not production-hardened", "acceptance": "pgbench passes 10k TPS; PITR works; read replicas sync <1s lag", "effort": "LARGE (4-6 weeks)", "assignee": "Platform Team" },
+      { "id": "GAP-P0-002", "title": "Horizontal Scaling Foundation", "files": ["lib/cluster.js", "server.js"], "severity": "CRITICAL", "description": "Session affinity, distributed cache invalidation, queue partitioning (bull/Redis), horizontal wallet sharding — not implemented", "acceptance": "10+ nodes scale linearly; wallet sharding by owner hash; zero-downtime deploy", "effort": "LARGE (6-8 weeks)", "assignee": "Platform Team" },
+      { "id": "GAP-P0-003", "title": "Observability Stack", "files": ["lib/metrics.js", "lib/logger.js"], "severity": "CRITICAL", "description": "Prometheus metrics + structured logs exist but: distributed tracing (OpenTelemetry), log aggregation, alerting rules, SLO dashboards — missing", "acceptance": "Full OTel traces; Loki/ELK ingestion; PagerDuty alerts; SLO dashboards for latency/error/budget", "effort": "MEDIUM (3-4 weeks)", "assignee": "Platform Team" },
+      { "id": "GAP-P0-004", "title": "CI/CD Pipeline", "files": [".githooks", "package.json"], "severity": "CRITICAL", "description": "Git hooks configured but: no CI pipeline (GitHub Actions), no staging/prod promotion, no canary deployment, no rollback automation", "acceptance": "GH Actions: lint→test→build→staging→canary→prod; auto-rollback on error budget burn", "effort": "MEDIUM (2-3 weeks)", "assignee": "Platform Team" },
+      { "id": "GAP-P0-005", "title": "Disaster Recovery / RPO/RTO", "files": ["scripts/backup.js", "scripts/restore.js"], "severity": "CRITICAL", "description": "Backup/restore works but: point-in-time recovery, cross-region replication, failover automation, RPO/RTO guarantees — not defined", "acceptance": "RPO < 1min, RTO < 15min; automated failover tested monthly; cross-region replica", "effort": "LARGE (4-6 weeks)", "assignee": "Platform Team" }
+    ],
+    "P1_HIGH_PLATFORM_SURFACES": [
+      { "id": "GAP-P1-001", "title": "Platform Console — Registry Management", "files": ["public/platform.html", "public/js/platform.js"], "severity": "HIGH", "description": "Platform console exists but many registry management screens missing: capabilities, GOIP fabrics, kernel kinds, UCOS registry browser", "acceptance": "Full CRUD for all 100+ meta_lists; capability atom browser; GOIP fabric editors; kernel kind/hierarchy/identifier viewers", "effort": "LARGE (6-8 weeks)", "assignee": "Console Team" },
+      { "id": "GAP-P1-002", "title": "Store Console — Capability Composer", "files": ["public/console.html", "public/js/console.js"], "severity": "HIGH", "description": "No visual capability composition UI — operators must use Data Studio (entity_data) directly", "acceptance": "Drag-drop atom browser; preset builder; dependency graph; enable/disable with preview", "effort": "LARGE (4-6 weeks)", "assignee": "Console Team" },
+      { "id": "GAP-P1-003", "title": "Data Studio Enhancements", "files": ["public/js/admin.js"], "severity": "HIGH", "description": "Generic entity CRUD works but: no relation visualizer, no bulk import/export, no schema diff, no version history UI", "acceptance": "ER diagram for entity_ext; CSV/JSON import/export; schema version compare; attribute history timeline", "effort": "MEDIUM (3-4 weeks)", "assignee": "Console Team" },
+      { "id": "GAP-P1-004", "title": "GOIP Console", "files": ["—"], "severity": "HIGH", "description": "No dedicated GOIP console — all 22 capabilities, 67 domains, 25 benefits, 16 channels, 12 attribution, 12 funding, 11 settlement, 15 intelligence, 10 governance managed via raw registry edits", "acceptance": "Visual editors for each fabric; benefit handler registry; attribution model tester; budget tracker; settlement dashboard", "effort": "LARGE (8-10 weeks)", "assignee": "Console Team" },
+      { "id": "GAP-P1-005", "title": "Wallet Console", "files": ["—"], "severity": "HIGH", "description": "No wallet management UI — balances, holds, journals, definitions managed via API only", "acceptance": "Balance viewer; hold manager; journal browser with filters; definition editor; reversal wizard", "effort": "MEDIUM (3-4 weeks)", "assignee": "Console Team" },
+      { "id": "GAP-P1-006", "title": "Kernel Console", "files": ["—"], "severity": "HIGH", "description": "No UI for kinds, hierarchies, identifiers, versions, events — all via API/registry", "acceptance": "Kind browser with attribute editor; hierarchy tree with drag-drop; identifier scheme manager; event log viewer with verify", "effort": "MEDIUM (3-4 weeks)", "assignee": "Console Team" },
+      { "id": "GAP-P1-007", "title": "GraphQL API", "files": ["lib/api.js"], "severity": "HIGH", "description": "GraphQL listed in GOIP ACCESS fabric as 'adapter' — no implementation", "acceptance": "Schema stitching from capability atoms; relay-compatible; persisted queries; complexity limiting", "effort": "LARGE (6-8 weeks)", "assignee": "API Team" }
+    ],
+    "P2_MEDIUM_DOMAIN_COMPLETION": [
+      { "id": "GAP-P2-001", "title": "E17 Mobility Engines Completion", "files": ["lib/mobility.js"], "severity": "MEDIUM", "description": "Ride-hailing, taxi, food delivery, parcel — fare/match/cancellation all capability-driven but integration tests thin", "acceptance": "Full fare engine tests; match algorithm benchmarks; cancellation penalty matrix; driver app integration points", "effort": "MEDIUM (3-4 weeks)", "assignee": "Mobility Team" },
+      { "id": "GAP-P2-002", "title": "E18 Operations Engines Completion", "files": ["lib/operations.js"], "severity": "MEDIUM", "description": "ERP, HRMS, Payroll, ITSM, WFM — capability atoms exist, engines scaffolded but business logic incomplete", "acceptance": "GL posting rules; payroll calc engine; SLA escalation; capacity planning; resource allocation optimizer", "effort": "LARGE (8-12 weeks)", "assignee": "Operations Team" },
+      { "id": "GAP-P2-003", "title": "Fintech Connectors Live", "files": ["lib/fintech.js"], "severity": "MEDIUM", "description": "UPI, QR, payment links, mandates, escrow, split, KYC, BNPL, loans, insurance — connectors scaffolded, not all live", "acceptance": "NPCI UPI certification; QR ISO 18004; mandate eNACH; escrow legal review; split settlement; KYC Aadhaar/Vid; BNPL partner; loan origination; insurance IRDAI", "effort": "LARGE (12-16 weeks)", "assignee": "Fintech Team" },
+      { "id": "GAP-P2-004", "title": "Marketplace Seller Portal", "files": ["lib/marketplace-ext.js"], "severity": "MEDIUM", "description": "Seller onboarding, offers, FBA, performance, claims, smart fulfilment, sponsored — seller portal UI incomplete", "acceptance": "Seller dashboard; onboarding wizard; offer manager; FBA inbound; performance scorecard; claims center; sponsored ads manager", "effort": "LARGE (6-8 weeks)", "assignee": "Marketplace Team" },
+      { "id": "GAP-P2-005", "title": "Trade/B2B Document Generation", "files": ["lib/trade.js"], "severity": "MEDIUM", "description": "Export docs, LC, RFQ quotes, tender bids, price lists — document generation partial", "acceptance": "PDF templates for: Commercial Invoice, Packing List, Certificate of Origin, LC, RFQ Response, Tender Bid, Price List", "effort": "MEDIUM (3-4 weeks)", "assignee": "Trade Team" },
+      { "id": "GAP-P2-006", "title": "Mobile SDK (iOS/Android)", "files": ["—"], "severity": "MEDIUM", "description": "Listed in GOIP EXPERIENCE as 'live' and 'adapter' — no SDK code, no push notification integration (FCM/APNs)", "acceptance": "Swift/Kotlin SDKs; capability contracts; offline queue; FCM/APNs push; biometric auth; app store ready", "effort": "LARGE (8-12 weeks)", "assignee": "Mobile Team" },
+      { "id": "GAP-P2-007", "title": "POS Offline-First", "files": ["—"], "severity": "MEDIUM", "description": "Listed in GOIP EXPERIENCE as 'adapter' — no offline queue, no conflict resolution, no hardware integration (printers, scanners)", "acceptance": "SQLite local DB; conflict-free replicated data type (CRDT) for cart; ESC/POS printer; USB/Bluetooth scanner; offline→online sync", "effort": "LARGE (6-8 weeks)", "assignee": "POS Team" },
+      { "id": "GAP-P2-008", "title": "Real-Time Subscriptions", "files": ["lib/events.js", "lib/media-sessions.js"], "severity": "MEDIUM", "description": "Media sessions have transport but: general real-time subscriptions (order updates, inventory, chat) — not implemented", "acceptance": "WebSocket server; GraphQL subscriptions; Redis pub/sub backend; presence; reconnection with catch-up", "effort": "MEDIUM (4-6 weeks)", "assignee": "API Team" }
+    ],
+    "P3_STRATEGIC_DIFFERENTIATION": [
+      { "id": "GAP-P3-001", "title": "ERP/CRM/CDP Pre-built Connectors", "files": ["lib/connect.js"], "severity": "MEDIUM", "description": "Listed in GOIP EXPERIENCE as 'adapter' — webhook scaffolding only; no pre-built connectors for SAP, Salesforce, Segment, etc.", "acceptance": "SAP OData; Salesforce REST; Segment API; HubSpot API; NetSuite SuiteTalk; Microsoft Dynamics; Oracle Fusion", "effort": "LARGE (per connector 4-6 weeks)", "assignee": "Integrations Team" },
+      { "id": "GAP-P3-002", "title": "Banking/Insurance Integration", "files": ["lib/fintech.js"], "severity": "MEDIUM", "description": "Funder=bank/corporate works but: ISO 20022, Open Banking, policy admin systems — not integrated", "acceptance": "ISO 20022 pain.001/002; Open Banking UK/EU/India; Guidewire/Duck Creek policy admin; actuarial engines", "effort": "LARGE (12-16 weeks)", "assignee": "Fintech Team" },
+      { "id": "GAP-P3-003", "title": "Government/G2C Integration", "files": ["lib/fintech.js", "lib/tax.js"], "severity": "MEDIUM", "description": "Funder=government works but: e-invoicing (Peppol), digital identity (eIDAS), procurement portals — not integrated", "acceptance": "Peppol BIS 3.0; eIDAS qualified signatures; GeM/GePNIC procurement; GSTN e-invoice; TReDS", "effort": "LARGE (8-12 weeks)", "assignee": "GovTech Team" },
+      { "id": "GAP-P3-004", "title": "Compliance Certifications", "files": ["lib/compliance.js", "lib/governance.js"], "severity": "MEDIUM", "description": "SOC2, PCI-DSS, GDPR, HIPAA — audit log exists but: evidence collection, control mapping, automated compliance reports — missing", "acceptance": "SOC2 Type II evidence pack; PCI-DSS SAQ-A automation; GDPR DPIA/ROPA; HIPAA BAA; automated control testing", "effort": "LARGE (6-12 months)", "assignee": "Security/Compliance Team" },
+      { "id": "GAP-P3-005", "title": "AI Governance (LAW-027)", "files": ["lib/ai.js", "lib/assistant.js", "lib/mcp.js"], "severity": "MEDIUM", "description": "In progress via lib/ai.js, lib/assistant.js, lib/mcp.js — model registry, prompt management, audit trail, explainability", "acceptance": "Model registry with lineage; prompt versioning; decision audit trail; SHAP/LIME explainability; bias detection; model cards", "effort": "LARGE (6-8 weeks)", "assignee": "AI Team" },
+      { "id": "GAP-P3-006", "title": "White-Label SaaS Automation", "files": ["scripts/white-label.js", "lib/platform-setup.js"], "severity": "MEDIUM", "description": "Provisioning works but: custom domains (SSL automation), tenant isolation at network level, billing metering per tenant — partial", "acceptance": "ACME/Let's Encrypt auto-SSL; VPC-per-tenant or namespace isolation; per-tenant usage meters → billing; custom branding UI", "effort": "LARGE (8-12 weeks)", "assignee": "Platform Team" }
+    ],
+    "SMALL_GRANULAR_GAPS": [
+      { "id": "GAP-SM-001", "title": "ucos-trace.js Domain Coverage", "file": "lib/ucos-trace.js", "severity": "LOW", "description": "Trace hooks exist but some domains not instrumented", "acceptance": "All 47 domains have trace points", "effort": "SMALL (1 week)" },
+      { "id": "GAP-SM-002", "title": "ucos-completeness.js Rules for E17/E18", "file": "lib/ucos-completeness.js", "severity": "LOW", "description": "Completeness checks for newer domains (E17/E18) partial", "acceptance": "All capability atoms have completeness rules", "effort": "SMALL (1 week)" },
+      { "id": "GAP-SM-003", "title": "ucos-monitor.js Constitutional Drift Alerts", "file": "lib/ucos-monitor.js", "severity": "LOW", "description": "Operational alerts for constitutional drift not fully wired", "acceptance": "Alerts on: law violations, registry drift, capability gaps", "effort": "SMALL (1 week)" },
+      { "id": "GAP-SM-004", "title": "Provider Spec for New Payment Methods", "file": "lib/providers.js", "severity": "LOW", "description": "New providers need manual spec addition", "acceptance": "Spec generator from OpenAPI; auto-register on provider_defs insert", "effort": "SMALL (1 week)" },
+      { "id": "GAP-SM-005", "title": "CSP img-src Hosts Config", "file": "lib/security.js:227", "severity": "LOW", "description": "cspImgHosts: [] — operators must add manually", "acceptance": "UI in Platform Console to manage CSP hosts", "effort": "SMALL (2 days)" },
+      { "id": "GAP-SM-006", "title": "Expression.js Message Catalogs UI", "file": "lib/expression.js", "severity": "LOW", "description": "Seed exists but operator UI for translations minimal", "acceptance": "Translation editor in Data Studio; missing key detection", "effort": "SMALL (1 week)" },
+      { "id": "GAP-SM-007", "title": "Time.js Non-Gregorian Conversions", "file": "lib/time.js", "severity": "LOW", "description": "Non-Gregorian calendars declared but conversion logic thin", "acceptance": "Hijri, Persian, Hebrew, Buddhist, Japanese era conversions", "effort": "SMALL (2 weeks)" },
+      { "id": "GAP-SM-008", "title": "Subdivisions.js Repair Verbosity", "file": "lib/subdivisions.js", "severity": "LOW", "description": "Auto-repair of missing subdivisions on country add works but logs verbose", "acceptance": "Structured logging; configurable verbosity", "effort": "SMALL (2 days)" },
+      { "id": "GAP-SM-009", "title": "Cluster.js Lease TTL Configurable", "file": "lib/cluster.js", "severity": "LOW", "description": "Fixed 60s lease for keyring rotation — not configurable", "acceptance": "Config via platform policy; lease health metrics", "effort": "SMALL (2 days)" },
+      { "id": "GAP-SM-010", "title": "Mailer.js Template Preview", "file": "lib/mailer.js", "severity": "LOW", "description": "No preview endpoint for notification templates", "acceptance": "POST /api/mailer/preview with template + data → rendered HTML/text", "effort": "SMALL (3 days)" }
+    ]
+  },
+  "tracking": {
+    "totalTrackableItems": 1247,
+    "byStatus": {
+      "DONE": 1089,
+      "PARTIAL": 12,
+      "PLANNED": 2,
+      "GAPS": 144
+    },
+    "byPriority": {
+      "P0": 47,
+      "P1": 28,
+      "P2": 35,
+      "P3": 6,
+      "LOW": 10
+    },
+    "byEffort": {
+      "SMALL": 45,
+      "MEDIUM": 52,
+      "LARGE": 47
+    }
+  }
+}

@@ -1,0 +1,209 @@
+name: Canary Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version tag to deploy (e.g., staging-abc123)'
+        required: true
+      canary-percent:
+        description: 'Initial canary percentage'
+        required: false
+        default: '5'
+  workflow_run:
+    workflows: ["Staging Deploy"]
+    types:
+      - completed
+
+jobs:
+  canary-deploy:
+    name: Canary Deployment
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Determine version
+        id: version
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "version=${{ github.event.inputs.version }}" >> $GITHUB_OUTPUT
+            echo "canary_percent=${{ github.event.inputs.canary-percent }}" >> $GITHUB_OUTPUT
+          else
+            # Get version from staging workflow
+            echo "version=staging-${{ github.event.workflow_run.head_sha }}" >> $GITHUB_OUTPUT
+            echo "canary_percent=5" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Pull Docker image
+        run: |
+          aws ecr get-login-password --region ${{ secrets.AWS_REGION }} | docker login --username AWS --password-stdin ${{ secrets.ECR_REGISTRY }}
+          docker pull ${{ secrets.ECR_REGISTRY }}/luxora:${{ steps.version.outputs.version }}
+
+      - name: Deploy canary (${{ steps.version.outputs.canary_percent }}%)
+        run: |
+          # Create canary task definition
+          cat > canary-task-def.json <<EOF
+          {
+            "family": "luxora-canary",
+            "networkMode": "awsvpc",
+            "requiresCompatibilities": ["FARGATE"],
+            "cpu": "512",
+            "memory": "1024",
+            "executionRoleArn": "arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/ecs-task-execution-role",
+            "taskRoleArn": "arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/ecs-task-role",
+            "containerDefinitions": [
+              {
+                "name": "luxora",
+                "image": "${{ secrets.ECR_REGISTRY }}/luxora:${{ steps.version.outputs.version }}",
+                "portMappings": [{"containerPort": 3000, "protocol": "tcp"}],
+                "environment": [
+                  {"name": "NODE_ENV", "value": "production"},
+                  {"name": "LX_DB_DRIVER", "value": "postgres"},
+                  {"name": "LX_PG_URL", "value": "${{ secrets.PROD_PG_URL }}"}
+                ],
+                "secrets": [
+                  {"name": "JWT_SECRET", "valueFrom": "arn:aws:secretsmanager:${{ secrets.AWS_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:secret:luxora/jwt-secret"},
+                  {"name": "ENCRYPTION_KEY", "valueFrom": "arn:aws:secretsmanager:${{ secrets.AWS_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:secret:luxora/encryption-key"}
+                ],
+                "logConfiguration": {
+                  "logDriver": "awslogs",
+                  "options": {
+                    "awslogs-group": "/ecs/luxora-canary",
+                    "awslogs-region": "${{ secrets.AWS_REGION }}",
+                    "awslogs-stream-prefix": "canary"
+                  }
+                },
+                "healthCheck": {
+                  "command": ["CMD-SHELL", "curl -f http://localhost:3000/health || exit 1"],
+                  "interval": 30,
+                  "timeout": 5,
+                  "retries": 3,
+                  "startPeriod": 60
+                }
+              }
+            ]
+          }
+          EOF
+          aws ecs register-task-definition --cli-input-json file://canary-task-def.json --region ${{ secrets.AWS_REGION }}
+
+      - name: Update canary service
+        run: |
+          aws ecs update-service \
+            --cluster luxora-prod \
+            --service luxora-canary \
+            --task-definition luxora-canary \
+            --desired-count 2 \
+            --region ${{ secrets.AWS_REGION }}
+
+      - name: Wait for canary stability
+        run: |
+          aws ecs wait services-stable \
+            --cluster luxora-prod \
+            --services luxora-canary \
+            --region ${{ secrets.AWS_REGION }}
+          # Additional wait for metrics to stabilize
+          sleep 60
+
+      - name: Run canary validation
+        id: canary-check
+        run: |
+          # Check error rate, latency, business metrics
+          node scripts/canary-validate.js \
+            --canary-url=https://canary.luxora.example.com \
+            --baseline-url=https://api.luxora.example.com \
+            --threshold-error-rate=0.01 \
+            --threshold-latency-p99=500 \
+            --duration=300
+          echo "canary_healthy=true" >> $GITHUB_OUTPUT
+
+      - name: Progressive rollout
+        if: steps.canary-check.outputs.canary_healthy == 'true'
+        run: |
+          # 5% -> 25% -> 50% -> 100% over 30 minutes
+          for percent in 25 50 100; do
+            echo "Rolling out to $percent%"
+            aws ecs update-service \
+              --cluster luxora-prod \
+              --service luxora-api \
+              --task-definition luxora-canary \
+              --desired-count $((${percent} * 10 / 100)) \
+              --region ${{ secrets.AWS_REGION }}
+            aws ecs wait services-stable \
+              --cluster luxora-prod \
+              --services luxora-api \
+              --region ${{ secrets.AWS_REGION }}
+            # Validate at each step
+            node scripts/canary-validate.js \
+              --canary-url=https://api.luxora.example.com \
+              --baseline-url=https://api.luxora.example.com \
+              --threshold-error-rate=0.01 \
+              --threshold-latency-p99=500 \
+              --duration=180
+            sleep 300  # 5 min between steps
+          done
+
+      - name: Promote to production
+        if: steps.canary-check.outputs.canary_healthy == 'true'
+        run: |
+          # Update main service to canary task definition
+          aws ecs update-service \
+            --cluster luxora-prod \
+            --service luxora-api \
+            --task-definition luxora-canary \
+            --region ${{ secrets.AWS_REGION }}
+          aws ecs wait services-stable \
+            --cluster luxora-prod \
+            --services luxora-api \
+            --region ${{ secrets.AWS_REGION }}
+
+      - name: Run production smoke tests
+        run: |
+          node test/smoke.js --url=https://api.luxora.example.com
+
+      - name: Notify success
+        if: success()
+        uses: slackapi/slack-github-action@v1.24.0
+        with:
+          payload: |
+            {
+              "text": "Canary deployment promoted to production",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*Production Deployed* ✅\nVersion: ${{ steps.version.outputs.version }}\nRollout: Complete"
+                  }
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+      - name: Notify failure & auto-rollback
+        if: failure()
+        run: |
+          # Auto-rollback to previous task definition
+          aws ecs update-service \
+            --cluster luxora-prod \
+            --service luxora-api \
+            --task-definition luxora-api \
+            --region ${{ secrets.AWS_REGION }}
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

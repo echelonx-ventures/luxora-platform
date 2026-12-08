@@ -424,7 +424,7 @@ async function renderStructure() {
   let inspector = "";
   if (sel) {
     let resolved = null;
-    try { resolved = await api(`/tenancy/resolve/${sel.id}?key=${encodeURIComponent(tnKey)}`); } catch (e) { }
+    try { resolved = await api(`/tenancy/resolve/${sel.id}?key=${encodeURIComponent(tnKey)}`); } catch (e) { console.error("[tolerated failure] js/admin/stores.js", e); }
     const chain = (resolved && resolved.chain) || [];
     inspector = `<div class="p-panel" style="margin-top:16px">
       <div class="p-head"><b>${TN_ICON[sel.kind] || "▪️"} ${esc(sel.name)}</b><span class="p-sub">configuration cascade — deepest wins</span></div>

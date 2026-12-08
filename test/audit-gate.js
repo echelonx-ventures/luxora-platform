@@ -134,12 +134,17 @@ if (process.argv.includes("--sql-only")) { sqlGuard(); console.log(`\n${passed} 
    file's count grows, so the total can only fall. */
 const SWALLOW = [
   ["empty catch", /catch\s*(?:\([^)]*\))?\s*\{\s*\}/g],
-  ["catch with only a comment", /catch\s*(?:\([^)]*\))?\s*\{\s*(?:\/\*[\s\S]*?\*\/|\/\/[^\n]*)\s*\}/g],
-  ["catch that returns a default", /catch\s*\([^)]*\)\s*\{\s*return\b[^;{}]*;?\s*\}/g],
+  ["catch with only a comment", /catch\s*(?:\([^)]*\))?\s*\{\s*(?:\/\*(?:(?!\*\/)[\s\S])*\*\/|\/\/[^\n]*)\s*\}/g],
+  ["catch that returns a default", /catch\s*\([^)]*\)\s*\{\s*return\b(?:[^;{}]|\{\s*\}|\[\s*\])*;?\s*\}/g],
+  ["catch that skips on", /catch\s*(?:\([^)]*\))?\s*\{\s*(?:continue|break);?\s*\}/g],
+  ["catch that re-raises only some errors", /catch\s*\((\w+)\)\s*\{\s*if\s*\((?:[^()]|\([^()]*\))*\)\s*throw\s+\1;?\s*\}/g],
+  ["catch that only assigns a default", /catch\s*\((\w+)\)\s*\{\s*(?:[\w.$\[\]"']+\s*=\s*(?:[^;{}]|\{\s*\}|\[\s*\])+;\s*)+\}/g],
   [".catch that discards", /\.catch\(\s*\(\s*\w*\s*\)\s*=>\s*(?:\{\s*\}|null|undefined|void 0|false)\s*\)/g]
 ];
 const REPORTERS = /^(bad|fail|toast|reject|onError|notFound|deny|refuse|json\(res)\b/;
 function surfaces(text) {
+  const a = /^catch\s*\((\w+)\)\s*\{\s*((?:[\w.$\[\]"']+\s*=\s*(?:[^;{}]|\{\s*\}|\[\s*\])+;\s*)+)\}$/.exec(text);
+  if (a) return new RegExp("\\b" + a[1] + "\\b").test(a[2]);
   const m = /^catch\s*\((\w+)\)\s*\{\s*return\s+([\s\S]*?);?\s*\}$/.exec(text);
   if (!m) return false;
   return new RegExp("\\b" + m[1] + "\\b").test(m[2]) || REPORTERS.test(m[2].trim());

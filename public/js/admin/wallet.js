@@ -33,7 +33,7 @@ function wireWallets() {
   $$("[data-wal-conf]").forEach(x => x.onclick = () => {
     const name = prompt("Which setting? (overdraft, max_balance, max_per_owner, hold_minutes, classes, operations, openable)"); if (!name) return;
     const raw = prompt("Its value for this store"); if (raw == null) return;
-    let value; try { value = JSON.parse(raw); } catch (e) { value = raw; }
+    let value; try { value = JSON.parse(raw); } catch (e) { console.error("[tolerated failure] js/admin/wallet.js", e); value = raw; }
     postAndRender("/admin/wallet-definitions/" + encodeURIComponent(x.dataset.walConf), { settings: { [name.trim()]: value } }, "POST", "Configured for this store");
   });
   $$("[data-wal-adjust]").forEach(x => x.onclick = () => {

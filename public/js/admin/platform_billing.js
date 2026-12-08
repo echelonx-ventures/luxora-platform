@@ -7,7 +7,7 @@ async function vBilling() {
   const [b, own] = await Promise.all([api("/admin/billing"), api("/modules")]);
   const canPay = !!(own.gates || {})["billing.self_pay"];
   let gws = [];
-  if (canPay) { try { gws = (await api("/providers")).gateways; } catch (e) { } }
+  if (canPay) { try { gws = (await api("/providers")).gateways; } catch (e) { console.error("[tolerated failure] js/admin/platform_billing.js", e); } }
   return `
   <div class="p-cards">
     <div class="p-stat"><em>Plan</em><b>${esc(b.subscription ? b.subscription.plan : "—")}</b><small>${b.subscription ? money(b.subscription.price_month) + "/mo · " + esc(b.subscription.status) : ""}</small></div>
@@ -21,7 +21,7 @@ async function vBilling() {
 /* what the store pays for what it can get, why, what it has taken, and add-ons it can buy */
 const pbTerms = t => !t || t.model === "free" ? "Free" : t.model === "one_time" ? money(t.amount) + " once" : t.model === "recurring" ? money(t.amount) + " / " + (t.interval || "month") + (t.trial_days ? " · " + t.trial_days + "-day trial" : "") : money(t.amount) + " per " + (t.unit || "unit");
 async function vPricing() {
-  let pr; try { pr = await api("/admin/billing/pricing"); } catch (e) { return ""; }
+  let pr; try { pr = await api("/admin/billing/pricing"); } catch (e) { console.error("[tolerated failure] js/admin/platform_billing.js", e); return ""; }
   const taken = pr.billed.filter(b => b.status !== "ended");
   return `<div class="p-panel"><h2>What you pay for ${pr.settings.mode === "free" ? '<span class="badge active">free billing</span>' : ""}</h2>
     <table class="p-table"><thead><tr><th>Item</th><th>Price</th><th>Status</th><th>Next</th></tr></thead><tbody>${taken.map(b => `<tr><td>${esc(b.name)}${b.units > 1 ? " × " + b.units : ""}</td><td>${esc(pbTerms(b))}</td><td><span class="badge ${esc(b.status)}">${esc(b.status)}</span></td><td class="p-tag">${esc(b.period_end || "")}</td></tr>`).join("") || '<tr><td colspan="4" class="p-empty">Nothing billed yet</td></tr>'}</tbody></table>

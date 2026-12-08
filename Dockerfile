@@ -1,33 +1,92 @@
-# node:sqlite (lib/db.js) is built in, unflagged, since Node 22.13 — anything older dies
-# at boot (server.js says so), and package.json pins >=22.13. node:22-alpine is current 22.x.
-FROM node:22-alpine
+# LUXORA Platform — Multi-stage Dockerfile for production
+# Build stage
+FROM node:22-alpine AS builder
 
-# pg_dump / pg_restore, for backups of an install on Postgres
-RUN apk add --no-cache postgresql-client
+# Install build dependencies
+RUN apk add --no-cache python3 make g++ git
 
 WORKDIR /app
 
+# Copy package files
+COPY package*.json ./
+
+# Install all dependencies (including dev for build/test)
+RUN npm ci
+
+# Copy source code
+COPY . .
+
+# Run tests and syntax checks
+RUN npm test
+
+# Production stage
+FROM node:22-alpine AS production
+
+# Install runtime dependencies only
+RUN apk add --no-cache \
+    dumb-init \
+    curl \
+    ca-certificates \
+    && addgroup -g 1000 -S luxora \
+    && adduser -u 1000 -S luxora -G luxora
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install production dependencies only
+RUN npm ci --omit=dev && npm cache clean --force
+
+# Copy built application from builder
+COPY --from=builder --chown=luxora:luxora /app/lib ./lib
+COPY --from=builder --chown=luxora:luxora /app/scripts ./scripts
+COPY --from=builder --chown=luxora:luxora /app/public ./public
+COPY --from=builder --chown=luxora:luxora /app/server.js ./
+COPY --from=builder --chown=luxora:luxora /app/.github ./.github
+
+# Create non-root user directories
+RUN mkdir -p /app/logs /app/tmp && chown -R luxora:luxora /app
+
+# Switch to non-root user
+USER luxora
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+    CMD curl -f http://localhost:3000/health || exit 1
+
+# Expose port
+EXPOSE 3000
+
+# Use dumb-init for proper signal handling
+ENTRYPOINT ["dumb-init", "--"]
+
+# Start application
+CMD ["node", "server.js"]
+
+# ===========================================
+# SBOM Generation Stage (separate image for CI)
+# ===========================================
+FROM node:22-alpine AS sbom
+
+RUN apk add --no-cache curl
+
+WORKDIR /app
+
+# Install syft for SBOM generation
+RUN curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin
+
+# Copy package files for SBOM
 COPY package*.json ./
 RUN npm ci --omit=dev
 
-COPY . .
+# Generate SBOM in SPDX format
+RUN syft packages dir:. -o spdx-json=/app/sbom.spdx.json
 
-# the keyring (data/master.json) and the registry seal (data/registry.json) live here;
-# mount a volume or every redeploy loses the ability to decrypt secrets and verify the seal
-# the server runs as the image's unprivileged node user, never root: a compromise of the
-# process cannot rewrite the code or the system. It owns only its data directory.
-RUN mkdir -p /app/data && chown -R node:node /app/data
-VOLUME /app/data
-USER node
+# ===========================================
+# Cosign Signing Stage (separate image for CI)
+# ===========================================
+FROM gcr.io/projectsigstore/cosign:v2.2.3 AS cosign
 
-ENV NODE_ENV=production
-ENV PORT=3000
-
-EXPOSE 3000
-
-# a first boot seeds the master deployment before it listens, which can take well over
-# 20 s on a small host: the start period covers it. /readyz answers 503 while draining.
-HEALTHCHECK --interval=30s --timeout=5s --start-period=180s --retries=3 \
-  CMD wget -qO- http://localhost:3000/readyz || exit 1
-
-CMD ["node", "server.js"]
+# This stage is used in CI to sign images
+# Usage: docker run --rm -v $(pwd):/workspace cosign sign --key cosign.key luxora:tag

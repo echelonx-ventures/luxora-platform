@@ -1,0 +1,95 @@
+{
+  "dashboard": {
+    "title": "LUXORA - Entity SLO Dashboard",
+    "tags": ["luxora", "entity", "slo"],
+    "timezone": "utc",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Entity Operation Latency (p50/p95/p99)",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "histogram_quantile(0.50, sum(rate(entity_op_duration_seconds_bucket{job=\"luxora\"}[5m])) by (le, operation, kind))", "legendFormat": "p50 {{operation}}.{{kind}}"},
+          {"expr": "histogram_quantile(0.95, sum(rate(entity_op_duration_seconds_bucket{job=\"luxora\"}[5m])) by (le, operation, kind))", "legendFormat": "p95 {{operation}}.{{kind}}"},
+          {"expr": "histogram_quantile(0.99, sum(rate(entity_op_duration_seconds_bucket{job=\"luxora\"}[5m])) by (le, operation, kind))", "legendFormat": "p99 {{operation}}.{{kind}}"}
+        ],
+        "yAxes": [{"format": "s", "label": "Duration"}],
+        "thresholds": [{"value": 0.2, "colorMode": "critical", "label": "SLO: 200ms"}]
+      },
+      {
+        "id": 2,
+        "title": "Entity Operation Volume",
+        "type": "graph",
+        "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "sum(rate(entity_ops_total{job=\"luxora\",result=\"success\"}[5m])) by (operation, kind)", "legendFormat": "{{operation}}.{{kind}}"}
+        ],
+        "yAxes": [{"format": "short", "label": "Ops/min"}]
+      },
+      {
+        "id": 3,
+        "title": "Entity Error Rate",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "sum(rate(entity_ops_total{job=\"luxora\",result=\"error\"}[5m])) by (operation, kind) / sum(rate(entity_ops_total{job=\"luxora\"}[5m])) by (operation, kind)", "legendFormat": "{{operation}}.{{kind}}"}
+        ],
+        "yAxes": [{"format": "percentunit", "label": "Error Rate"}],
+        "thresholds": [{"value": 0.01, "colorMode": "critical", "label": "SLO: 1%"}]
+      },
+      {
+        "id": 4,
+        "title": "Entity Cache Hit Rate",
+        "type": "stat",
+        "gridPos": {"x": 12, "y": 8, "w": 6, "h": 8},
+        "targets": [
+          {"expr": "sum(rate(entity_cache_hits_total{job=\"luxora\"}[5m])) / (sum(rate(entity_cache_hits_total{job=\"luxora\"}[5m])) + sum(rate(entity_cache_misses_total{job=\"luxora\"}[5m])))", "legendFormat": "Cache Hit Rate"}
+        ],
+        "fieldConfig": {"defaults": {"unit": "percentunit", "thresholds": {"mode": "absolute", "steps": [{"value": 0.90, "color": "green"}, {"value": 0.70, "color": "yellow"}, {"value": 0, "color": "red"}]}}}
+      },
+      {
+        "id": 5,
+        "title": "Entity Identity Resolution Latency",
+        "type": "graph",
+        "gridPos": {"x": 18, "y": 8, "w": 6, "h": 8},
+        "targets": [
+          {"expr": "histogram_quantile(0.99, sum(rate(entity_identity_resolve_duration_seconds_bucket{job=\"luxora\"}[5m])) by (le, scheme))", "legendFormat": "p99 {{scheme}}"}
+        ],
+        "yAxes": [{"format": "s", "label": "Resolution Duration"}],
+        "thresholds": [{"value": 0.05, "colorMode": "critical", "label": "SLO: 50ms"}]
+      },
+      {
+        "id": 6,
+        "title": "Entity Attribute EAV Operations",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 16, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "sum(rate(entity_eav_ops_total{job=\"luxora\"}[5m])) by (operation, attribute_type)", "legendFormat": "{{operation}}.{{attribute_type}}"}
+        ],
+        "yAxes": [{"format": "short", "label": "EAV Ops/min"}]
+      },
+      {
+        "id": 7,
+        "title": "Entity Version Conflicts",
+        "type": "graph",
+        "gridPos": {"x": 12, "y": 16, "w": 6, "h": 8},
+        "targets": [
+          {"expr": "sum(rate(entity_version_conflicts_total{job=\"luxora\"}[5m])) by (kind)", "legendFormat": "{{kind}}"}
+        ],
+        "yAxes": [{"format": "short", "label": "Conflicts/min"}]
+      },
+      {
+        "id": 8,
+        "title": "Entity Store Count by Kind",
+        "type": "table",
+        "gridPos": {"x": 18, "y": 16, "w": 6, "h": 8},
+        "targets": [
+          {"expr": "entity_count_by_kind{job=\"luxora\"}", "legendFormat": "{{kind}}", "format": "short"}
+        ]
+      }
+    ],
+    "time": {"from": "now-1h", "to": "now"},
+    "refresh": "30s"
+  }
+}

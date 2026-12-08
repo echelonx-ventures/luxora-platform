@@ -29,7 +29,7 @@ if (staged) {
 } else {
   for (const f of git(["ls-files", "-z"]).split("\0").filter(Boolean)) {
     let size = 0;
-    try { size = fs.statSync(path.join(root, f)).size; } catch (e) { continue; }
+    try { size = fs.statSync(path.join(root, f)).size; } catch (e) { require("../lib/logger.js").failed("scripts/size-guard.js", e); continue; }
     if (size >= LIMIT) over.push([f, size]);
   }
 }

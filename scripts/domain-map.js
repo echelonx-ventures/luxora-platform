@@ -17,7 +17,7 @@ function registryLists() {
   const out = new Set(Object.keys(J("lib/seed/parity-registries.json").REG));
   const dir = path.join(ROOT, "lib/seed");
   for (const f of fs.readdirSync(dir).filter(x => x.endsWith(".json"))) {
-    let d; try { d = J("lib/seed/" + f); } catch (e) { continue; }
+    let d; try { d = J("lib/seed/" + f); } catch (e) { require("../lib/logger.js").failed("scripts/domain-map.js", e); continue; }
     for (const k of Object.keys(d.REGISTRIES || {})) out.add(k);
   }
   return [...out];

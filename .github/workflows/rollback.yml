@@ -1,0 +1,184 @@
+name: Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version tag to rollback to (e.g., staging-abc123 or production-v1.2.3)'
+        required: true
+      reason:
+        description: 'Reason for rollback'
+        required: true
+      environment:
+        description: 'Environment to rollback'
+        required: true
+        type: choice
+        options: [staging, production]
+        default: production
+
+jobs:
+  rollback:
+    name: Rollback Deployment
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Validate version exists
+        run: |
+          aws ecr describe-images \
+            --repository-name luxora \
+            --image-ids imageTag=${{ github.event.inputs.version }} \
+            --region ${{ secrets.AWS_REGION }} || exit 1
+
+      - name: Get current task definition
+        id: current-td
+        run: |
+          if [ "${{ github.event.inputs.environment }}" = "production" ]; then
+            SERVICE=luxora-api
+            CLUSTER=luxora-prod
+          else
+            SERVICE=luxora-api
+            CLUSTER=luxora-staging
+          fi
+          TD_ARN=$(aws ecs describe-services --cluster $CLUSTER --services $SERVICE --region ${{ secrets.AWS_REGION }} --query 'services[0].taskDefinition' --output text)
+          echo "task_definition=$TD_ARN" >> $GITHUB_OUTPUT
+
+      - name: Create rollback task definition
+        id: rollback-td
+        run: |
+          # Create new task definition pointing to rollback version
+          cat > rollback-task-def.json <<EOF
+          {
+            "family": "luxora-${{ github.event.inputs.environment }}-rollback",
+            "networkMode": "awsvpc",
+            "requiresCompatibilities": ["FARGATE"],
+            "cpu": "512",
+            "memory": "1024",
+            "executionRoleArn": "arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/ecs-task-execution-role",
+            "taskRoleArn": "arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/ecs-task-role",
+            "containerDefinitions": [
+              {
+                "name": "luxora",
+                "image": "${{ secrets.ECR_REGISTRY }}/luxora:${{ github.event.inputs.version }}",
+                "portMappings": [{"containerPort": 3000, "protocol": "tcp"}],
+                "environment": [
+                  {"name": "NODE_ENV", "value": "production"},
+                  {"name": "LX_DB_DRIVER", "value": "postgres"},
+                  {"name": "LX_PG_URL", "value": "${{ secrets.PROD_PG_URL }}"}
+                ],
+                "secrets": [
+                  {"name": "JWT_SECRET", "valueFrom": "arn:aws:secretsmanager:${{ secrets.AWS_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:secret:luxora/jwt-secret"},
+                  {"name": "ENCRYPTION_KEY", "valueFrom": "arn:aws:secretsmanager:${{ secrets.AWS_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:secret:luxora/encryption-key"}
+                ],
+                "logConfiguration": {
+                  "logDriver": "awslogs",
+                  "options": {
+                    "awslogs-group": "/ecs/luxora-${{ github.event.inputs.environment }}",
+                    "awslogs-region": "${{ secrets.AWS_REGION }}",
+                    "awslogs-stream-prefix": "rollback"
+                  }
+                },
+                "healthCheck": {
+                  "command": ["CMD-SHELL", "curl -f http://localhost:3000/health || exit 1"],
+                  "interval": 30,
+                  "timeout": 5,
+                  "retries": 3,
+                  "startPeriod": 60
+                }
+              }
+            ]
+          }
+          EOF
+          NEW_TD=$(aws ecs register-task-definition --cli-input-json file://rollback-task-def.json --region ${{ secrets.AWS_REGION }} --query 'taskDefinition.taskDefinitionArn' --output text)
+          echo "task_definition=$NEW_TD" >> $GITHUB_OUTPUT
+
+      - name: Deploy rollback
+        run: |
+          if [ "${{ github.event.inputs.environment }}" = "production" ]; then
+            SERVICE=luxora-api
+            CLUSTER=luxora-prod
+          else
+            SERVICE=luxora-api
+            CLUSTER=luxora-staging
+          fi
+          aws ecs update-service \
+            --cluster $CLUSTER \
+            --service $SERVICE \
+            --task-definition ${{ steps.rollback-td.outputs.task_definition }} \
+            --region ${{ secrets.AWS_REGION }}
+
+      - name: Wait for rollback
+        run: |
+          if [ "${{ github.event.inputs.environment }}" = "production" ]; then
+            SERVICE=luxora-api
+            CLUSTER=luxora-prod
+          else
+            SERVICE=luxora-api
+            CLUSTER=luxora-staging
+          fi
+          aws ecs wait services-stable \
+            --cluster $CLUSTER \
+            --services $SERVICE \
+            --region ${{ secrets.AWS_REGION }}
+
+      - name: Verify rollback
+        run: |
+          if [ "${{ github.event.inputs.environment }}" = "production" ]; then
+            URL=https://api.luxora.example.com
+          else
+            URL=https://staging.luxora.example.com
+          fi
+          node test/smoke.js --url=$URL
+
+      - name: Notify rollback complete
+        if: success()
+        uses: slackapi/slack-github-action@v1.24.0
+        with:
+          payload: |
+            {
+              "text": "Rollback completed",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*Rollback Complete* 🔄\nEnvironment: ${{ github.event.inputs.environment }}\nRolled back to: ${{ github.event.inputs.version }}\nReason: ${{ github.event.inputs.reason }}\nTriggered by: ${{ github.actor }}"
+                  }
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+      - name: Notify rollback failed
+        if: failure()
+        uses: slackapi/slack-github-action@v1.24.0
+        with:
+          payload: |
+            {
+              "text": "Rollback FAILED - MANUAL INTERVENTION REQUIRED",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*Rollback Failed* 🚨\nEnvironment: ${{ github.event.inputs.environment }}\nTarget version: ${{ github.event.inputs.version }}\n<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View run>"
+                  }
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

@@ -53,11 +53,11 @@ if (require.main === module) {
   process.env.LX_QUIET = "1";
   const log = console.log; console.log = () => { }; // the boot's own messages are not the snapshot
   require("../lib/db.js");
-  try { require("../lib/registry.js"); } catch (e) { }
+  try { require("../lib/registry.js"); } catch (e) { require("../lib/logger.js").failed("scripts/schema-dump.js", e); }
   for (const [f, fn] of OWN_TABLES) { const m = require("../lib/" + f); if (typeof m[fn] !== "function") throw new Error("lib/" + f + " no longer exports " + fn); m[fn](); }
   console.log = log;
   const out = render(rowsOf(tmp));
-  for (const s of ["", "-wal", "-shm"]) { try { fs.rmSync(tmp + s, { force: true }); } catch (e) { } }
+  for (const s of ["", "-wal", "-shm"]) { try { fs.rmSync(tmp + s, { force: true }); } catch (e) { require("../lib/logger.js").failed("scripts/schema-dump.js", e); } }
   /* exit only once stdout has drained: a pipe is written asynchronously, and exiting at once would
      cut the snapshot off at the pipe's buffer */
   if (process.argv.includes("--print")) process.stdout.write(out, () => process.exit(0));

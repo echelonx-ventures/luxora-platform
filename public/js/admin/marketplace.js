@@ -6,7 +6,7 @@
 async function vMarketplace() {
   const [ads, m, rank] = await Promise.all([api("/marketplace/ads", {}), api("/admin/marketplace/metrics", {}), api("/marketplace/rank", { surface: "search", slots: 3 })]);
   const byM = {}; (ads.ads || []).forEach(a => byM[a.bid_model] = (byM[a.bid_model] || 0) + 1);
-  const tgt = a => { let t = {}; try { t = JSON.parse(a.target || "{}"); } catch (e) { } return [t.product_id ? "<code>" + esc(t.product_id) + "</code>" : "", (t.keywords || []).map(k => '<span class="a-chip">' + esc(k) + "</span>").join(" "), t.surface ? esc(t.surface) : ""].filter(Boolean).join(" · ") || "—"; };
+  const tgt = a => { let t = {}; try { t = JSON.parse(a.target || "{}"); } catch (e) { console.error("[tolerated failure] js/admin/marketplace.js", e); } return [t.product_id ? "<code>" + esc(t.product_id) + "</code>" : "", (t.keywords || []).map(k => '<span class="a-chip">' + esc(k) + "</span>").join(" "), t.surface ? esc(t.surface) : ""].filter(Boolean).join(" · ") || "—"; };
   return `<div class="a-head"><h2>📣 Marketplace &amp; Ads</h2><p class="a-sub">Ad inventory · GSP bidding · impression/click ledger · last-click attribution · seller KPIs · take-rate settlement. Bid models / attribution models / surfaces in Data Studio: <code>mktBidModels</code>, <code>mktAttribution</code>, <code>mktSurfaces</code>. Sponsored products in search, the reserve price, budgets and schedules are the <code>sponsored_ads</code> capability's.</p></div>
   <div class="a-card"><h3>New sponsored product</h3>
     <div class="p-form"><div class="row"><label><span>Name *</span><input id="adName"></label><label><span>Product id *</span><input id="adProd"></label><label><span>Seller id</span><input id="adSeller"></label></div>

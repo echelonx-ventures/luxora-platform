@@ -1,0 +1,125 @@
+name: Staging Deploy
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types:
+      - completed
+    branches: [main, develop]
+
+jobs:
+  deploy-staging:
+    name: Deploy to Staging
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_branch }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Install dependencies
+        run: npm ci --production=false
+
+      - name: Run database migrations
+        env:
+          LX_PG_URL: ${{ secrets.STAGING_PG_URL }}
+          LX_DB_DRIVER: postgres
+        run: |
+          node -e "
+            const migrate = require('./lib/migrate.js');
+            const stmts = migrate.plan();
+            console.log('Migration plan:', migrate.summary(stmts));
+            migrate.apply(stmts, { connectionString: process.env.LX_PG_URL }, (done, total) => {
+              console.log(\`Progress: \${done}/\${total}\`);
+            }).then(r => {
+              console.log('Migration result:', r);
+              if (r.failed.length) process.exit(1);
+            }).catch(e => { console.error(e); process.exit(1); });
+          "
+
+      - name: Build Docker image
+        run: |
+          docker build -t luxora:staging-${{ github.sha }} .
+          docker tag luxora:staging-${{ github.sha }} ${{ secrets.ECR_REGISTRY }}/luxora:staging-${{ github.sha }}
+
+      - name: Push to ECR
+        run: |
+          aws ecr get-login-password --region ${{ secrets.AWS_REGION }} | docker login --username AWS --password-stdin ${{ secrets.ECR_REGISTRY }}
+          docker push ${{ secrets.ECR_REGISTRY }}/luxora:staging-${{ github.sha }}
+
+      - name: Deploy to ECS (staging)
+        run: |
+          aws ecs update-service \
+            --cluster luxora-staging \
+            --service luxora-api \
+            --force-new-deployment \
+            --region ${{ secrets.AWS_REGION }}
+
+      - name: Wait for deployment
+        run: |
+          aws ecs wait services-stable \
+            --cluster luxora-staging \
+            --services luxora-api \
+            --region ${{ secrets.AWS_REGION }}
+
+      - name: Run integration tests
+        env:
+          STAGING_URL: https://staging.luxora.example.com
+        run: |
+          # Wait for service to be ready
+          sleep 30
+          # Run smoke tests
+          node test/smoke.js --url=$STAGING_URL
+
+      - name: Notify on success
+        if: success()
+        uses: slackapi/slack-github-action@v1.24.0
+        with:
+          payload: |
+            {
+              "text": "Staging deployed successfully",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*Staging Deployed* ✅\nCommit: ${{ github.sha }}\nURL: https://staging.luxora.example.com"
+                  }
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+      - name: Notify on failure
+        if: failure()
+        uses: slackapi/slack-github-action@v1.24.0
+        with:
+          payload: |
+            {
+              "text": "Staging deployment failed",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*Staging Deploy Failed* ❌\nCommit: ${{ github.sha }}\n<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View run>"
+                  }
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

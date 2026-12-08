@@ -23,9 +23,9 @@ function start(opts) {
   const post = (path, raw, headers) => fetch(o.app + path, { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: raw }).then(r => r.status).catch(() => 0);
   const note = m => { inbox.unshift({ at: new Date(), ...m }); if (inbox.length > 500) inbox.pop(); };
   /* ---------- payments ---------- */
-  const storeOf = url => { try { return new URL(url).searchParams.get("store") || ""; } catch (e) { return ""; } };
+  const storeOf = url => { try { return new URL(url).searchParams.get("store") || ""; } catch (e) { require("../lib/logger.js").failed("scripts/sandbox.js", e); return ""; } };
   const pay = (kind, amount, currency, ref, back, cancel) => { const p = { id: rid({ stripe: "cs_demo_", razorpay: "plink_demo_", paypal: "PPDEMO" }[kind]), kind, amount: Number(amount), currency: String(currency).toUpperCase(), ref, back, cancel, store: storeOf(back), status: "open", payment: rid({ stripe: "pi_demo_", razorpay: "pay_demo_", paypal: "CAPDEMO" }[kind]), refunded: 0 }; pays.set(p.id, p); return p; };
-  const decimals = c => { try { return new Intl.NumberFormat("en", { style: "currency", currency: c }).resolvedOptions().maximumFractionDigits; } catch (e) { return 2; } };
+  const decimals = c => { try { return new Intl.NumberFormat("en", { style: "currency", currency: c }).resolvedOptions().maximumFractionDigits; } catch (e) { require("../lib/logger.js").failed("scripts/sandbox.js", e); return 2; } };
   const money = p => (p.amount / 10 ** decimals(p.currency)).toFixed(decimals(p.currency));
   async function tell(p) {
     const q = "?store=" + encodeURIComponent(p.store), ok = p.status === "paid";
@@ -43,7 +43,7 @@ function start(opts) {
   /* ---------- the requests the platform sends out ---------- */
   function answer(url, req) {
     const u = new URL(url), h = Object.fromEntries(Object.entries(req.headers || {}).map(([k, v]) => [k.toLowerCase(), v])), m = String(req.method || "GET").toUpperCase();
-    let b = {}; try { b = /urlencoded/.test(h["content-type"] || "") ? Object.fromEntries(new URLSearchParams(req.body || "")) : JSON.parse(req.body || "{}"); } catch (e) { }
+    let b = {}; try { b = /urlencoded/.test(h["content-type"] || "") ? Object.fromEntries(new URLSearchParams(req.body || "")) : JSON.parse(req.body || "{}"); } catch (e) { require("../lib/logger.js").failed("scripts/sandbox.js", e); }
     const basic = (a, c) => h.authorization === "Basic " + Buffer.from(a + ":" + (c || "")).toString("base64");
     const no = (s, j) => ({ status: s, json: j });
     if (u.host === "api.stripe.com") {

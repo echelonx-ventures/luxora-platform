@@ -28,7 +28,7 @@ function findChrome() {
   const c = [process.env.CHROME_PATH, "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium",
     "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser",
     "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"].filter(Boolean);
-  return c.find(p => { try { return fs.statSync(p).isFile(); } catch (e) { return false; } }) || null;
+  return c.find(p => { try { return fs.statSync(p).isFile(); } catch (e) { require("../lib/logger.js").failed("scripts/browser-check.js", e); return false; } }) || null;
 }
 
 /* the pages, and what "rendered" means on each */
@@ -59,7 +59,7 @@ class Tab {
     try { r = await this.send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true }); }
     catch (e) { if (!/timed out/.test(e.message)) throw e; r = await this.send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true }); }
     return r.result && r.result.value; }
-  close() { try { this.ws.close(); } catch (e) { } }
+  close() { try { this.ws.close(); } catch (e) { require("../lib/logger.js").failed("scripts/browser-check.js", e); } }
 }
 
 /* everything on a page that a person would notice is wrong */
@@ -88,20 +88,20 @@ module.exports = { Tab, findChrome, problems };
 if (require.main === module) (async () => {
   const chrome = findChrome();
   if (!chrome) { console.error("No Chrome/Chromium found — set CHROME_PATH"); process.exit(2); }
-  for (const s of ["", "-wal", "-shm"]) { try { fs.rmSync(DB + s, { force: true }); } catch (e) { } }
+  for (const s of ["", "-wal", "-shm"]) { try { fs.rmSync(DB + s, { force: true }); } catch (e) { require("../lib/logger.js").failed("scripts/browser-check.js", e); } }
   const env = { ...process.env, PORT: String(PORT), LX_DB: DB, LX_LOG: "" };
   delete env.NODE_ENV;
   const srv = spawn(process.execPath, [path.join(ROOT, "server.js")], { env, stdio: ["ignore", "ignore", "pipe"] });
   let srvErr = ""; srv.stderr.on("data", d => { srvErr += d; });
   /* a fresh install seeds the whole platform before it answers: on a busy CI runner that can take minutes */
-  for (let i = 0; i < 360; i++) { try { if ((await fetch(BASE + "/healthz")).ok) break; } catch (e) { } await sleep(500); }
+  for (let i = 0; i < 360; i++) { try { if ((await fetch(BASE + "/healthz")).ok) break; } catch (e) { require("../lib/logger.js").failed("scripts/browser-check.js", e); } await sleep(500); }
 
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "luxora-chrome-"));
   const br = spawn(chrome, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + profile, "--no-first-run", "--no-default-browser-check", "--disable-gpu", "--disable-extensions", ...(process.getuid && process.getuid() === 0 ? ["--no-sandbox"] : []), "about:blank"], { stdio: "ignore" });
   let port = null;
   for (let i = 0; i < 300 && !port; i++) { try { port = fs.readFileSync(path.join(profile, "DevToolsActivePort"), "utf8").split("\n")[0]; } catch (e) { await sleep(100); } }
-  const done = code => { try { br.kill(); } catch (e) { } try { srv.kill("SIGTERM"); } catch (e) { }
-    setTimeout(() => { for (const s of ["", "-wal", "-shm"]) { try { fs.rmSync(DB + s, { force: true }); } catch (e) { } } try { fs.rmSync(profile, { recursive: true, force: true }); } catch (e) { } process.exit(code); }, 500); };
+  const done = code => { try { br.kill(); } catch (e) { require("../lib/logger.js").failed("scripts/browser-check.js", e); } try { srv.kill("SIGTERM"); } catch (e) { require("../lib/logger.js").failed("scripts/browser-check.js", e); }
+    setTimeout(() => { for (const s of ["", "-wal", "-shm"]) { try { fs.rmSync(DB + s, { force: true }); } catch (e) { require("../lib/logger.js").failed("scripts/browser-check.js", e); } } try { fs.rmSync(profile, { recursive: true, force: true }); } catch (e) { require("../lib/logger.js").failed("scripts/browser-check.js", e); } process.exit(code); }, 500); };
   if (!port) { console.error("Chrome did not start its DevTools endpoint"); return done(1); }
 
   const product = await fetch(BASE + "/api/products?limit=1&store=luxora").then(r => r.json()).then(j => (j.items && j.items[0] && j.items[0].id) || "").catch(() => "");
@@ -129,7 +129,7 @@ if (require.main === module) (async () => {
       await tab.send("Page.navigate", { url });
       await tab.once("Page.loadEventFired", 15000);
       let ok = false;
-      for (let i = 0; i < READY_ATTEMPTS && !ok; i++) { ok = !!(await tab.eval("(" + ready + ")()").catch(() => false)); if (!ok) await sleep(150); }
+      for (let i = 0; i < READY_ATTEMPTS && !ok; i++) { ok = !!(await tab.eval("(" + ready + ")()").catch(err => { require("../lib/logger.js").failed("scripts/browser-check.js", err); return false; })); if (!ok) await sleep(150); }
       await sleep(700); /* let late async boot work surface its errors */
       const issues = problems(tab.events);
       if (!ok) issues.unshift("page did not render");
@@ -151,7 +151,7 @@ if (require.main === module) (async () => {
         await tab.eval(`(() => { const b = document.querySelector('#pSide .p-nav button[data-v="${v}"]'); if (b) b.click(); return !!b; })()`);
         for (let i = 0; i < 100; i++) { const now = await tab.eval("document.documentElement.dataset.rendered || '0'").catch(() => before); if (now !== before) break; await sleep(150); }
         await sleep(300); /* let late async work surface its errors */
-        const empty = await tab.eval("(() => { const m = document.querySelector('#view, .p-main, main'); return !m || m.innerText.trim().length < 5 })()").catch(() => false);
+        const empty = await tab.eval("(() => { const m = document.querySelector('#view, .p-main, main'); return !m || m.innerText.trim().length < 5 })()").catch(err => { require("../lib/logger.js").failed("scripts/browser-check.js", err); return false; });
         const issues = problems(tab.events);
         if (empty) issues.unshift("section rendered nothing");
         /* a view's own failure is caught and printed into the page, not thrown — so a
@@ -166,7 +166,7 @@ if (require.main === module) (async () => {
       }
     }
     tab.close();
-    await browser.send("Target.disposeBrowserContext", { browserContextId }).catch(() => { });
+    await browser.send("Target.disposeBrowserContext", { browserContextId }).catch(err => require("../lib/logger.js").failed("scripts/browser-check.js", err));
     browser.close();
   }
 

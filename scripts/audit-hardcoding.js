@@ -23,7 +23,7 @@ const os = require("os");
 
 const ROOT = path.join(__dirname, "..");
 const TMP = path.join(os.tmpdir(), "hcaudit-" + process.pid + ".db");
-for (const s of ["", "-wal", "-shm"]) { try { fs.rmSync(TMP + s, { force: true }); } catch (e) { } }
+for (const s of ["", "-wal", "-shm"]) { try { fs.rmSync(TMP + s, { force: true }); } catch (e) { require("../lib/logger.js").failed("scripts/audit-hardcoding.js", e); } }
 process.env.LX_DB = TMP;
 const silence = console.log; console.log = () => { };
 const db = require(path.join(ROOT, "lib", "db.js"));
@@ -39,7 +39,7 @@ for (const r of db.all("SELECT id, kind FROM provider_defs")) add(r.id, "provide
 for (const r of require(path.join(ROOT, "lib", "registry.js")).countries()) { add(r.code, "country"); add(r.currency, "currency"); }
 for (const r of db.all("SELECT code FROM currencies")) add(r.code, "currency");
 for (const r of db.all("SELECT key FROM platform_capabilities")) add(r.key, "capability");
-try { for (const m of db.all("SELECT manifest FROM modules")) for (const c of (J(m.manifest) || {}).capabilities || []) add(c, "module-capability"); } catch (e) { }
+try { for (const m of db.all("SELECT manifest FROM modules")) for (const c of (J(m.manifest) || {}).capabilities || []) add(c, "module-capability"); } catch (e) { require("../lib/logger.js").failed("scripts/audit-hardcoding.js", e); }
 for (const r of db.all("SELECT name, items FROM meta_lists")) {
   const items = J(r.items);
   const each = Array.isArray(items) ? items : (items && typeof items === "object" ? Object.keys(items) : []);
@@ -50,7 +50,7 @@ for (const r of db.all("SELECT name, items FROM meta_lists")) {
     if (typeof k === "string") add(k, cat);
   }
 }
-try { for (const r of require(path.join(ROOT, "lib", "authz.js")).STORE_ROLES) add(r.key, "role"); } catch (e) { }
+try { for (const r of require(path.join(ROOT, "lib", "authz.js")).STORE_ROLES) add(r.key, "role"); } catch (e) { require("../lib/logger.js").failed("scripts/audit-hardcoding.js", e); }
 /* words that are also the language of the code itself — never business vocabulary */
 const KERNEL = new Set(["id", "key", "name", "label", "type", "kind", "value", "values", "status", "active", "inactive", "enabled", "disabled",
   "all", "any", "none", "default", "true", "false", "null", "yes", "no", "on", "off", "ok", "error", "read", "write", "admin", "platform", "store",
@@ -132,5 +132,5 @@ md.push("## Seed data still written as code", "", "| Constant | File | Lines |",
 md.push("## Every branch", "", "| Where | Value | Vocabulary | Code |", "|---|---|---|---|", ...hits.filter(h => h.use === "branch").map(h => `| \`${h.file}:${h.line}\` | \`${h.literal}\` | ${h.categories.join(", ")} | \`${h.text.replace(/\|/g, "\\|").replace(/`/g, "'")}\` |`), "");
 if (mdOut) fs.writeFileSync(mdOut, md.join("\n"));
 console.log(JSON.stringify({ summary, byCategory: byCat.slice(0, 12), topFiles: byFile.slice(0, 12) }, null, 1));
-for (const s of ["", "-wal", "-shm"]) { try { fs.rmSync(TMP + s, { force: true }); } catch (e) { } }
+for (const s of ["", "-wal", "-shm"]) { try { fs.rmSync(TMP + s, { force: true }); } catch (e) { require("../lib/logger.js").failed("scripts/audit-hardcoding.js", e); } }
 process.exit(0);

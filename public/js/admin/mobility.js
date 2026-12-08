@@ -89,7 +89,7 @@ screen("fleet", { render: async () => await vFleet() });
 let trDriver = null;
 async function vTrips() {
   const o = await api("/admin/trips");
-  const st = trDriver ? await api("/admin/trips/drivers/" + trDriver + "/statement").catch(() => null) : null;
+  const st = trDriver ? await api("/admin/trips/drivers/" + trDriver + "/statement").catch(err => { console.error("[tolerated failure] js/admin/mobility.js", err); return null; }) : null;
   const drivers = o.drivers.map(d => `<option value="${d.id}"${String(d.id) === String(trDriver) ? " selected" : ""}>${esc(d.name)}</option>`).join("");
   const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
   const where = e => e.lat != null ? `<div class="a-sub">📍 ${(+e.lat).toFixed(5)}, ${(+e.lng).toFixed(5)}</div>` : "";

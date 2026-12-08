@@ -6,7 +6,7 @@
   const token = new URLSearchParams(location.search).get("t") || "", page = document.getElementById("page");
   const csrf = () => { const m = /(?:^|; )azc=([^;]+)/.exec(document.cookie || ""); return m ? m[1] : ""; };
   const show = p => {
-    const m = n => { try { return new Intl.NumberFormat(undefined, { style: "currency", currency: p.currency }).format(n); } catch (e) { return Number(n).toFixed(2) + " " + p.currency; } };
+    const m = n => { try { return new Intl.NumberFormat(undefined, { style: "currency", currency: p.currency }).format(n); } catch (e) { console.error("[tolerated failure] js/proposal.js", e); return Number(n).toFixed(2) + " " + p.currency; } };
     const state = p.answerable ? `<p>Valid until <b>${esc(p.valid_until)}</b>.</p>`
       : p.accepted ? `<p role="status"><b>Accepted</b> on ${esc(String(p.answered_at || "").slice(0, 10))}. ${esc(p.store)} will be in touch to start.</p>`
       : `<p role="status"><b>${esc(p.endNote || "This proposal is no longer open.")}</b> Ask ${esc(p.store)} for a new one if you still need it.</p>`;

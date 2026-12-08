@@ -39,7 +39,7 @@ function scan(root) {
        material; the guard covers the LUXORA platform itself (owner decision, 2026-11-21) */
     if (f.startsWith("related/")) continue;
     for (const h of hits(f)) out.push({ file: f, line: 0, word: h.word, where: "file name" });
-    let buf; try { buf = fs.readFileSync(path.join(root, f)); } catch (e) { continue; }
+    let buf; try { buf = fs.readFileSync(path.join(root, f)); } catch (e) { require("../lib/logger.js").failed("scripts/white-label.js", e); continue; }
     if (buf.includes(0)) continue;   /* binary */
     for (const h of hits(buf.toString("utf8"))) out.push({ file: f, line: h.line, word: h.word });
   }

@@ -37,7 +37,7 @@ const node = (code, env) => spawnSync(process.execPath, ["-e", code], { cwd: ROO
       const s = console.log; console.log = () => {}; require("./lib/db.js"); console.log = s;
       const M = require("./lib/migrate.js"); const st = M.plan();
       M.apply(st, { connectionString: ${JSON.stringify(target)} }).then(o => { console.log(JSON.stringify({ ok: o.ok, failed: o.failed.slice(0, 3), tables: M.summary(st).tables })); process.exit(o.failed.length ? 1 : 0); });`, {});
-    for (const x of ["", "-wal", "-shm"]) { try { fs.rmSync(sqlite + x, { force: true }); } catch (e) { } }
+    for (const x of ["", "-wal", "-shm"]) { try { fs.rmSync(sqlite + x, { force: true }); } catch (e) { require("../lib/logger.js").failed("scripts/pg-check.js", e); } }
     const mo = (mig.stdout.trim().split("\n").pop() || "");
     step(mig.status === 0, "a fresh install migrates to Postgres in one transaction " + mo, mig.stderr.split("\n").filter(l => !/Experimental|trace-warn/.test(l)).join(" ").slice(0, 400) || mo);
 

@@ -30,7 +30,7 @@ function linkify(m) {
 function money(n) {
   const m = (typeof window !== "undefined" && window.LX_MONEY) || {};
   try { return new Intl.NumberFormat(m.locale || undefined, { style: "currency", currency: m.currency }).format(+n); }
-  catch (e) { return (+n).toFixed(2) + (m.currency ? " " + m.currency : ""); }
+  catch (e) { console.error("[tolerated failure] js/platform.js", e); return (+n).toFixed(2) + (m.currency ? " " + m.currency : ""); }
 }
 let toastT;
 function toast(msg, type = "info") {
@@ -242,7 +242,7 @@ function kindModal(kd, key) {
   };
 }
 async function vTenants() {
-  const [{ tenants }, kd] = await Promise.all([api("/platform/tenants"), api("/platform/kinds").catch(() => null)]);
+  const [{ tenants }, kd] = await Promise.all([api("/platform/tenants"), api("/platform/kinds").catch(err => { console.error("[tolerated failure] js/platform.js", err); return null; })]);
   P.tenants = tenants; P.kinds = kd;
   return `${kd ? kindsPanel(kd) : ""}
   <div class="p-panel"><div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
@@ -339,7 +339,7 @@ async function registerModal(kindKey) {
       <label><span>Tax ID (optional)</span><input id="rTax" value="${esc(R.taxId)}" placeholder="GSTIN / EIN"></label></div>`;
     if (step === 1) { const ctry = countries.find(c => c.code === R.country);
       /* a template's config arrives as a JSON string from the list endpoint */
-      const cfgOf = t => { try { return typeof t.config === "string" ? JSON.parse(t.config || "{}") : (t.config || {}); } catch (e) { return {}; } };
+      const cfgOf = t => { try { return typeof t.config === "string" ? JSON.parse(t.config || "{}") : (t.config || {}); } catch (e) { console.error("[tolerated failure] js/platform.js", e); return {}; } };
       const pwOf = t => { const p = cfgOf(t).password || {}; return (p.minLength || 10) + "+ chars"
         + (p.requireUppercase ? " · mixed case" : "") + (p.requireSpecialChars ? " · symbols" : "")
         + (p.expiryDays ? " · expires " + p.expiryDays + "d" : " · never expires"); };
@@ -464,7 +464,7 @@ async function tenantModal(id) {
    every store, a place or one store — and the platform's own billing settings */
 const termsText = t => !t || t.model === "free" ? "Free" : t.model === "one_time" ? money(t.amount) + " once" : t.model === "recurring" ? money(t.amount) + " / " + (t.interval || "month") + (t.trial_days ? " · " + t.trial_days + "-day trial" : "") : money(t.amount) + " per " + (t.unit || "unit");
 async function vPriceBook() {
-  const [pb, tenants] = await Promise.all([api("/platform/billing/pricing").catch(() => null), api("/platform/tenants").catch(() => ({ tenants: [] }))]);
+  const [pb, tenants] = await Promise.all([api("/platform/billing/pricing").catch(err => { console.error("[tolerated failure] js/platform.js", err); return null; }), api("/platform/tenants").catch(() => ({ tenants: [] }))]);
   if (!pb) return "";
   P.pb = pb;
   const st = pb.settings, sh = pb.settingsShape, tl = (tenants.tenants || tenants || []);
@@ -544,7 +544,7 @@ async function vCarrierAccounts() {
 }
 /* the parcel units every store starts with; a store or a place it serves may set its own */
 async function vParcelUnits() {
-  const r = await api("/platform/shipping/units").catch(() => null);
+  const r = await api("/platform/shipping/units").catch(err => { console.error("[tolerated failure] js/platform.js", err); return null; });
   if (!r) return "";
   const sel = (k, title) => `<label><span>${esc(title)}</span><select data-punit="${k}">${(r.choices[k] || []).map(c => `<option value="${esc(c.key)}" ${c.key === r.defaults[k] ? "selected" : ""}>${esc(c.name)} (${esc(c.symbol || c.key)})</option>`).join("")}</select></label>`;
   return `<div class="p-panel" id="parcelUnits"><h2>📏 Parcel units — the platform's defaults</h2>
@@ -773,7 +773,7 @@ async function vProviders() {
 async function vGeo() {
   const [cs, tm, pv, cy, fx, rules] = await Promise.all([api("/meta/entity/country"), api("/meta/entity/tax_mode"), api("/meta/entity/provider_availability"), api("/meta/entity/currency"), api("/platform/fx"), api("/meta/entity/tax_rule")]);
   const sell = await api("/platform/currency").catch(() => ({ defaults: {} }));
-  const taxp = await api("/platform/tax").catch(() => null);
+  const taxp = await api("/platform/tax").catch(err => { console.error("[tolerated failure] js/platform.js", err); return null; });
   P.fx = fx;
   const cnt = {}; pv.rows.forEach(r => cnt[r.provider_id] = (cnt[r.provider_id] || 0) + 1);
   /* tax is owned by the tax engine, so a country's rate is looked up from the engine's own
@@ -976,7 +976,7 @@ function collectProfile(m) {
   const out = {};
   m.querySelectorAll("[data-pf]").forEach(el => {
     const k = el.dataset.pf;
-    if (el.dataset.pfjson) { try { out[k] = JSON.parse(el.value); } catch (e) { out[k] = el.value; } }
+    if (el.dataset.pfjson) { try { out[k] = JSON.parse(el.value); } catch (e) { console.error("[tolerated failure] js/platform.js", e); out[k] = el.value; } }
     else out[k] = el.value;
   });
   return out;
@@ -1000,7 +1000,7 @@ async function gpModal(p, draft = {}) {
   const pfJsonHtml = pfJson.map(f => `<label><span>${esc(f.label)}</span><textarea data-pf="${esc(f.key)}" data-pfjson="1" rows="3" placeholder="{} or []">${esc(pfVal(f))}</textarea>${f.hint ? `<small class="medit-hint">${esc(f.hint)}</small>` : ""}</label>`).join("");
   let fields = [];
   try { fields = (await api("/platform/universe-fields/" + encodeURIComponent(universe))).fields || []; }
-  catch (e) { /* unknown universe → no declared configuration, the editor still works */ }
+  catch (e) { /* unknown universe → no declared configuration, the editor still works */ console.error("[tolerated failure] js/platform.js", e); }
   const uName = (gpUniverses.find(u => u.key === universe) || {}).name || universe;
   const declaredKeys = new Set(fields.map(f => f.key));
   const customAttrs = Object.fromEntries(Object.entries(attrs).filter(([k]) => !declaredKeys.has(k)));
@@ -1063,7 +1063,7 @@ async function gpModal(p, draft = {}) {
     let profErr = "";
     m.querySelectorAll("[data-pf]").forEach(el => {
       const k = el.dataset.pf, raw = String(el.value || "");
-      if (el.dataset.pfjson) { if (!raw.trim()) return; try { profOut[k] = JSON.parse(raw); } catch (e) { profErr = k + " is not valid JSON"; } }
+      if (el.dataset.pfjson) { if (!raw.trim()) return; try { profOut[k] = JSON.parse(raw); } catch (e) { console.error("[tolerated failure] js/platform.js", e); profErr = k + " is not valid JSON"; } }
       else if (raw !== "") profOut[k] = raw;
     });
     if (profErr) { err.textContent = profErr; err.classList.remove("hidden"); return; }
@@ -1201,6 +1201,115 @@ function wirePlatformSetup() {
     } catch (e) { toast(e.message); }
   };
 }
+
+/* ============ PROVISIONING: platform-wide defaults for new tenant registration ============
+   This screen manages the defaults that are applied when a new tenant is registered.
+   The policy is stored in config_store as policy.provisioning and read by the
+   registration flow (lib/provisioning.js) to pre-fill the registration wizard. */
+async function vProvisioning() {
+  const res = await api("/platform/policies/provisioning").catch(() => ({ policy: null }));
+  const pol = res.policy || {};
+  const value = pol.value ? JSON.parse(pol.value) : {};
+  const [tmeta, modes, countries, identities, plans, archetypes] = await Promise.all([
+    api("/meta").catch(() => ({})),
+    api("/platform/setup/steps").catch(() => ({ steps: [] })),
+    api("/meta/entity/country").catch(() => ({ rows: [] })),
+    api("/platform/identity-templates").catch(() => ({ templates: [] })),
+    api("/platform/plans").catch(() => ({ plans: [] })),
+    api("/capabilities/presets").catch(() => ({ presets: [] }))
+  ]);
+  const tCountries = (tmeta.countries || []).filter(c => c.active);
+  const deployModes = (tmeta.deployModes || []).map(x => x.key);
+  const identityTemplates = (identities.templates || []).map(t => ({ key: t.id, label: t.name }));
+  const availablePlans = (plans.plans || []).map(p => ({ key: p.id, label: p.name + " (" + money(p.price_month) + "/" + p.currency + ")" }));
+  const availableArchetypes = (archetypes.presets || []).map(a => ({ key: a.key, label: a.label }));
+  const defaultCountry = value.defaultCountry || (tCountries[0]?.code || "US");
+  const defaultMode = value.defaultMode || deployModes[0] || "standalone";
+  const defaultLanguage = value.defaultLanguage || "en";
+  const defaultIdentityTemplate = value.defaultIdentityTemplate || "";
+  const defaultPlan = value.defaultPlan || "";
+  const defaultArchetype = value.defaultArchetype || "";
+  const seedUniverses = value.seedUniverses !== false;
+  const seedCatalog = value.seedCatalog !== false;
+  const requireIdentity = value.requireIdentity !== false;
+  const requireJurisdiction = value.requireJurisdiction !== false;
+  const requireOwner = value.requireOwner !== false;
+  const maxTenants = value.maxTenants || 0;
+  const allowedDomains = (value.allowedDomains || []).join(", ");
+  const blockedEmails = (value.blockedEmails || []).join(", ");
+  const opt = (items, cur) => items.map(i => `<option value="${esc(i.key)}" ${cur === i.key ? "selected" : ""}>${esc(i.label)}</option>`).join("");
+  const sel = (id, items, cur) => `<label><span>${id}</span><select id="${id}"><option value="">—</option>${opt(items, cur)}</select></label>`;
+  return `<div class="p-panel"><h2>🛡️ Provisioning Defaults</h2>
+    <p class="p-tag">Defaults applied by the registration wizard (vPlatformSetup). Every field here is optional — the wizard will use these as pre-filled values but the operator can override each one per registration.</p>
+    <div class="p-form" style="max-width:720px">
+      <h3>Defaults</h3>
+      <div class="row">${sel("defCountry", tCountries.map(c => ({ key: c.code, label: c.name + " (" + c.code + ")" })), defaultCountry)}${sel("defMode", deployModes.map(m => ({ key: m, label: m })), defaultMode)}</div>
+      <div class="row">${sel("defLanguage", [{ key: "en", label: "English" }, { key: "es", label: "Spanish" }, { key: "fr", label: "French" }, { key: "de", label: "German" }, { key: "ja", label: "Japanese" }, { key: "zh", label: "Chinese" }], defaultLanguage)}${sel("defIdentityTemplate", identityTemplates, defaultIdentityTemplate)}</div>
+      <div class="row">${sel("defPlan", availablePlans, defaultPlan)}${sel("defArchetype", availableArchetypes, defaultArchetype)}</div>
+      <div class="row">
+        <label><span>Max tenants (0 = unlimited)</span><input type="number" id="defMaxTenants" min="0" value="${maxTenants}"></label>
+      </div>
+      <h3 style="margin-top:18px">Behaviour</h3>
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="defSeedUniverses" ${seedUniverses ? "checked" : ""}><span>Seed universe content</span></label>
+        <label class="chk"><input type="checkbox" id="defSeedCatalog" ${seedCatalog ? "checked" : ""}><span>Seed demo catalog</span></label>
+      </div>
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="defRequireIdentity" ${requireIdentity ? "checked" : ""}><span>Require identity template</span></label>
+        <label class="chk"><input type="checkbox" id="defRequireJurisdiction" ${requireJurisdiction ? "checked" : ""}><span>Require jurisdiction</span></label>
+      </div>
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="defRequireOwner" ${requireOwner ? "checked" : ""}><span>Require owner details</span></label>
+      </div>
+      <h3 style="margin-top:18px">Access Control</h3>
+      <div class="row">
+        <label><span>Allowed domains (comma-separated)</span><input type="text" id="defAllowedDomains" value="${esc(allowedDomains)}" placeholder="example.com, corp.example.com"></label>
+      </div>
+      <div class="row">
+        <label><span>Blocked email domains (comma-separated)</span><input type="text" id="defBlockedEmails" value="${esc(blockedEmails)}" placeholder="tempmail.com, mailinator.com"></label>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="p-btn primary" id="provSave">Save defaults</button>
+        <button class="p-btn" id="provReset">Reset to defaults</button>
+      </div>
+      <div class="p-tag" style="margin-top:8px">Changes take effect immediately for new registrations.</div>
+    </div></div>`;
+}
+async function wireProvisioning() {
+  const save = document.getElementById("provSave");
+  if (save) save.onclick = async () => {
+    const value = {
+      defaultCountry: document.getElementById("defCountry").value,
+      defaultMode: document.getElementById("defMode").value,
+      defaultLanguage: document.getElementById("defLanguage").value,
+      defaultIdentityTemplate: document.getElementById("defIdentityTemplate").value || undefined,
+      defaultPlan: document.getElementById("defPlan").value || undefined,
+      defaultArchetype: document.getElementById("defArchetype").value || undefined,
+      seedUniverses: document.getElementById("defSeedUniverses").checked,
+      seedCatalog: document.getElementById("defSeedCatalog").checked,
+      requireIdentity: document.getElementById("defRequireIdentity").checked,
+      requireJurisdiction: document.getElementById("defRequireJurisdiction").checked,
+      requireOwner: document.getElementById("defRequireOwner").checked,
+      maxTenants: parseInt(document.getElementById("defMaxTenants").value) || 0,
+      allowedDomains: document.getElementById("defAllowedDomains").value.split(",").map(s => s.trim()).filter(Boolean),
+      blockedEmails: document.getElementById("defBlockedEmails").value.split(",").map(s => s.trim()).filter(Boolean)
+    };
+    try {
+      await api("/platform/policies/provisioning", "PUT", value);
+      toast("Provisioning defaults saved");
+    } catch (e) { toast(e.message); }
+  };
+  const reset = document.getElementById("provReset");
+  if (reset) reset.onclick = async () => {
+    if (!confirm("Reset provisioning defaults to platform seed values?")) return;
+    try {
+      await api("/platform/policies/provisioning", "DELETE");
+      toast("Provisioning defaults reset");
+      render();
+    } catch (e) { toast(e.message); }
+  };
+}
+
 /* ============ MODULE MARKETPLACE: every capability is a purchasable product ============ */
 async function vModules() {
   const { modules, installs, tenants } = await api("/platform/modules");
@@ -1616,7 +1725,7 @@ const GOIP_TABS = [["constitution", "Ω Constitution"], ["capabilities", "⚡ Ca
 ["attribution", "🔗 Attribution · Graph"], ["intelligence", "🧠 Intelligence"], ["commercial", "💳 Commercialization"]];
 const GOIP = { manifest: null, platform: null };
 function gTabs() { return `<div class="p-nav" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px">${GOIP_TABS.map(([k, l]) => `<button class="p-btn sm ${goipTab === k ? "primary" : ""}" data-gt="${k}">${l}</button>`).join("")}</div>`; }
-function pj(v, d) { try { return v ? JSON.parse(v) : (d || {}); } catch (e) { return d || {}; } }
+function pj(v, d) { try { return v ? JSON.parse(v) : (d || {}); } catch (e) { console.error("[tolerated failure] js/platform.js", e); return d || {}; } }
 function gRow(k, v) { return `<tr><td class="p-tag">${esc(k)}</td><td>${v}</td></tr>`; }
 function gCount(n, label, ok) { return `<div class="p-stat"><em>${esc(label)}</em><b>${n}</b><small style="color:${ok === false ? "var(--p-red)" : "var(--p-muted)"}">${ok === false ? "gap" : "complete"}</small></div>`; }
 
@@ -1792,7 +1901,7 @@ function gFunding(m, d) {
 }
 async function gAttribution(m, d) {
   let tp = { touchpoints: [] };
-  try { tp = await api("/goip/touchpoints"); } catch (e) { }
+  try { tp = await api("/goip/touchpoints"); } catch (e) { console.error("[tolerated failure] js/platform.js", e); }
   return `<div class="p-panel"><h3>Attribution fabric</h3>
     <p class="p-tag">Touchpoints are captured by <code>POST /api/goip/track</code> from any surface; <code>POST /api/goip/attribute</code> replays a subject's path through any declared model (${m.fabrics.attribution_models.join(", ")}) and splits revenue and commission across the parties that earned it.</p>
     <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap">
@@ -1838,7 +1947,7 @@ function gCommercial(m, d) {
 function wireGlobalOffers() {
   const $id = i => document.getElementById(i);
   const gval = i => { const el = $id(i); return el ? el.value : ""; };
-  const jparse = (v, d) => { try { return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const jparse = (v, d) => { try { return v ? JSON.parse(v) : d; } catch (e) { console.error("[tolerated failure] js/platform.js", e); return d; } };
   document.querySelectorAll("[data-gt]").forEach(b => b.onclick = async () => {
     goipTab = b.dataset.gt;
     document.querySelectorAll("[data-gt]").forEach(x => x.classList.toggle("primary", x.dataset.gt === goipTab));
@@ -2079,7 +2188,7 @@ function wireUCII() {
 /* UCOS Ω∞ Constitution — the two Architecture documents parsed into a canonical registry.
    The console only ever READS the seeded tables; the documents remain the single truth. */
 async function vUCOS() {
-  const [man, docs, h] = await Promise.all([api("/ucos/manifest"), api("/ucos/docs"), api("/ucos/health").catch(() => null)]);
+  const [man, docs, h] = await Promise.all([api("/ucos/manifest"), api("/ucos/docs"), api("/ucos/health").catch(err => { console.error("[tolerated failure] js/platform.js", err); return null; })]);
   const stat = k => k.toLocaleString();
   const hc = h || {};
   const badge = hc.ok
@@ -2205,7 +2314,7 @@ function wireUCOS() {
         try { const rr = await api('/ucos/' + d.dataset.anndoc + '/annotations/' + d.dataset.anndel, 'DELETE'); if (!rr.ok) { toast(rr.error); return; } toast('Annotation removed'); loadAnnotations(el); }
         catch (e) { toast(e.message); }
       });
-    } catch (e) { /* reads are best-effort; the row still renders */ }
+    } catch (e) { /* reads are best-effort; the row still renders */ console.error("[tolerated failure] js/platform.js", e); }
   };
   /* paginated browser: keeps a cursor so Next/Prev walk the real total */
   let cursor = { doc: "", kind: "", offset: 0, limit: 25, part: null, q: null };
@@ -2409,7 +2518,7 @@ function wireUniverses() {
 /* Foundations — the UCOS Article 2-8 registry: canonical form, five graphs,
    lifecycle, admission rules and the append-only audit ledger. */
 async function vFoundations() {
-  const [man, v] = await Promise.all([api("/ucos/foundations/manifest"), api("/ucos/foundations/verify").catch(() => null)]);
+  const [man, v] = await Promise.all([api("/ucos/foundations/manifest"), api("/ucos/foundations/verify").catch(err => { console.error("[tolerated failure] js/platform.js", err); return null; })]);
   const byU = man.byUniverse || [];
   const byL = man.byLifecycle || {};
   const checkRow = (label, ok2) => `<div class="p-tag" style="margin:3px 0">${ok2 ? "✓" : "✗"} ${esc(label)}</div>`;
@@ -2466,7 +2575,7 @@ function wireFoundations() {
 let trKey = "";
 async function vTrace() {
   const m = await api("/ucos/matrix");
-  const t = trKey ? await api("/ucos/trace?key=" + encodeURIComponent(trKey)).catch(() => null) : null;
+  const t = trKey ? await api("/ucos/trace?key=" + encodeURIComponent(trKey)).catch(err => { console.error("[tolerated failure] js/platform.js", err); return null; }) : null;
   const docRows = (m.perDocument || []).map(d => `<tr><td><b>${esc(d.doc)}</b></td><td class="p-tag">${esc(d.file)}</td><td class="num">${stat2(d.concepts)}</td><td class="num">${stat2(d.foundations)}</td><td class="num">${stat2(d.universes)}</td><td class="num">${d.conceptCoverage}%</td></tr>`).join("");
   const layerRow = l => `<tr><td style="padding:6px 8px">${l.present ? "✓" : "✗"}</td><td><b>${esc(l.layer)}</b></td><td class="num">${stat2(l.n)}</td>
     <td class="p-tag" style="max-width:420px;word-break:break-word">${esc(JSON.stringify(l.artifacts).slice(0, 300))}</td></tr>`;
@@ -2507,7 +2616,7 @@ async function vDomains() {
   const all = await api("/ucos/domains");
   const list = all.domains || [];
   if (!dmKey && list.length) dmKey = list[0].entityKey;
-  const d = dmKey ? await api("/ucos/domain/" + encodeURIComponent(dmKey)).catch(() => null) : null;
+  const d = dmKey ? await api("/ucos/domain/" + encodeURIComponent(dmKey)).catch(err => { console.error("[tolerated failure] js/platform.js", err); return null; }) : null;
   const cols = (d ? d.states : []).map(st => {
     const n = (d && d.byState && d.byState[st]) || 0;
     return `<div style="flex:1;min-width:110px;background:var(--p-bg);border:1px solid var(--p-line);border-radius:10px;padding:8px">
@@ -2555,7 +2664,7 @@ function wireDomains() {
   });
 }
 async function vRuntime() {
-  const d = await api("/platform/runtime"); const [eNv, fL, cl] = await Promise.all([api("/platform/environments"), api("/platform/flags"), api("/platform/cluster").catch(() => null)]);
+  const d = await api("/platform/runtime"); const [eNv, fL, cl] = await Promise.all([api("/platform/environments"), api("/platform/flags"), api("/platform/cluster").catch(err => { console.error("[tolerated failure] js/platform.js", err); return null; })]);
   const rt = d.runtime, cat = d.catalog, active = d.active;
   const concerns = Object.keys(cat.catalog);
   const envRows = (eNv.environments || []).map(e => `<tr><td><b>${esc(e.label)}</b>${e.active ? ' <span class="badge published">ACTIVE</span>' : ""}<br><code>${esc(e.name)}</code></td><td>${esc(e.region || "—")}</td><td class="p-tag">${e.tenants && e.tenants.length ? e.tenants.join(",") : "base"}</td><td>${(e.flags || []).length ? e.flags.map(f => `<code>${esc(f)}</code>`).join(" ") : "—"}</td><td class="p-tag">${Object.entries(e.runtime || {}).map(([k, v]) => `${k}:${v.driver}`).join(" ") || "defaults"}</td>
@@ -2652,7 +2761,7 @@ async function vBillingOps() {
         <td style="text-align:right"><button class="p-btn sm danger" data-ref="${i.id}">Credit/Refund</button></td></tr>`).join("") || '<tr><td colspan="6">None.</td></tr>'}
     </tbody></table></div>
     <h3>Credit notes</h3>${notes.length ? `<table class="p-table"><thead><tr><th>#</th><th class="num">Amount</th><th>Wallet</th><th>Reason</th></tr></thead><tbody>${notes.map(n => `<tr><td><code>${esc(n.number)}</code></td><td class="num">${money(n.amount)}</td><td>${n.to_wallet ? "yes" : "no"}</td><td>${esc(n.reason || "")}</td></tr>`).join("")}</tbody></table>` : '<p class="p-tag">None.</p>'}
-    <h3>Billing events</h3><div class="p-tag" style="max-height:220px;overflow:auto">${events.slice(0, 20).map(e => { let d = {}; try { d = JSON.parse(e.detail || "{}"); } catch (x) { } return `${esc((e.created_at || "").slice(0, 16))} · ${esc(e.kind)} · ${esc(JSON.stringify(d))}`; }).join("<br>") || "—"}</div>
+    <h3>Billing events</h3><div class="p-tag" style="max-height:220px;overflow:auto">${events.slice(0, 20).map(e => { let d = {}; try { d = JSON.parse(e.detail || "{}"); } catch (x) { console.error("[tolerated failure] js/platform.js", x); } return `${esc((e.created_at || "").slice(0, 16))} · ${esc(e.kind)} · ${esc(JSON.stringify(d))}`; }).join("<br>") || "—"}</div>
     </div>`;
 }
 function wireBillingOps() {
@@ -2710,7 +2819,7 @@ function wireG() {
   const q = $("#gQ");
   if (q) {
     let tm;
-    q.oninput = () => { G.q = q.value; clearTimeout(tm); const pos = q.selectionStart; tm = setTimeout(() => { render().then(() => { const n = $("#gQ"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { } } }); }, 400); };
+    q.oninput = () => { G.q = q.value; clearTimeout(tm); const pos = q.selectionStart; tm = setTimeout(() => { render().then(() => { const n = $("#gQ"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { console.error("[tolerated failure] js/platform.js", e); } } }); }, 400); };
     q.onkeydown = e => { if (e.key === "Enter") { clearTimeout(tm); render(); } };
   }
 }
@@ -2783,7 +2892,7 @@ async function gFieldInput(f, val, editing) {
     const refDef = (G.entities || []).find(e => e.key === refKey) || {};
     const pk = refDef.pk || "id";
     let opts = [];
-    try { opts = (await api("/platform/data/" + encodeURIComponent(refKey))).rows || []; } catch (e) { opts = []; }
+    try { opts = (await api("/platform/data/" + encodeURIComponent(refKey))).rows || []; } catch (e) { console.error("[tolerated failure] js/platform.js", e); opts = []; }
     const items = opts.map(r => ({ v: r[pk] != null ? r[pk] : (r.code || r.id), l: r.title || r.name || r.label || r.code || String(r[pk] != null ? r[pk] : r.id) }));
     /* a value the registry no longer lists must still be representable, or a required ref
        renders empty and blocks every save of that record (the value survives, unseen) */
@@ -3404,7 +3513,7 @@ function wireMaster() {
 async function vUniverseLeaf(key, meta) {
   const own = await vMasterLeaf(key, meta); if (own != null) return own;
   await gMeta();
-  const d = await api("/ucos/universes").catch(() => null);
+  const d = await api("/ucos/universes").catch(err => { console.error("[tolerated failure] js/platform.js", err); return null; });
   const uni = d && (d.universes || []).find(x => x.key === key || x.entity_key === key);
   const title = meta.label.replace(/^\S+\s/, "");
   const icon = meta.label.match(/^\S+/)?.[0] || "◈";
@@ -3561,7 +3670,7 @@ function wireCompose() {
   const q = $("#compQ");
   if (q) {
     let tm;
-    q.oninput = () => { clearTimeout(tm); const pos = q.selectionStart; tm = setTimeout(() => { render().then(() => { const n = $("#compQ"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { } } }); }, 400); };
+    q.oninput = () => { clearTimeout(tm); const pos = q.selectionStart; tm = setTimeout(() => { render().then(() => { const n = $("#compQ"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { console.error("[tolerated failure] js/platform.js", e); } } }); }, 400); };
     q.onkeydown = e => { if (e.key === "Enter") { clearTimeout(tm); render(); } };
   }
   const act = async (key, path, ok) => {
@@ -3679,6 +3788,7 @@ const WIREFNS = {
   capabilities: () => wireCapabilities(),
   compose: () => wireCompose(),
   policies: () => wirePolicies(),
+  provisioning: () => wireProvisioning(),
   identity: () => wireIdentity(),
   "identity-templates": () => wireIdentityTemplates(),
   themes: () => wireThemes(),
@@ -3745,8 +3855,8 @@ document.addEventListener("click", e => { if (e.target.closest("[data-mclose]"))
         <p class="p-err hidden" id="pfErr" style="color:var(--p-red);font-size:13px;margin:10px 0 0"></p>
         <p class="hint" id="pfHint"></p>
         <p class="hint" id="pfStores">Store consoles: loading…</p></div></div>`;
-      api("/stores").then(st => { const el = document.getElementById("pfStores"); if (el) el.innerHTML = "Store consoles: " + (st.stores || []).map(x => `<a href="/console.html?scope=store&store=${esc(x.slug)}">${esc(x.name)}</a>`).join(" · ") + " · <a href='/index.html'>Storefronts</a>"; }).catch(() => { });
-      api("/platform/hint").then(h => { const el = document.getElementById("pfHint"); if (el && h.demo && h.email) el.innerHTML = "Owner sign-in: <code>" + esc(h.email) + "</code>" + (h.password ? " / <code>" + esc(h.password) + "</code>" : "") + " — set via env PLATFORM_EMAIL / PLATFORM_PASSWORD."; }).catch(() => { });
+      api("/stores").then(st => { const el = document.getElementById("pfStores"); if (el) el.innerHTML = "Store consoles: " + (st.stores || []).map(x => `<a href="/console.html?scope=store&store=${esc(x.slug)}">${esc(x.name)}</a>`).join(" · ") + " · <a href='/index.html'>Storefronts</a>"; }).catch(err => console.error("[tolerated failure] js/platform.js", err));
+      api("/platform/hint").then(h => { const el = document.getElementById("pfHint"); if (el && h.demo && h.email) el.innerHTML = "Owner sign-in: <code>" + esc(h.email) + "</code>" + (h.password ? " / <code>" + esc(h.password) + "</code>" : "") + " — set via env PLATFORM_EMAIL / PLATFORM_PASSWORD."; }).catch(err => console.error("[tolerated failure] js/platform.js", err));
       $("#pf").onsubmit = async e => {
         e.preventDefault();
         try { await api("/platform/login", "POST", { email: $("#pe").value, password: $("#pp").value }); boot(); }
@@ -3807,7 +3917,7 @@ async function vPolicies() {
   const list = res.policies || [];
   const rows = list.map(p => {
     let cfg = null;
-    try { cfg = JSON.parse(p.value || "{}"); } catch (e) { cfg = null; }
+    try { cfg = JSON.parse(p.value || "{}"); } catch (e) { console.error("[tolerated failure] js/platform.js", e); cfg = null; }
     const cat = String(p.key).replace(/^policy\./, "");
     return `<tr>
       <td><code>${esc(cat)}</code></td>
@@ -4483,7 +4593,7 @@ async function applyIdentityTemplate(templateId, tenantId) {
 let _idpTypes = null;
 async function _providerTypes() {
   if (_idpTypes && _idpTypes.length) return _idpTypes;
-  try { const r = await api("/admin/identity-provider-types"); _idpTypes = r.types || []; } catch (e) { _idpTypes = []; }
+  try { const r = await api("/admin/identity-provider-types"); _idpTypes = r.types || []; } catch (e) { console.error("[tolerated failure] js/platform.js", e); _idpTypes = []; }
   return _idpTypes;
 }
 const SECRET_FIELD_RE = /secret|password|cert/i;
@@ -4498,7 +4608,7 @@ async function addProvider(existing) {
   const types = await _providerTypes();
   if (!types.length) return toast("Create a provider type first");
   let cur = {};
-  if (existing) { try { cur = typeof existing.config === "string" ? JSON.parse(existing.config || "{}") : (existing.config || {}); } catch (e) { cur = {}; } }
+  if (existing) { try { cur = typeof existing.config === "string" ? JSON.parse(existing.config || "{}") : (existing.config || {}); } catch (e) { console.error("[tolerated failure] js/platform.js", e); cur = {}; } }
   const modal = document.createElement("div");
   modal.className = "modal-overlay";
   modal.innerHTML = `
@@ -5026,7 +5136,7 @@ async function registryEditor(name) {
             <button class="p-btn sm danger" data-regdel="${esc(String(obj.key != null ? obj.key : ""))}">✕</button></td></tr>`;
       }).join("") || '<tr><td colspan="3" class="p-empty">No entries yet — add the first below.</td></tr>';
       wireRows();
-    }).catch(() => { });
+    }).catch(err => console.error("[tolerated failure] js/platform.js", err));
   };
   const entryForm = prefill => {
     /* a nested overlay with its own container: modal() reuses the single #modal element,
@@ -5047,7 +5157,7 @@ async function registryEditor(name) {
       </div>
       <div style="display:flex;gap:8px;margin-top:12px"><button class="p-btn primary" id="rfSave">${prefill ? "Save changes" : "Add entry"}</button></div></div>`;
     document.body.appendChild(f);
-    const close = () => { try { document.body.removeChild(f); } catch (e) { } };
+    const close = () => { try { document.body.removeChild(f); } catch (e) { console.error("[tolerated failure] js/platform.js", e); } };
     f.addEventListener("click", e => { if (e.target === f) close(); });
     f.querySelector("[data-rfclose]").onclick = close;
     f.querySelector("#rfRec").onclick = async () => {
@@ -5065,7 +5175,7 @@ async function registryEditor(name) {
         let v = el ? el.value : "";
         if (shape[k] === "number") v = v === "" ? 0 : Number(v);
         else if (shape[k] === "boolean") v = /^(1|true|yes|on)$/i.test(v);
-        else if (shape[k] === "array" || shape[k] === "object") { try { v = JSON.parse(v); } catch (e) { v = shape[k] === "array" ? [] : {}; } }
+        else if (shape[k] === "array" || shape[k] === "object") { try { v = JSON.parse(v); } catch (e) { console.error("[tolerated failure] js/platform.js", e); v = shape[k] === "array" ? [] : {}; } }
         item[k] = v;
       }
       if (!item.key) return toast("An entry needs a key");

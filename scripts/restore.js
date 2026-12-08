@@ -64,7 +64,7 @@ if (check !== "ok") die("integrity_check: " + check);
 const pidFiles = force ? [] : fs.readdirSync(ROOT).filter(f => /^\.luxora.*\.pid$/.test(f));
 for (const f of pidFiles) {
   const pid = Number(fs.readFileSync(path.join(ROOT, f), "utf8"));
-  try { if (pid) { process.kill(pid, 0); die("a server is running (pid " + pid + ", " + f + ") — stop it first"); } } catch (e) { if (e.code !== "ESRCH") throw e; }
+  try { if (pid) { process.kill(pid, 0); die("a server is running (pid " + pid + ", " + f + ") — stop it first"); } } catch (e) { if (e.code !== "ESRCH") throw e; require("../lib/logger.js").failed("scripts/restore.js", e); }
 }
 
 const plan = [`restore ${backupDb} (${manifest.created_at}, ${manifest.bytes} bytes, ${JSON.stringify(manifest.counts || {})})`, `  → ${DB}`];

@@ -1,0 +1,262 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: luxora-alerts
+  namespace: monitoring
+  labels:
+    app: luxora
+    prometheus: k8s
+spec:
+  groups:
+    - name: luxora.latency
+      interval: 30s
+      rules:
+        - alert: LuxoraHighLatencyP99
+          expr: |
+            histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket{job="luxora",status!~"5.."}[5m])) by (le, handler)) > 0.5
+          for: 5m
+          labels:
+            severity: critical
+            domain: platform
+          annotations:
+            summary: "High p99 latency on {{ $labels.handler }}"
+            description: "p99 latency for {{ $labels.handler }} is {{ $value }}s (threshold: 500ms)"
+            runbook_url: "https://wiki.luxora.example.com/runbooks/high-latency"
+
+        - alert: LuxoraHighLatencyP95
+          expr: |
+            histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{job="luxora",status!~"5.."}[5m])) by (le, handler)) > 0.3
+          for: 5m
+          labels:
+            severity: warning
+            domain: platform
+          annotations:
+            summary: "Elevated p95 latency on {{ $labels.handler }}"
+            description: "p95 latency for {{ $labels.handler }} is {{ $value }}s (threshold: 300ms)"
+
+        - alert: LuxoraDatabaseLatency
+          expr: |
+            histogram_quantile(0.99, sum(rate(pg_query_duration_seconds_bucket{job="luxora"}[5m])) by (le, query_type)) > 1.0
+          for: 5m
+          labels:
+            severity: critical
+            domain: database
+          annotations:
+            summary: "High database query latency"
+            description: "p99 {{ $labels.query_type }} query latency is {{ $value }}s"
+
+    - name: luxora.error-rate
+      interval: 30s
+      rules:
+        - alert: LuxoraHighErrorRate
+          expr: |
+            sum(rate(http_requests_total{job="luxora",status=~"5.."}[5m])) by (handler)
+            /
+            sum(rate(http_requests_total{job="luxora"}[5m])) by (handler)
+            > 0.01
+          for: 2m
+          labels:
+            severity: critical
+            domain: platform
+          annotations:
+            summary: "High error rate on {{ $labels.handler }}"
+            description: "Error rate for {{ $labels.handler }} is {{ $value | humanizePercentage }} (threshold: 1%)"
+
+        - alert: LuxoraClientErrorRate
+          expr: |
+            sum(rate(http_requests_total{job="luxora",status=~"4.."}[5m])) by (handler)
+            /
+            sum(rate(http_requests_total{job="luxora"}[5m])) by (handler)
+            > 0.10
+          for: 5m
+          labels:
+            severity: warning
+            domain: platform
+          annotations:
+            summary: "Elevated client error rate on {{ $labels.handler }}"
+            description: "4xx error rate for {{ $labels.handler }} is {{ $value | humanizePercentage }}"
+
+        - alert: LuxoraWalletDrift
+          expr: |
+            sum(rate(wallet_drift_total{job="luxora"}[5m])) by (tenant, currency) > 0
+          for: 1m
+          labels:
+            severity: critical
+            domain: wallet
+          annotations:
+            summary: "Wallet balance drift detected"
+            description: "Drift detected for tenant {{ $labels.tenant }} currency {{ $labels.currency }}"
+
+    - name: luxora.saturation
+      interval: 30s
+      rules:
+        - alert: LuxoraHighCPU
+          expr: |
+            sum(rate(process_cpu_seconds_total{job="luxora"}[5m])) by (instance) > 0.8
+          for: 10m
+          labels:
+            severity: warning
+            domain: infrastructure
+          annotations:
+            summary: "High CPU usage on {{ $labels.instance }}"
+            description: "CPU usage is {{ $value | humanizePercentage }} (threshold: 80%)"
+
+        - alert: LuxoraHighMemory
+          expr: |
+            (process_resident_memory_bytes{job="luxora"} / node_memory_MemTotal_bytes{job="node-exporter"}) > 0.85
+          for: 10m
+          labels:
+            severity: warning
+            domain: infrastructure
+          annotations:
+            summary: "High memory usage on {{ $labels.instance }}"
+            description: "Memory usage is {{ $value | humanizePercentage }} (threshold: 85%)"
+
+        - alert: LuxoraPostgresConnections
+          expr: |
+            pg_stat_database_numbackends / pg_settings_max_connections > 0.8
+          for: 5m
+          labels:
+            severity: critical
+            domain: database
+          annotations:
+            summary: "PostgreSQL connection pool near exhaustion"
+            description: "{{ $value | humanizePercentage }} of max_connections in use"
+
+        - alert: LuxoraQueueDepth
+          expr: |
+            sum(bull_queue_waiting{job="luxora"}) by (queue) > 1000
+          for: 5m
+          labels:
+            severity: warning
+            domain: queue
+          annotations:
+            summary: "Queue {{ $labels.queue }} backing up"
+            description: "{{ $value }} jobs waiting (threshold: 1000)"
+
+    - name: luxora.goip
+      interval: 60s
+      rules:
+        - alert: LuxoraGOIPChainStuck
+          expr: |
+            increase(goip_chain_stage_duration_seconds_count{job="luxora",stage="execution"}[10m])
+            -
+            increase(goip_chain_stage_duration_seconds_count{job="luxora",stage="settlement"}[10m])
+            > 100
+          for: 5m
+          labels:
+            severity: warning
+            domain: goip
+          annotations:
+            summary: "GOIP chain execution→settlement gap"
+            description: "{{ $value }} offers stuck between execution and settlement"
+
+        - alert: LuxoraGOIPFailureRate
+          expr: |
+            sum(rate(goip_chain_failures_total{job="luxora"}[5m])) by (stage)
+            /
+            sum(rate(goip_chain_attempts_total{job="luxora"}[5m])) by (stage)
+            > 0.05
+          for: 5m
+          labels:
+            severity: critical
+            domain: goip
+          annotations:
+            summary: "GOIP {{ $labels.stage }} stage failure rate > 5%"
+            description: "Failure rate: {{ $value | humanizePercentage }}"
+
+    - name: luxora.authz
+      interval: 60s
+      rules:
+        - alert: LuxoraAuthzDenialRate
+          expr: |
+            sum(rate(authz_checks_total{job="luxora",result="denied"}[5m])) by (action, resource)
+            /
+            sum(rate(authz_checks_total{job="luxora"}[5m])) by (action, resource)
+            > 0.50
+          for: 10m
+          labels:
+            severity: info
+            domain: authz
+          annotations:
+            summary: "High AuthZ denial rate for {{ $labels.action }} on {{ $labels.resource }}"
+            description: "Denial rate: {{ $value | humanizePercentage }} (may indicate misconfiguration or attack)"
+
+    - name: luxora.entity
+      interval: 60s
+      rules:
+        - alert: LuxoraEntityWriteLatency
+          expr: |
+            histogram_quantile(0.99, sum(rate(entity_write_duration_seconds_bucket{job="luxora"}[5m])) by (le, kind)) > 0.5
+          for: 5m
+          labels:
+            severity: warning
+            domain: entity
+          annotations:
+            summary: "High entity write latency for kind {{ $labels.kind }}"
+            description: "p99 write latency: {{ $value }}s"
+
+    - name: luxora.availability
+      interval: 30s
+      rules:
+        - alert: LuxoraInstanceDown
+          expr: |
+            up{job="luxora"} == 0
+          for: 1m
+          labels:
+            severity: critical
+            domain: platform
+          annotations:
+            summary: "LUXORA instance {{ $labels.instance }} is down"
+            description: "Instance has been down for 1 minute"
+
+        - alert: LuxoraPostgresDown
+          expr: |
+            pg_up{job="luxora"} == 0
+          for: 30s
+          labels:
+            severity: critical
+            domain: database
+          annotations:
+            summary: "PostgreSQL is down"
+            description: "Primary or replica PostgreSQL instance is unreachable"
+
+        - alert: LuxoraReplicaLag
+          expr: |
+            pg_replication_lag_seconds{job="luxora"} > 1
+          for: 2m
+          labels:
+            severity: warning
+            domain: database
+          annotations:
+            summary: "PostgreSQL replica lag > 1s"
+            description: "Replica {{ $labels.instance }} lag is {{ $value }}s"
+
+    - name: luxora.capability
+      interval: 60s
+      rules:
+        - alert: LuxoraCapabilityResolutionFailures
+          expr: |
+            sum(rate(capability_resolution_failures_total{job="luxora"}[5m])) by (atom)
+            > 10
+          for: 5m
+          labels:
+            severity: warning
+            domain: capability
+          annotations:
+            summary: "Capability atom {{ $labels.atom }} resolution failures"
+            description: "{{ $value }} failures/minute"
+
+    - name: luxora.tenant
+      interval: 60s
+      rules:
+        - alert: LuxoraTenantQuotaExceeded
+          expr: |
+            tenant_resource_usage_bytes{job="luxora",resource="storage"} / tenant_quota_bytes{job="luxora",resource="storage"} > 0.9
+          for: 10m
+          labels:
+            severity: warning
+            domain: tenant
+          annotations:
+            summary: "Tenant {{ $labels.tenant }} storage quota > 90%"
+            description: "Usage: {{ $value | humanizePercentage }} of quota"

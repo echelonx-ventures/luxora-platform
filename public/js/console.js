@@ -274,7 +274,7 @@ function syncUrl() {
     if (view && view !== "dash") q.set("view", view); else q.delete("view");
     const next = location.pathname + (q.toString() ? "?" + q.toString() : "") + location.hash;
     if (next !== location.pathname + location.search + location.hash) history.replaceState(null, "", next);
-  } catch (e) { }
+  } catch (e) { console.error("[tolerated failure] js/console.js", e); }
 }
 /* configured apps come and go (composed, granted, revoked) without a reload: the identity
    is re-read after every render and, when the apps changed, the bundles' navs follow */
@@ -284,7 +284,7 @@ function registerApps() {
   appsSig = JSON.stringify(me.apps);
 }
 async function refreshApps() {
-  const r = await api("/api/auth/me").catch(() => null);
+  const r = await api("/api/auth/me").catch(err => { console.error("[tolerated failure] js/console.js", err); return null; });
   if (!r || !r.apps) return;
   me.storeAllowed = r.allowedSections || me.storeAllowed;
   me.platformAllowed = r.platformAllowed || me.platformAllowed;
@@ -347,7 +347,7 @@ async function render() {
    shell too, so the unified chrome would silently vanish mid-session. The bundle's render
    is wrapped at load time to re-apply this chrome once it settles, so a re-render from
    anywhere keeps the one console's nav and its ⇄ switcher */
-window.__lxRechrome = function () { try { afterBundleRender(); } catch (e) { } refreshApps(); };
+window.__lxRechrome = function () { try { afterBundleRender(); } catch (e) { console.error("[tolerated failure] js/console.js", e); } refreshApps(); };
 function afterBundleRender() {
   const top = $(".p-top");
   if (!top) return;
@@ -369,8 +369,8 @@ function afterBundleRender() {
 /* one sign-out ends both authorities — the bundle's own button only ends its own
    scope and then leaves the console, which is wrong inside the one console */
 function signOut() {
-  api("/api/auth/logout", "POST").catch(() => { });
-  if (me.platform) api("/api/platform/logout", "POST").catch(() => { });
+  api("/api/auth/logout", "POST").catch(err => console.error("[tolerated failure] js/console.js", err));
+  if (me.platform) api("/api/platform/logout", "POST").catch(err => console.error("[tolerated failure] js/console.js", err));
   location.href = "/index.html";
 }
 function switchScope() {
@@ -398,7 +398,7 @@ async function seedBundles() {
     LX.platform.P.allowed = Array.isArray(me.platformAllowed) ? me.platformAllowed : ["*"];
   }
   if (LX.store && LX.store.setTT) {
-    const cfg = await api("/api/config").catch(() => null);
+    const cfg = await api("/api/config").catch(err => { console.error("[tolerated failure] js/console.js", err); return null; });
     if (cfg) LX.store.setTT(cfg);
   }
 }
@@ -410,9 +410,9 @@ async function boot() {
      redeemed once, then dropped from the address bar */
   const token = q.get("token");
   if (token) {
-    await api("/api/auth/token-exchange", "POST", { token }).catch(() => null);
+    await api("/api/auth/token-exchange", "POST", { token }).catch(err => { console.error("[tolerated failure] js/console.js", err); return null; });
     q.delete("token");
-    try { history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q.toString() : "") + location.hash); } catch (e) { }
+    try { history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q.toString() : "") + location.hash); } catch (e) { console.error("[tolerated failure] js/console.js", e); }
   }
   const storeParam = q.get("store");
   const meUrl = storeParam ? "/api/auth/me?store=" + encodeURIComponent(storeParam) : "/api/auth/me";
@@ -457,7 +457,7 @@ async function mfaForm(base, step) {
     <button class="p-btn primary" style="width:100%">${enrol ? "Turn on" : "Continue"}</button></form>
     <p class="p-err hidden" id="mfErr" style="color:var(--p-red);font-size:13px;margin:10px 0 0"></p>
     <p class="hint"><a href="#" id="mfOut">Sign out</a></p></div></div>`;
-  $("#mfOut").onclick = async e => { e.preventDefault(); await api("/api/auth/logout", "POST").catch(() => { }); await api("/api/platform/logout", "POST").catch(() => { }); location.href = "/console.html"; };
+  $("#mfOut").onclick = async e => { e.preventDefault(); await api("/api/auth/logout", "POST").catch(err => console.error("[tolerated failure] js/console.js", err)); await api("/api/platform/logout", "POST").catch(err => console.error("[tolerated failure] js/console.js", err)); location.href = "/console.html"; };
   $("#mf").onsubmit = async e => {
     e.preventDefault();
     const r = await api(path + (enrol ? "confirm" : "verify"), "POST", { code: $("#mc").value.trim() });

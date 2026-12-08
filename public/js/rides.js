@@ -110,7 +110,7 @@
         const share = $("#rdShare" + r.id) ? $("#rdShare" + r.id).innerHTML : "";
         el.outerHTML = rideCard(r); if (share) $("#rdShare" + r.id).innerHTML = share;
         wireRide();
-      } catch (e) { }
+      } catch (e) { console.error("[tolerated failure] js/rides.js", e); }
     }
   }
   function wireRide() {
@@ -139,9 +139,9 @@
     on("[data-rd-bc]", async x => { if (!confirm("Cancel this booking?")) return; try { await api(`/rides/bookings/${x.dataset.rdBc}/cancel`, "POST", {}); pageRide(); } catch (e) { fail(e); } });
     on("[data-rd-share]", async x => {
       try { const s = await api(`/rides/${x.dataset.rdShare}/share`, "POST", {}), out = $("#rdShare" + x.dataset.rdShare), link = new URL(s.link, location.href).href;
-        if (navigator.share) { try { await navigator.share({ title: "Follow my ride", url: link }); } catch (e) { } }
+        if (navigator.share) { try { await navigator.share({ title: "Follow my ride", url: link }); } catch (e) { console.error("[tolerated failure] js/rides.js", e); } }
         out.innerHTML = `Send this link to someone you trust: <a href="${h(link)}">${h(link)}</a>`;
-        try { await navigator.clipboard.writeText(link); out.innerHTML += " (copied)"; } catch (e) { } } catch (e) { fail(e); }
+        try { await navigator.clipboard.writeText(link); out.innerHTML += " (copied)"; } catch (e) { console.error("[tolerated failure] js/rides.js", e); } } catch (e) { fail(e); }
     });
     on("[data-rd-sos]", async x => {
       if (!confirm(`Raise an emergency? The store is alerted at once with where you are. If you are in danger, also call ${RX.d.safety.emergency}.`)) return;
@@ -163,7 +163,7 @@
     if (watch != null) return;
     watch = navigator.geolocation.watchPosition(p => {
       if (Date.now() - lastSent < 5000) return; lastSent = Date.now();
-      api("/drive/position", "POST", { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) }).then(() => { const m = $("#dvPos"); if (m) m.textContent = "Position sent " + new Date().toLocaleTimeString(); }).catch(() => { });
+      api("/drive/position", "POST", { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) }).then(() => { const m = $("#dvPos"); if (m) m.textContent = "Position sent " + new Date().toLocaleTimeString(); }).catch(err => console.error("[tolerated failure] js/rides.js", err));
     }, () => { const m = $("#dvPos"); if (m) m.textContent = "Your position is not available — riders cannot see you on the map and you are matched by your area."; }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
   }
   async function pageDrive() {
@@ -215,7 +215,7 @@
     const sub = (sel, fn) => document.querySelectorAll(sel).forEach(x => x.onsubmit = e => { e.preventDefault(); fn(x); });
     const o = $("#dvOnline"); if (o) o.onclick = async () => {
       const going = !RX.dv.me.online;
-      try { if (going) { const p = await where(); if (p) await api("/drive/position", "POST", p).catch(() => { }); } await api("/drive/online", "POST", { online: going }); pageDrive(); } catch (e) { fail(e); }
+      try { if (going) { const p = await where(); if (p) await api("/drive/position", "POST", p).catch(err => console.error("[tolerated failure] js/rides.js", err)); } await api("/drive/online", "POST", { online: going }); pageDrive(); } catch (e) { fail(e); }
     };
     const er = $("#dvEarn"); if (er) er.onclick = e => { e.preventDefault(); clearTimeout(timer); showEarnings(); };
     on("[data-dv-move]", async x => { const [id, to] = x.dataset.dvMove.split(":"); try { await api(`/drive/rides/${id}/move`, "POST", { to }); pageDrive(); } catch (e) { fail(e); } });

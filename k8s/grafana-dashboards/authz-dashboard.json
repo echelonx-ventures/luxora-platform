@@ -1,0 +1,95 @@
+{
+  "dashboard": {
+    "title": "LUXORA - AuthZ SLO Dashboard",
+    "tags": ["luxora", "authz", "slo"],
+    "timezone": "utc",
+    "panels": [
+      {
+        "id": 1,
+        "title": "AuthZ Check Latency (p50/p95/p99)",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "histogram_quantile(0.50, sum(rate(authz_check_duration_seconds_bucket{job=\"luxora\"}[5m])) by (le, action, resource))", "legendFormat": "p50 {{action}}.{{resource}}"},
+          {"expr": "histogram_quantile(0.95, sum(rate(authz_check_duration_seconds_bucket{job=\"luxora\"}[5m])) by (le, action, resource))", "legendFormat": "p95 {{action}}.{{resource}}"},
+          {"expr": "histogram_quantile(0.99, sum(rate(authz_check_duration_seconds_bucket{job=\"luxora\"}[5m])) by (le, action, resource))", "legendFormat": "p99 {{action}}.{{resource}}"}
+        ],
+        "yAxes": [{"format": "s", "label": "Duration"}],
+        "thresholds": [{"value": 0.05, "colorMode": "critical", "label": "SLO: 50ms"}]
+      },
+      {
+        "id": 2,
+        "title": "AuthZ Check Volume",
+        "type": "graph",
+        "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "sum(rate(authz_checks_total{job=\"luxora\",result=\"allowed\"}[5m])) by (action)", "legendFormat": "Allowed {{action}}"},
+          {"expr": "sum(rate(authz_checks_total{job=\"luxora\",result=\"denied\"}[5m])) by (action)", "legendFormat": "Denied {{action}}"}
+        ],
+        "yAxes": [{"format": "short", "label": "Checks/min"}]
+      },
+      {
+        "id": 3,
+        "title": "AuthZ Denial Rate by Resource",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "sum(rate(authz_checks_total{job=\"luxora\",result=\"denied\"}[5m])) by (resource) / sum(rate(authz_checks_total{job=\"luxora\"}[5m])) by (resource)", "legendFormat": "{{resource}}"}
+        ],
+        "yAxes": [{"format": "percentunit", "label": "Denial Rate"}]
+      },
+      {
+        "id": 4,
+        "title": "AuthZ Cache Hit Rate",
+        "type": "stat",
+        "gridPos": {"x": 12, "y": 8, "w": 6, "h": 8},
+        "targets": [
+          {"expr": "sum(rate(authz_cache_hits_total{job=\"luxora\"}[5m])) / (sum(rate(authz_cache_hits_total{job=\"luxora\"}[5m])) + sum(rate(authz_cache_misses_total{job=\"luxora\"}[5m])))", "legendFormat": "Cache Hit Rate"}
+        ],
+        "fieldConfig": {"defaults": {"unit": "percentunit", "thresholds": {"mode": "absolute", "steps": [{"value": 0.95, "color": "green"}, {"value": 0.80, "color": "yellow"}, {"value": 0, "color": "red"}]}}}
+      },
+      {
+        "id": 5,
+        "title": "AuthZ Role Changes",
+        "type": "graph",
+        "gridPos": {"x": 18, "y": 8, "w": 6, "h": 8},
+        "targets": [
+          {"expr": "sum(rate(authz_role_changes_total{job=\"luxora\"}[5m])) by (change_type)", "legendFormat": "{{change_type}}"}
+        ],
+        "yAxes": [{"format": "short", "label": "Changes/min"}]
+      },
+      {
+        "id": 6,
+        "title": "AuthZ Policy Evaluation Time",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 16, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "histogram_quantile(0.99, sum(rate(authz_policy_eval_duration_seconds_bucket{job=\"luxora\"}[5m])) by (le, policy_id))", "legendFormat": "p99 {{policy_id}}"}
+        ],
+        "yAxes": [{"format": "s", "label": "Policy Eval Duration"}],
+        "thresholds": [{"value": 0.01, "colorMode": "critical", "label": "SLO: 10ms"}]
+      },
+      {
+        "id": 7,
+        "title": "AuthZ Tenant Isolation Violations",
+        "type": "stat",
+        "gridPos": {"x": 12, "y": 16, "w": 6, "h": 8},
+        "targets": [
+          {"expr": "sum(rate(authz_tenant_violations_total{job=\"luxora\"}[5m]))", "legendFormat": "Violations/min"}
+        ],
+        "fieldConfig": {"defaults": {"thresholds": {"mode": "absolute", "steps": [{"value": 0, "color": "green"}, {"value": 1, "color": "red"}]}}}
+      },
+      {
+        "id": 8,
+        "title": "AuthZ Active Sessions by Role",
+        "type": "piechart",
+        "gridPos": {"x": 18, "y": 16, "w": 6, "h": 8},
+        "targets": [
+          {"expr": "sum(authz_active_sessions{job=\"luxora\"}) by (role)", "legendFormat": "{{role}}"}
+        ]
+      }
+    ],
+    "time": {"from": "now-1h", "to": "now"},
+    "refresh": "30s"
+  }
+}

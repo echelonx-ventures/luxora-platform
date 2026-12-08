@@ -71,7 +71,7 @@ async function main() {
   const copy = new DatabaseSync(out, { readOnly: true });
   try {
     check = copy.prepare("PRAGMA integrity_check").all().map(r => Object.values(r)[0]).join("; ");
-    for (const t of tables) { try { counts[t] = copy.prepare("SELECT COUNT(*) c FROM " + t).get().c; } catch (e) { } }
+    for (const t of tables) { try { counts[t] = copy.prepare("SELECT COUNT(*) c FROM " + t).get().c; } catch (e) { require("../lib/logger.js").failed("scripts/backup.js", e); } }
   } finally { copy.close(); }
   }
   fs.chmodSync(out, 0o600);

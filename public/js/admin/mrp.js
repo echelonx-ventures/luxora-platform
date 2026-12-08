@@ -6,7 +6,7 @@
 let mrpItem = null;
 async function vMrp() {
   const r = await api("/admin/mrp");
-  const b = mrpItem ? await api("/admin/mrp/boms/" + encodeURIComponent(mrpItem)).catch(() => null) : null;
+  const b = mrpItem ? await api("/admin/mrp/boms/" + encodeURIComponent(mrpItem)).catch(err => { console.error("[tolerated failure] js/admin/mrp.js", err); return null; }) : null;
   const tree = (c, d) => c.components.map(x => `<div style="padding-left:${d * 16}px">${esc(x.component_id)} · ${esc(x.title || "")} × ${x.qty}${x.scrap_pct ? ` (+${x.scrap_pct}% lost)` : ""}</div>${tree(x, d + 1)}`).join("");
   const open = r.suggestions.filter(s => s.open);
   return `<div class="a-head"><h2>🏭 Planning (MRP)</h2><p class="a-sub">What to make and buy, and by when: what must be ready, less what is on the shelf and on order, through each item's bill of materials.</p></div>

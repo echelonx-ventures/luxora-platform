@@ -7,7 +7,7 @@ let puOpen = null;
 async function vPurchasing() {
   const [po, bl, ap, sup, wh] = await Promise.all([api("/admin/purchasing/orders"), api("/admin/purchasing/bills"), api("/admin/purchasing/payables"),
     api("/meta/entity/supplier").catch(() => ({ rows: [] })), api("/admin/warehouses").catch(() => ({ warehouses: [] }))]);
-  const one = puOpen ? (await api("/admin/purchasing/orders/" + puOpen).catch(() => null)) : null, o = one && one.order;
+  const one = puOpen ? (await api("/admin/purchasing/orders/" + puOpen).catch(err => { console.error("[tolerated failure] js/admin/purchasing.js", err); return null; })) : null, o = one && one.order;
   const supOpts = (sup.rows || []).map(x => `<option value="${x.id}">${esc(x.name)} · ${esc(x.currency || "")}</option>`).join("");
   const whOpts = (wh.warehouses || []).map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join("");
   const detail = o ? `<div class="a-card"><h3>${esc(o.ref)} · ${esc(o.supplier)} · ${coBadge(o.status)}</h3>

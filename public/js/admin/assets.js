@@ -6,7 +6,7 @@
 let faOpen = null;
 async function vFixedAssets() {
   const r = await api("/admin/assets");
-  const one = faOpen ? await api("/admin/assets/" + faOpen).catch(() => null) : null;
+  const one = faOpen ? await api("/admin/assets/" + faOpen).catch(err => { console.error("[tolerated failure] js/admin/assets.js", err); return null; }) : null;
   const m = (n, c) => `${(+n || 0).toFixed(2)} ${esc(c || "")}`;
   const detail = one ? `<div class="a-card"><h3><code>${esc(one.asset.ref)}</code> ${esc(one.asset.name)} ${coBadge(one.asset.status)}</h3>
     <p class="a-sub">${esc(one.asset.categoryLabel)} · ${esc(one.asset.methodLabel)} · ${one.asset.life_months} months from ${esc(one.asset.in_service)} · cost ${m(one.asset.cost, one.asset.currency)} · book value ${m(one.asset.book, one.asset.currency)}${one.asset.disposal_reason ? " · " + esc(one.asset.disposal_reason) : ""}</p>

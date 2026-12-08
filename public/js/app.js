@@ -18,7 +18,7 @@ function T(key, vars) {
 function keepTranslated() { lxWords(CFG.copy || {}, { lang: CFG.lang, dir: CFG.dir, languages: CFG.languages }); }
 function money(n) {
   try { return new Intl.NumberFormat(CFG.commerce.locale, { style: "currency", currency: CFG.commerce.currency, maximumFractionDigits: CFG.commerce.decimals == null ? 2 : CFG.commerce.decimals, minimumFractionDigits: CFG.commerce.decimals == null ? 2 : CFG.commerce.decimals }).format(+n); }
-  catch (e) { return CFG.commerce.symbol + (+n).toFixed(2); }
+  catch (e) { console.error("[tolerated failure] js/app.js", e); return CFG.commerce.symbol + (+n).toFixed(2); }
 }
 function priceHtml(n) {
   const d = CFG.commerce.decimals == null ? 2 : CFG.commerce.decimals;
@@ -188,20 +188,20 @@ function renderHeader() {
 }
 /* said once per browser: only cookies the store needs are used, so there is nothing to consent to */
 function cookieNotice() {
-  let seen = false; try { seen = localStorage.getItem("cookie-notice") === "1"; } catch (e) { }
+  let seen = false; try { seen = localStorage.getItem("cookie-notice") === "1"; } catch (e) { console.error("[tolerated failure] js/app.js", e); }
   if (seen || document.getElementById("ckNote")) return;
   const d = document.createElement("div");
   d.id = "ckNote"; d.setAttribute("role", "region"); d.setAttribute("aria-label", "Cookies");
   d.style.cssText = "position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:#fff;color:#111;border:1px solid #d4d4d8;border-radius:10px;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;gap:12px;align-items:center;z-index:900;font-size:14px";
   d.innerHTML = `<span style="flex:1">We use only cookies this store needs to work. <a href="cookies.html">More</a></span><button class="btn-white">OK</button>`;
-  d.querySelector("button").onclick = () => { try { localStorage.setItem("cookie-notice", "1"); } catch (e) { } d.remove(); };
+  d.querySelector("button").onclick = () => { try { localStorage.setItem("cookie-notice", "1"); } catch (e) { console.error("[tolerated failure] js/app.js", e); } d.remove(); };
   document.body.appendChild(d);
 }
 /* a shopper's own privacy choices and requests, on the privacy notice */
 async function privacyChoices() {
   const box = document.getElementById("privacyChoices");
   if (!box || box.dataset.on) return; box.dataset.on = "1";
-  const c = await api("/consent").catch(() => null);
+  const c = await api("/consent").catch(err => { console.error("[tolerated failure] js/app.js", err); return null; });
   if (!c) return;
   const live = p => p.granted_at && !p.withdrawn_at;
   box.innerHTML = `<h3>Your choices</h3>${c.purposes.filter(p => !p.required).map(p => `<label style="display:block"><input type="checkbox" data-purpose="${esc(p.purpose)}" ${live(p) ? "checked" : ""}> ${esc(p.name)}</label>`).join("")}
@@ -323,7 +323,7 @@ function carousel(title, items, o) {
 async function pageHome() {
   const main = $("#page");
   main.innerHTML = `<div class="loading">Composing…</div>`;
-  const [res, tax, recs] = await Promise.all([api("/products?limit=200"), api("/taxonomy"), api("/recs?page=home").catch(() => null)]);
+  const [res, tax, recs] = await Promise.all([api("/products?limit=200"), api("/taxonomy"), api("/recs?page=home").catch(err => { console.error("[tolerated failure] js/app.js", err); return null; })]);
   const all = res.items;
   /* a store with nothing on its shelf and no banners yet says so, instead of showing empty
      carousels and arrows (a new live store starts this way, before the owner adds products) */
@@ -487,13 +487,13 @@ function richContentHtml(rc) {
 /* sponsored results: an ad's click is reported (and billed) only for a signed-in shopper */
 async function sponsoredRow(q, exclude) {
   if (!atoms().sponsored_ads || !q) return;
-  let sp; try { sp = await api(`/marketplace/sponsored?${qs({ q, exclude: exclude.join(",") })}`); } catch (e) { return; }
+  let sp; try { sp = await api(`/marketplace/sponsored?${qs({ q, exclude: exclude.join(",") })}`); } catch (e) { console.error("[tolerated failure] js/app.js", e); return ; }
   if (!sp.items.length) return;
   const box = document.createElement("div"); box.className = "r-sponsored";
   box.innerHTML = `<div class="r-grid">${sp.items.map(it => `<div class="sp-card" data-ad="${it.ad}"><span class="sp-tag">${esc(sp.label || "")}</span>${card(it.product)}</div>`).join("")}</div>`;
   const host = $(".r-main"); if (host) host.prepend(box);
   box.querySelectorAll(".sp-card").forEach(c => c.addEventListener("click", () => {
-    if (S.user) fetch("/api/marketplace/ads/" + encodeURIComponent(c.dataset.ad) + "/event", { method: "POST", keepalive: true, credentials: "same-origin", headers: { "Content-Type": "application/json", "x-csrf": __csrf() }, body: "{}" }).catch(() => { });
+    if (S.user) fetch("/api/marketplace/ads/" + encodeURIComponent(c.dataset.ad) + "/event", { method: "POST", keepalive: true, credentials: "same-origin", headers: { "Content-Type": "application/json", "x-csrf": __csrf() }, body: "{}" }).catch(err => console.error("[tolerated failure] js/app.js", err));
   }));
 }
 
@@ -501,7 +501,7 @@ async function sponsoredRow(q, exclude) {
    Options, a booking, an auction, a group price, make-an-offer and ask-the-seller each draw
    only when the server says this product has one (its answer to /products/:id) and the store
    has the atom on (CFG.atoms). A bag line's terms are what these panels add to it. */
-const fmtWhen = iso => { try { return new Date(iso).toLocaleString(CFG.commerce.locale, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { return iso; } };
+const fmtWhen = iso => { try { return new Date(iso).toLocaleString(CFG.commerce.locale, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { console.error("[tolerated failure] js/app.js", e); return iso; } };
 function optionsHtml(groups) {
   return `<div class="ppx-opts" id="ppOptions">${groups.map(g => {
     const head = `<div class="ppx-oh">${esc(g.name)}${g.min_select > 0 ? " *" : ""}${!(g.kind_row && g.kind_row.takes_text) && g.max_select > 1 ? ` <span class="pay-meta">up to ${g.max_select}</span>` : ""}</div>`;
@@ -549,7 +549,7 @@ async function drawSeats(id) {
   $("#seatBox").querySelectorAll("[data-seat]").forEach(b => b.onclick = async () => { try { await addWithTerms(id, { seat: { seat: b.dataset.seat } }); toast("Seat " + esc(b.dataset.seat) + " is kept for you <a href='cart.html'>View →</a>"); } catch (e) { toast("⚠️ " + esc(e.message)); } drawSeats(id); });
 }
 /* someone sent this shopper (?ref=): remembered once for the visit */
-async function noteReferral() { const r = new URLSearchParams(location.search).get("ref"); if (r && atoms().affiliate_commissions) { try { await api("/features/affiliate_commissions/visit", "POST", { code: r }); } catch (e) { } } }
+async function noteReferral() { const r = new URLSearchParams(location.search).get("ref"); if (r && atoms().affiliate_commissions) { try { await api("/features/affiliate_commissions/visit", "POST", { code: r }); } catch (e) { console.error("[tolerated failure] js/app.js", e); } } }
 function renderProductExtras(data) {
   renderFeatures(data); noteReferral();
   const p = data.product, a = atoms(), box = $("#ppExtras");
@@ -622,8 +622,8 @@ async function pageProduct() {
     const g = r.guide, box = document.getElementById("szGuide");
     if (!g || !box) return;
     box.innerHTML = `<details><summary>📏 ${esc(r.label || g.name)}</summary><div style="overflow-x:auto"><table class="spec"><thead><tr>${g.rows[0].map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${g.rows.slice(1).map(x => `<tr>${x.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${g.note ? `<p class="pay-meta">${esc(g.note)}</p>` : ""}</details>`;
-  }).catch(() => { });
-  api("/viewed", "POST", { id: p.id, rf: params().get("rf") || undefined }).then(refreshSession).catch(() => { });
+  }).catch(err => console.error("[tolerated failure] js/app.js", err));
+  api("/viewed", "POST", { id: p.id, rf: params().get("rf") || undefined }).then(refreshSession).catch(err => console.error("[tolerated failure] js/app.js", err));
   window.__rv = p;
   const f = CFG.features;
   const subDisc = (CFG.retention && CFG.retention.subDiscount) || 10;
@@ -739,7 +739,7 @@ async function pageProduct() {
           <button class="btn-yellow" data-act="add-all" data-ids="${[p.id, ...r.bought_together.map(x => x.id)].join(",")}">${esc(T("addToCart"))}</button></div></div></div></section>` : "";
     box.innerHTML = fbt + carousel(T("recAlsoViewed"), r.also_viewed, { slot: "also_viewed" }) + (r.similar.length ? carousel(T("relatedTitle"), r.similar, { slot: "similar" }) : (related.length ? carousel(T("relatedTitle"), related.slice(0, 10)) : ""));
     wireCarousels(); recShown();
-  }).catch(() => { });
+  }).catch(err => console.error("[tolerated failure] js/app.js", err));
   renderProductExtras(data);
   const z = document.getElementById("ppZip");
   if (z) z.onclick = e => { e.preventDefault(); openModal("zipModal"); };
@@ -758,7 +758,7 @@ async function pageCart() {
   const c = await api("/cart");
   S.cartCount = c.count; S.cartSub = c.sub; $("#cartCount") && ($("#cartCount").textContent = c.count);
   document.title = `Your Bag — ${CFG.brand.name}`;
-  if (atoms().substitutions && S.user && !window.__subPolicies) { try { window.__subPolicies = (await api("/substitutions")).policies; } catch (e) { } }
+  if (atoms().substitutions && S.user && !window.__subPolicies) { try { window.__subPolicies = (await api("/substitutions")).policies; } catch (e) { console.error("[tolerated failure] js/app.js", e); } }
   const f = CFG.features;
   if (!c.items.length) {
     main.innerHTML = `<div class="cart-empty"><div class="ce-icon">◇</div><div class="ce-text"><h2>${esc(T("emptyCart", { brand: CFG.brand.name }))}</h2><p>${esc(T("emptyCartHint"))}</p>
@@ -800,7 +800,7 @@ async function pageCart() {
     <a href="checkout.html" class="btn-yellow w100">${esc(T("proceedCheckout"))}</a>
     ${f.giftCards && S.gift > 0 ? `<p class="cs-gift">🎁 ${esc(T("giftBalanceLabel"))}: ${money(S.gift)}</p>` : ""}
   </div></div></aside></div>
-  <div class="cart-recos">${carousel(T("recGoesWith"), ((await api("/recs?page=cart").catch(() => null)) || { goes_with: [] }).goes_with, { slot: "goes_with" })}</div>`;
+  <div class="cart-recos">${carousel(T("recGoesWith"), ((await api("/recs?page=cart").catch(err => { console.error("[tolerated failure] js/app.js", err); return null; })) || { goes_with: [] }).goes_with, { slot: "goes_with" })}</div>`;
   wireCarousels(); recShown();
   $$(".ci-qty").forEach(sel => sel.onchange = async () => { applyCart(await api("/cart", "PUT", { id: sel.dataset.id, line: sel.dataset.line, qty: Number(sel.value) })); });
   $$("[data-act='tip']").forEach(b => b.onclick = async () => { try { applyCart(await api("/cart/tip", "POST", { amount: Number(b.dataset.amt) })); } catch (e) { toast(e.message); } });
@@ -864,7 +864,7 @@ async function pageCheckout() {
     const day = d => new Date(d + "T00:00:00").toLocaleDateString(CFG.commerce.locale, { weekday: "short", day: "numeric", month: "short" });
     $("#coSlots").innerHTML = `<label class="pay-meta">Delivery time <select id="coSlot"><option value="">Any time</option>${r.slots.map(x => `<option value="${esc(x.key)}">${esc(day(x.day))} · ${esc(x.starts)}–${esc(x.ends)}${x.fee > 0 ? " · " + money(x.fee) : ""}${x.left != null && x.left < 4 ? " · " + x.left + " left" : ""}</option>`).join("")}</select></label>`;
     $("#coSlot").onchange = e => { slotKey = e.target.value; recalc(); };
-  }).catch(() => { });
+  }).catch(err => console.error("[tolerated failure] js/app.js", err));
   const loadPoints = async () => {
     const box = $("#coPkList"); if (!box) return;
     try {
@@ -894,7 +894,7 @@ async function pageCheckout() {
   const val = id => { const el = document.getElementById(id); return el && el.value ? el.value : undefined; };
   const featureChoices = () => ({ country: val("coCountry"), instalments: val("coInst"), large_option: val("coLarge"), deliver_on: val("coOn"), gift_note: val("coGiftNote") });
   (async () => {
-    const at = atoms(), box = $("#coFeatures"), add = h => { const d = document.createElement("div"); d.innerHTML = h; box.appendChild(d); d.querySelectorAll("select,input").forEach(x => x.addEventListener("change", () => recalc())); }, get = p => api("/features/" + p).catch(() => null);
+    const at = atoms(), box = $("#coFeatures"), add = h => { const d = document.createElement("div"); d.innerHTML = h; box.appendChild(d); d.querySelectorAll("select,input").forEach(x => x.addEventListener("change", () => recalc())); }, get = p => api("/features/" + p).catch(err => { console.error("[tolerated failure] js/app.js", err); return null; });
     if (at.duties_at_checkout) { const d = await get("duties_at_checkout"); if (d && d.countries.length) add(`<label class="pay-meta">Deliver to country <select id="coCountry"><option value="${esc(d.home)}">${esc(d.home)}</option>${d.countries.filter(x => x !== d.home).map(x => `<option>${esc(x)}</option>`).join("")}</select></label>`); }
     if (at.instalments_without_cost) { const draw = async () => { const pl = await get("instalments_without_cost?amount=" + encodeURIComponent(c.subBase || 0)), g = payChoice().gateway, ps = ((pl || {}).plans || []).filter(x => x.gateway === g), old = document.getElementById("coInstBox"); if (old) old.remove(); if (ps.length) add(`<label class="pay-meta" id="coInstBox">Pay in instalments, no interest <select id="coInst"><option value="">No</option>${ps.map(x => `<option value="${x.months}">${x.months} months</option>`).join("")}</select></label>`); }; await draw(); $$("input[name=pay]").forEach(x => x.addEventListener("change", draw)); }
     if (at.payment_instrument_offers) { const o = await get("payment_instrument_offers"); if (o && o.offers.length) add(o.offers.map(x => `<p class="pay-meta">💳 ${esc(x.name)}</p>`).join("")); $$("input[name=pay]").forEach(x => x.addEventListener("change", () => recalc())); }
@@ -936,7 +936,7 @@ async function pageCheckout() {
         $("#ctxPicks").innerHTML = cgs.map(x => x.key).map(g => groups[g].length ? `<label class="ctx-row"><span>${esc((cgs.find(x => x.key === g) || {}).name || g)}</span><select data-ctx="${g}"><option value="">— none —</option>${groups[g].map(k => `<option value="${k}">${esc(k.replace(/_/g, " "))}</option>`).join("")}</select></label>` : "").join("");
         recalc();
       }
-    } catch (e) { }
+    } catch (e) { console.error("[tolerated failure] js/app.js", e); }
   })();
   $$('input[name="ship"]').forEach(el => el.onchange = () => { rateId = null; recalc(); });
   $("#placeOrder").onclick = async () => {
@@ -1012,7 +1012,7 @@ async function activityHtml() {
   const fmine = await api("/features").catch(() => ({ features: [] }));
   const anyFeature = (fmine.features || []).length > 0;
   if (!S.user || !(anyFeature || a.bookings || a.price_negotiation || a.auctions || a.group_buying || a.substitutions || a.try_and_buy || anyDeliverable || a.health_records || a.product_options || CFG.features.giftCards || a.wallet)) return "";
-  const get = (on, path) => (on ? api(path).catch(() => null) : Promise.resolve(null));
+  const get = (on, path) => (on ? api(path).catch(err => { console.error("[tolerated failure] js/app.js", err); return null; }) : Promise.resolve(null));
   const [bk, of, au, gr, sb, tr, dl, hr, fu, wl] = await Promise.all([get(a.bookings, "/bookings"), get(a.price_negotiation, "/price-offers"), get(a.auctions, "/auctions/mine"), get(a.group_buying, "/group-buys"), get(a.substitutions, "/substitutions"), get(a.try_and_buy, "/trials"),
     get(anyDeliverable, "/deliverables"), get(a.health_records, "/health-records"), get(a.product_options, "/options/follow-ups"), get(CFG.features.giftCards || a.wallet, "/wallets")]);
   const btn = (label, path, body, ask, more) => `<button class="btn-white" data-act="act-do" data-path="${esc(path)}" data-body='${esc(JSON.stringify(body || {}))}'${ask ? ` data-ask="${esc(ask)}"` : ""}${more && more.asks ? ` data-asks='${esc(JSON.stringify(more.asks))}'` : ""}${more && more.method ? ` data-method="${esc(more.method)}"` : ""}>${esc(label)}</button>`;
@@ -1144,12 +1144,12 @@ async function goipStrip() {
         </div>`).join("")}</div></section>`;
     box.querySelectorAll("[data-goipcode]").forEach(b => b.onclick = async () => {
       const code = b.dataset.goipcode;
-      try { await api("/goip/track", "POST", { kind: "click", code, channel: "commerce", distribution: "in_app" }); } catch (e) { }
+      try { await api("/goip/track", "POST", { kind: "click", code, channel: "commerce", distribution: "in_app" }); } catch (e) { console.error("[tolerated failure] js/app.js", e); }
       try { await api("/coupon", "POST", { code }); toast("Code " + code + " applied to your cart"); }
       catch (e) { toast(e.message); }
     });
-    try { await api("/goip/track", "POST", { kind: "view", channel: "commerce", distribution: "in_app", context: { page: "deals", shown: d.items.length } }); } catch (e) { }
-  } catch (e) { /* GOIP feed is additive — the page never depends on it */ }
+    try { await api("/goip/track", "POST", { kind: "view", channel: "commerce", distribution: "in_app", context: { page: "deals", shown: d.items.length } }); } catch (e) { console.error("[tolerated failure] js/app.js", e); }
+  } catch (e) { /* GOIP feed is additive — the page never depends on it */ console.error("[tolerated failure] js/app.js", e); }
 }
 /* gift cards (the gift_cards capability, lib/giftcards.js): buy one for someone, redeem one into
    your gift balance, check what a code is worth, and see your own — every value, occasion and
@@ -1341,7 +1341,7 @@ function applyCart(c) { S.cartCount = c.count; S.cartSub = c.sub; const b = $("#
 function recShown() {
   const slots = {};
   $$("[data-rec-slot]:not([data-rec-told])").forEach(el => { el.dataset.recTold = "1"; slots[el.dataset.recSlot] = (slots[el.dataset.recSlot] || 0) + Number(el.dataset.recN || 0); });
-  if (Object.keys(slots).length) api("/recs/shown", "POST", { slots }).catch(() => { });
+  if (Object.keys(slots).length) api("/recs/shown", "POST", { slots }).catch(err => console.error("[tolerated failure] js/app.js", err));
 }
 function wireCarousels() { $$(".hc-arrow").forEach(a => a.onclick = () => a.closest(".hc-outer").querySelector(".hc-track").scrollBy({ left: 520 * Number(a.dataset.dir), behavior: "smooth" })); }
 
@@ -1363,7 +1363,7 @@ function wireChrome() {
         if (!r.items.length) return suggest.classList.add("hidden");
         suggest.innerHTML = r.items.map(p => `<a href="${prodLink(p)}"><span class="sg-img">${p.e}</span><span class="sg-t">${esc(p.t.slice(0, 46))}…</span><span class="sg-d">${esc(deptLabel(p.d))}</span></a>`).join("") + `<a class="sg-go" href="results.html?${qs({ q })}">→ Search for "<b>${esc(q)}</b>"</a>`;
         suggest.classList.remove("hidden");
-      } catch (e) { }
+      } catch (e) { console.error("[tolerated failure] js/app.js", e); }
     }, 250);
   };
   if (!window.__chromeOnce) {
@@ -1667,7 +1667,7 @@ async function pageSession() {
     <div class="sess-media"><video id="sessRemote" autoplay playsinline></video><video id="sessLocal" autoplay playsinline muted></video></div>
     <p id="sessState" class="pay-meta">Connecting…</p><button class="btn-orange" id="sessEnd">End the session</button></div>`;
   const pc = new RTCPeerConnection({ iceServers: j.ice || [] });
-  const send = (type, data) => api("/sessions/" + id + "/signal", "POST", { type, data }).catch(() => { });
+  const send = (type, data) => api("/sessions/" + id + "/signal", "POST", { type, data }).catch(err => console.error("[tolerated failure] js/app.js", err));
   let stream = null;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: !audioOnly }); } catch (e) { $("#sessState").textContent = "Your camera or microphone is not available: " + e.message; }
   if (stream) { stream.getTracks().forEach(t => pc.addTrack(t, stream)); $("#sessLocal").srcObject = stream; }
@@ -1678,7 +1678,7 @@ async function pageSession() {
   const ON = {
     offer: async d => { await pc.setRemoteDescription(d); const a = await pc.createAnswer(); await pc.setLocalDescription(a); send("answer", a); },
     answer: d => pc.setRemoteDescription(d),
-    candidate: d => pc.addIceCandidate(d).catch(() => { }),
+    candidate: d => pc.addIceCandidate(d).catch(err => console.error("[tolerated failure] js/app.js", err)),
     bye: () => { finish(); return true; }
   };
   let since = 0, done = false;
@@ -1689,10 +1689,10 @@ async function pageSession() {
         since = m.id;
         if (ON[m.type] && await ON[m.type](m.data) === true) return;
       }
-    } catch (e) { }
+    } catch (e) { console.error("[tolerated failure] js/app.js", e); }
     setTimeout(poll, 1000);
   };
-  const finish = async () => { done = true; try { pc.close(); } catch (e) { } if (stream) stream.getTracks().forEach(t => t.stop()); $("#sessState").textContent = "The session has ended."; };
+  const finish = async () => { done = true; try { pc.close(); } catch (e) { console.error("[tolerated failure] js/app.js", e); } if (stream) stream.getTracks().forEach(t => t.stop()); $("#sessState").textContent = "The session has ended."; };
   $("#sessEnd").onclick = async () => { await send("bye", null); try { const r = await api("/sessions/" + id + "/end", "POST", {}); toast("Ended" + (r.session.charged ? " · " + money(r.session.charged) + " charged" : "")); } catch (e) { toast(esc(e.message)); } finish(); };
   poll();
 }
@@ -1703,7 +1703,7 @@ async function pageMessages() {
   if (!S.user) { main.innerHTML = `<div class="reg"><div class="reg-hero"><h1>Messages</h1><p>Sign in to read your messages.</p><button class="btn-yellow" data-act="signin-open">Sign in</button></div></div>`; return; }
   const list = (await api("/conversations")).conversations;
   const id = params().get("c") || (list[0] && list[0].id);
-  const t = id ? await api("/conversations/" + encodeURIComponent(id)).catch(() => null) : null;
+  const t = id ? await api("/conversations/" + encodeURIComponent(id)).catch(err => { console.error("[tolerated failure] js/app.js", err); return null; }) : null;
   main.innerHTML = `<div class="lst"><aside class="lst-side"><h2>Messages</h2>${list.map(c => `<a class="${t && c.id === t.conversation.id ? "on" : ""}" href="messages.html?c=${c.id}"><b>${esc(c.title)}</b><span>with ${esc(c.with)}${c.unread ? " · " + c.unread + " new" : ""}</span></a>`).join("") || `<p class="pay-meta">No conversations yet — ask a question on any product.</p>`}</aside>
     <div class="lst-main">${t ? `<div class="lst-head"><div><h1>${esc(t.conversation.title)}</h1><span class="pay-meta">with ${esc(t.conversation.with)} · ${esc(t.conversation.state.label)}</span></div></div>
       <div class="msg-thread">${t.messages.map(m => `<div class="msg ${m.mine ? "mine" : ""}"><p>${esc(m.body)}</p><span class="pay-meta">${esc(String(m.at).slice(0, 16))}</span></div>`).join("")}</div>

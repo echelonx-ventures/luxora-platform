@@ -8,7 +8,7 @@
   const d = await r.json().catch(() => ({}));
   if (!r.ok) { page.innerHTML = `<p role="alert">${esc(d.error || "The invoice could not be opened")}</p><p><a href="orders.html">Back to your orders</a></p>`; return; }
   const doc = x => {
-    const m = n => { try { return new Intl.NumberFormat(undefined, { style: "currency", currency: x.currency }).format(n); } catch (e) { return Number(n).toFixed(x.decimals) + " " + x.currency; } };
+    const m = n => { try { return new Intl.NumberFormat(undefined, { style: "currency", currency: x.currency }).format(n); } catch (e) { console.error("[tolerated failure] js/invoice.js", e); return Number(n).toFixed(x.decimals) + " " + x.currency; } };
     const row = (a, b, strong) => `<tr><td colspan="5" style="text-align:right">${strong ? "<b>" + a + "</b>" : a}</td><td style="text-align:right">${strong ? "<b>" + b + "</b>" : b}</td></tr>`;
     return `<section style="border:1px solid #d4d4d8;border-radius:8px;padding:24px;margin-bottom:24px;break-inside:avoid">
       <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><h1 style="margin:0">${esc(x.title)}</h1><p>No. <b>${esc(x.number)}</b><br>Date ${esc(String(x.issued).slice(0, 10))}<br>Order ${esc(x.order)}${x.against ? "<br>Against invoice " + esc(x.against) : ""}</p></div>

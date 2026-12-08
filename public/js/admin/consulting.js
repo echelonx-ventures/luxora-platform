@@ -5,7 +5,7 @@
 "use strict";
 
 let csTab = "overview", csOpen = null, csSheet = null, csRows = [], csDefs = {};
-const csAmt = (n, c) => { try { return new Intl.NumberFormat(undefined, { style: "currency", currency: c }).format(+n || 0); } catch (e) { return (+n || 0).toFixed(2) + " " + esc(c || ""); } };
+const csAmt = (n, c) => { try { return new Intl.NumberFormat(undefined, { style: "currency", currency: c }).format(+n || 0); } catch (e) { console.error("[tolerated failure] js/admin/consulting.js", e); return (+n || 0).toFixed(2) + " " + esc(c || ""); } };
 /* each action's needs (a reason, a field, another route) come with the overview (lib/seed/consulting.json actions) */
 const csActs = (kind, x) => (x.actions || []).filter(a => !(csDefs[a] || {}).hidden).map(a => `<button class="p-btn sm${(csDefs[a] || {}).primary ? " primary" : ""}" data-cs-act="${kind}:${x.id}:${a}">${esc(a)}</button>`).join(" ");
 async function vConsulting() {

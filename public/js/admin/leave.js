@@ -8,7 +8,7 @@ let lvPerson = null;
 const lvAsk = { reject: "Why is it turned down?" };
 async function vLeave() {
   const [r, cal, o] = await Promise.all([api("/admin/leave"), api("/admin/leave/calendar"), api("/admin/consulting").catch(() => ({ people: [] }))]);
-  const bal = lvPerson ? await api("/admin/leave/people/" + lvPerson).catch(() => null) : null;
+  const bal = lvPerson ? await api("/admin/leave/people/" + lvPerson).catch(err => { console.error("[tolerated failure] js/admin/leave.js", err); return null; }) : null;
   const people = o.people.map(p => `<option value="${p.id}"${String(p.id) === String(lvPerson) ? " selected" : ""}>${esc(p.name)}</option>`).join("");
   const acts = x => x.actions.map(a => `<button class="p-btn sm" data-lv-act="${x.id}:${a}">${esc(a)}</button>`).join(" ");
   return `<div class="a-head"><h2>🌴 Leave</h2><p class="a-sub">Time away for your people: what each may take, requests and who decided them, and who is away. Approved days show in attendance — paid or unpaid — and come off the resource plan.</p></div>
