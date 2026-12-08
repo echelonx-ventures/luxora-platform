@@ -155,12 +155,12 @@
       "acceptanceCriteria": "Full CRUD for 100+ meta_lists; capability atom browser; GOIP fabric editors; kernel viewers",
       "effort": "LARGE (6-8 weeks)",
       "blockers": ["GAP-P0-003"],
-      "notes": "Needs observability for debugging. Provisioning defaults view implemented (vProvisioning).",
+      "notes": "Needs observability for debugging. T1-T4 DONE: Meta Lists Browser, Capability Atom Browser, GOIP Fabric Editors, Kernel Viewers. Provisioning defaults view (vProvisioning) implemented.",
       "tasks": [
         { "id": "T1", "title": "Meta Lists Browser: CRUD for 100+ lists (countries, currencies, tax_modes, providers)", "status": "DONE", "assignee": "Console Team", "dependsOn": [], "completed": "2026-12-08" },
         { "id": "T2", "title": "Capability Atom Browser: Search/filter 122+ atoms; params, sections, deps; enable/disable", "status": "DONE", "assignee": "Console Team", "dependsOn": [], "completed": "2026-12-08" },
-        { "id": "T3", "title": "GOIP Fabric Editors: 18 engines (value exchange, context, conditions, eligibility, benefit, execution, settlement, audit)", "status": "NOT_STARTED", "assignee": "", "dependsOn": [] },
-        { "id": "T4", "title": "Kernel Kind/Hierarchy/Identifier Viewers: Tree visualizers; attribute editors; scheme manager", "status": "NOT_STARTED", "assignee": "", "dependsOn": [] },
+        { "id": "T3", "title": "GOIP Fabric Editors: 18 engines (value exchange, context, conditions, eligibility, benefit, execution, settlement, audit)", "status": "DONE", "assignee": "Console Team", "dependsOn": [], "completed": "2026-12-08" },
+        { "id": "T4", "title": "Kernel Kind/Hierarchy/Identifier Viewers: Tree visualizers; attribute editors; scheme manager", "status": "DONE", "assignee": "Console Team", "dependsOn": [], "completed": "2026-12-08" },
         { "id": "T5", "title": "UCOS Registry Browser: Domains, primitives, terms, alignment map; read-only with search", "status": "NOT_STARTED", "assignee": "", "dependsOn": [] },
         { "id": "T6", "title": "Tenant Provisioning Wizard: Deploy mode, gateways, carriers, currency, country, catalog", "status": "IN_PROGRESS", "assignee": "", "dependsOn": ["T1"], "started": "2026-12-08", "completed": null, "subtasks": [
           { "id": "T6.1", "title": "Provisioning defaults view (vProvisioning) - default country, mode, identity template, plan, archetype", "status": "DONE", "completed": "2026-12-08" },

@@ -134,7 +134,7 @@
 - [ ] Meta Lists Browser: CRUD for 100+ lists (countries, currencies, tax_modes, provider_defs, etc.)
 - [ ] Capability Atom Browser: Search/filter 295 atoms; view params, sections, dependencies; enable/disable per tenant
 - [x] GOIP Fabric Editors: 18 engines (value exchange, context, conditions, eligibility, benefit, execution, settlement, audit) — **DONE 2026-12-08**
-- [x] Kernel Kind/Hierarchy/Identifier Viewers: Tree visualizers; attribute editors; identifier scheme manager — **IN_PROGRESS 2026-12-08**
+- [x] Kernel Kind/Hierarchy/Identifier Viewers: Tree visualizers; attribute editors; identifier scheme manager — **DONE 2026-12-08**
 - [ ] UCOS Registry Browser: Domains, primitives, terms, alignment map; read-only with search
 - [ ] Tenant Provisioning Wizard: Deploy mode, gateways, carriers, currency, country, catalog seeding
 

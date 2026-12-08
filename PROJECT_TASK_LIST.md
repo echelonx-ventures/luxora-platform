@@ -127,7 +127,7 @@
 | T1: Meta Lists Browser (CRUD for 100+ lists) | 🔴 NOT_STARTED | — | — | — |
 | T2: Capability Atom Browser (295 atoms; params, sections, deps; enable/disable) | 🔴 NOT_STARTED | — | — | — |
 | T3: GOIP Fabric Editors (18 engines) | ✅ DONE | 2026-12-08 | 2026-12-08 | Backend APIs, Frontend views, Console navigation |
-| T4: Kernel Kind/Hierarchy/Identifier Viewers | 🔴 NOT_STARTED | — | — | — |
+| T4: Kernel Kind/Hierarchy/Identifier Viewers | ✅ DONE | 2026-12-08 | 2026-12-08 | Backend APIs, Frontend views, Console navigation |
 | T5: UCOS Registry Browser (Domains, primitives, terms, alignment map) | 🔴 NOT_STARTED | — | — | — |
 | **T6: Tenant Provisioning Wizard** | 🟡 **IN_PROGRESS** | **2026-12-08** | — | **See below** |
 | T7: Web Components for reusable widgets; IndexedDB for offline drafts | 🔴 NOT_STARTED | — | — | — |
