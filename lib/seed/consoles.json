@@ -2372,6 +2372,41 @@
                 "shows": {
                   "v": "domains"
                 }
+              },
+              {
+                "key": "ucos-registry",
+                "label": "\u267e\ufe0f UCOS Registry Browser",
+                "shows": {
+                  "v": "ucos-registry"
+                }
+              },
+              {
+                "key": "ucos-domains",
+                "label": "\ud83c\udfdb\ufe0f UCOS Domains",
+                "shows": {
+                  "v": "ucos-domains"
+                }
+              },
+              {
+                "key": "ucos-primitives",
+                "label": "\ud83e\udd16 UCOS Primitives",
+                "shows": {
+                  "v": "ucos-primitives"
+                }
+              },
+              {
+                "key": "ucos-terms",
+                "label": "\ud83d\udcd6 UCOS Terminology",
+                "shows": {
+                  "v": "ucos-terms"
+                }
+              },
+              {
+                "key": "ucos-alignment",
+                "label": "\ud83d\udd17 UCOS Alignment Map",
+                "shows": {
+                  "v": "ucos-alignment"
+                }
               }
             ]
           },

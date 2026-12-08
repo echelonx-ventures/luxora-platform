@@ -2438,6 +2438,24 @@ function wireUCOS() {
     });
   };
 }
+
+/* UCOS Registry Browser wire functions — read-only views, minimal wiring */
+function wireUcosDomains() {
+  $$("[data-view]").forEach(b => b.onclick = () => { view = b.dataset.view; render(); });
+}
+function wireUcosPrimitives() {
+  $$("[data-view]").forEach(b => b.onclick = () => { view = b.dataset.view; render(); });
+}
+function wireUcosTerms() {
+  $$("[data-view]").forEach(b => b.onclick = () => { view = b.dataset.view; render(); });
+}
+function wireUcosAlignment() {
+  $$("[data-view]").forEach(b => b.onclick = () => { view = b.dataset.view; render(); });
+}
+function wireUcosRegistry() {
+  $$("[data-view]").forEach(b => b.onclick = () => { view = b.dataset.view; render(); });
+}
+
 /* Universes — every universe the corpus declares, instantiated as a live, data-defined
    entity. Coverage is the measurable answer to "is everything implemented?" */
 const stat2 = n => Number(n || 0).toLocaleString();
@@ -3795,6 +3813,11 @@ const VIEWFNS = {
   "kernel-hierarchy": () => vKernelHierarchy(),
   "kernel-identifiers": () => vKernelIdentifiers(),
   "kernel-identifier": () => vKernelIdentifier(),
+  "ucos-domains": () => vUcosDomains(),
+  "ucos-primitives": () => vUcosPrimitives(),
+  "ucos-terms": () => vUcosTerms(),
+  "ucos-alignment": () => vUcosAlignment(),
+  "ucos-registry": () => vUcosRegistry(),
   /* the Data Studio: a universe's Records button hands the entity over through
      __entityJump; consume it here and replay the preset click in WIREFNS, once the
      Load button actually exists in the DOM. */
@@ -3817,6 +3840,11 @@ const WIREFNS = {
   modules: () => wireModules(),
   ucii: () => wireUCII(),
   ucos: () => wireUCOS(),
+  "ucos-domains": () => wireUcosDomains(),
+  "ucos-primitives": () => wireUcosPrimitives(),
+  "ucos-terms": () => wireUcosTerms(),
+  "ucos-alignment": () => wireUcosAlignment(),
+  "ucos-registry": () => wireUcosRegistry(),
   universes: () => wireUniverses(),
   domains: () => wireDomains(),
   foundations: () => wireFoundations(),
@@ -6035,6 +6063,89 @@ async function vKernelIdentifier() {
         <label><span>Places (comma-separated)</span><input id="identPlaces" value="${(s.places || []).join(", ")}"></label>
       </div>
       <div style="margin-top:12px"><button class="p-btn primary sm" id="identSave">Save scheme</button></div>` : ""}
+    </div>`;
+}
+
+/* ═══════════════════ UCOS REGISTRY BROWSER ═══════════════════
+   Read-only browse of the constitutional registry: Domains, Primitives, Terms, Alignment Map.
+   ====================================================================== */
+async function vUcosDomains() {
+  await gMeta();
+  const d = await api("/platform/ucos/domains").catch(() => null);
+  if (!d) return `<div class="p-empty">Failed to load domains registry.</div>`;
+  const cats = (d.categories || []).map(c => `<tr><td><code>${esc(c.categoryId)}</code></td><td><b>${esc(c.name)}</b></td><td>${esc(c.covers)}</td></tr>`).join("");
+  const laws = (d.laws || []).map(l => `<tr><td><code>${esc(l.lawId)}</code></td><td><b>${esc(l.name)}</b></td><td>${esc(l.statement || "")}</td><td><span class="badge ${l.status === "enforced" ? "active" : l.status === "partial" ? "warning" : "failed"}">${esc(l.status)}</span></td></tr>`).join("");
+  const kernels = (d.kernel || []).map(k => `<tr><td><code>${esc(k.partId)}</code></td><td><b>${esc(k.name)}</b></td><td>${esc(k.owner)}</td><td>${esc(k.statement || "")}</td><td><span class="badge ${k.status === "built" ? "active" : "warning"}">${esc(k.status)}</span></td></tr>`).join("");
+  return gBar("UCOS Domains", "🏛️", `Categories: ${d.categories?.length || 0} · Laws: ${d.laws?.length || 0} · Kernel parts: ${d.kernel?.length || 0}`, 2)
+    + `<div class="p-panel"><h3>Categories</h3><div class="p-scroll-x"><table class="p-table"><thead><tr><th>ID</th><th>Name</th><th>Covers</th></tr></thead><tbody>${cats || '<tr><td colspan="3" class="p-empty">None</td></tr>'}</tbody></table></div></div>
+    <div class="p-panel" style="margin-top:12px"><h3>Constitutional Laws</h3><div class="p-scroll-x"><table class="p-table"><thead><tr><th>ID</th><th>Name</th><th>Statement</th><th>Status</th></tr></thead><tbody>${laws || '<tr><td colspan="4" class="p-empty">None</td></tr>'}</tbody></table></div></div>
+    <div class="p-panel" style="margin-top:12px"><h3>Kernel Parts</h3><div class="p-scroll-x"><table class="p-table"><thead><tr><th>ID</th><th>Name</th><th>Owner</th><th>Statement</th><th>Status</th></tr></thead><tbody>${kernels || '<tr><td colspan="5" class="p-empty">None</td></tr>'}</tbody></table></div></div>`;
+}
+
+async function vUcosPrimitives() {
+  await gMeta();
+  const p = await api("/platform/ucos/primitives").catch(() => null);
+  if (!p) return `<div class="p-empty">Failed to load primitives registry.</div>`;
+  const prims = (p.primitives || []).map(pr => `<tr><td><code>${esc(pr.id)}</code></td><td><b>${esc(pr.name)}</b></td><td>${esc(pr.definition)}</td><td>${pr.frozen ? '<span class="badge active">frozen</span>' : '<span class="badge warning">mutable</span>'}</td></tr>`).join("");
+  const prohibited = (p.prohibited || []).join(", ");
+  return gBar("UCOS Primitives", "🧬", `Total: ${p.count || 0} · Status: ${esc(p.status)} · Frozen: ${(p.primitives || []).filter(x => x.frozen).length}`, 2)
+    + `<div class="p-panel"><p class="p-tag">Law: ${esc(p.law || "")}</p><p class="p-tag">Amendment: ${esc(p.amendmentProcess || "")}</p>
+    <div class="p-scroll-x"><table class="p-table"><thead><tr><th>ID</th><th>Name</th><th>Definition</th><th>Frozen</th></tr></thead><tbody>${prims || '<tr><td colspan="4" class="p-empty">None</td></tr>'}</tbody></table></div>
+    <div style="margin-top:12px;color:var(--p-red)"><b>Prohibited as primitives (these are projections):</b> ${esc(prohibited)}</div></div>`;
+}
+
+async function vUcosTerms() {
+  await gMeta();
+  const t = await api("/platform/ucos/terms").catch(() => null);
+  if (!t) return `<div class="p-empty">Failed to load terminology registry.</div>`;
+  const terms = (t.terms || []).map(tr => `<tr><td><code>${esc(tr.termId)}</code></td><td><b>${esc(tr.canonicalName)}</b></td><td>${esc(tr.definition)}</td><td>${(tr.aliases || []).join(", ")}</td><td>${(tr.prohibitedMeanings || []).join("; ")}</td></tr>`).join("");
+  return gBar("UCOS Terminology", "📖", `Total terms: ${t.terms?.length || 0} · Status: ${esc(t.status)}`, 2)
+    + `<div class="p-panel"><p class="p-tag">Law: ${esc(t.law || "")}</p><p class="p-tag">Conflict Resolution: ${esc(t.conflictResolution || "")}</p>
+    <div class="p-scroll-x"><table class="p-table"><thead><tr><th>Term ID</th><th>Canonical Name</th><th>Definition</th><th>Aliases</th><th>Prohibited Meanings</th></tr></thead><tbody>${terms || '<tr><td colspan="5" class="p-empty">None</td></tr>'}</tbody></table></div></div>`;
+}
+
+async function vUcosAlignment() {
+  await gMeta();
+  const a = await api("/platform/ucos/alignment").catch(() => null);
+  if (!a) return `<div class="p-empty">Failed to load alignment registry.</div>`;
+  const systems = (a.systems || []).map(s => {
+    const owners = Object.entries(s.owners || {}).map(([k, v]) => `<span class="a-chip" style="font-size:10px">${esc(k)}→${esc(v)}</span>`).join(" ");
+    return `<div class="p-card" style="margin:8px 0;padding:12px">
+      <div style="display:flex;justify-content:space-between"><b>${esc(s.system)}</b><span class="p-tag">${esc(s.name)}</span></div>
+      <div class="p-tag" style="margin:6px 0">${esc(s.means || "")}</div>
+      <div style="font-size:11px;color:var(--p-muted);flex-wrap:wrap;display:flex;gap:4px">${owners}</div>
+    </div>`;
+  }).join("");
+  return gBar("Domain System Alignment", "🔗", `Systems mapped: ${a.systems?.length || 0}`, 2)
+    + `<div class="p-panel"><p class="p-tag">Law: ${esc(a.law || "")}</p><div>${systems || '<div class="p-empty">No system mappings</div>'}</div></div>`;
+}
+
+async function vUcosRegistry() {
+  await gMeta();
+  const all = await api("/platform/ucos/all").catch(() => null);
+  if (!all) return `<div class="p-empty">Failed to load UCOS registry.</div>`;
+  const stats = {
+    domains: all.domains?.categories?.length || 0,
+    laws: all.domains?.laws?.length || 0,
+    kernelParts: all.domains?.kernel?.length || 0,
+    primitives: all.primitives?.primitives?.length || 0,
+    terms: all.terms?.terms?.length || 0,
+    alignmentSystems: all.alignment?.systems?.length || 0
+  };
+  return gBar("UCOS Ω∞ Registry Browser", "♾️", `Constitutional registry overview — all domains, primitives, terms, and alignment mappings. Read-only; source files in _registry/`, 2)
+    + `<div class="p-cards">
+      <div class="p-stat"><em>Categories</em><b>${stats.domains}</b><small>domain categories</small></div>
+      <div class="p-stat"><em>Laws</em><b>${stats.laws}</b><small>constitutional</small></div>
+      <div class="p-stat"><em>Kernel Parts</em><b>${stats.kernelParts}</b><small>built/partial</small></div>
+      <div class="p-stat"><em>Primitives</em><b>${stats.primitives}</b><span class="badge active">${stats.primitives}/27</span></div>
+      <div class="p-stat"><em>Terms</em><b>${stats.terms}</b><small>canonical</small></div>
+      <div class="p-stat"><em>Alignment Systems</em><b>${stats.alignmentSystems}</b><small>mapped</small></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:16px">
+      <div class="p-card" style="cursor:pointer" data-view="ucos-domains"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:1.2em">🏛️</span><b>Domains</b></div><div class="p-tag">${stats.domains} categories · ${stats.laws} laws · ${stats.kernelParts} kernel parts</div></div>
+      <div class="p-card" style="cursor:pointer" data-view="ucos-primitives"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:1.2em">🧬</span><b>Primitives</b></div><div class="p-tag">${stats.primitives} immutable primitives</div></div>
+      <div class="p-card" style="cursor:pointer" data-view="ucos-terms"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:1.2em">📖</span><b>Terminology</b></div><div class="p-tag">${stats.terms} canonical terms</div></div>
+      <div class="p-card" style="cursor:pointer" data-view="ucos-alignment"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:1.2em">🔗</span><b>Alignment Map</b></div><div class="p-tag">${stats.alignmentSystems} system mappings</div></div>
     </div>`;
 }
 
