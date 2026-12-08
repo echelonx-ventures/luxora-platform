@@ -1310,6 +1310,456 @@ async function wireProvisioning() {
   };
 }
 
+/* ============ TENANT PROVISIONING WIZARD: guided registration with provisioning defaults ============
+   This wizard walks an operator through registering a new tenant, pre-filling from
+   platform provisioning defaults (policy.provisioning) and allowing per-registration overrides. */
+async function vTenantWizard() {
+  // Fetch provisioning defaults and all registries needed for the wizard
+  const [provRes, meta, modes, countries, identities, plans, archetypes, providers] = await Promise.all([
+    api("/platform/policies/provisioning").catch(() => ({ policy: null })),
+    api("/meta").catch(() => ({})),
+    api("/platform/setup/steps").catch(() => ({ steps: [] })),
+    api("/meta/entity/country").catch(() => ({ rows: [] })),
+    api("/platform/identity-templates").catch(() => ({ templates: [] })),
+    api("/platform/plans").catch(() => ({ plans: [] })),
+    api("/capabilities/presets").catch(() => ({ presets: [] })),
+    api("/providers").catch(() => ({ payment: [], shipping: [], notify: [] }))
+  ]);
+
+  const pol = provRes.policy || {};
+  const value = pol.value ? JSON.parse(pol.value) : {};
+
+  const tCountries = (meta.countries || []).filter(c => c.active);
+  const deployModes = (meta.deployModes || []).map(x => x.key);
+  const identityTemplates = (identities.templates || []).map(t => ({ key: t.id, label: t.name }));
+  const availablePlans = (plans.plans || []).map(p => ({ key: p.id, label: p.name + " (" + money(p.price_month) + "/" + p.currency + ")" }));
+  const availableArchetypes = (archetypes.presets || []).map(a => ({ key: a.key, label: a.label }));
+
+  // Provisioning defaults as fallback
+  const defCountry = value.defaultCountry || (tCountries[0]?.code || "US");
+  const defMode = value.defaultMode || deployModes[0] || "standalone";
+  const defLanguage = value.defaultLanguage || "en";
+  const defIdentityTemplate = value.defaultIdentityTemplate || "";
+  const defPlan = value.defaultPlan || "";
+  const defArchetype = value.defaultArchetype || "";
+  const defSeedUniverses = value.seedUniverses !== false;
+  const defSeedCatalog = value.seedCatalog !== false;
+
+  // Helper to build select options
+  const opt = (items, cur) => items.map(i => `<option value="${esc(i.key)}" ${cur === i.key ? "selected" : ""}>${esc(i.label)}</option>`).join("");
+  const sel = (id, items, cur, required = false) => `<label><span>${id}${required ? " *" : ""}</span><select id="${id}"><option value="">—</option>${opt(items, cur)}</select></label>`;
+  const selFromRegistry = (id, label, items, cur, required = false, itemKey = "code", itemLabel = "name") => {
+    const mapped = items.map(i => ({ key: i[itemKey], label: i[itemLabel] + (i.code ? " (" + i.code + ")" : "") }));
+    return `<label><span>${label}${required ? " *" : ""}</span><select id="${id}"><option value="">—</option>${opt(mapped, cur)}</select></label>`;
+  };
+
+  // Multi-step wizard state (handled in wire function)
+  return `<div class="p-panel"><h2>🧙 Tenant Provisioning Wizard</h2>
+    <p class="p-tag">Register a new tenant with guided steps. Values pre-filled from platform provisioning defaults — override any field as needed.</p>
+
+    <div class="wizard-steps" style="display:flex;gap:8px;margin-bottom:16px;padding:8px;background:var(--p-surface);border-radius:8px">
+      <span class="wizard-step active" data-step="1">1. Basics</span>
+      <span class="wizard-step" data-step="2">2. Deploy Mode</span>
+      <span class="wizard-step" data-step="3">3. Gateways & Carriers</span>
+      <span class="wizard-step" data-step="4">4. Currency & Catalog</span>
+      <span class="wizard-step" data-step="5">5. Identity & Owner</span>
+      <span class="wizard-step" data-step="6">6. Review & Create</span>
+    </div>
+
+    <form id="wizardForm">
+      <!-- Step 1: Basics -->
+      <div class="wizard-pane" data-pane="1">
+        <h3>Basic Information</h3>
+        <div class="p-form" style="max-width:720px">
+          <div class="row">
+            <label><span>Store Name *</span><input type="text" id="wizName" required placeholder="My Store"></label>
+            <label><span>Slug *</span><input type="text" id="wizSlug" required placeholder="my-store" pattern="[a-z0-9-]+"></label>
+          </div>
+          <div class="row">
+            ${selFromRegistry("wizCountry", "Country *", tCountries, defCountry, true, "code", "name")}
+            ${sel("wizLanguage", [{ key: "en", label: "English" }, { key: "es", label: "Spanish" }, { key: "fr", label: "French" }, { key: "de", label: "German" }, { key: "ja", label: "Japanese" }, { key: "zh", label: "Chinese" }], defLanguage)}
+          </div>
+          <div class="row">
+            ${sel("wizPlan", availablePlans, defPlan, true)}
+          </div>
+          <div class="row">
+            <label><span>Custom Domain</span><input type="text" id="wizDomain" placeholder="store.example.com (optional)"></label>
+            <label><span>Tagline</span><input type="text" id="wizTagline" placeholder="A short description"></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Deploy Mode -->
+      <div class="wizard-pane" data-pane="2" style="display:none">
+        <h3>Deploy Mode & Archetype</h3>
+        <p class="p-tag">The deploy mode determines the store's selling model. An archetype pre-loads capabilities and content.</p>
+        <div class="p-form" style="max-width:720px">
+          <div class="row">
+            ${sel("wizMode", deployModes.map(m => ({ key: m, label: m })), defMode, true)}
+            ${sel("wizArchetype", availableArchetypes, defArchetype)}
+          </div>
+          <div class="row">
+            <label class="chk"><input type="checkbox" id="wizSeedUniverses" ${defSeedUniverses ? "checked" : ""}><span>Seed universe content</span></label>
+            <label class="chk"><input type="checkbox" id="wizSeedCatalog" ${defSeedCatalog ? "checked" : ""}><span>Seed demo catalog</span></label>
+          </div>
+          <div id="wizModeInfo" class="p-tag" style="margin-top:8px">Select a mode to see its requirements.</div>
+        </div>
+      </div>
+
+      <!-- Step 3: Gateways & Carriers -->
+      <div class="wizard-pane" data-pane="3" style="display:none">
+        <h3>Payment Gateways & Shipping Carriers</h3>
+        <p class="p-tag">Select gateways and carriers available in the chosen country. Defaults from provisioning policy.</p>
+        <div class="p-form" style="max-width:720px">
+          <div class="row">
+            <label><span>Payment gateways from country</span><input type="number" id="wizPayGateways" min="0" max="10" value="${value.paymentGatewaysPerStore || 2}"></label>
+            <label><span>Cash/offline gateway</span><select id="wizCashGateway"><option value="">None</option>${(providers.payment || []).map(p => `<option value="${esc(p.provider_id)}${value.cashGateway === p.provider_id ? '" selected' : ""}">${esc(p.provider_id)}</option>`).join("")}</select></label>
+          </div>
+          <div class="row">
+            <label><span>Carriers from country</span><input type="number" id="wizCarriers" min="0" max="10" value="${value.carriersPerStore || 2}"></label>
+            <label><span>House shipping method</span><select id="wizHouseShipping"><option value="">None</option>${(providers.shipping || []).map(p => `<option value="${esc(p.provider_id)}${value.houseShipping === p.provider_id ? '" selected' : ""}">${esc(p.provider_id)}</option>`).join("")}</select></label>
+          </div>
+          <div class="row">
+            <label><span>Priority delivery (days)</span><input type="number" id="wizShipPriority" min="0" max="30" value="${value.shipDaysPriority || 2}"></label>
+            <label><span>Standard delivery (days)</span><input type="number" id="wizShipStandard" min="0" max="60" value="${value.shipDaysStandard || 5}"></label>
+          </div>
+          <div class="row">
+            <label><span>Free shipping threshold</span><input type="number" id="wizFreeShip" min="0" step="0.01" placeholder="0 = disabled"></label>
+            <label><span>Flat shipping fee</span><input type="number" id="wizShipFee" min="0" step="0.01" placeholder="0 = disabled"></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Currency & Catalog -->
+      <div class="wizard-pane" data-pane="4" style="display:none">
+        <h3>Currency, Country & Catalog</h3>
+        <p class="p-tag">Configure settlement currency, catalog settings, and industry categories (required for some deploy modes).</p>
+        <div class="p-form" style="max-width:720px">
+          <div class="row">
+            ${selFromRegistry("wizSettleCurrency", "Settlement Currency *", (meta.currencies || []).filter(c => c.active), (meta.currencies || []).find(c => c.code === defCountry)?.code || "USD", true, "code", "name")}
+            <label class="chk"><input type="checkbox" id="wizCurrencyOverride" ${value.currencyOverridesAllowed ? "checked" : ""}><span>Allow store to override</span></label>
+          </div>
+          <div class="row">
+            <label><span>Industries (categories)</span>
+              <select id="wizIndustries" multiple size="6">
+                ${(meta.industries || []).map(i => `<option value="${esc(i.key)}">${esc(i.name)}</option>`).join("")}
+              </select>
+              <em class="p-tag">Required for marketplace/industry modes. Hold Ctrl/Cmd to select multiple.</em>
+            </label>
+          </div>
+          <div class="row">
+            <label class="chk"><input type="checkbox" id="wizCoupons" ${value.couponsAllowed !== false ? "checked" : ""}><span>Allow promo codes</span></label>
+            <label class="chk"><input type="checkbox" id="wizGlobalOffers" ${value.globalOffersAllowed !== false ? "checked" : ""}><span>Apply platform global offers</span></label>
+          </div>
+          <div class="row">
+            <label class="chk"><input type="checkbox" id="wizFiscalContexts" ${value.fiscalContextsAllowed ? "checked" : ""}><span>Allow fiscal context pickers</span></label>
+            <label class="chk"><input type="checkbox" id="wizSandboxGateways" ${value.sandboxGatewaysByDefault !== false ? "checked" : ""}><span>Gateways start in sandbox mode</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5: Identity & Owner -->
+      <div class="wizard-pane" data-pane="5" style="display:none">
+        <h3>Identity Template & Owner</h3>
+        <p class="p-tag">Choose authentication policy and provide owner credentials. Owner password must meet platform credential policy.</p>
+        <div class="p-form" style="max-width:720px">
+          <div class="row">
+            ${sel("wizIdentityTemplate", identityTemplates, defIdentityTemplate)}
+          </div>
+          <div class="row">
+            <label class="chk"><input type="checkbox" id="wizRequireIdentity" ${value.requireIdentity !== false ? "checked" : ""}><span>Require identity template</span></label>
+            <label class="chk"><input type="checkbox" id="wizRequireJurisdiction" ${value.requireJurisdiction !== false ? "checked" : ""}><span>Require jurisdiction details</span></label>
+          </div>
+          <h4 style="margin:16px 0 8px">Owner Account</h4>
+          <div class="row">
+            <label><span>Owner Name *</span><input type="text" id="wizOwnerName" required placeholder="John Doe"></label>
+            <label><span>Owner Email *</span><input type="email" id="wizOwnerEmail" required placeholder="owner@example.com"></label>
+          </div>
+          <div class="row">
+            <label><span>Owner Password *</span><input type="password" id="wizOwnerPassword" required placeholder="Min 8 chars, letter + digit"></label>
+            <label><span>Owner Phone</span><input type="tel" id="wizOwnerPhone" placeholder="+1 555 123 4567"></label>
+          </div>
+          <div class="row">
+            <label class="chk"><input type="checkbox" id="wizRequireOwner" ${value.requireOwner !== false ? "checked" : ""}><span>Require owner details (platform policy)</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 6: Review & Create -->
+      <div class="wizard-pane" data-pane="6" style="display:none">
+        <h3>Review & Create Tenant</h3>
+        <p class="p-tag">Review all settings before creating the tenant. Click Create to provision.</p>
+        <div id="wizReview" class="p-form" style="max-width:720px"></div>
+      </div>
+
+      <!-- Navigation -->
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;padding-top:12px;border-top:1px solid var(--p-border)">
+        <button type="button" class="p-btn" id="wizPrev" style="display:none">← Back</button>
+        <button type="button" class="p-btn" id="wizNext">Next →</button>
+        <button type="button" class="p-btn primary" id="wizCreate" style="display:none">Create Tenant</button>
+        <button type="button" class="p-btn" id="wizCancel">Cancel</button>
+      </div>
+    </form>
+  </div>`;
+}
+
+async function wireTenantWizard() {
+  let currentStep = 1;
+  const totalSteps = 6;
+
+  const steps = document.querySelectorAll(".wizard-step");
+  const panes = document.querySelectorAll(".wizard-pane");
+  const prevBtn = document.getElementById("wizPrev");
+  const nextBtn = document.getElementById("wizNext");
+  const createBtn = document.getElementById("wizCreate");
+  const cancelBtn = document.getElementById("wizCancel");
+  const form = document.getElementById("wizardForm");
+
+  function showStep(step) {
+    currentStep = step;
+    steps.forEach((s, i) => {
+      s.classList.toggle("active", i + 1 === step);
+      s.classList.toggle("completed", i + 1 < step);
+    });
+    panes.forEach(p => p.style.display = parseInt(p.dataset.pane) === step ? "block" : "none");
+    prevBtn.style.display = step > 1 ? "inline-flex" : "none";
+    nextBtn.style.display = step < totalSteps ? "inline-flex" : "none";
+    createBtn.style.display = step === totalSteps ? "inline-flex" : "none";
+
+    // Update review pane on last step
+    if (step === totalSteps) updateReview();
+  }
+
+  function validateStep(step) {
+    const pane = document.querySelector(`.wizard-pane[data-pane="${step}"]`);
+    const required = pane.querySelectorAll("[required]");
+    for (const el of required) {
+      if (!el.value.trim()) {
+        el.focus();
+        toast("Please fill in all required fields");
+        return false;
+      }
+    }
+    // Step 5: validate email format
+    if (step === 5) {
+      const email = document.getElementById("wizOwnerEmail");
+      if (email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) {
+        email.focus();
+        toast("Please enter a valid email address");
+        return false;
+      }
+      const pwd = document.getElementById("wizOwnerPassword");
+      if (pwd.value && pwd.value.length < 8) {
+        pwd.focus();
+        toast("Password must be at least 8 characters");
+        return false;
+      }
+    }
+    // Step 2: check if mode needs industries
+    if (step === 2) {
+      const mode = document.getElementById("wizMode").value;
+      if (mode) {
+        // We'll check this when creating
+      }
+    }
+    return true;
+  }
+
+  function updateReview() {
+    const review = document.getElementById("wizReview");
+    const data = collectFormData();
+    review.innerHTML = `
+      <div class="row"><label><span>Store Name</span><strong>${esc(data.name)}</strong></label><label><span>Slug</span><strong>${esc(data.slug)}</strong></label></div>
+      <div class="row"><label><span>Country</span><strong>${esc(data.country)}</strong></label><label><span>Language</span><strong>${esc(data.language)}</strong></label></div>
+      <div class="row"><label><span>Plan</span><strong>${esc(data.plan)}</strong></label><label><span>Domain</span><strong>${esc(data.domain || "auto-assigned")}</strong></label></div>
+      <div class="row"><label><span>Deploy Mode</span><strong>${esc(data.mode)}</strong></label><label><span>Archetype</span><strong>${esc(data.archetype || "none")}</strong></label></div>
+      <div class="row"><label><span>Payment Gateways</span><strong>${data.paymentGateways}</strong></label><label><span>Cash Gateway</span><strong>${esc(data.cashGateway || "none")}</strong></label></div>
+      <div class="row"><label><span>Carriers</span><strong>${data.carriers}</strong></label><label><span>House Shipping</span><strong>${esc(data.houseShipping || "none")}</strong></label></div>
+      <div class="row"><label><span>Settlement Currency</span><strong>${esc(data.settleCurrency)}</strong></label><label><span>Industries</span><strong>${esc(data.industries.join(", ") || "none")}</strong></label></div>
+      <div class="row"><label><span>Identity Template</span><strong>${esc(data.identityTemplate || "platform default")}</strong></label><label><span>Owner</span><strong>${esc(data.ownerName)} &lt;${esc(data.ownerEmail)}&gt;</strong></label></div>
+      <div class="p-tag">Click Create Tenant to provision with these settings.</div>
+    `;
+  }
+
+  function collectFormData() {
+    return {
+      name: document.getElementById("wizName").value.trim(),
+      slug: document.getElementById("wizSlug").value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "-"),
+      domain: document.getElementById("wizDomain").value.trim() || null,
+      tagline: document.getElementById("wizTagline").value.trim() || null,
+      country: document.getElementById("wizCountry").value,
+      language: document.getElementById("wizLanguage").value,
+      plan: document.getElementById("wizPlan").value,
+      mode: document.getElementById("wizMode").value,
+      archetype: document.getElementById("wizArchetype").value || null,
+      seedUniverses: document.getElementById("wizSeedUniverses").checked,
+      seedCatalog: document.getElementById("wizSeedCatalog").checked,
+      paymentGateways: parseInt(document.getElementById("wizPayGateways").value) || 0,
+      cashGateway: document.getElementById("wizCashGateway").value || null,
+      carriers: parseInt(document.getElementById("wizCarriers").value) || 0,
+      houseShipping: document.getElementById("wizHouseShipping").value || null,
+      shipDaysPriority: parseInt(document.getElementById("wizShipPriority").value) || 2,
+      shipDaysStandard: parseInt(document.getElementById("wizShipStandard").value) || 5,
+      freeShipThreshold: parseFloat(document.getElementById("wizFreeShip").value) || 0,
+      shipFee: parseFloat(document.getElementById("wizShipFee").value) || 0,
+      settleCurrency: document.getElementById("wizSettleCurrency").value,
+      currencyOverride: document.getElementById("wizCurrencyOverride").checked,
+      industries: Array.from(document.getElementById("wizIndustries").selectedOptions).map(o => o.value),
+      coupons: document.getElementById("wizCoupons").checked,
+      globalOffers: document.getElementById("wizGlobalOffers").checked,
+      fiscalContexts: document.getElementById("wizFiscalContexts").checked,
+      sandboxGateways: document.getElementById("wizSandboxGateways").checked,
+      identityTemplate: document.getElementById("wizIdentityTemplate").value || null,
+      requireIdentity: document.getElementById("wizRequireIdentity").checked,
+      requireJurisdiction: document.getElementById("wizRequireJurisdiction").checked,
+      ownerName: document.getElementById("wizOwnerName").value.trim(),
+      ownerEmail: document.getElementById("wizOwnerEmail").value.trim(),
+      ownerPassword: document.getElementById("wizOwnerPassword").value,
+      ownerPhone: document.getElementById("wizOwnerPhone").value.trim() || null,
+      requireOwner: document.getElementById("wizRequireOwner").checked
+    };
+  }
+
+  function buildPayload(data) {
+    const payload = {
+      name: data.name,
+      slug: data.slug,
+      domain: data.domain,
+      country: data.country,
+      mode: data.mode,
+      planId: data.plan,
+      language: data.language,
+      archetype: data.archetype,
+      seedUniverses: data.seedUniverses,
+      seedCatalog: data.seedCatalog,
+      seedBrands: false,
+      shipping: {
+        freeShipThreshold: data.freeShipThreshold,
+        shipFee: data.shipFee,
+        daysPriority: data.shipDaysPriority,
+        daysStandard: data.shipDaysStandard
+      },
+      brand: data.tagline ? { tagline: data.tagline } : {},
+      features: {
+        coupons: data.coupons,
+        globalOffers: data.globalOffers,
+        fiscalContexts: data.fiscalContexts
+      },
+      capabilities: {}, // Could add explicit capabilities here
+      identity_template: data.identityTemplate ? parseInt(data.identityTemplate) : null,
+      universes: [], // Will be auto-filled from archetype
+      gateways: [], // Will be provisioned from country
+      shippingCarriers: [], // Will be provisioned from country
+      owner: data.ownerName && data.ownerEmail ? {
+        name: data.ownerName,
+        email: data.ownerEmail,
+        password: data.ownerPassword,
+        phone: data.ownerPhone
+      } : null,
+      // Setup answers for platform-setup
+      answers: {
+        deploy_mode: data.mode,
+        country: data.country,
+        language: data.language,
+        settlement_currency: data.settleCurrency,
+        industries: data.industries
+      }
+    };
+
+    if (data.archetype) {
+      payload.answers.archetype = data.archetype;
+    }
+
+    return payload;
+  }
+
+  prevBtn.onclick = () => {
+    if (currentStep > 1) showStep(currentStep - 1);
+  };
+
+  nextBtn.onclick = () => {
+    if (validateStep(currentStep)) {
+      showStep(currentStep + 1);
+    }
+  };
+
+  createBtn.onclick = async () => {
+    if (!validateStep(currentStep)) return;
+
+    const data = collectFormData();
+    const payload = buildPayload(data);
+
+    createBtn.disabled = true;
+    createBtn.textContent = "Creating...";
+
+    try {
+      const res = await api("/platform/tenants", "POST", payload);
+      toast("Tenant created: " + res.tenant.slug);
+      // Navigate to the new tenant's console
+      window.location.href = "/console.html?scope=store&store=" + res.tenant.slug;
+    } catch (e) {
+      toast(e.message);
+      createBtn.disabled = false;
+      createBtn.textContent = "Create Tenant";
+    }
+  };
+
+  cancelBtn.onclick = () => {
+    history.pushState(null, "", "?name=platform-setup");
+    render();
+  };
+
+  // Mode change handler - show info about mode requirements
+  const modeSelect = document.getElementById("wizMode");
+  if (modeSelect) {
+    modeSelect.onchange = async () => {
+      const mode = modeSelect.value;
+      const info = document.getElementById("wizModeInfo");
+      if (mode) {
+        try {
+          const meta = await api("/meta");
+          const modeDef = (meta.deployModes || []).find(m => m.key === mode);
+          if (modeDef) {
+            let msg = modeDef.description || "";
+            if (modeDef.needsIndustries) msg += " <strong>Requires industry selection.</strong>";
+            if (modeDef.needsPayment) msg += " <strong>Requires payment gateway.</strong>";
+            if (modeDef.needsShipping) msg += " <strong>Requires shipping carrier.</strong>";
+            info.innerHTML = msg;
+          } else {
+            info.textContent = "No additional info available.";
+          }
+        } catch (e) {
+          info.textContent = "Could not load mode info.";
+        }
+      } else {
+        info.textContent = "Select a mode to see its requirements.";
+      }
+    };
+  }
+
+  // Country change - update settlement currency default
+  const countrySelect = document.getElementById("wizCountry");
+  if (countrySelect) {
+    countrySelect.onchange = async () => {
+      const countryCode = countrySelect.value;
+      try {
+        const meta = await api("/meta");
+        const country = (meta.countries || []).find(c => c.code === countryCode);
+        if (country && country.currency) {
+          const currencySelect = document.getElementById("wizSettleCurrency");
+          if (currencySelect) currencySelect.value = country.currency;
+        }
+      } catch (e) { /* ignore */ }
+    };
+  }
+
+  // Initialize mode info
+  const modeSelectInit = document.getElementById("wizMode");
+  if (modeSelectInit && modeSelectInit.value) {
+    modeSelectInit.dispatchEvent(new Event("change"));
+  }
+}
+
 /* ============ MODULE MARKETPLACE: every capability is a purchasable product ============ */
 async function vModules() {
   const { modules, installs, tenants } = await api("/platform/modules");
@@ -3764,6 +4214,7 @@ const VIEWFNS = {
   gproducts: () => vGproducts(),
   "master-review": () => vMasterReview(),
   "platform-setup": () => vPlatformSetup(),
+  "tenant-wizard": () => vTenantWizard(),
   "master-permissions": () => vMasterPermissions(),
   modules: () => vModules(),
   providers: () => vProviders(),
@@ -3836,6 +4287,7 @@ const WIREFNS = {
   gproducts: () => wireGproducts(),
   "master-review": () => wireMasterReview(),
   "platform-setup": () => wirePlatformSetup(),
+  "tenant-wizard": () => wireTenantWizard(),
   "master-permissions": () => wireMasterPermissions(),
   modules: () => wireModules(),
   ucii: () => wireUCII(),

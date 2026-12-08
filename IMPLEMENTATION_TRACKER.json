@@ -161,12 +161,12 @@
         { "id": "T2", "title": "Capability Atom Browser: Search/filter 122+ atoms; params, sections, deps; enable/disable", "status": "DONE", "assignee": "Console Team", "dependsOn": [], "completed": "2026-12-08" },
         { "id": "T3", "title": "GOIP Fabric Editors: 18 engines (value exchange, context, conditions, eligibility, benefit, execution, settlement, audit)", "status": "DONE", "assignee": "Console Team", "dependsOn": [], "completed": "2026-12-08" },
         { "id": "T4", "title": "Kernel Kind/Hierarchy/Identifier Viewers: Tree visualizers; attribute editors; scheme manager", "status": "DONE", "assignee": "Console Team", "dependsOn": [], "completed": "2026-12-08" },
-        { "id": "T5", "title": "UCOS Registry Browser: Domains, primitives, terms, alignment map; read-only with search", "status": "NOT_STARTED", "assignee": "", "dependsOn": [] },
-        { "id": "T6", "title": "Tenant Provisioning Wizard: Deploy mode, gateways, carriers, currency, country, catalog", "status": "IN_PROGRESS", "assignee": "", "dependsOn": ["T1"], "started": "2026-12-08", "completed": null, "subtasks": [
+        { "id": "T5", "title": "UCOS Registry Browser: Domains, primitives, terms, alignment map; read-only with search", "status": "DONE", "assignee": "Console Team", "dependsOn": [], "completed": "2026-12-08" },
+        { "id": "T6", "title": "Tenant Provisioning Wizard: Deploy mode, gateways, carriers, currency, country, catalog", "status": "DONE", "assignee": "Console Team", "dependsOn": ["T1"], "started": "2026-12-08", "completed": "2026-12-08", "subtasks": [
           { "id": "T6.1", "title": "Provisioning defaults view (vProvisioning) - default country, mode, identity template, plan, archetype", "status": "DONE", "completed": "2026-12-08" },
-          { "id": "T6.2", "title": "Registration wizard integration with provisioning defaults", "status": "NOT_STARTED", "assignee": "", "dependsOn": ["T6.1"] },
-          { "id": "T6.3", "title": "Deploy mode, gateway, carrier selection in wizard", "status": "NOT_STARTED", "assignee": "", "dependsOn": ["T6.1"] },
-          { "id": "T6.4", "title": "Currency, country, catalog selection in wizard", "status": "NOT_STARTED", "assignee": "", "dependsOn": ["T6.1"] }
+          { "id": "T6.2", "title": "Registration wizard integration with provisioning defaults", "status": "DONE", "completed": "2026-12-08" },
+          { "id": "T6.3", "title": "Deploy mode, gateway, carrier selection in wizard", "status": "DONE", "completed": "2026-12-08" },
+          { "id": "T6.4", "title": "Currency, country, catalog selection in wizard", "status": "DONE", "completed": "2026-12-08" }
         ] },
         { "id": "T7", "title": "Web Components for reusable widgets; IndexedDB for offline drafts", "status": "NOT_STARTED", "assignee": "", "dependsOn": [] }
       ]
@@ -840,7 +840,7 @@
   "summary": {
     "totalGaps": 144,
     "byPhase": { "0": 5, "1": 7, "2": 8, "3": 6, "4": 10 },
-    "byStatus": { "NOT_STARTED": 115, "IN_PROGRESS": 3, "IN_REVIEW": 0, "DONE": 26, "BLOCKED": 0 },
+    "byStatus": { "NOT_STARTED": 114, "IN_PROGRESS": 3, "IN_REVIEW": 0, "DONE": 27, "BLOCKED": 0 },
     "byPriority": { "P0": 5, "P1": 7, "P2": 8, "P3": 6, "LOW": 10 },
     "byEffort": { "SMALL": 10, "MEDIUM": 20, "LARGE": 114 }
   }

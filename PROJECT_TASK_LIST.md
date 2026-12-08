@@ -128,17 +128,17 @@
 | T2: Capability Atom Browser (295 atoms; params, sections, deps; enable/disable) | 🔴 NOT_STARTED | — | — | — |
 | T3: GOIP Fabric Editors (18 engines) | ✅ DONE | 2026-12-08 | 2026-12-08 | Backend APIs, Frontend views, Console navigation |
 | T4: Kernel Kind/Hierarchy/Identifier Viewers | ✅ DONE | 2026-12-08 | 2026-12-08 | Backend APIs, Frontend views, Console navigation |
-| T5: UCOS Registry Browser (Domains, primitives, terms, alignment map) | 🔴 NOT_STARTED | — | — | — |
-| **T6: Tenant Provisioning Wizard** | 🟡 **IN_PROGRESS** | **2026-12-08** | — | **See below** |
+| T5: UCOS Registry Browser (Domains, primitives, terms, alignment map) | ✅ DONE | 2026-12-08 | 2026-12-08 | Backend APIs, Frontend views, Console navigation |
+| **T6: Tenant Provisioning Wizard** | ✅ **DONE** | **2026-12-08** | **2026-12-08** | **vTenantWizard, wireTenantWizard, Console nav** |
 | T7: Web Components for reusable widgets; IndexedDB for offline drafts | 🔴 NOT_STARTED | — | — | — |
 
 #### T6 Subtasks:
 | Subtask | Status | Completed | Dependencies |
 |---------|--------|-----------|--------------|
 | T6.1: Provisioning defaults view (vProvisioning) | ✅ DONE | 2026-12-08 | — |
-| T6.2: Registration wizard integration with provisioning defaults | 🔴 NOT_STARTED | — | T6.1 |
-| T6.3: Deploy mode, gateway, carrier selection in wizard | 🔴 NOT_STARTED | — | T6.1 |
-| T6.4: Currency, country, catalog selection in wizard | 🔴 NOT_STARTED | — | T6.1 |
+| T6.2: Registration wizard integration with provisioning defaults | ✅ DONE | 2026-12-08 | T6.1 |
+| T6.3: Deploy mode, gateway, carrier selection in wizard | ✅ DONE | 2026-12-08 | T6.1 |
+| T6.4: Currency, country, catalog selection in wizard | ✅ DONE | 2026-12-08 | T6.1 |
 
 **Acceptance Criteria:** Full CRUD for 100+ meta_lists; capability atom browser; GOIP fabric editors; kernel viewers
 

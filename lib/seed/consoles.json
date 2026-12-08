@@ -44,6 +44,13 @@
                 }
               },
               {
+                "key": "tenant-wizard",
+                "label": "\ud83e\udd2e Tenant Provisioning Wizard",
+                "shows": {
+                  "v": "tenant-wizard"
+                }
+              },
+              {
                 "key": "users",
                 "label": "\ud83d\udc64 Users",
                 "shows": {
