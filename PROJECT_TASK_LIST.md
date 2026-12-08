@@ -130,7 +130,7 @@
 | T4: Kernel Kind/Hierarchy/Identifier Viewers | ✅ DONE | 2026-12-08 | 2026-12-08 | Backend APIs, Frontend views, Console navigation |
 | T5: UCOS Registry Browser (Domains, primitives, terms, alignment map) | ✅ DONE | 2026-12-08 | 2026-12-08 | Backend APIs, Frontend views, Console navigation |
 | **T6: Tenant Provisioning Wizard** | ✅ **DONE** | **2026-12-08** | **2026-12-08** | **vTenantWizard, wireTenantWizard, Console nav** |
-| T7: Web Components for reusable widgets; IndexedDB for offline drafts | 🔴 NOT_STARTED | — | — | — |
+| T7: Web Components for reusable widgets; IndexedDB for offline drafts | ✅ DONE | 2026-12-08 | 2026-12-08 | lx-toast, lx-confirm, lx-select, lx-form-field, lx-data-table, lx-draft-manager, IndexedDB |
 
 #### T6 Subtasks:
 | Subtask | Status | Completed | Dependencies |

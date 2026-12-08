@@ -168,7 +168,7 @@
           { "id": "T6.3", "title": "Deploy mode, gateway, carrier selection in wizard", "status": "DONE", "completed": "2026-12-08" },
           { "id": "T6.4", "title": "Currency, country, catalog selection in wizard", "status": "DONE", "completed": "2026-12-08" }
         ] },
-        { "id": "T7", "title": "Web Components for reusable widgets; IndexedDB for offline drafts", "status": "NOT_STARTED", "assignee": "", "dependsOn": [] }
+        { "id": "T7", "title": "Web Components for reusable widgets; IndexedDB for offline drafts", "status": "DONE", "assignee": "Console Team", "dependsOn": [], "completed": "2026-12-08" }
       ]
     },
     {

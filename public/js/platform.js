@@ -6770,3 +6770,664 @@ async function wireIdentity() {
   const btn = $("#applyTmplBtn");
   if (btn) btn.onclick = () => applyIdentityTemplate($("#tmplSelect").value, $("#tmplTenant").value);
 }
+
+/* ========================================================================
+   T7: Web Components for reusable widgets; IndexedDB for offline drafts
+   ======================================================================== */
+
+/* ---------- IndexedDB Offline Draft Store ---------- */
+const LX_DB_NAME = "luxora-drafts";
+const LX_DB_VERSION = 1;
+const LX_STORE_DRAFTS = "drafts";
+
+function openDraftDB() {
+  return new Promise((resolve, reject) => {
+    if (typeof indexedDB === "undefined") return reject(new Error("IndexedDB not supported"));
+    const req = indexedDB.open(LX_DB_NAME, LX_DB_VERSION);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(LX_STORE_DRAFTS)) {
+        const store = db.createObjectStore(LX_STORE_DRAFTS, { keyPath: "id", autoIncrement: true });
+        store.createIndex("view", "view", { unique: false });
+        store.createIndex("updated", "updated", { unique: false });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveDraft(view, data) {
+  try {
+    const db = await openDraftDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(LX_STORE_DRAFTS, "readwrite");
+      const store = tx.objectStore(LX_STORE_DRAFTS);
+      const existing = store.index("view").getAll(view);
+      existing.onsuccess = () => {
+        const records = existing.result;
+        const now = Date.now();
+        if (records.length) {
+          const rec = records[0];
+          rec.data = data;
+          rec.updated = now;
+          store.put(rec);
+        } else {
+          store.add({ view, data, created: now, updated: now });
+        }
+      };
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (e) {
+    console.warn("[drafts] save failed:", e);
+    return false;
+  }
+}
+
+async function loadDraft(view) {
+  try {
+    const db = await openDraftDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(LX_STORE_DRAFTS, "readonly");
+      const store = tx.objectStore(LX_STORE_DRAFTS);
+      const req = store.index("view").getAll(view);
+      req.onsuccess = () => {
+        const records = req.result;
+        resolve(records.length ? records[0].data : null);
+      };
+      req.onerror = () => reject(req.error);
+    });
+  } catch (e) {
+    console.warn("[drafts] load failed:", e);
+    return null;
+  }
+}
+
+async function clearDraft(view) {
+  try {
+    const db = await openDraftDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(LX_STORE_DRAFTS, "readwrite");
+      const store = tx.objectStore(LX_STORE_DRAFTS);
+      const req = store.index("view").getAll(view);
+      req.onsuccess = () => {
+        for (const rec of req.result) store.delete(rec.id);
+      };
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (e) {
+    console.warn("[drafts] clear failed:", e);
+    return false;
+  }
+}
+
+async function listDrafts() {
+  try {
+    const db = await openDraftDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(LX_STORE_DRAFTS, "readonly");
+      const store = tx.objectStore(LX_STORE_DRAFTS);
+      const req = store.getAll();
+      req.onsuccess = () => resolve(req.result.map(r => ({ id: r.id, view: r.view, created: r.created, updated: r.updated })));
+      req.onerror = () => reject(req.error);
+    });
+  } catch (e) {
+    console.warn("[drafts] list failed:", e);
+    return [];
+  }
+}
+
+/* ---------- Web Components ---------- */
+
+/* 1. LX-Toast: global toast notifications */
+class LXToast extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host { position: fixed; bottom: 24px; right: 24px; z-index: 10000; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+        .lx-toast { background: var(--p-surface, #1f2937); color: var(--p-text, #fff); padding: 12px 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); border-left: 4px solid var(--p-primary, #3b82f6); animation: slideIn 0.3s ease-out; min-width: 280px; max-width: 480px; pointer-events: auto; display: flex; align-items: center; gap: 10px; font-size: 14px; }
+        .lx-toast.error { border-left-color: var(--p-red, #ef4444); }
+        .lx-toast.success { border-left-color: var(--p-green, #22c55e); }
+        .lx-toast.warning { border-left-color: var(--p-yellow, #eab308); }
+        .lx-toast .icon { font-size: 16px; flex-shrink: 0; }
+        .lx-toast .msg { flex: 1; }
+        .lx-toast .close { background: none; border: none; color: inherit; opacity: 0.6; cursor: pointer; padding: 0 4px; font-size: 18px; line-height: 1; }
+        .lx-toast .close:hover { opacity: 1; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes slideOut { to { transform: translateX(100%); opacity: 0; } }
+        .lx-toast.removing { animation: slideOut 0.2s ease-in forwards; }
+      </style>
+      <div id="container"></div>
+    `;
+    this.container = this.shadowRoot.getElementById("container");
+  }
+
+  show(message, type = "info", duration = 3000) {
+    const toast = document.createElement("div");
+    toast.className = `lx-toast ${type}`;
+    const icons = { info: "ℹ️", success: "✅", error: "❌", warning: "⚠️" };
+    toast.innerHTML = `<span class="icon">${icons[type] || icons.info}</span><span class="msg">${message}</span><button class="close" aria-label="Dismiss">✕</button>`;
+    toast.querySelector(".close").onclick = () => this.removeToast(toast);
+    this.container.appendChild(toast);
+    setTimeout(() => this.removeToast(toast), duration);
+  }
+
+  removeToast(toast) {
+    toast.classList.add("removing");
+    toast.addEventListener("animationend", () => toast.remove());
+  }
+}
+customElements.define("lx-toast", LXToast);
+
+/* 2. LX-Confirm: modal confirmation dialog */
+class LXConfirm extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host { position: fixed; inset: 0; z-index: 10001; display: none; align-items: center; justify-content: center; }
+        :host([open]) { display: flex; }
+        .backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.5); animation: fadeIn 0.2s ease-out; }
+        .dialog { background: var(--p-surface, #1f2937); color: var(--p-text, #fff); padding: 24px; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.4); min-width: 320px; max-width: 480px; animation: popIn 0.2s ease-out; position: relative; z-index: 1; }
+        .dialog h3 { margin: 0 0 12px; font-size: 18px; }
+        .dialog p { margin: 0 0 20px; color: var(--p-muted, #9ca3af); line-height: 1.5; }
+        .actions { display: flex; gap: 8px; justify-content: flex-end; }
+        .btn { padding: 10px 20px; border-radius: 6px; border: none; cursor: pointer; font-size: 14px; font-weight: 500; }
+        .btn-primary { background: var(--p-primary, #3b82f6); color: white; }
+        .btn-secondary { background: var(--p-border, #374151); color: var(--p-text, #fff); }
+        .btn-danger { background: var(--p-red, #ef4444); color: white; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes popIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+      </style>
+      <div class="backdrop"></div>
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="title">
+        <h3 id="title"></h3>
+        <p id="message"></p>
+        <div class="actions">
+          <button class="btn btn-secondary" id="cancel"></button>
+          <button class="btn btn-primary" id="confirm"></button>
+        </div>
+      </div>
+    `;
+    this.cancelBtn = this.shadowRoot.getElementById("cancel");
+    this.confirmBtn = this.shadowRoot.getElementById("confirm");
+    this.titleEl = this.shadowRoot.getElementById("title");
+    this.messageEl = this.shadowRoot.getElementById("message");
+    this.backdrop = this.shadowRoot.querySelector(".backdrop");
+
+    this.cancelBtn.onclick = () => this.reject();
+    this.confirmBtn.onclick = () => this.resolve();
+    this.backdrop.onclick = () => this.reject();
+  }
+
+  open(title, message, options = {}) {
+    this.titleEl.textContent = title;
+    this.messageEl.textContent = message;
+    this.confirmBtn.textContent = options.confirmText || "Confirm";
+    this.cancelBtn.textContent = options.cancelText || "Cancel";
+    this.confirmBtn.className = `btn ${options.danger ? "btn-danger" : "btn-primary"}`;
+    return new Promise(resolve => {
+      this._resolve = resolve;
+      this.setAttribute("open", "");
+      this.confirmBtn.focus();
+    });
+  }
+
+  resolve() { this.close(true); }
+  reject() { this.close(false); }
+  close(result) {
+    this.removeAttribute("open");
+    if (this._resolve) this._resolve(result);
+    this._resolve = null;
+  }
+}
+customElements.define("lx-confirm", LXConfirm);
+
+/* 3. LX-Select: searchable multi-select with keyboard navigation */
+class LXSelect extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this.multiple = this.hasAttribute("multiple");
+    this.options = [];
+    this.selected = new Set();
+    this.filtered = [];
+    this.open = false;
+    this.focusedIndex = -1;
+    this.render();
+  }
+
+  static get observedAttributes() { return ["placeholder", "multiple", "disabled"]; }
+
+  attributeChangedCallback(name, oldVal, newVal) {
+    if (oldVal !== newVal) this.render();
+  }
+
+  setOptions(options) {
+    this.options = options;
+    this.filtered = [...options];
+    this.renderDropdown();
+  }
+
+  setValue(value) {
+    this.selected.clear();
+    const vals = Array.isArray(value) ? value : [value];
+    for (const v of vals) this.selected.add(String(v));
+    this.renderTrigger();
+    this.renderDropdown();
+  }
+
+  getValue() {
+    return this.multiple ? Array.from(this.selected) : (this.selected.values().next().value || null);
+  }
+
+  connectedCallback() {
+    this.trigger = this.shadowRoot.getElementById("trigger");
+    this.dropdown = this.shadowRoot.getElementById("dropdown");
+    this.search = this.shadowRoot.getElementById("search");
+    this.list = this.shadowRoot.getElementById("list");
+
+    this.trigger.onclick = e => { e.stopPropagation(); this.toggle(); };
+    this.search.oninput = () => this.filter(this.search.value);
+    this.search.onkeydown = e => this.handleKeydown(e);
+    this.trigger.onkeydown = e => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " ") {
+        e.preventDefault(); this.openDropdown(); this.focusedIndex = 0; this.renderDropdown();
+      } else if (e.key === "Escape") this.closeDropdown();
+    };
+    document.addEventListener("click", () => this.closeDropdown());
+    this.shadowRoot.addEventListener("click", e => e.stopPropagation());
+  }
+
+  toggle() { this.open ? this.closeDropdown() : this.openDropdown(); }
+  openDropdown() { this.open = true; this.search.value = ""; this.filter(""); this.dropdown.hidden = false; this.search.focus(); }
+  closeDropdown() { this.open = false; this.dropdown.hidden = true; this.focusedIndex = -1; }
+
+  filter(query) {
+    const q = query.toLowerCase();
+    this.filtered = this.options.filter(o => o.label.toLowerCase().includes(q) || o.value.toLowerCase().includes(q));
+    this.focusedIndex = -1;
+    this.renderDropdown();
+  }
+
+  handleKeydown(e) {
+    if (!this.open) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); this.focusedIndex = Math.min(this.focusedIndex + 1, this.filtered.length - 1); this.renderDropdown(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); this.focusedIndex = Math.max(this.focusedIndex - 1, -1); this.renderDropdown(); }
+    else if (e.key === "Enter") { e.preventDefault(); if (this.focusedIndex >= 0) this.selectOption(this.filtered[this.focusedIndex]); }
+    else if (e.key === "Escape") this.closeDropdown();
+  }
+
+  selectOption(opt) {
+    const val = String(opt.value);
+    if (this.multiple) {
+      if (this.selected.has(val)) this.selected.delete(val); else this.selected.add(val);
+    } else {
+      this.selected.clear(); this.selected.add(val); this.closeDropdown();
+    }
+    this.renderTrigger();
+    this.renderDropdown();
+    this.dispatchEvent(new CustomEvent("change", { detail: { value: this.getValue() } }));
+  }
+
+  renderTrigger() {
+    const selectedOpts = this.options.filter(o => this.selected.has(String(o.value)));
+    const text = selectedOpts.length ? selectedOpts.map(o => o.label).join(", ") : (this.getAttribute("placeholder") || "Select...");
+    this.trigger.textContent = text;
+    this.trigger.setAttribute("aria-expanded", this.open);
+  }
+
+  renderDropdown() {
+    if (!this.list) return;
+    this.list.innerHTML = this.filtered.map((opt, i) => `
+      <div class="opt${this.selected.has(String(opt.value)) ? " selected" : ""}${i === this.focusedIndex ? " focused" : ""}" data-value="${opt.value}" tabindex="-1" role="option" aria-selected="${this.selected.has(String(opt.value))}">${opt.label}</div>
+    `).join("");
+    this.list.querySelectorAll(".opt").forEach(el => {
+      el.onclick = () => this.selectOption(this.options.find(o => o.value === el.dataset.value));
+    });
+  }
+
+  render() {
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host { display: inline-block; width: 100%; font-family: inherit; }
+        .trigger { background: var(--p-surface, #1f2937); border: 1px solid var(--p-border, #374151); border-radius: 6px; padding: 10px 12px; cursor: pointer; color: var(--p-text, #fff); min-height: 42px; display: flex; align-items: center; gap: 8px; transition: border-color 0.15s; }
+        .trigger:hover, .trigger:focus-within { border-color: var(--p-primary, #3b82f6); outline: none; }
+        .trigger::after { content: "▼"; font-size: 10px; color: var(--p-muted, #9ca3af); margin-left: auto; transition: transform 0.15s; }
+        :host([open]) .trigger::after { transform: rotate(180deg); }
+        .dropdown { position: absolute; top: 100%; left: 0; right: 0; margin-top: 4px; background: var(--p-surface, #1f2937); border: 1px solid var(--p-border, #374151); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); max-height: 280px; overflow: hidden; display: flex; flex-direction: column; z-index: 100; }
+        .dropdown[hidden] { display: none; }
+        .search { padding: 8px; border-bottom: 1px solid var(--p-border, #374151); }
+        .search input { width: 100%; background: var(--p-bg, #111827); border: 1px solid var(--p-border, #374151); border-radius: 4px; padding: 8px; color: var(--p-text, #fff); font-size: 14px; }
+        .list { overflow-y: auto; padding: 4px; }
+        .opt { padding: 10px 12px; cursor: pointer; border-radius: 4px; transition: background 0.1s; display: flex; align-items: center; gap: 8px; }
+        .opt:hover, .opt.focused { background: var(--p-hover, #374151); }
+        .opt.selected { background: var(--p-primary, #3b82f6); color: white; }
+        .opt.selected::before { content: "✓"; font-size: 12px; }
+      </style>
+      <div class="trigger" id="trigger" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false"></div>
+      <div class="dropdown" id="dropdown" hidden role="listbox">
+        <div class="search"><input type="text" id="search" placeholder="Search..." aria-label="Search options"></div>
+        <div class="list" id="list" role="listbox"></div>
+      </div>
+    `;
+  }
+}
+customElements.define("lx-select", LXSelect);
+
+/* 4. LX-Form-Field: consistent form field wrapper with label, hint, error */
+class LXFormField extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+  }
+
+  static get observedAttributes() { return ["label", "hint", "error", "required", "type", "placeholder", "value"]; }
+
+  attributeChangedCallback(name, oldVal, newVal) { if (oldVal !== newVal) this.render(); }
+
+  connectedCallback() {
+    this.input = this.shadowRoot.querySelector("input, select, textarea");
+    if (this.input) {
+      this.input.oninput = () => { this.setAttribute("value", this.input.value); this.dispatchEvent(new CustomEvent("input", { detail: { value: this.input.value } })); };
+      this.input.onblur = () => this.dispatchEvent(new CustomEvent("blur", { detail: { value: this.input.value } }));
+    }
+  }
+
+  getValue() { return this.input?.value ?? this.getAttribute("value") ?? ""; }
+  setValue(v) { if (this.input) this.input.value = v; this.setAttribute("value", v); }
+  setError(msg) { this.setAttribute("error", msg || ""); }
+  clearError() { this.removeAttribute("error"); }
+
+  render() {
+    const label = this.getAttribute("label") || "";
+    const hint = this.getAttribute("hint") || "";
+    const error = this.getAttribute("error") || "";
+    const required = this.hasAttribute("required");
+    const type = this.getAttribute("type") || "text";
+    const placeholder = this.getAttribute("placeholder") || "";
+    const value = this.getAttribute("value") || "";
+    const disabled = this.hasAttribute("disabled");
+
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host { display: block; margin-bottom: 16px; }
+        .field { display: grid; gap: 4px; }
+        label { font-size: 13px; font-weight: 500; color: var(--p-text, #fff); }
+        label .req { color: var(--p-red, #ef4444); margin-left: 2px; }
+        .input-wrap { position: relative; display: flex; align-items: center; }
+        input, select, textarea { width: 100%; background: var(--p-surface, #1f2937); border: 1px solid var(--p-border, #374151); border-radius: 6px; padding: 10px 12px; color: var(--p-text, #fff); font-size: 14px; font-family: inherit; transition: border-color 0.15s, box-shadow 0.15s; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--p-primary, #3b82f6); box-shadow: 0 0 0 3px rgba(59,130,246,0.2); }
+        input:disabled, select:disabled, textarea:disabled { opacity: 0.5; cursor: not-allowed; }
+        input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--p-red, #ef4444); }
+        .hint { font-size: 12px; color: var(--p-muted, #9ca3af); }
+        .error { font-size: 12px; color: var(--p-red, #ef4444); display: none; align-items: center; gap: 4px; }
+        .error[visible] { display: flex; }
+        .error::before { content: "⚠"; font-size: 10px; }
+      </style>
+      <div class="field">
+        ${label ? `<label>${esc(label)}${required ? '<span class="req">*</span>' : ''}</label>` : ''}
+        <div class="input-wrap">
+          ${type === "textarea"
+            ? `<textarea placeholder="${esc(placeholder)}" ${disabled ? "disabled" : ""} ${error ? 'aria-invalid="true"' : ""}>${esc(value)}</textarea>`
+            : type === "select"
+              ? `<select placeholder="${esc(placeholder)}" ${disabled ? "disabled" : ""} ${error ? 'aria-invalid="true"' : ""}>${this.innerHTML}</select>`
+              : `<input type="${type}" placeholder="${esc(placeholder)}" value="${esc(value)}" ${disabled ? "disabled" : ""} ${error ? 'aria-invalid="true"' : ""}>`
+          }
+        </div>
+        ${hint ? `<span class="hint">${esc(hint)}</span>` : ''}
+        ${error ? `<span class="error" visible>${esc(error)}</span>` : '<span class="error"></span>'}
+      </div>
+    `;
+  }
+}
+customElements.define("lx-form-field", LXFormField);
+
+/* 5. LX-Data-Table: sortable, filterable, paginated data table */
+class LXDataTable extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this.columns = [];
+    this.rows = [];
+    this.sortCol = null;
+    this.sortDir = "asc";
+    this.page = 1;
+    this.pageSize = 20;
+    this.filter = "";
+  }
+
+  static get observedAttributes() { return ["page-size"]; }
+
+  attributeChangedCallback(name, oldVal, newVal) { if (oldVal !== newVal) this.render(); }
+
+  setColumns(columns) { this.columns = columns; this.render(); }
+  setRows(rows) { this.rows = rows; this.page = 1; this.render(); }
+
+  getFilteredRows() {
+    let rows = this.rows;
+    if (this.filter) {
+      const q = this.filter.toLowerCase();
+      rows = rows.filter(r => this.columns.some(c => String(r[c.key] || "").toLowerCase().includes(q)));
+    }
+    if (this.sortCol) {
+      rows = [...rows].sort((a, b) => {
+        const av = a[this.sortCol], bv = b[this.sortCol];
+        const cmp = av < bv ? -1 : av > bv ? 1 : 0;
+        return this.sortDir === "asc" ? cmp : -cmp;
+      });
+    }
+    return rows;
+  }
+
+  getPageRows() {
+    const rows = this.getFilteredRows();
+    const start = (this.page - 1) * this.pageSize;
+    return rows.slice(start, start + this.pageSize);
+  }
+
+  getTotalPages() { return Math.max(1, Math.ceil(this.getFilteredRows().length / this.pageSize)); }
+
+  connectedCallback() {
+    this.shadowRoot.addEventListener("click", e => {
+      const th = e.target.closest("th[data-sort]");
+      if (th) this.handleSort(th.dataset.sort);
+      const btn = e.target.closest("[data-page]");
+      if (btn) this.page = parseInt(btn.dataset.page);
+      this.render();
+    });
+    this.shadowRoot.addEventListener("input", e => {
+      if (e.target.id === "tableFilter") {
+        this.filter = e.target.value;
+        this.page = 1;
+        this.render();
+      }
+    });
+  }
+
+  handleSort(col) {
+    if (this.sortCol === col) this.sortDir = this.sortDir === "asc" ? "desc" : "asc";
+    else { this.sortCol = col; this.sortDir = "asc"; }
+  }
+
+  render() {
+    const pageRows = this.getPageRows();
+    const totalPages = this.getTotalPages();
+    const pageSize = parseInt(this.getAttribute("page-size")) || 20;
+
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host { display: block; }
+        .toolbar { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+        .search { flex: 1; min-width: 200px; }
+        .search input { width: 100%; background: var(--p-surface, #1f2937); border: 1px solid var(--p-border, #374151); border-radius: 6px; padding: 8px 12px; color: var(--p-text, #fff); font-size: 14px; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--p-border, #374151); }
+        th { background: var(--p-surface, #1f2937); font-weight: 600; color: var(--p-muted, #9ca3af); white-space: nowrap; cursor: pointer; user-select: none; }
+        th[data-sort]:hover { color: var(--p-text, #fff); }
+        th .sort-icon { margin-left: 4px; font-size: 10px; opacity: 0.4; }
+        th.sorted .sort-icon { opacity: 1; }
+        th.sorted.asc .sort-icon::after { content: " ▲"; }
+        th.sorted.desc .sort-icon::after { content: " ▼"; }
+        tbody tr:hover { background: var(--p-hover, #374151); }
+        td { color: var(--p-text, #fff); }
+        .pagination { display: flex; gap: 4px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+        .page-btn { padding: 6px 12px; background: var(--p-surface, #1f2937); border: 1px solid var(--p-border, #374151); border-radius: 4px; color: var(--p-text, #fff); cursor: pointer; font-size: 13px; }
+        .page-btn:hover { border-color: var(--p-primary, #3b82f6); }
+        .page-btn.active { background: var(--p-primary, #3b82f6); border-color: var(--p-primary, #3b82f6); }
+        .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .page-info { padding: 6px 12px; color: var(--p-muted, #9ca3af); font-size: 13px; }
+      </style>
+      <div class="toolbar">
+        <div class="search"><input type="text" id="tableFilter" placeholder="Filter rows..."></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              ${this.columns.map(c => `
+                <th data-sort="${esc(c.key)}" class="${this.sortCol === c.key ? `sorted ${this.sortDir}` : ""}">
+                  ${esc(c.label)}<span class="sort-icon"></span>
+                </th>
+              `).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${pageRows.map(r => `
+              <tr>
+                ${this.columns.map(c => `<td>${esc(r[c.key] ?? "")}</td>`).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+      ${totalPages > 1 ? `
+        <div class="pagination">
+          <button class="page-btn" data-page="1" ${this.page === 1 ? "disabled" : ""}>&laquo; First</button>
+          <button class="page-btn" data-page="${this.page - 1}" ${this.page === 1 ? "disabled" : ""}>&lsaquo; Prev</button>
+          <span class="page-info">Page ${this.page} of ${totalPages} (${this.getFilteredRows().length} rows)</span>
+          <button class="page-btn" data-page="${this.page + 1}" ${this.page === totalPages ? "disabled" : ""}>Next &rsaquo;</button>
+          <button class="page-btn" data-page="${totalPages}" ${this.page === totalPages ? "disabled" : ""}>Last &raquo;</button>
+        </div>
+      ` : ""}
+    `;
+  }
+}
+customElements.define("lx-data-table", LXDataTable);
+
+/* 6. LX-Draft-Manager: UI for managing offline drafts */
+class LXDraftManager extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this.drafts = [];
+  }
+
+  async connectedCallback() {
+    await this.load();
+    this.render();
+    this.shadowRoot.getElementById("refresh").onclick = () => this.load();
+    this.shadowRoot.getElementById("clear-all").onclick = async () => {
+      if (confirm("Clear all drafts?")) {
+        for (const d of this.drafts) await clearDraft(d.view);
+        await this.load();
+      }
+    };
+  }
+
+  async load() {
+    this.drafts = await listDrafts();
+    this.render();
+  }
+
+  render() {
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host { display: block; }
+        .header { display: flex; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .header h3 { margin: 0; font-size: 16px; }
+        .btn { padding: 8px 16px; border-radius: 6px; border: none; cursor: pointer; font-size: 13px; }
+        .btn-secondary { background: var(--p-border, #374151); color: var(--p-text, #fff); }
+        .btn-danger { background: var(--p-red, #ef4444); color: white; }
+        .drafts { display: grid; gap: 8px; }
+        .draft { background: var(--p-surface, #1f2937); border: 1px solid var(--p-border, #374151); border-radius: 8px; padding: 12px 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+        .draft-info { flex: 1; min-width: 200px; }
+        .draft-view { font-weight: 600; color: var(--p-text, #fff); }
+        .draft-meta { font-size: 12px; color: var(--p-muted, #9ca3af); margin-top: 4px; }
+        .draft-actions { display: flex; gap: 8px; }
+        .btn-sm { padding: 6px 12px; font-size: 12px; }
+        .empty { text-align: center; padding: 40px; color: var(--p-muted, #9ca3af); }
+      </style>
+      <div class="header">
+        <h3>📝 Offline Drafts</h3>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-secondary" id="refresh">Refresh</button>
+          <button class="btn btn-danger" id="clear-all">Clear All</button>
+        </div>
+      </div>
+      <div class="drafts">
+        ${this.drafts.length ? this.drafts.map(d => `
+          <div class="draft">
+            <div class="draft-info">
+              <div class="draft-view">${esc(d.view)}</div>
+              <div class="draft-meta">Created: ${new Date(d.created).toLocaleString()} · Updated: ${new Date(d.updated).toLocaleString()}</div>
+            </div>
+            <div class="draft-actions">
+              <button class="btn btn-secondary btn-sm" data-load="${esc(d.view)}">Load</button>
+              <button class="btn btn-danger btn-sm" data-delete="${esc(d.view)}">Delete</button>
+            </div>
+          </div>
+        `).join("") : '<div class="empty">No drafts saved</div>'}
+      </div>
+    `;
+
+    this.shadowRoot.querySelectorAll("[data-load]").forEach(btn => {
+      btn.onclick = async () => {
+        const view = btn.dataset.load;
+        const data = await loadDraft(view);
+        if (data) {
+          this.dispatchEvent(new CustomEvent("load-draft", { detail: { view, data } }));
+        }
+      };
+    });
+    this.shadowRoot.querySelectorAll("[data-delete]").forEach(btn => {
+      btn.onclick = async () => {
+        const view = btn.dataset.delete;
+        await clearDraft(view);
+        await this.load();
+      };
+    });
+  }
+}
+customElements.define("lx-draft-manager", LXDraftManager);
+
+/* Auto-save mixin for forms */
+function withDraftAutoSave(view, formSelector, interval = 2000) {
+  let lastSave = "";
+  let timer = null;
+  function save() {
+    const form = document.querySelector(formSelector);
+    if (!form) return;
+    const data = new FormData(form);
+    const obj = {};
+    for (const [k, v] of data) obj[k] = v;
+    const json = JSON.stringify(obj);
+    if (json !== lastSave && json !== "{}") {
+      lastSave = json;
+      saveDraft(view, obj);
+    }
+  }
+  function start() { timer = setInterval(save, interval); }
+  function stop() { if (timer) clearInterval(timer); }
+  return { start, stop, save };
+}
+
+/* Export for use in views */
+window.LXDrafts = { saveDraft, loadDraft, clearDraft, listDrafts, withDraftAutoSave };
+window.LXComponents = { LXToast, LXConfirm, LXSelect, LXFormField, LXDataTable, LXDraftManager };
