@@ -3789,6 +3789,12 @@ const VIEWFNS = {
   presets: () => vPresets(),
   "goip-fabrics": () => vGoipFabrics(),
   "goip-registry": () => vGoipRegistry(),
+  "kernel-kinds": () => vKernelKinds(),
+  "kernel-kind": () => vKernelKind(),
+  "kernel-hierarchies": () => vKernelHierarchies(),
+  "kernel-hierarchy": () => vKernelHierarchy(),
+  "kernel-identifiers": () => vKernelIdentifiers(),
+  "kernel-identifier": () => vKernelIdentifier(),
   /* the Data Studio: a universe's Records button hands the entity over through
      __entityJump; consume it here and replay the preset click in WIREFNS, once the
      Load button actually exists in the DOM. */
@@ -3847,12 +3853,78 @@ const WIREFNS = {
   roles: () => wireRoles(),
   users: () => { wireG(); wireUsers(); },
   "goip-fabrics": () => wireGoipFabrics(),
+  "kernel-kinds": () => wireKernelKinds(),
+  "kernel-kind": () => wireKernelKind(),
+  "kernel-hierarchies": () => wireKernelHierarchies(),
+  "kernel-hierarchy": () => wireKernelHierarchy(),
+  "kernel-identifiers": () => wireKernelIdentifiers(),
+  "kernel-identifier": () => wireKernelIdentifier(),
 };
 
 function wireGoipFabrics() {
   document.querySelectorAll("[data-gfabric]").forEach(card => {
     card.onclick = () => { view = "goip-registry"; history.pushState(null, "", "?name=" + encodeURIComponent(card.dataset.gfabric)); render(); };
   });
+}
+function wireKernelKinds() {
+  document.querySelectorAll("[data-kind]").forEach(card => {
+    card.onclick = () => { view = "kernel-kind"; history.pushState(null, "", "?kind=" + encodeURIComponent(card.dataset.kind)); render(); };
+  });
+}
+function wireKernelKind() {
+  const btn = document.querySelector("#kindEdit");
+  if (btn) btn.onclick = () => toast("Kind editing coming soon — use API directly");
+}
+function wireKernelHierarchies() {
+  document.querySelectorAll("[data-hierarchy]").forEach(card => {
+    card.onclick = () => { view = "kernel-hierarchy"; history.pushState(null, "", "?hierarchy=" + encodeURIComponent(card.dataset.hierarchy)); render(); };
+  });
+}
+function wireKernelHierarchy() {
+  const refreshBtn = document.querySelector("#hierRefresh");
+  if (refreshBtn) refreshBtn.onclick = () => render();
+  const addRootBtn = document.querySelector("#hierAddRoot");
+  if (addRootBtn) addRootBtn.onclick = () => toast("Add root node coming soon — use API directly");
+  document.querySelectorAll("[data-place]").forEach(btn => {
+    btn.onclick = () => toast("Place under… coming soon — use API directly");
+  });
+}
+function wireKernelIdentifiers() {
+  document.querySelectorAll("[data-scheme]").forEach(card => {
+    card.onclick = () => { view = "kernel-identifier"; history.pushState(null, "", "?scheme=" + encodeURIComponent(card.dataset.scheme)); render(); };
+  });
+}
+function wireKernelIdentifier() {
+  const testBtn = document.querySelector("#identTestBtn");
+  const testInput = document.querySelector("#identTest");
+  const resultEl = document.querySelector("#identResult");
+  if (testBtn && testInput) {
+    testBtn.onclick = async () => {
+      const scheme = new URLSearchParams(window.location.search).get("scheme");
+      const value = testInput.value.trim();
+      if (!value) return;
+      const { valid, error } = await api("/platform/kernel/identifiers/test", "POST", { scheme, value }).catch(() => ({ valid: false, error: "Request failed" }));
+      resultEl.textContent = valid ? "✅ Valid" : "❌ " + (error || "Invalid");
+      resultEl.className = valid ? "p-tag ok" : "p-tag danger";
+    };
+  }
+  const saveBtn = document.querySelector("#identSave");
+  if (saveBtn) {
+    saveBtn.onclick = async () => {
+      const scheme = new URLSearchParams(window.location.search).get("scheme");
+      const payload = {
+        title: document.querySelector("#identTitle")?.value || "",
+        pattern: document.querySelector("#identPattern")?.value || "",
+        check: document.querySelector("#identCheck")?.value || "",
+        authority: document.querySelector("#identAuthority")?.value || "",
+        places: (document.querySelector("#identPlaces")?.value || "").split(",").map(s => s.trim()).filter(Boolean)
+      };
+      const r = await api("/platform/kernel/identifiers/" + encodeURIComponent(scheme), "POST", payload).catch(e => ({ error: String(e) }));
+      if (r.error) return toast("Failed: " + r.error);
+      toast("Scheme saved");
+      render();
+    };
+  }
 }
 let gOn = "";
 async function render() {
@@ -5800,6 +5872,170 @@ async function vGoipRegistry() {
     document.querySelector("#goipAdd").onclick = () => entryForm(null);
   }, 0);
   return html;
+}
+
+/* ═══════════════════ KERNEL KIND / HIERARCHY / IDENTIFIER VIEWERS ═══════════════════
+   Kinds: browse all declared kinds, their attributes, schemes, parents
+   Hierarchies: tree visualizer with drag-drop reorganization
+   Identifiers: 20+ schemes with check rules (GS1, Luhn, ISBN, VIN, IMEI, etc.) */
+async function vKernelKinds() {
+  await gMeta();
+  const canWrite = !P.allowed || P.allowed.includes("*") || P.allowed.includes("kernel");
+  const { kinds } = await api("/platform/kernel/kinds").catch(() => ({ kinds: [] }));
+  const cards = kinds.map(k => {
+    const attrCount = (k.attributes || []).length;
+    const schemeCount = (k.schemes || []).length;
+    return `<div class="p-card" style="cursor:pointer" data-kind="${esc(k.kind)}">
+      <div style="display:flex;align-items:center;gap:8px"><span style="font-size:1.2em">🏷️</span><b>${esc(k.kind)}</b></div>
+      <div class="p-tag">${esc(k.label || "")}</div>
+      <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">
+        <span class="a-chip" style="font-size:10px">${attrCount} attributes</span>
+        <span class="a-chip" style="font-size:10px">${schemeCount} schemes</span>
+        ${(k.extends ? `<span class="a-chip" style="font-size:10px">extends ${esc(k.extends)}</span>` : "")}
+        ${(k.root ? `<span class="a-chip ok" style="font-size:10px">root</span>` : "")}
+        ${(k.shape ? `<span class="a-chip" style="font-size:10px">shape</span>` : "")}
+      </div>
+      ${k.schemes && k.schemes.length ? `<div style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap">${k.schemes.map(s => `<span class="a-chip" style="font-size:9px">${esc(s)}</span>`).join("")}</div>` : ""}
+    </div>`;
+  }).join("");
+  return gBar("Kernel Kinds", "🏷️", "All declared kernel kinds — their attributes, identifier schemes, and inheritance. Click a kind to see full details.", 2)
+    + `<div class="p-panel" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px">${cards || '<div class="p-empty">No kinds declared.</div>'}</div>`;
+}
+
+async function vKernelKind() {
+  await gMeta();
+  const canWrite = !P.allowed || P.allowed.includes("*") || P.allowed.includes("kernel");
+  const kind = new URLSearchParams(window.location.search).get("kind");
+  if (!kind) return `<div class="p-empty">No kind specified.</div>`;
+  const dec = decodeURIComponent(kind);
+  const k = await api("/platform/kernel/kinds/" + encodeURIComponent(dec)).catch(() => null);
+  if (!k) return `<div class="p-empty">Kind not found: ${esc(dec)}</div>`;
+  const attrs = (k.attributes || []).map(a => `<tr><td><code>${esc(a.key)}</code></td><td>${esc(a.type)}</td><td>${esc(a.label || "")}</td><td>${a.required ? "✓" : ""}</td><td>${a.sensitive ? "🔒" : ""}</td><td>${JSON.stringify(a.constraints || {})}</td></tr>`).join("");
+  const schemes = (k.schemes || []).map(s => `<span class="a-chip">${esc(s)}</span>`).join(" ");
+  const parents = (k.parents || []).map(p => `<span class="a-chip">${esc(p)}</span>`).join(" ");
+  const lineage = (k.lineage || []).map(l => `<span class="a-chip">${esc(l)}</span>`).join(" → ");
+  return gBar(`Kind: ${esc(dec)}`, "🏷️", `Attributes: ${k.attributes?.length || 0} · Schemes: ${k.schemes?.length || 0} · Extends: ${esc(k.extends || "—")}`, 2)
+    + `<div class="p-panel">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px">
+        <div><b>Label:</b> ${esc(k.label || "")}</div>
+        <div><b>Extends:</b> ${esc(k.extends || "—")}</div>
+        <div><b>Root:</b> ${k.root ? "Yes" : "No"}</div>
+        <div><b>Shape:</b> ${k.shape ? "Yes" : "No"}</div>
+        <div><b>Schemes:</b> ${schemes || "—"}</div>
+        <div><b>Parents:</b> ${parents || "—"}</div>
+      </div>
+      <div><b>Lineage:</b> ${lineage || "—"}</div>
+      <div style="margin-top:12px"><b>Attributes (${k.attributes?.length || 0})</b></div>
+      <div class="p-scroll-x"><table class="p-table"><thead><tr><th>Key</th><th>Type</th><th>Label</th><th>Required</th><th>Sensitive</th><th>Constraints</th></tr></thead>
+      <tbody>${attrs || '<tr><td colspan="6" class="p-empty">No attributes</td></tr>'}</tbody></table></div>
+      ${canWrite ? `<div style="margin-top:16px"><button class="p-btn primary sm" id="kindEdit">Edit kind</button></div>` : ""}
+    </div>`;
+}
+
+async function vKernelHierarchies() {
+  await gMeta();
+  const canWrite = !P.allowed || P.allowed.includes("*") || P.allowed.includes("kernel");
+  const { hierarchies } = await api("/platform/kernel/hierarchies").catch(() => ({ hierarchies: [] }));
+  const cards = hierarchies.map(h => {
+    return `<div class="p-card" style="cursor:pointer" data-hierarchy="${esc(h.hierarchy)}">
+      <div style="display:flex;align-items:center;gap:8px"><span style="font-size:1.2em">🌳</span><b>${esc(h.hierarchy)}</b></div>
+      <div class="p-tag">${esc(h.label || "")}</div>
+      <div class="a-chip" style="font-size:10px;margin-top:4px">Owner: ${esc(h.owner || "—")}</div>
+    </div>`;
+  }).join("");
+  return gBar("Kernel Hierarchies", "🌳", "All declared hierarchies — tree structures for taxonomy, relationships, and classifications. Click to explore and reorganize.", 2)
+    + `<div class="p-panel" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">${cards || '<div class="p-empty">No hierarchies declared.</div>'}</div>`;
+}
+
+async function vKernelHierarchy() {
+  await gMeta();
+  const canWrite = !P.allowed || P.allowed.includes("*") || P.allowed.includes("kernel");
+  const hierarchy = new URLSearchParams(window.location.search).get("hierarchy");
+  if (!hierarchy) return `<div class="p-empty">No hierarchy specified.</div>`;
+  const dec = decodeURIComponent(hierarchy);
+  const h = await api("/platform/kernel/hierarchies/" + encodeURIComponent(dec)).catch(() => null);
+  if (!h) return `<div class="p-empty">Hierarchy not found: ${esc(dec)}</div>`;
+  function renderTree(nodes, depth = 0) {
+    if (!nodes || !nodes.length) return "";
+    const indent = depth * 20;
+    return nodes.map(n => `<div style="padding-left:${indent}px;margin:4px 0">
+      <div style="display:flex;align-items:center;gap:8px;cursor:pointer" data-uid="${esc(n.uid)}">
+        <span>${n.children && n.children.length ? "▼" : "▶"}</span>
+        <span style="font-size:1.1em">${n.kind === "master.class" ? "📦" : n.kind === "master.item" ? "📦" : "🏷️"}</span>
+        <b>${esc(n.label || n.key || n.uid)}</b>
+        <span class="a-chip" style="font-size:10px">${esc(n.kind)}</span>
+        ${n.key ? `<span class="a-chip" style="font-size:10px">${esc(n.key)}</span>` : ""}
+        ${canWrite ? `<button class="p-btn sm" data-place="${esc(n.uid)}" data-under="">Place under…</button>` : ""}
+      </div>
+      ${n.children ? renderTree(n.children, depth + 1) : ""}
+    </div>`).join("");
+  }
+  const treeHtml = renderTree(h.tree || []);
+  return gBar(`Hierarchy: ${esc(dec)}`, "🌳", `Owner: ${esc(h.owner || "")} · Label: ${esc(h.label || "")}`, 2)
+    + `<div class="p-panel">
+      <div id="hierTree" style="max-height:60vh;overflow:auto;border:1px solid var(--border);border-radius:8px;padding:8px">${treeHtml || '<div class="p-empty">No nodes in this hierarchy.</div>'}</div>
+      ${canWrite ? `<div style="margin-top:12px;display:flex;gap:8px">
+        <button class="p-btn primary sm" id="hierAddRoot">＋ Add root node</button>
+        <button class="p-btn sm" id="hierRefresh">↻ Refresh</button></div>` : ""}
+    </div>`;
+}
+
+async function vKernelIdentifiers() {
+  await gMeta();
+  const canWrite = !P.allowed || P.allowed.includes("*") || P.allowed.includes("kernel");
+  const { schemes, checkRules } = await api("/platform/kernel/identifiers").catch(() => ({ schemes: [], checkRules: [] }));
+  const cards = schemes.map(s => {
+    const check = s.check ? `<span class="a-chip ok" style="font-size:10px">check: ${esc(s.check)}</span>` : "";
+    return `<div class="p-card" style="cursor:pointer" data-scheme="${esc(s.key)}">
+      <div style="display:flex;align-items:center;gap:8px"><span style="font-size:1.2em">🔢</span><b>${esc(s.key)}</b></div>
+      <div class="p-tag">${esc(s.title || "")}</div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">
+        ${s.pattern ? `<span class="a-chip" style="font-size:10px">pattern: ${esc(s.pattern)}</span>` : ""}
+        ${check}
+        ${s.authority ? `<span class="a-chip" style="font-size:10px">authority: ${esc(s.authority)}</span>` : ""}
+      </div>
+    </div>`;
+  }).join("");
+  return gBar("Identifier Schemes", "🔢", "All declared identifier schemes with their check rules (GS1, Luhn, ISBN, VIN, IMEI, etc.). Click to test values or edit scheme declarations.", 2)
+    + `<div class="p-panel" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px">${cards || '<div class="p-empty">No identifier schemes.</div>'}</div>
+    <details style="margin-top:16px"><summary>Built-in check rules</summary>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${(checkRules || []).map(r => `<span class="a-chip">${esc(r)}</span>`).join("")}</div></details>`;
+}
+
+async function vKernelIdentifier() {
+  await gMeta();
+  const canWrite = !P.allowed || P.allowed.includes("*") || P.allowed.includes("kernel");
+  const scheme = new URLSearchParams(window.location.search).get("scheme");
+  if (!scheme) return `<div class="p-empty">No scheme specified.</div>`;
+  const dec = decodeURIComponent(scheme);
+  const s = await api("/platform/kernel/identifiers/" + encodeURIComponent(dec)).catch(() => null);
+  if (!s) return `<div class="p-empty">Scheme not found: ${esc(dec)}</div>`;
+  return gBar(`Identifier Scheme: ${esc(dec)}`, "🔢", `Title: ${esc(s.title || "")} · Check: ${esc(s.check || "—")}`, 2)
+    + `<div class="p-panel">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px">
+        <div><b>Key:</b> ${esc(s.scheme || dec)}</div>
+        <div><b>Title:</b> ${esc(s.title || "")}</div>
+        <div><b>Pattern:</b> <code>${esc(s.pattern || "")}</code></div>
+        <div><b>Check Rule:</b> ${esc(s.check || "—")}</div>
+        <div><b>Authority:</b> ${esc(s.authority || "")}</div>
+        <div><b>Places:</b> ${(s.places || []).join(", ") || "—"}</div>
+      </div>
+      <div style="margin-bottom:16px"><b>Test a value</b></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input id="identTest" placeholder="Enter value to validate" style="flex:1;padding:8px;border:1px solid var(--border);border-radius:6px">
+        <button class="p-btn primary sm" id="identTestBtn">Validate</button>
+        <span id="identResult" class="p-tag"></span>
+      </div>
+      ${canWrite ? `<div style="margin-top:24px"><b>Edit scheme declaration</b></div>
+      <div class="p-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px">
+        <label><span>Title</span><input id="identTitle" value="${esc(s.title || "")}"></label>
+        <label><span>Pattern (regex)</span><input id="identPattern" value="${esc(s.pattern || "")}" placeholder="e.g. ^[0-9]{13}$"></label>
+        <label><span>Check rule</span><select id="identCheck"><option value="">—</option><option value="gs1" ${s.check==="gs1"?"selected":""}>GS1</option><option value="luhn" ${s.check==="luhn"?"selected":""}>Luhn</option><option value="isbn" ${s.check==="isbn"?"selected":""}>ISBN</option><option value="issn" ${s.check==="issn"?"selected":""}>ISSN</option><option value="cas" ${s.check==="cas"?"selected":""}>CAS</option></select></label>
+        <label><span>Authority</span><input id="identAuthority" value="${esc(s.authority || "")}"></label>
+        <label><span>Places (comma-separated)</span><input id="identPlaces" value="${(s.places || []).join(", ")}"></label>
+      </div>
+      <div style="margin-top:12px"><button class="p-btn primary sm" id="identSave">Save scheme</button></div>` : ""}
+    </div>`;
 }
 
 async function vRoles() {

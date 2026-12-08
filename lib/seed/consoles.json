@@ -633,6 +633,27 @@
                 "shows": {
                   "v": "goip-fabrics"
                 }
+              },
+              {
+                "key": "kernel-kinds",
+                "label": "\ud83d\udd3f Kernel Kinds",
+                "shows": {
+                  "v": "kernel-kinds"
+                }
+              },
+              {
+                "key": "kernel-hierarchies",
+                "label": "\ud83c\udf33 Kernel Hierarchies",
+                "shows": {
+                  "v": "kernel-hierarchies"
+                }
+              },
+              {
+                "key": "kernel-identifiers",
+                "label": "\ud83d\udd22 Kernel Identifiers",
+                "shows": {
+                  "v": "kernel-identifiers"
+                }
               }
             ]
           }
