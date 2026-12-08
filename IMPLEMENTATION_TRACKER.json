@@ -188,7 +188,7 @@
       "tasks": [
         { "id": "T1", "title": "Drag-drop Atom Browser: Categorized by domain; search; filter by preset/tenant/platform", "status": "DONE", "assignee": "Console Team", "dependsOn": [], "completed": "2026-12-08" },
         { "id": "T2", "title": "Preset Builder: Visual composition; dependency graph (DAG); circular dependency detection", "status": "DONE", "assignee": "Console Team", "dependsOn": ["T1"], "completed": "2026-12-08" },
-        { "id": "T3", "title": "Enable/Disable Preview: Simulate capability resolution for current tenant; show effective params", "status": "NOT_STARTED", "assignee": "", "dependsOn": ["T2"] },
+        { "id": "T3", "title": "Enable/Disable Preview: Simulate capability resolution for current tenant; show effective params", "status": "DONE", "assignee": "Console Team", "dependsOn": ["T2"], "completed": "2026-12-08" },
         { "id": "T4", "title": "Version History: Track preset assignments over time; rollback to previous composition", "status": "NOT_STARTED", "assignee": "", "dependsOn": ["T2"] },
         { "id": "T5", "title": "Bulk Operations: Apply preset to multiple stores; export/import capability configs", "status": "NOT_STARTED", "assignee": "", "dependsOn": ["T2"] }
       ]

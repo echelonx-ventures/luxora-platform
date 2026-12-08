@@ -74,6 +74,26 @@ async function vCapabilities() {
       </div>
     </div>
 
+    <!-- Preview Toggle Panel (T3) -->
+    <div id="capPreviewPanel" class="p-panel" style="display:none;margin-bottom:16px">
+      <div style="display:flex;gap:12px;align-items:center;padding:12px;background:var(--p-bg);border-radius:8px;border:1px solid var(--p-border)">
+        <div style="flex:1;min-width:240px">
+          <label style="display:flex;gap:8px;align-items:center">
+            <span class="p-tag">Preview Toggle For</span>
+            <input type="search" id="capPreviewSearch" placeholder="Type capability key to preview enable/disable…" style="flex:1;padding:8px 12px;border:1px solid var(--p-border);border-radius:6px;background:var(--p-bg);color:var(--p-text)">
+          </label>
+        </div>
+        <button class="p-btn primary" id="capPreviewRun">🔍 Preview</button>
+        <button class="p-btn" id="capPreviewClose">Close</button>
+      </div>
+      <div id="capPreviewContent" style="margin-top:12px"></div>
+    </div>
+
+    <!-- Toggle Preview button in toolbar (small) -->
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px">
+      <button class="p-btn sm" id="capShowPreview" style="padding:6px 12px">🔍 Enable/Disable Preview</button>
+    </div>
+
     <!-- Domain Tabs -->
     <div class="cap-domains" style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px;border-bottom:1px solid var(--p-border);padding-bottom:8px">
       <button class="cap-domain-tab p-btn sm active" data-domain="all">All (${catalog.length})</button>
@@ -521,6 +541,43 @@ function wireCapabilities() {
       render();
     } catch (e) { toast(e.message); }
   });
+
+  // Preview Toggle (T3) - Show/hide preview panel
+  $("#capShowPreview")?.addEventListener("click", () => {
+    const panel = $("#capPreviewPanel");
+    if (panel) {
+      panel.style.display = panel.style.display === "none" ? "block" : "none";
+      if (panel.style.display === "block") {
+        $("#capPreviewSearch")?.focus();
+      } else {
+        $("#capPreviewContent").innerHTML = "";
+      }
+    }
+  });
+
+  // Preview Close button
+  $("#capPreviewClose")?.addEventListener("click", () => {
+    const panel = $("#capPreviewPanel");
+    if (panel) {
+      panel.style.display = "none";
+      $("#capPreviewContent").innerHTML = "";
+    }
+  });
+
+  // Preview Run button
+  $("#capPreviewRun")?.addEventListener("click", async () => {
+    const key = $("#capPreviewSearch")?.value?.trim();
+    if (!key) return toast("Enter a capability key");
+    await runCapabilityPreview(key);
+  });
+
+  // Allow Enter key in search to trigger preview
+  $("#capPreviewSearch")?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const key = e.target.value.trim();
+      if (key) runCapabilityPreview(key);
+    }
+  });
 }
 
 function refreshCapList() {
@@ -566,6 +623,168 @@ function refreshCapList() {
       } catch (e) { toast(e.message); }
     };
   });
+}
+
+/* ---------- PREVIEW TOGGLE (T3) ---------- */
+async function runCapabilityPreview(key) {
+  const content = $("#capPreviewContent");
+  if (!content) return;
+
+  content.innerHTML = `<div style="padding:20px;text-align:center;color:var(--p-muted)">Loading preview for <code>${esc(key)}</code>…</div>`;
+
+  try {
+    const result = await api("/capabilities/preview", "POST", { capability: key });
+    renderPreviewResult(result, key);
+  } catch (e) {
+    content.innerHTML = `<div style="padding:16px;color:var(--p-danger);background:rgba(239,68,68,0.1);border-radius:6px;border:1px solid var(--p-danger)"><strong>Error:</strong> ${esc(e.message)}</div>`;
+  }
+}
+
+function renderPreviewResult(result, key) {
+  const content = $("#capPreviewContent");
+  if (!content) return;
+
+  const cap = result.capability;
+  if (!cap) {
+    content.innerHTML = `<div style="padding:16px;color:var(--p-danger)">Capability not found: ${esc(key)}</div>`;
+    return;
+  }
+
+  const currentState = cap.currentState;
+  const proposedState = cap.proposedState;
+  const isEnabling = proposedState === "enabled";
+  const actionLabel = isEnabling ? "ENABLE" : "DISABLE";
+  const actionColor = isEnabling ? "var(--p-success)" : "var(--p-danger)";
+  const actionIcon = isEnabling ? "✓" : "✕";
+
+  let html = `
+    <div style="border:1px solid var(--p-border);border-radius:8px;overflow:hidden">
+      <div style="display:flex;gap:12px;align-items:center;padding:16px;background:${actionColor}15;border-bottom:1px solid var(--p-border)">
+        <div style="width:48px;height:48px;border-radius:50%;background:${actionColor};color:white;display:flex;align-items:center;justify-content:center;font-size:20px">${actionIcon}</div>
+        <div>
+          <div style="font-size:18px;font-weight:700;color:${actionColor}">Preview: ${actionLabel} <code>${esc(cap.key)}</code></div>
+          <div style="font-size:13px;color:var(--p-muted);margin-top:4px">${esc(cap.label)}</div>
+          <div style="font-size:11px;color:var(--p-muted);margin-top:2px">Current: <strong>${currentState}</strong> → Proposed: <strong>${proposedState}</strong></div>
+        </div>
+      </div>
+  `;
+
+  // Effective Parameters
+  if (cap.effectiveParams && Object.keys(cap.effectiveParams).length > 0) {
+    html += `
+      <div style="padding:16px;border-bottom:1px solid var(--p-border)">
+        <div style="font-weight:600;margin-bottom:12px">⚙️ Effective Parameters (after toggle)</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px">
+    `;
+    for (const [pk, pv] of Object.entries(cap.effectiveParams)) {
+      const displayValue = typeof pv === 'object' ? JSON.stringify(pv, null, 2) : String(pv);
+      html += `
+        <div style="padding:8px;background:var(--p-bg);border-radius:6px;border:1px solid var(--p-border);font-size:12px">
+          <code style="color:var(--p-primary)">${esc(pk)}</code>: <span style="font-family:monospace">${esc(displayValue)}</span>
+        </div>
+      `;
+    }
+    html += `</div></div>`;
+  } else {
+    html += `
+      <div style="padding:16px;border-bottom:1px solid var(--p-border);color:var(--p-muted)">
+        <div style="font-weight:600;margin-bottom:8px">⚙️ Effective Parameters</div>
+        <div>No parameters for this capability</div>
+      </div>`;
+  }
+
+  // Dependencies
+  if (cap.dependencies && cap.dependencies.length > 0) {
+    html += `
+      <div style="padding:16px;border-bottom:1px solid var(--p-border)">
+        <div style="font-weight:600;margin-bottom:12px;color:var(--p-indigo)">🔗 Hard Dependencies (${cap.dependencies.length})</div>
+        <ul style="margin:0;padding-left:20px;line-height:2">
+    `;
+    for (const dep of cap.dependencies) {
+      const depCap = window.__capData?.catalog?.find(c => c.key === dep);
+      const status = cap.missingDeps?.includes(dep) ? ' <span class="badge danger">MISSING</span>' : ' <span class="badge success">OK</span>';
+      html += `<li><code>${esc(dep)}</code> — ${esc(depCap?.label || "")}${status}</li>`;
+    }
+    html += `</ul></div>`;
+  } else {
+    html += `
+      <div style="padding:16px;border-bottom:1px solid var(--p-border);color:var(--p-muted)">
+        <div style="font-weight:600;margin-bottom:8px;color:var(--p-indigo)">🔗 Hard Dependencies</div>
+        <div>No hard dependencies</div>
+      </div>`;
+  }
+
+  // Missing Dependencies
+  if (cap.missingDeps && cap.missingDeps.length > 0) {
+    html += `
+      <div style="padding:16px;border-bottom:1px solid var(--p-border);background:rgba(239,68,68,0.05)">
+        <div style="font-weight:600;margin-bottom:12px;color:var(--p-danger)">⚠ Missing Dependencies (${cap.missingDeps.length}) — must be enabled first</div>
+        <ul style="margin:0;padding-left:20px;line-height:2">
+    `;
+    for (const dep of cap.missingDeps) {
+      const depCap = window.__capData?.catalog?.find(c => c.key === dep);
+      html += `<li><code>${esc(dep)}</code> — ${esc(depCap?.label || "")}</li>`;
+    }
+    html += `</ul></div>`;
+  }
+
+  // Dependents (capabilities that depend on this one)
+  if (cap.dependents && cap.dependents.length > 0) {
+    html += `
+      <div style="padding:16px;border-bottom:1px solid var(--p-border)">
+        <div style="font-weight:600;margin-bottom:12px;color:var(--p-amber)">📤 Dependents (${cap.dependents.length}) — capabilities that require this one</div>
+        <ul style="margin:0;padding-left:20px;line-height:2">
+    `;
+    for (const dep of cap.dependents) {
+      const depCap = window.__capData?.catalog?.find(c => c.key === dep);
+      const depState = cap.dependentStates?.[dep] || "unknown";
+      const stateBadge = depState === "enabled" ? '<span class="badge success">ON</span>' : '<span class="badge draft">OFF</span>';
+      html += `<li><code>${esc(dep)}</code> — ${esc(depCap?.label || "")} ${stateBadge}</li>`;
+    }
+    html += `</ul></div>`;
+  } else {
+    html += `
+      <div style="padding:16px;border-bottom:1px solid var(--p-border);color:var(--p-muted)">
+        <div style="font-weight:600;margin-bottom:8px;color:var(--p-amber)">📤 Dependents</div>
+        <div>No capabilities depend on this one</div>
+      </div>`;
+  }
+
+  // Affected Sections
+  if (cap.sections && cap.sections.length > 0) {
+    html += `
+      <div style="padding:16px;border-bottom:1px solid var(--p-border)">
+        <div style="font-weight:600;margin-bottom:12px;color:var(--p-teal)">📂 Console Sections Affected (${cap.sections.length})</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+    `;
+    for (const section of cap.sections) {
+      const willAppear = isEnabling;
+      html += `<span class="p-tag" style="background:${willAppear ? "var(--p-success)15" : "var(--p-danger)15"};color:${willAppear ? "var(--p-success)" : "var(--p-danger)"};border:1px solid ${willAppear ? "var(--p-success)" : "var(--p-danger)"}">${esc(section)} ${willAppear ? "→ will appear" : "→ will disappear"}</span>`;
+    }
+    html += `</div></div>`;
+  }
+
+  // Warnings
+  if (cap.warnings && cap.warnings.length > 0) {
+    html += `
+      <div style="padding:16px;background:rgba(245,158,11,0.1);border:1px solid var(--p-amber);border-radius:0 0 8px 8px">
+        <div style="font-weight:600;margin-bottom:8px;color:var(--p-amber)">⚠️ Warnings</div>
+        <ul style="margin:0;padding-left:20px;line-height:1.8">
+    `;
+    for (const w of cap.warnings) {
+      html += `<li style="color:var(--p-text)">${esc(w)}</li>`;
+    }
+    html += `</ul></div>`;
+  } else {
+    html += `
+      <div style="padding:16px;background:var(--p-bg);border-radius:0 0 8px 8px;color:var(--p-muted)">
+        <div style="font-weight:600;margin-bottom:8px">✓ No warnings</div>
+        <div>This toggle should be safe to apply</div>
+      </div>`;
+  }
+
+  html += `</div>`;
+  content.innerHTML = html;
 }
 
 /* Store data for refresh */
