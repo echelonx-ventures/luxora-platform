@@ -59,7 +59,7 @@
     {"pattern": "^/api/platform/(users|admins|tenants)(/|$)", "owner": "Party"},
     {"pattern": "^/api/(platform/kinds|compose)(/|$)", "owner": "Package"},
     {"pattern": "^/api/(capabilities|modules|platform/modules|billing)(/|$)", "owner": "Offering"},
-    {"pattern": "^/api/platform/capabilities(/|$)", "owner": "Offering"},
+    {"pattern": "^/api/platform/capabilities(/.*)?$", "owner": "Offering"},
     {"pattern": "^/api/capabilities/history(/|$)", "owner": "Offering"},
     {"pattern": "^/api/capabilities/rollback(/|$)", "owner": "Offering"},
     {"pattern": "^/api/(admin|platform)/billing(/|$)", "owner": "Offering"},

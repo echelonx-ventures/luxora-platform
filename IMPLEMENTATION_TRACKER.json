@@ -177,20 +177,20 @@
       "priority": "P1",
       "title": "Store Console — Capability Composer",
       "files": ["public/console.html", "public/js/console.js", "public/js/admin/capabilities.js", "lib/capabilities.js", "lib/routes/modules.js", "lib/seed/capabilities.json"],
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "assignee": "Console Team",
       "started": "2026-12-08",
-      "completed": null,
-      "acceptanceCriteria": "Drag-drop atom browser; preset builder; dependency graph; enable/disable with preview",
+      "completed": "2026-12-08",
+      "acceptanceCriteria": "Drag-drop atom browser; preset builder; dependency graph; enable/disable with preview; version history with rollback; bulk operations with export/import",
       "effort": "LARGE (4-6 weeks)",
       "blockers": ["GAP-P0-003"],
-      "notes": "T1: Drag-drop Atom Browser with domain categorization, search, filters by preset/tenant/platform, enable/disable toggle, parameter editor modal, preset quick-apply, and archetype creation from current composition. T2: Preset Builder with Visual Composition, Dependency Graph (DAG), Circular Dependency Detection - completed with 9 backend dependency functions, SVG-based DAG visualizer, drag-drop canvas, auto-resolve, topological sort, preset save/load",
+      "notes": "T1: Drag-drop Atom Browser with domain categorization, search, filters by preset/tenant/platform, enable/disable toggle, parameter editor modal, preset quick-apply, and archetype creation from current composition. T2: Preset Builder with Visual Composition, Dependency Graph (DAG), Circular Dependency Detection - completed with 9 backend dependency functions, SVG-based DAG visualizer, drag-drop canvas, auto-resolve, topological sort, preset save/load. T3: Enable/Disable Preview with effective params. T4: Version History with rollback capability. T5: Bulk Operations - apply preset to multiple stores, export/import capability configs and presets.",
       "tasks": [
         { "id": "T1", "title": "Drag-drop Atom Browser: Categorized by domain; search; filter by preset/tenant/platform", "status": "DONE", "assignee": "Console Team", "dependsOn": [], "completed": "2026-12-08" },
         { "id": "T2", "title": "Preset Builder: Visual composition; dependency graph (DAG); circular dependency detection", "status": "DONE", "assignee": "Console Team", "dependsOn": ["T1"], "completed": "2026-12-08" },
         { "id": "T3", "title": "Enable/Disable Preview: Simulate capability resolution for current tenant; show effective params", "status": "DONE", "assignee": "Console Team", "dependsOn": ["T2"], "completed": "2026-12-08" },
         { "id": "T4", "title": "Version History: Track preset assignments over time; rollback to previous composition", "status": "DONE", "assignee": "Console Team", "dependsOn": ["T2"], "completed": "2026-12-08" },
-        { "id": "T5", "title": "Bulk Operations: Apply preset to multiple stores; export/import capability configs", "status": "NOT_STARTED", "assignee": "", "dependsOn": ["T2"] }
+        { "id": "T5", "title": "Bulk Operations: Apply preset to multiple stores; export/import capability configs", "status": "DONE", "assignee": "Console Team", "dependsOn": ["T2"], "completed": "2026-12-08" }
       ]
     },
     {
