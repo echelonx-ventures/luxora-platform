@@ -3,7 +3,7 @@
 **Project:** LUXORA Platform (UCOS Ω∞ Constitutional Architecture)  
 **Organization:** echelonx-ventures  
 **Repository:** luxora  
-**Generated:** 2026-12-08  
+**Generated:** 2026-12-09  
 **Status:** Phase 0 (P0 Critical Infrastructure) — 95% Complete | Phase 1 (P1 Platform Surfaces) — In Progress
 
 ---
@@ -13,11 +13,11 @@
 | Phase | Priority | Gaps | Status | Target Weeks | Completion |
 |-------|----------|------|--------|--------------|------------|
 | 0 | P0 | 5 | 🟢 IN_PROGRESS | 18-24 | 95% |
-| 1 | P1 | 7 | 🟡 NOT_STARTED | 30-40 | 0% |
+| 1 | P1 | 7 | 🟡 IN_PROGRESS | 30-40 | 25% |
 | 2 | P2 | 8 | 🟡 NOT_STARTED | 40-56 | 0% |
 | 3 | P3 | 6 | 🟡 NOT_STARTED | 52-104 | 0% |
 | 4 | LOW | 10 | 🟡 NOT_STARTED | 4-6 | 0% |
-| **Total** | | **36 gaps** | | **144-230 weeks** | **13%** |
+| **Total** | | **36 gaps** | | **144-230 weeks** | **24%** |
 
 ---
 
@@ -124,8 +124,8 @@
 
 | Task | Status | Started | Completed | Subtasks |
 |------|--------|---------|-----------|----------|
-| T1: Meta Lists Browser (CRUD for 100+ lists) | 🔴 NOT_STARTED | — | — | — |
-| T2: Capability Atom Browser (295 atoms; params, sections, deps; enable/disable) | 🔴 NOT_STARTED | — | — | — |
+| T1: Meta Lists Browser (CRUD for 100+ lists) | ✅ DONE | 2026-12-08 | 2026-12-08 | Countries, currencies, tax_modes, providers, etc. |
+| T2: Capability Atom Browser (295 atoms; params, sections, deps; enable/disable) | ✅ DONE | 2026-12-08 | 2026-12-08 | Search/filter by domain, preset, tenant, platform |
 | T3: GOIP Fabric Editors (18 engines) | ✅ DONE | 2026-12-08 | 2026-12-08 | Backend APIs, Frontend views, Console navigation |
 | T4: Kernel Kind/Hierarchy/Identifier Viewers | ✅ DONE | 2026-12-08 | 2026-12-08 | Backend APIs, Frontend views, Console navigation |
 | T5: UCOS Registry Browser (Domains, primitives, terms, alignment map) | ✅ DONE | 2026-12-08 | 2026-12-08 | Backend APIs, Frontend views, Console navigation |
@@ -145,17 +145,17 @@
 ---
 
 ### GAP-P1-002: Store Console — Capability Composer
-**Status:** 🔴 NOT_STARTED | **Assignee:** Console Team | **Blockers:** GAP-P0-003
+**Status:** ✅ **DONE** | **Assignee:** Console Team | **Started:** 2026-12-08 | **Completed:** 2026-12-09
 
-| Task | Status | Dependencies |
-|------|--------|--------------|
-| T1: Drag-drop Atom Browser (Categorized by domain; search; filter by preset/tenant/platform) | 🔴 NOT_STARTED | — |
-| T2: Preset Builder (Visual composition; dependency graph DAG; circular dependency detection) | 🔴 NOT_STARTED | T1 |
-| T3: Enable/Disable Preview (Simulate capability resolution for current tenant) | 🔴 NOT_STARTED | T2 |
-| T4: Version History (Track preset assignments over time; rollback) | 🔴 NOT_STARTED | T2 |
-| T5: Bulk Operations (Apply preset to multiple stores; export/import capability configs) | 🔴 NOT_STARTED | T2 |
+| Task | Status | Completed | Dependencies | Notes |
+|------|--------|-----------|--------------|-------|
+| T1: Drag-drop Atom Browser (Categorized by domain; search; filter by preset/tenant/platform) | ✅ DONE | 2026-12-08 | — | Enable/disable toggle, parameter editor modal, preset quick-apply, archetype creation |
+| T2: Preset Builder (Visual composition; dependency graph DAG; circular dependency detection) | ✅ DONE | 2026-12-08 | T1 | 9 backend dependency functions, SVG-based DAG visualizer, drag-drop canvas, auto-resolve, topological sort, preset save/load |
+| T3: Enable/Disable Preview (Simulate capability resolution for current tenant) | ✅ DONE | 2026-12-08 | T2 | Shows effective params after enable/disable |
+| T4: Version History (Track preset assignments over time; rollback) | ✅ DONE | 2026-12-08 | T2 | Timeline view with rollback capability |
+| T5: Bulk Operations (Apply preset to multiple stores; export/import capability configs) | ✅ DONE | 2026-12-09 | T2 | Multi-store apply, export/import presets and capability configs |
 
-**Acceptance Criteria:** Drag-drop atom browser; preset builder; dependency graph; enable/disable with preview
+**Acceptance Criteria:** Drag-drop atom browser; preset builder; dependency graph; enable/disable with preview; version history with rollback; bulk operations with export/import
 
 ---
 
@@ -289,7 +289,7 @@
 ## 🎯 Phase 4: Small Granular Gaps (4-6 weeks)
 
 | Gap ID | Title | Status | Files | Notes |
-|--------|-------|--------|-------|-------|
+|--------|-------|-------|--------|-------|
 | GAP-SM-001 | ucos-trace.js domain coverage | 🔴 NOT_STARTED | lib/ucos-trace.js | Add missing domain traces |
 | GAP-SM-002 | ucos-completeness.js rules for E17/E18 | 🔴 NOT_STARTED | lib/ucos-completeness.js | New platform type rules |
 | GAP-SM-003 | ucos-monitor.js constitutional drift alerts | 🔴 NOT_STARTED | lib/ucos-monitor.js | Alert on drift |
@@ -372,4 +372,4 @@ graph TD
 
 ---
 
-*Last Updated: 2026-12-08 | Generated from IMPLEMENTATION_TRACKER.json and DELIVERABLES_GAPS_REPORT.md*
+*Last Updated: 2026-12-09 | Generated from IMPLEMENTATION_TRACKER.json and DELIVERABLES_GAPS_REPORT.md*
