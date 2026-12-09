@@ -130,13 +130,13 @@
       "acceptanceCriteria": "RPO < 1min, RTO < 15min; automated failover tested monthly; cross-region replica",
       "effort": "LARGE (4-6 weeks)",
       "blockers": ["GAP-P0-001"],
-      "notes": "All core scripts implemented: PITR restore, backup verification, automated failover (Patroni/RDS/Aurora), keyring backup with Shamir's Secret Sharing, and comprehensive DR runbook. Requires database-level deployment and monthly drill execution.",
+      "notes": "All core scripts implemented: PITR restore, backup verification, automated failover (Patroni/RDS/Aurora), keyring backup with Shamir's Secret Sharing, comprehensive DR runbook, and automated chaos engineering drill (scripts/chaos-drill.js). Requires database-level deployment and monthly drill execution via cron.",
       "tasks": [
         { "id": "T1", "title": "Point-in-time recovery: Base backup + WAL archive → restore to any second", "status": "DONE", "assignee": "Platform Team", "dependsOn": ["GAP-P0-001.T5"], "completed": "2026-12-09" },
         { "id": "T2", "title": "Cross-region replication: Primary→Replica via logical replication", "status": "DONE", "assignee": "Platform Team", "dependsOn": ["GAP-P0-001.T4"], "completed": "2026-12-08" },
         { "id": "T3", "title": "Automated failover: Patroni/etcd or cloud-managed with health checks", "status": "DONE", "assignee": "Platform Team", "dependsOn": ["T2"], "completed": "2026-12-09" },
         { "id": "T4", "title": "RPO/RTO definition: RPO<1min (async), RTO<15min (auto-failover+DNS)", "status": "DONE", "assignee": "Platform Team", "dependsOn": ["T3"], "completed": "2026-12-09" },
-        { "id": "T5", "title": "Monthly failover drills: Automated chaos engineering; verify consistency", "status": "NOT_STARTED", "assignee": "Platform Team", "dependsOn": ["T4"] },
+        { "id": "T5", "title": "Monthly failover drills: Automated chaos engineering; verify consistency", "status": "DONE", "assignee": "Platform Team", "dependsOn": ["T4"], "completed": "2026-12-09" },
         { "id": "T6", "title": "Backup verification: pg_verifybackup + test restore to staging; checksums", "status": "DONE", "assignee": "Platform Team", "dependsOn": ["T1"], "completed": "2026-12-09" },
         { "id": "T7", "title": "Keyring backup: Master key split (Shamir) → HSM + offline; rotation keys", "status": "DONE", "assignee": "Platform Team", "dependsOn": [], "completed": "2026-12-09" },
         { "id": "T8", "title": "Runbook documentation: DR procedures; contact tree; escalation matrix", "status": "DONE", "assignee": "Platform Team", "dependsOn": ["T5"], "completed": "2026-12-09" }

@@ -108,7 +108,7 @@
 | T2: Cross-region replication (Primary→Replica via logical replication) | ⏸️ NOT_STARTED | GAP-P0-001.T4 | Requires logical replication |
 | T3: Automated failover (Patroni/etcd or cloud-managed with health checks) | ⏸️ NOT_STARTED | T2 | |
 | T4: RPO/RTO definition (RPO<1min async, RTO<15min auto-failover+DNS) | ⏸️ NOT_STARTED | T3 | |
-| T5: Monthly failover drills (Automated chaos engineering; verify consistency) | ⏸️ NOT_STARTED | T4 | |
+| T5: Monthly failover drills (Automated chaos engineering; verify consistency) | ✅ DONE | 2026-12-09 | T4 | `scripts/chaos-drill.js` created with 5 scenarios |
 | T6: Backup verification (pg_verifybackup + test restore to staging; checksums) | ⏸️ NOT_STARTED | T1 | |
 | T7: Keyring backup (Master key split via Shamir → HSM + offline; rotation keys) | ⏸️ NOT_STARTED | — | Independent |
 | T8: Runbook documentation (DR procedures; contact tree; escalation matrix) | ⏸️ NOT_STARTED | T5 | |
