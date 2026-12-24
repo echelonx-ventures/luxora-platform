@@ -55,6 +55,7 @@
   {"path": "DELIVERABLES_GAPS_REPORT.md", "status": "living-record", "owner": "Audit", "note": "gap analysis report mapping deliverables to implementation status"},
   {"path": "IMPLEMENTATION_PLAN.md", "status": "living-record", "owner": "Audit", "note": "step-by-step implementation plan with phases, gaps, and effort estimates"},
   {"path": "LAUNCH_CHECKLIST.md", "status": "living-record", "owner": "Quality", "note": "production launch checklist with criteria per phase"},
+  {"path": "PRODUCTION_READINESS_PLAN.md", "status": "living-record", "owner": "Audit", "note": "what must be true before launch: blockers, findings, stages and decisions"},
   {"path": "PROJECT_TASK_LIST.md", "status": "living-record", "owner": "Audit", "note": "consolidated task list across all gaps and phases"}
   ]
 }

@@ -1994,6 +1994,11 @@
       "note": "provisions an Oracle Cloud host and starts the compose stack on it"
     },
     {
+      "path": "scripts/image-check.sh",
+      "owner": "Quality",
+      "note": "builds the production image and runs it with docker-compose.yml (CI and by hand)"
+    },
+    {
       "path": "scripts/sandbox.js",
       "owner": "Quality"
     },
@@ -2042,15 +2047,7 @@
       "owner": "Integration"
     },
     {
-      "path": "lib/horizontal.js",
-      "owner": "Integration"
-    },
-    {
       "path": "lib/telemetry.js",
-      "owner": "Operations"
-    },
-    {
-      "path": "lib/tracing.js",
       "owner": "Operations"
     },
     {

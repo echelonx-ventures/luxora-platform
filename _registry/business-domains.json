@@ -3416,9 +3416,7 @@
      "lib/readiness.js",
      "lib/ops-alerts.js",
      "lib/cluster.js",
-     "lib/horizontal.js",
-     "lib/telemetry.js",
-     "lib/tracing.js"
+     "lib/telemetry.js"
     ],
     "tables": [
      "sqlite_sequence",

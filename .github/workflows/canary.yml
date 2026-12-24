@@ -10,17 +10,10 @@ on:
         description: 'Initial canary percentage'
         required: false
         default: '5'
-  workflow_run:
-    workflows: ["Staging Deploy"]
-    types:
-      - completed
 
 jobs:
   canary-deploy:
     name: Canary Deployment
-    if: >
-      github.event_name == 'workflow_dispatch' ||
-      github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment: production
     steps:
@@ -90,7 +83,7 @@ jobs:
                   }
                 },
                 "healthCheck": {
-                  "command": ["CMD-SHELL", "curl -f http://localhost:3000/health || exit 1"],
+                  "command": ["CMD-SHELL", "wget -q -O /dev/null http://localhost:3000/readyz || exit 1"],
                   "interval": 30,
                   "timeout": 5,
                   "retries": 3,

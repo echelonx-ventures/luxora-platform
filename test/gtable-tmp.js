@@ -142,15 +142,21 @@ const click = async (doc, sel, attr) => { const b = doc.querySelector(sel); if (
     console.log("▸ §D IMPORT THROUGH THE MODAL");
     ok(await click(doc, "[data-gimport=country]"), "⇪ Import opens the import modal");
     ok(await waitFor(() => !!doc.querySelector("#giGo")), "the import modal rendered");
-    ok(!!doc.querySelector("#giSample"), "the import modal offers a sample file with the dataset's current columns");
+    ok(!!doc.querySelector('[data-gisample="csv"]'), "the import modal offers a sample file with the dataset's current columns");
     const gi = doc.querySelector("#giBody");
     if (gi) {
+      const out = () => (doc.querySelector("#giOut") || {}).textContent || "";
+      ok(doc.querySelector("#giGo").disabled, "nothing can be imported before the rows are checked");
       gi.value = "code,name,currency,symbol,locale,decimals\nIM,Importia,IMP,₹,en-IM,2\nBX,,BAD,¥,bx,2";
-      doc.querySelector("#giGo").click();
-      ok(await waitFor(() => /imported/i.test((doc.querySelector("#giOut") || {}).textContent || "")), "import reported a result", (doc.querySelector("#giOut") || {}).textContent);
-      const outTxt = (doc.querySelector("#giOut") || {}).textContent || "";
-      ok(/1 imported/.test(outTxt) && /1 rejected/i.test(outTxt), "the good row imported and the bad row was rejected with its row number", outTxt);
+      doc.querySelector("#giCheck").click();
+      ok(await waitFor(() => /can be imported/i.test(out())), "the check reported a result", out());
+      ok(/1 of 2 rows can be imported/.test(out()), "the check says how many rows are good", out());
       ok(/<td class="num">2<\/td>/.test(doc.querySelector("#giOut").innerHTML) && /Name is required/i.test(doc.querySelector("#giOut").innerHTML), "the rejection names row 2 and why");
+      const early = await f("/api/platform/data/country?q=Importia");
+      ok(!(early.rows || []).length, "checking writes nothing", JSON.stringify(early.rows));
+      ok(await waitFor(() => !doc.querySelector("#giGo").disabled), "the good row can now be imported");
+      doc.querySelector("#giGo").click();
+      ok(await waitFor(() => /1 imported, 1 refused/.test(out())), "the good row imported and the bad row was refused", out());
     }
 
     console.log("▸ §E EXPORT — FORMATS, SCOPE AND THE SAMPLE FILE");

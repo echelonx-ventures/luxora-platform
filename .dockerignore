@@ -36,5 +36,8 @@ _registry/canonical.lxr
 # other projects kept in this repository
 related/
 .claude/
-test/
-docs/
+# of docs/, only the API description is served
+docs/*
+!docs/api
+docs/api/*
+!docs/api/openapi.json

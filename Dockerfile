@@ -1,92 +1,32 @@
-# LUXORA Platform — Multi-stage Dockerfile for production
-# Build stage
-FROM node:22-alpine AS builder
-
-# Install build dependencies
-RUN apk add --no-cache python3 make g++ git
-
+# LUXORA Platform — the production image. `docker compose up` builds it; CI builds and starts it.
+# The test suite runs in CI (.github/workflows/ci.yml), not here: tests are not in the build context.
+FROM node:22-alpine AS deps
 WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 
-# Copy package files
-COPY package*.json ./
-
-# Install all dependencies (including dev for build/test)
-RUN npm ci
-
-# Copy source code
-COPY . .
-
-# Run tests and syntax checks
-RUN npm test
-
-# Production stage
-FROM node:22-alpine AS production
-
-# Install runtime dependencies only
-RUN apk add --no-cache \
-    dumb-init \
-    curl \
-    ca-certificates \
-    && addgroup -g 1000 -S luxora \
-    && adduser -u 1000 -S luxora -G luxora
-
+FROM node:22-alpine
+RUN apk add --no-cache dumb-init
 WORKDIR /app
+ENV NODE_ENV=production PORT=3000
 
-# Copy package files
-COPY package*.json ./
+COPY package.json server.js ./
+COPY --from=deps /app/node_modules ./node_modules
+COPY lib ./lib
+COPY scripts ./scripts
+COPY public ./public
+# read at start: the registry's sources and the documents it is compiled from (lib/seed/ucos.json)
+COPY _registry ./_registry
+COPY Architecture*.txt UCOS*.md UCRS*.md ./
+COPY docs/api/openapi.json ./docs/api/openapi.json
 
-# Install production dependencies only
-RUN npm ci --omit=dev && npm cache clean --force
+# the one place the app writes: a volume mounted here takes this folder's owner
+RUN mkdir -m 0700 data && chown node:node data
+USER node
 
-# Copy built application from builder
-COPY --from=builder --chown=luxora:luxora /app/lib ./lib
-COPY --from=builder --chown=luxora:luxora /app/scripts ./scripts
-COPY --from=builder --chown=luxora:luxora /app/public ./public
-COPY --from=builder --chown=luxora:luxora /app/server.js ./
-COPY --from=builder --chown=luxora:luxora /app/.github ./.github
-
-# Create non-root user directories
-RUN mkdir -p /app/logs /app/tmp && chown -R luxora:luxora /app
-
-# Switch to non-root user
-USER luxora
-
-# Health check
-HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
-    CMD curl -f http://localhost:3000/health || exit 1
-
-# Expose port
+# /readyz answers 200 only while the database answers and no shutdown has begun
+HEALTHCHECK --interval=30s --timeout=5s --start-period=90s --retries=3 \
+    CMD wget -q -O /dev/null "http://127.0.0.1:${PORT}/readyz" || exit 1
 EXPOSE 3000
-
-# Use dumb-init for proper signal handling
 ENTRYPOINT ["dumb-init", "--"]
-
-# Start application
 CMD ["node", "server.js"]
-
-# ===========================================
-# SBOM Generation Stage (separate image for CI)
-# ===========================================
-FROM node:22-alpine AS sbom
-
-RUN apk add --no-cache curl
-
-WORKDIR /app
-
-# Install syft for SBOM generation
-RUN curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin
-
-# Copy package files for SBOM
-COPY package*.json ./
-RUN npm ci --omit=dev
-
-# Generate SBOM in SPDX format
-RUN syft packages dir:. -o spdx-json=/app/sbom.spdx.json
-
-# ===========================================
-# Cosign Signing Stage (separate image for CI)
-# ===========================================
-FROM gcr.io/projectsigstore/cosign:v2.2.3 AS cosign
-
-# This stage is used in CI to sign images
-# Usage: docker run --rm -v $(pwd):/workspace cosign sign --key cosign.key luxora:tag
