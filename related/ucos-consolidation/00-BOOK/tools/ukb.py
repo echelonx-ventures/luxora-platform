@@ -63,8 +63,19 @@ CHANGE_LEDGER_PATH = os.path.join(DATA_DIR, C.CHANGE_LEDGER_FILE)
 # ---------------------------------------------------------------------------
 # helpers
 # ---------------------------------------------------------------------------
+_CLOCK: list[str] = []
+
+
 def _now() -> str:
-    return _dt.datetime.now(_dt.UTC).replace(microsecond=0).isoformat()
+    """The run's one generation stamp, read once.
+
+    A build is a single transaction. Reading the clock per call let an event and its
+    document's `generated_at` fall either side of a second, and the drift comparison
+    neutralizes only values EQUAL to the generation stamp, so that rebuild read as change.
+    """
+    if not _CLOCK:
+        _CLOCK.append(_dt.datetime.now(_dt.UTC).replace(microsecond=0).isoformat())
+    return _CLOCK[0]
 
 
 def _load_json(path, default):

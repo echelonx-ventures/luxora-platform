@@ -1429,6 +1429,25 @@ def _ukb_authorization():
     return _ukb_tool()._authorization
 
 
+def test_one_run_stamps_everything_with_one_instant(monkeypatch) -> None:
+    """A second ticking over mid-build must not split an event from its document's stamp."""
+    ukb = _ukb_tool()
+    real = ukb._dt
+    ticks = iter(range(100))
+
+    class Clock:
+        @staticmethod
+        def now(tz):
+            return real.datetime(2026, 12, 24, 6, 10, next(ticks) % 60, tzinfo=tz)
+
+    class Ticking:
+        UTC = real.UTC
+        datetime = Clock
+
+    monkeypatch.setattr(ukb, "_dt", Ticking)
+    assert ukb._now() == ukb._now() == "2026-12-24T06:10:00+00:00"
+
+
 def test_a_register_whose_events_carry_the_generation_stamp_is_not_drift(tmp_path: Path) -> None:
     """An event minted in the generation's own second repeats the stamp in the table.
 
