@@ -117,7 +117,18 @@ The 'Admin Console' link shown to a store's own staff on the storefront.
 | `seeded_from` | TEXT |
 | `/*` | self-heal marker |
 | `never` | clobbers an edit */ edited INTEGER DEFAULT 0 |
-| `/*` | 1 once an operator owns this row */ created_at TEXT NOT NULL DEFAULT (datetime('now')) |
+| `/*` | 1 once an operator owns this row */ depends_on TEXT NOT NULL DEFAULT '[]' |
+| `/*` | JSON array of capability keys this capability depends on */ created_at TEXT NOT NULL DEFAULT (datetime('now')) |
+
+### `capability_dependencies`
+
+| Column | Type |
+|---|---|
+| `id` | INTEGER PRIMARY KEY AUTOINCREMENT |
+| `capability` | TEXT NOT NULL |
+| `/*` | the dependent capability */ depends_on TEXT NOT NULL |
+| `/*` | the capability it depends on */ type TEXT NOT NULL DEFAULT 'hard' |
+| `/*` | 'hard' (required) \| 'soft' (recommended) \| 'conflict' (mutually exclusive) */ UNIQUE(capability, depends_on) |
 
 ### `capability_values`
 
@@ -151,6 +162,21 @@ The 'Admin Console' link shown to a store's own staff on the storefront.
 | `tenant_id` | INTEGER NOT NULL |
 | `preset_key` | TEXT NOT NULL |
 
+### `capability_version_history`
+
+| Column | Type |
+|---|---|
+| `id` | INTEGER PRIMARY KEY AUTOINCREMENT |
+| `tenant_id` | INTEGER NOT NULL |
+| `event_type` | TEXT NOT NULL |
+| `/*` | 'preset_assign' \| 'preset_unassign' \| 'capability_enable' \| 'capability_disable' \| 'capability_param' \| 'bulk_apply' \| 'rollback' */ preset_key TEXT |
+| `/*` | preset involved (if applicable) */ capability_key TEXT |
+| `/*` | capability involved (if applicable) */ previous_state TEXT |
+| `/*` | JSON: previous composition/params */ new_state TEXT |
+| `/*` | JSON: new composition/params */ actor TEXT |
+| `/*` | who made the change (admin email, system, etc.) */ notes TEXT |
+| `/*` | human-readable description */ created_at TEXT NOT NULL DEFAULT (datetime('now')) |
+
 ### `feature_rows`
 
 | Column | Type |
@@ -179,6 +205,20 @@ Every call is JSON over HTTPS; store calls carry the store (`?store=`) and the s
 
 | Method and path | Handler | What it does |
 |---|---|---|
+| `GET /api/platform/capabilities` | `apiPlatformCapabilities` | every capability atom of the platform |
+| `POST /api/platform/capabilities/bulk-apply-preset` | `apiBulkApplyPreset` | applies a preset to the stores named |
+| `GET /api/platform/capabilities/export` | `apiExportCapabilities` | the capability configuration of the stores named, or of every store |
+| `POST /api/platform/capabilities/export` | `apiExportCapabilities` | the capability configuration of the stores named, or of every store |
+| `POST /api/platform/capabilities/import` | `apiImportCapabilities` | brings exported configurations into the stores they name |
+| `GET /api/platform/capabilities/presets/export` | `apiExportPresets` | every preset, as a file another platform can import |
+| `POST /api/platform/capabilities/presets/import` | `apiImportPresets` | brings presets in from such a file |
+| `GET /api/platform/capabilities/:key` | `apiPlatformCapability` | one capability atom: what it is, and retitling or switching it for every store |
+| `POST /api/platform/capabilities/:key` | `apiPlatformCapability` | one capability atom: what it is, and retitling or switching it for every store |
+| `POST /api/platform/capabilities` | `apiPlatformCapabilityDefine` | declares a capability atom of the operator's own |
+| `DELETE /api/platform/capabilities/:key` | `apiPlatformCapabilityUndefine` | deletes an atom the operator declared |
+| `GET /api/platform/presets` | `apiPlatformPresets` | every capability preset |
+| `POST /api/platform/presets` | `apiPlatformPresetSave` | writes a preset: a named set of capabilities |
+| `DELETE /api/platform/presets/:key` | `apiPlatformPresetDelete` | deletes a preset; stores keep the capabilities it gave them |
 | `GET /api/features` | `apiFeaturesMine` | what the shopper has of each feature: shown on their account |
 | `GET /api/features/:key` | `apiFeatureOpen` | what a feature shows anyone |
 | `POST /api/features/:key/:action` | `apiFeatureAct` | something a shopper does with a feature |
@@ -189,13 +229,24 @@ Every call is JSON over HTTPS; store calls carry the store (`?store=`) and the s
 | `GET /api/capabilities` | `apiCapabilities` | one read renders the entire console: the catalog (what is configurable), the archetypes, and the selected tenant's live composition |
 | `POST /api/capabilities/platform/:key` | `apiCapPlatform` | platform-level: switch a capability off for every store, or retitle it |
 | `POST /api/capabilities/enable` | `apiCapEnable` | switch a capability ON for a tenant, with optional param overrides |
-| `POST /api/capabilities/disable` | `apiCapDisable` | — |
+| `POST /api/capabilities/disable` | `apiCapDisable` | switches a capability off for a store |
 | `POST /api/capabilities/param` | `apiCapParam` | tune ONE declared parameter — coerced to its declared type, and refused if the capability or parameter is unknown to the catalog |
 | `POST /api/capabilities/preset/apply` | `apiCapPresetApply` | apply a named archetype to a tenant |
 | `POST /api/capabilities/preset` | `apiCapPresetSave` | author or rewrite an archetype — a platform-owned vocabulary |
-| `POST /api/capabilities/preset/delete` | `apiCapPresetDelete` | — |
+| `POST /api/capabilities/preset/delete` | `apiCapPresetDelete` | deletes a preset |
 | `POST /api/capabilities/catalog` | `apiCapDefine` | author a capability the seed never knew about — the open-ended catalog. This is what makes the platform any platform: surge pricing for mobility, creator payouts for video, lead scoring for a CRM, all as typed data |
-| `DELETE /api/capabilities/catalog/:key` | `apiCapUndefine` | — |
+| `DELETE /api/capabilities/catalog/:key` | `apiCapUndefine` | deletes a capability the operator declared |
+| `GET /api/capabilities/:key/deps` | `apiCapDeps` | get dependencies for a capability |
+| `POST /api/capabilities/dep/add` | `apiCapDepAdd` | says one capability needs another |
+| `POST /api/capabilities/dep/remove` | `apiCapDepRemove` | says one capability no longer needs another |
+| `POST /api/capabilities/preset/validate` | `apiCapPresetValidate` | validate preset dependencies |
+| `POST /api/capabilities/preset/resolve` | `apiCapPresetResolve` | auto-resolve preset dependencies |
+| `POST /api/capabilities/can` | `apiCapCanToggle` | check if capability can be enabled/disabled |
+| `POST /api/capabilities/preview` | `apiCapPreview` | preview capability toggle |
+| `GET /api/capabilities/sort` | `apiCapTopologicalSort` | topological sort of capabilities |
+| `GET /api/capabilities/history` | `apiCapVersionHistory` | get version history for a tenant |
+| `GET /api/capabilities/history/:id` | `apiCapVersion` | get a specific version |
+| `POST /api/capabilities/rollback` | `apiCapRollback` | rollback to a previous version |
 | `GET /api/platform/flags` | `apiFlags` | — |
 | `PUT /api/platform/flags/:name` | `apiFlagSet` | — |
 | `DELETE /api/platform/flags/:name` | `apiFlagDelete` | — |
@@ -232,15 +283,15 @@ Actions:
 ```mermaid
 flowchart LR
   U([Store administrator / Platform administrator]) --> UI[store console, platform console]
-  UI --> API[28 API routes]
+  UI --> API[53 API routes]
   API --> ENG[capabilities.js, features.js, gates.js, modules.js, modules.js]
-  ENG --> DB[(modules, tenant_modules, capabilities, applicability_rules, platform_capabilities, capability_values, …)]
+  ENG --> DB[(modules, tenant_modules, capabilities, applicability_rules, platform_capabilities, capability_dependencies, …)]
   ENG --> SM{{1 state machines}}
 ```
 
 ## User interface
 
-**Store console:** 🧭 Availability Rules · 🧩 Modules · 🏷️ Sale events · 🎟️ Club pricing · 🎥 Live selling · 💳 Payment offers · 🗓️ Instalments without cost · 🛃 Duties at checkout · 📄 Customs declarations · 📦 Consolidated shipping · 🏭 Supplier direct · 🤝 Reseller margins · 🔗 Affiliate commissions · 🎯 Daily rewards · 🚀 Funding goals · 💺 Seat maps · 🧳 Travel itineraries · 🚗 Fitment · ⚕️ Schedule rules · 💊 Generic alternatives · 🔔 Refill reminders · 🍳 Kitchen hours · 📅 Batch expiry · 🥬 Freshness windows · ❄️ Cold chain · 🛋️ Large item delivery · 🎁 Dated delivery · ⚖️ Sell by weight · 🗃️ Records
+**Store console:** ⚙️ Capability Composer · 🧭 Availability Rules · 🧩 Modules · 🏷️ Sale events · 🎟️ Club pricing · 🎥 Live selling · 💳 Payment offers · 🗓️ Instalments without cost · 🛃 Duties at checkout · 📄 Customs declarations · 📦 Consolidated shipping · 🏭 Supplier direct · 🤝 Reseller margins · 🔗 Affiliate commissions · 🎯 Daily rewards · 🚀 Funding goals · 💺 Seat maps · 🧳 Travel itineraries · 🚗 Fitment · ⚕️ Schedule rules · 💊 Generic alternatives · 🔔 Refill reminders · 🍳 Kitchen hours · 📅 Batch expiry · 🥬 Freshness windows · ❄️ Cold chain · 🛋️ Large item delivery · 🎁 Dated delivery · ⚖️ Sell by weight · 🗃️ Records
 
 **Platform console:** ⚙️ Capabilities · 🧭 Availability Rules · 🌳 Capability Tree · 🗄️ Capability Registry · 🧩 Capability Composition · 🧭 Capability Discovery · 🧩 Module Marketplace
 

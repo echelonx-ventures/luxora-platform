@@ -34,6 +34,18 @@
   --p-amber-soft: #FBF0D6;
   --p-violet: #5B2D9B;
   --p-violet-soft: #F1EAFB;
+  /* names some screens use for the tokens above */
+  --p-border: var(--p-line);
+  --p-surface: var(--p-panel);
+  --p-hover: var(--p-accent-soft);
+  --p-fg: var(--p-text);
+  --p-primary: var(--p-accent);
+  --p-success: var(--p-green);
+  --p-danger: var(--p-red);
+  --p-yellow: var(--p-amber);
+  --p-indigo: var(--p-violet);
+  --p-purple: var(--p-violet);
+  --p-teal: var(--p-blue);
   --p-radius: 10px;
   --p-radius-sm: 7px;
   --p-shadow: 0 1px 2px rgba(16, 26, 43, .06), 0 4px 14px rgba(16, 26, 43, .05);
@@ -284,7 +296,7 @@ input[type=date].p-mini { width: 132px; }
   .p-side { position: fixed; top: 0; left: 0; width: var(--p-nav-w); transform: translateX(-102%); box-shadow: var(--p-shadow-lg); }
   .p-side.p-side-open { transform: none; }
   .p-side-close { display: inline-flex; }
-  .p-scrim { display: block; position: fixed; inset: 0; background: rgba(16, 26, 43, .45); z-index: 55; }
+  .p-scrim { position: fixed; inset: 0; background: rgba(16, 26, 43, .45); z-index: 55; }
   .p-hamburger { display: inline-flex; }
   .p-main { padding: 16px 18px 72px; }
 }

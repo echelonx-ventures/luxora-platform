@@ -12,7 +12,7 @@
 "use strict";
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, ".."), JS = path.join(ROOT, "public", "js"), OUT = path.join(ROOT, "lib", "seed", "console-texts.json");
-const FILES = () => ["admin.js", "platform.js", "provisioning.js", "console.js", "editors.js", "rules-ui.js"].concat(fs.readdirSync(path.join(JS, "admin")).filter(f => f.endsWith(".js")).map(f => "admin/" + f))
+const FILES = () => ["admin.js", "platform.js", "provisioning.js", "console.js", "editors.js", "rules-ui.js"].concat(...["admin", "platform"].map(d => fs.readdirSync(path.join(JS, d)).filter(f => f.endsWith(".js")).map(f => d + "/" + f)))
   .filter(f => fs.existsSync(path.join(JS, f)));
 /* a code key (camelCase, snake_case, dotted) is not wording */
 const CODE = /^([a-z]+([A-Z][a-z0-9]*)+|[a-z0-9]+(_[a-z0-9]+)+|[a-z]+\.[a-z_.]+|[A-Z_]{3,})$/;

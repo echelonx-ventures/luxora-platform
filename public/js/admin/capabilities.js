@@ -4,8 +4,12 @@
 "use strict";
 
 /* ---------- CAPABILITIES COMPOSER VIEW ---------- */
+/* what the version history can record, as the engine names it */
+let capEvents = [], capData = null;
 async function vCapabilities() {
   const data = await api("/capabilities");
+  capData = data; pbReady = false;
+  capEvents = data.historyEvents || [];
   const catalog = data.catalog || [];
   const presets = data.presets || [];
   const composition = data.composition || { capabilities: {} };
@@ -68,10 +72,7 @@ async function vCapabilities() {
       </div>
       <div style="margin-left:auto;display:flex;gap:8px">
         <select id="capSort" style="padding:8px 12px;border:1px solid var(--p-border);border-radius:6px;background:var(--p-bg);color:var(--p-text)">
-          <option value="domain">Sort by Domain</option>
-          <option value="label">Sort by Label</option>
-          <option value="key">Sort by Key</option>
-          <option value="state">Sort by State (ON first)</option>
+          ${capSortOptions()}
         </select>
       </div>
     </div>
@@ -104,7 +105,7 @@ async function vCapabilities() {
 
     <!-- Capability List -->
     <div id="capList" class="cap-list">
-      ${renderCapList(catalog, compCaps, presetMap, "all", "", true, true, false, false, "domain")}
+      ${renderCapList(catalog, compCaps, presetMap, "all", "", true, true, false, false, null, composition.preset)}
     </div>
 
     <!-- Preset Quick-Apply -->
@@ -149,7 +150,16 @@ async function vCapabilities() {
   </div>`;
 }
 
-function renderCapList(catalog, compCaps, presetMap, domainFilter, searchQuery, showOn, showOff, storefrontOnly, editedOnly, sortBy) {
+/* the orders a capability list may be read in; the first is the one it opens with */
+const capSorts = isOn => [
+  ["domain", "Sort by Domain", (a, b) => a.domain.localeCompare(b.domain) || a.label.localeCompare(b.label)],
+  ["label", "Sort by Label", (a, b) => a.label.localeCompare(b.label)],
+  ["key", "Sort by Key", (a, b) => a.key.localeCompare(b.key)],
+  ["state", "Sort by State (ON first)", (a, b) => (isOn(b) ? 1 : 0) - (isOn(a) ? 1 : 0)]
+];
+const capSortOptions = () => capSorts().map(([k, label]) => `<option value="${k}">${label}</option>`).join("");
+const capSorted = (list, key, isOn) => { const by = capSorts(isOn); return list.sort((by.find(o => o[0] === key) || by[0])[2]); };
+function renderCapList(catalog, compCaps, presetMap, domainFilter, searchQuery, showOn, showOff, storefrontOnly, editedOnly, sortBy, onPreset) {
   let filtered = catalog.filter(c => {
     if (domainFilter !== "all" && c.domain !== domainFilter) return false;
     if (searchQuery) {
@@ -164,10 +174,7 @@ function renderCapList(catalog, compCaps, presetMap, domainFilter, searchQuery, 
     return true;
   });
 
-  if (sortBy === "label") filtered.sort((a, b) => a.label.localeCompare(b.label));
-  else if (sortBy === "key") filtered.sort((a, b) => a.key.localeCompare(b.key));
-  else if (sortBy === "state") filtered.sort((a, b) => (b.on ? 1 : 0) - (a.on ? 1 : 0));
-  else filtered.sort((a, b) => (a.domain.localeCompare(b.domain) || a.label.localeCompare(b.label)));
+  capSorted(filtered, sortBy, c => c.on);
 
   const domainLabels = {
     marketplace: "🏪 Marketplace",
@@ -184,7 +191,7 @@ function renderCapList(catalog, compCaps, presetMap, domainFilter, searchQuery, 
   return filtered.map(c => {
     const comp = compCaps[c.key];
     const isEdited = c.edited;
-    const inPreset = composition.preset && presetMap[composition.preset]?.capabilities?.[c.key];
+    const inPreset = onPreset && presetMap[onPreset]?.capabilities?.[c.key];
     const params = c.params || {};
     const paramCount = Object.keys(params).length;
     const domainLabel = domainLabels[c.domain] || "◈ " + c.domain;
@@ -330,10 +337,7 @@ function renderPresetBuilder(catalog, presets) {
       </div>
       <div style="margin-left:auto;display:flex;gap:8px">
         <select id="pbSort" style="padding:8px 12px;border:1px solid var(--p-border);border-radius:6px;background:var(--p-bg);color:var(--p-text)">
-          <option value="domain">Sort by Domain</option>
-          <option value="label">Sort by Label</option>
-          <option value="key">Sort by Key</option>
-          <option value="state">Sort by State (ON first)</option>
+          ${capSortOptions()}
         </select>
       </div>
     </div>
@@ -465,7 +469,6 @@ function wireCapabilities() {
   });
 
   // Search & Filters
-  const debounce = (fn, ms) => { let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); }; };
   const refresh = debounce(refreshCapList, 150);
 
   $("#capSearch")?.addEventListener("input", e => refresh());
@@ -553,8 +556,8 @@ function wireCapabilities() {
   $("#capShowPreview")?.addEventListener("click", () => {
     const panel = $("#capPreviewPanel");
     if (panel) {
-      panel.style.display = panel.style.display === "none" ? "block" : "none";
-      if (panel.style.display === "block") {
+      panel.style.display = panel.style.display === "none" ? "" : "none";
+      if (panel.style.display !== "none") {
         $("#capPreviewSearch")?.focus();
       } else {
         $("#capPreviewContent").innerHTML = "";
@@ -588,7 +591,7 @@ function wireCapabilities() {
 }
 
 function refreshCapList() {
-  const data = window.__capData; // stored during render
+  const data = capData; // stored during render
   if (!data) return;
   const domainFilter = $(".cap-domain-tab.active")?.dataset?.domain || "all";
   const searchQuery = $("#capSearch")?.value || "";
@@ -596,13 +599,13 @@ function refreshCapList() {
   const showOff = $("#capFilterOff")?.checked !== false;
   const storefrontOnly = $("#capFilterStorefront")?.checked === true;
   const editedOnly = $("#capFilterEdited")?.checked === true;
-  const sortBy = $("#capSort")?.value || "domain";
+  const sortBy = $("#capSort")?.value;
 
   const html = renderCapList(
     data.catalog,
     data.composition?.capabilities || {},
     Object.fromEntries((data.presets || []).map(p => [p.key, p])),
-    domainFilter, searchQuery, showOn, showOff, storefrontOnly, editedOnly, sortBy
+    domainFilter, searchQuery, showOn, showOff, storefrontOnly, editedOnly, sortBy, data.composition?.preset
   );
   $("#capList").innerHTML = html;
   // Re-wire buttons
@@ -708,7 +711,7 @@ function renderPreviewResult(result, key) {
         <ul style="margin:0;padding-left:20px;line-height:2">
     `;
     for (const dep of cap.dependencies) {
-      const depCap = window.__capData?.catalog?.find(c => c.key === dep);
+      const depCap = capData?.catalog?.find(c => c.key === dep);
       const status = cap.missingDeps?.includes(dep) ? ' <span class="badge danger">MISSING</span>' : ' <span class="badge success">OK</span>';
       html += `<li><code>${esc(dep)}</code> — ${esc(depCap?.label || "")}${status}</li>`;
     }
@@ -729,7 +732,7 @@ function renderPreviewResult(result, key) {
         <ul style="margin:0;padding-left:20px;line-height:2">
     `;
     for (const dep of cap.missingDeps) {
-      const depCap = window.__capData?.catalog?.find(c => c.key === dep);
+      const depCap = capData?.catalog?.find(c => c.key === dep);
       html += `<li><code>${esc(dep)}</code> — ${esc(depCap?.label || "")}</li>`;
     }
     html += `</ul></div>`;
@@ -743,7 +746,7 @@ function renderPreviewResult(result, key) {
         <ul style="margin:0;padding-left:20px;line-height:2">
     `;
     for (const dep of cap.dependents) {
-      const depCap = window.__capData?.catalog?.find(c => c.key === dep);
+      const depCap = capData?.catalog?.find(c => c.key === dep);
       const depState = cap.dependentStates?.[dep] || "unknown";
       const stateBadge = depState === "enabled" ? '<span class="badge success">ON</span>' : '<span class="badge draft">OFF</span>';
       html += `<li><code>${esc(dep)}</code> — ${esc(depCap?.label || "")} ${stateBadge}</li>`;
@@ -794,17 +797,11 @@ function renderPreviewResult(result, key) {
   content.innerHTML = html;
 }
 
-/* Store data for refresh */
-let __capData = null;
-const originalVCapabilities = vCapabilities;
-vCapabilities = async function() {
-  const html = await originalVCapabilities();
-  __capData = await api("/capabilities");
-  return html;
-};
-
 /* ---------- PRESET BUILDER STATE & LOGIC ---------- */
+/* the builder takes the catalogue once per drawing of the screen */
+let pbReady = false;
 let pbState = {
+  loaded: null,
   catalog: [],
   selectedKeys: new Set(),
   nodePositions: new Map(), // key -> {x, y}
@@ -815,6 +812,7 @@ let pbState = {
 
 function initPresetBuilder(data) {
   pbState.catalog = data.catalog || [];
+  pbState.loaded = null;
   pbState.selectedKeys.clear();
   pbState.nodePositions.clear();
   pbState.dependencies.clear();
@@ -831,6 +829,8 @@ function initPresetBuilder(data) {
   }
 }
 
+/* one panel at a time */
+const capShowMode = mode => [["composer", "#capModeComposer"], ["preset-builder", "#capModePresetBuilder"], ["version-history", "#capModeVersionHistory"]].forEach(([m, id]) => { $(id).style.display = m === mode ? "" : "none"; });
 function wirePresetBuilder() {
   // Mode tabs
   $$(".cap-mode-tab").forEach(btn => {
@@ -838,12 +838,11 @@ function wirePresetBuilder() {
       $$(".cap-mode-tab").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       const mode = btn.dataset.mode;
-      $("#capModeComposer").style.display = mode === "composer" ? "block" : "none";
-      $("#capModePresetBuilder").style.display = mode === "preset-builder" ? "block" : "none";
-      if (mode === "preset-builder" && !window.__pbInitialized) {
-        initPresetBuilder(window.__capData);
+      capShowMode(mode);
+      if (mode === "preset-builder" && !pbReady) {
+        initPresetBuilder(capData);
         renderPresetPaletteView();
-        window.__pbInitialized = true;
+        pbReady = true;
       }
     };
   });
@@ -891,7 +890,7 @@ function renderPresetPaletteView() {
   const showOn = $("#pbFilterOn")?.checked !== false;
   const showOff = $("#pbFilterOff")?.checked !== false;
   const storefrontOnly = $("#pbFilterStorefront")?.checked === true;
-  const sortBy = $("#pbSort")?.value || "domain";
+  const sortBy = $("#pbSort")?.value;
 
   let filtered = catalog.filter(c => {
     if (searchQuery) {
@@ -905,10 +904,7 @@ function renderPresetPaletteView() {
     return true;
   });
 
-  if (sortBy === "label") filtered.sort((a, b) => a.label.localeCompare(b.label));
-  else if (sortBy === "key") filtered.sort((a, b) => a.key.localeCompare(b.key));
-  else if (sortBy === "state") filtered.sort((a, b) => (pbState.selectedKeys.has(b.key) ? 1 : 0) - (pbState.selectedKeys.has(a.key) ? 1 : 0));
-  else filtered.sort((a, b) => (a.domain.localeCompare(b.domain) || a.label.localeCompare(b.label)));
+  capSorted(filtered, sortBy, c => pbState.selectedKeys.has(c.key));
 
   $("#pbPalette").innerHTML = renderPresetPalette(filtered, Object.fromEntries([...pbState.selectedKeys].map(k => [k, true])));
   wirePaletteButtons();
@@ -1020,7 +1016,7 @@ function addNodeToCanvas(key, x, y) {
   renderPresetPaletteView();
   renderCanvas();
   updateStatus();
-  $("#pbInspector").style.display = "block";
+  $("#pbInspector").style.display = "";
 }
 
 function renderCanvas() {
@@ -1033,7 +1029,7 @@ function renderCanvas() {
 
   const keys = [...pbState.selectedKeys];
   if (keys.length === 0) {
-    empty.style.display = "block";
+    empty.style.display = "";
     svg.innerHTML = "";
     nodesContainer.innerHTML = "";
     return;
@@ -1264,7 +1260,7 @@ function showInspector(key) {
   const cap = pbState.catalog.find(c => c.key === key);
   if (!cap) return;
   // For now just show the preset meta inspector
-  $("#pbInspector").style.display = "block";
+  $("#pbInspector").style.display = "";
 }
 
 function updateStatus() {
@@ -1293,7 +1289,7 @@ function showValidationResult(result) {
   const panel = $("#pbValidation");
   if (!container || !panel) return;
 
-  panel.style.display = "block";
+  panel.style.display = "";
 
   let html = "";
   if (result.valid) {
@@ -1347,12 +1343,12 @@ async function showTopologicalSort() {
   if (keys.length === 0) return toast("No capabilities on canvas");
 
   try {
-    const result = await api("/capabilities/sort", "GET", null, { keys: keys.join(",") });
+    const result = await api("/capabilities/sort?keys=" + encodeURIComponent(keys.join(",")));
     const container = $("#pbValidationContent");
     const panel = $("#pbValidation");
     if (!container || !panel) return;
 
-    panel.style.display = "block";
+    panel.style.display = "";
 
     let html = `<div style="font-weight:600;margin-bottom:8px">📊 Topological Sort Order</div>`;
     if (result.cycle?.length) {
@@ -1390,13 +1386,12 @@ async function loadPreset(presetKey) {
 
     pbState.selectedKeys.clear();
     pbState.nodePositions.clear();
-    for (const key of Object.keys(preset.capabilities || {})) {
-      pbState.selectedKeys.add(key);
-    }
+    pbState.loaded = preset;
+    for (const [key, c] of Object.entries(preset.capabilities || {})) if (c.enabled !== false) pbState.selectedKeys.add(key);
     renderPresetPaletteView();
     renderCanvas();
     updateStatus();
-    $("#pbInspector").style.display = "block";
+    $("#pbInspector").style.display = "";
     $("#pbPresetKey").value = preset.key;
     $("#pbPresetLabel").value = preset.label;
     $("#pbPresetDesc").value = preset.description || "";
@@ -1413,10 +1408,11 @@ async function savePresetFromBuilder() {
 
   if (!key) return toast("Give the preset a key");
 
-  const capabilities = {};
-  for (const k of pbState.selectedKeys) {
-    capabilities[k] = { enabled: true, params: {} };
-  }
+  /* the canvas shows which capabilities; a loaded preset's tuning, the ones it switches off and
+     its catalogue content are kept as they are */
+  const was = (pbState.loaded && pbState.loaded.key === key && pbState.loaded) || {}, capabilities = {};
+  for (const [k, c] of Object.entries(was.capabilities || {})) if (c.enabled === false) capabilities[k] = c;
+  for (const k of pbState.selectedKeys) capabilities[k] = { enabled: true, params: (was.capabilities?.[k] || {}).params || {} };
 
   if (!Object.keys(capabilities).length) return toast("No capabilities on canvas");
 
@@ -1427,7 +1423,7 @@ async function savePresetFromBuilder() {
   }
 
   try {
-    await api("/capabilities/preset", "POST", { key, label: label || key, description: desc, capabilities, universes: [] });
+    await api("/capabilities/preset", "POST", { key, label: label || key, description: desc, capabilities, universes: was.universes });
     toast(`Preset '${key}' saved`);
     $("#pbInspector").style.display = "none";
     render(); // Refresh to show new preset in list
@@ -1435,14 +1431,6 @@ async function savePresetFromBuilder() {
     toast(e.message);
   }
 }
-
-/* Extend wireCapabilities to also wire preset builder */
-const originalWireCapabilities = wireCapabilities;
-wireCapabilities = function() {
-  originalWireCapabilities();
-  wirePresetBuilder();
-  wireVersionHistory();
-};
 
 /* ---------- VERSION HISTORY (T4) ---------- */
 function renderVersionHistory(tenantId) {
@@ -1493,13 +1481,7 @@ function renderVersionHistory(tenantId) {
           <span class="p-tag">Filter by Event Type</span>
           <select id="vhFilterType" style="flex:1;padding:8px 12px;border:1px solid var(--p-border);border-radius:6px;background:var(--p-bg);color:var(--p-text)">
             <option value="">All Events</option>
-            <option value="preset_assign">Preset Assigned</option>
-            <option value="preset_unassign">Preset Unassigned</option>
-            <option value="capability_enable">Capability Enabled</option>
-            <option value="capability_disable">Capability Disabled</option>
-            <option value="capability_param">Parameter Changed</option>
-            <option value="bulk_apply">Bulk Apply</option>
-            <option value="rollback">Rollback</option>
+            ${capEvents.map(e => `<option value="${esc(e.key)}">${esc(e.icon)} ${esc(e.label)}</option>`).join("")}
           </select>
         </label>
       </div>
@@ -1531,16 +1513,7 @@ function formatDate(dateStr) {
 
 /* get event type label and color */
 function getEventTypeInfo(eventType) {
-  const map = {
-    preset_assign: { label: "📦 Preset Assigned", color: "var(--p-indigo)", icon: "📦" },
-    preset_unassign: { label: "📤 Preset Unassigned", color: "var(--p-purple)", icon: "📤" },
-    capability_enable: { label: "✓ Capability Enabled", color: "var(--p-success)", icon: "✓" },
-    capability_disable: { label: "✕ Capability Disabled", color: "var(--p-danger)", icon: "✕" },
-    capability_param: { label: "⚙ Parameter Changed", color: "var(--p-amber)", icon: "⚙" },
-    bulk_apply: { label: "📋 Bulk Apply", color: "var(--p-teal)", icon: "📋" },
-    rollback: { label: "↩ Rollback", color: "var(--p-primary)", icon: "↩" }
-  };
-  return map[eventType] || { label: eventType, color: "var(--p-muted)", icon: "•" };
+  return capEvents.find(e => e.key === eventType) || { label: eventType, color: "var(--p-muted)", icon: "•" };
 }
 
 /* render a single version history entry */
@@ -1633,7 +1606,7 @@ async function loadVersionHistory(tenantId) {
     $("#vhCapChanges").textContent = (stats.byType?.capability_enable || 0) + (stats.byType?.capability_disable || 0) + (stats.byType?.capability_param || 0);
     if (stats.latest) {
       const info = getEventTypeInfo(stats.latest.event_type);
-      $("#vhLatestEvent").innerHTML = `${info.icon} ${info.label} · ${formatDate(stats.latest.created_at)}`;
+      $("#vhLatestEvent").innerHTML = `${esc(info.icon)} ${esc(info.label)} · ${formatDate(stats.latest.created_at)}`;
     }
 
     // Render history
@@ -1668,72 +1641,19 @@ async function loadVersionHistory(tenantId) {
 }
 
 /* wire version history tab */
+let vhTimer = null;
 function wireVersionHistory() {
-  // Mode tab for version history
-  $$(".cap-mode-tab[data-mode='version-history']").forEach(btn => {
-    btn.onclick = () => {
-      $$(".cap-mode-tab").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      $$(".cap-mode-panel").forEach(p => p.style.display = "none");
-      const panel = $("#capModeVersionHistory");
-      if (panel) panel.style.display = "block";
-
-      // Load history when tab is shown
-      const data = window.__capData;
-      if (data) {
-        const tenantId = data.composition?.tenant_id || data.tenant_id;
-        loadVersionHistory(tenantId);
-      }
-    };
-  });
-
-  // Refresh button
-  $("#vhRefresh")?.addEventListener("click", () => {
-    const data = window.__capData;
-    if (data) {
-      const tenantId = data.composition?.tenant_id || data.tenant_id;
-      loadVersionHistory(tenantId);
-    }
-  });
-
-  // Filter change
-  $("#vhFilterType")?.addEventListener("change", () => {
-    const data = window.__capData;
-    if (data) {
-      const tenantId = data.composition?.tenant_id || data.tenant_id;
-      loadVersionHistory(tenantId);
-    }
-  });
-
-  // Auto-refresh
-  let vhAutoRefreshTimer = null;
-  function setupAutoRefresh() {
-    const checkbox = $("#vhAutoRefresh");
-    if (!checkbox) return;
-    if (vhAutoRefreshTimer) clearInterval(vhAutoRefreshTimer);
-    if (checkbox.checked) {
-      vhAutoRefreshTimer = setInterval(() => {
-        const panel = $("#capModeVersionHistory");
-        if (panel && panel.style.display !== "none") {
-          const data = window.__capData;
-          if (data) {
-            const tenantId = data.composition?.tenant_id || data.tenant_id;
-            loadVersionHistory(tenantId);
-          }
-        }
-      }, 30000);
-    }
-  }
-  $("#vhAutoRefresh")?.addEventListener("change", setupAutoRefresh);
-
-  // Initial setup when panel becomes visible
-  // We'll trigger this in the mode tab click handler
+  const load = () => loadVersionHistory(capData.tenant_id);
+  $$(".cap-mode-tab[data-mode='version-history']").forEach(btn => btn.addEventListener("click", load));
+  $("#vhRefresh")?.addEventListener("click", load);
+  $("#vhFilterType")?.addEventListener("change", load);
+  /* the history refreshes itself only while it is the panel on screen */
+  clearInterval(vhTimer);
+  vhTimer = setInterval(() => {
+    const panel = $("#capModeVersionHistory");
+    if (!panel) return clearInterval(vhTimer);
+    if (panel.style.display !== "none" && $("#vhAutoRefresh")?.checked) load();
+  }, 30000);
 }
 
-/* Helper: escape HTML */
-function esc(str) {
-  if (str == null) return "";
-  return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
-
-screen("capabilities", { render: vCapabilities, wire: wireCapabilities });
+screen("capabilities", { render: vCapabilities, wire: () => { wireCapabilities(); wirePresetBuilder(); wireVersionHistory(); } });

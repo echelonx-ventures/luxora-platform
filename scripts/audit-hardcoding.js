@@ -63,7 +63,7 @@ const KERNEL = new Set(["id", "key", "name", "label", "type", "kind", "value", "
 /* ---------- the code ---------- */
 /* every code file, including each domain's own route and console files */
 const jsIn = dir => fs.existsSync(path.join(ROOT, dir)) ? fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith(".js")).map(f => dir + "/" + f) : [];
-const FILES = ["server.js"].concat(jsIn("lib"), jsIn("lib/routes"), jsIn("public/js"), jsIn("public/js/admin"));
+const FILES = ["server.js"].concat(jsIn("lib"), jsIn("lib/routes"), jsIn("public/js"), jsIn("public/js/admin"), jsIn("public/js/platform"));
 const stripComments = src => src.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, " ")).replace(/(^|[^:"'`\\])\/\/[^\n]*/g, (m, p) => p + " ".repeat(m.length - p.length));
 const LIT = /(["'])((?:(?!\1)[^\\\n]){1,60})\1/g;
 function classify(line, lit) {

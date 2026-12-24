@@ -228,6 +228,11 @@ Every call is JSON over HTTPS; store calls carry the store (`?store=`) and the s
 | `GET /api/cko/bootstrap` | `apiCkoBootstrap` | the digest of canonical knowledge for an agent or developer, as json or md (platform admins) |
 | `GET /api/cko/capabilities` | `apiCkoCapabilities` | whether the canonical layer is current with the capability catalogue; never writes (platform admins) |
 | `GET /api/cko/:cko_id` | `apiCkoGet` | one canonical knowledge record with its provenance (platform admins) |
+| `GET /api/platform/ucos/domains` | `apiPlatformUcosDomains` | ====================================================================== UCOS REGISTRY BROWSER — Domains, Primitives, Terms, Alignment Map Read-only browse of the constitutional registry (seeded files). ====================================================================== |
+| `GET /api/platform/ucos/primitives` | `apiPlatformUcosPrimitives` | the canonical model's primitives |
+| `GET /api/platform/ucos/terms` | `apiPlatformUcosTerms` | the canonical model's terms |
+| `GET /api/platform/ucos/alignment` | `apiPlatformUcosAlignment` | how the platform's concepts align with the canonical model |
+| `GET /api/platform/ucos/all` | `apiPlatformUcosAll` | the canonical model's registries in one answer |
 | `GET /api/ucii/capabilities` | `apiCapabilityList` | — |
 | `POST /api/ucii/capabilities` | `apiCapabilityCreate` | — |
 | `PUT /api/ucii/capabilities/:key` | `apiCapabilityUpdate` | — |
@@ -320,7 +325,7 @@ Actions:
 ```mermaid
 flowchart LR
   U([Platform administrator / Developer]) --> UI[store console, platform console]
-  UI --> API[69 API routes]
+  UI --> API[74 API routes]
   API --> ENG[canonical.js, cko-bridge.js, governance.js, ucos-catalog.js, ucos-completeness.js, ucos-domain.js, ucos-foundations.js, ucos-monitor.js, ucos-registry.js, ucos-universes.js, ucos.js, cko.js, knowledge.js]
   ENG --> DB[(domains, ucos_documents, ucos_parts, ucos_sections, ucos_concepts, ucos_registries, …)]
   ENG --> SM{{1 state machines}}
@@ -330,7 +335,7 @@ flowchart LR
 
 **Store console:** 📘 User Manual · 🏛️ Architecture
 
-**Platform console:** 🌀 UCII Ω∞ Registry · ♾️ UCOS Ω∞ Constitution · 🏛️ Foundations · 🔀 Domains · 📦 Canonical Objects · 📐 Canonical Schemas · 🔗 Canonical Relationships · ⚡ Canonical Events · 🔌 Canonical APIs · 🔀 Canonical Workflows · 🧭 Traceability · 🕸️ Capability Graph · 🕸️ Knowledge Graph · 🕸️ Dependency Graph · 🕸️ Traceability Graph · 🏛️ Reference Architecture · 🔐 Security Architecture · 🗄️ Data Architecture · 🧠 AI Architecture · 🧬 Evolution Architecture · 📘 User Manual · 🏛️ Architecture
+**Platform console:** 🌀 UCII Ω∞ Registry · ♾️ UCOS Ω∞ Constitution · 🏛️ Foundations · 🔀 Domains · ♾️ UCOS Registry Browser · 🏛️ UCOS Domains · 🤖 UCOS Primitives · 📖 UCOS Terminology · 🔗 UCOS Alignment Map · 📦 Canonical Objects · 📐 Canonical Schemas · 🔗 Canonical Relationships · ⚡ Canonical Events · 🔌 Canonical APIs · 🔀 Canonical Workflows · 🧭 Traceability · 🕸️ Capability Graph · 🕸️ Knowledge Graph · 🕸️ Dependency Graph · 🕸️ Traceability Graph · 🏛️ Reference Architecture · 🔐 Security Architecture · 🗄️ Data Architecture · 🧠 AI Architecture · 🧬 Evolution Architecture · 📘 User Manual · 🏛️ Architecture
 
 ## User flows
 

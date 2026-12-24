@@ -60,7 +60,7 @@ A volume may reach 100 KB (`manifest.json` → `projection.maxVolumeBytes`). A c
 | [V03.1](volumes/V03.1-reality-and-reasoning.md) | C03 Reality and Reasoning | 1 of 2 | 9 | 13 | 92 KB |
 | [V03.2](volumes/V03.2-reality-and-reasoning.md) | C03 Reality and Reasoning | 2 of 2 | 1 | 3 | 21 KB |
 | [V04](volumes/V04-universal-dimensions.md) | C04 Universal Dimensions | 1 of 1 | 6 | 6 | 43 KB |
-| [V05](volumes/V05-structure.md) | C05 Structure | 1 of 1 | 2 | 2 | 19 KB |
+| [V05](volumes/V05-structure.md) | C05 Structure | 1 of 1 | 2 | 2 | 20 KB |
 | [V06](volumes/V06-decision-and-control.md) | C06 Decision and Control | 1 of 1 | 4 | 4 | 31 KB |
 | [V07](volumes/V07-assurance.md) | C07 Assurance | 1 of 1 | 4 | 10 | 70 KB |
 | [V08](volumes/V08-interaction.md) | C08 Interaction | 1 of 1 | 4 | 4 | 31 KB |
@@ -1317,7 +1317,7 @@ Every primitive and term, once, with its single owner.
 <a id="code-map"></a>
 ## 8. Code and document map
 
-Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, `public/js/admin/*.js`, `public/js/*.js`, `public/js/seed/*.js`, `public/docs/*`, `scripts/*` and the single domain that owns it. A file that mixes concerns is split into parts, each with one owner. 426 files.
+Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, `public/js/admin/*.js`, `public/js/platform/*.js`, `public/js/*.js`, `public/js/seed/*.js`, `public/docs/*`, `scripts/*` and the single domain that owns it. A file that mixes concerns is split into parts, each with one owner. 434 files.
 
 ### C02 · Meaning
 
@@ -1443,6 +1443,9 @@ Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, 
 | `lib/db.js` | [Relationship](volumes/V05-structure.md#d-rel) | the links table and addLink |
 | `lib/kernel.js` | [Registry](volumes/V05-structure.md#d-reg) | kinds and typed attributes (K01, K06) |
 | `lib/kernel.js` | [Relationship](volumes/V05-structure.md#d-rel) | hierarchies and placements (K03) |
+| `lib/studio.js` | [Registry](volumes/V05-structure.md#d-reg) | Data Studio: type graph, definition comparison, dataset queries, checked imports, record timelines |
+| `public/js/platform/studio.js` | [Registry](volumes/V05-structure.md#d-reg) | Data Studio screens |
+| `public/js/platform/registry-browser.js` | [Registry](volumes/V05-structure.md#d-reg) | platform registry screens: vocabularies, capability atoms, presets, kernel browsers |
 | `lib/store-attributes.js` | [Registry](volumes/V05-structure.md#d-reg) | a store's attribute definitions as a read model of the platform master; the platform's attribute registry |
 | `lib/platform-master.js` | [Registry](volumes/V05-structure.md#d-reg) | attribute definitions, attribute sets and vocabularies |
 | `lib/platform-master.js` | [Relationship](volumes/V05-structure.md#d-rel) | relationships between items |
@@ -1724,6 +1727,11 @@ Every file under `server.js`, `lib/*.js`, `lib/seed/*.json`, `lib/routes/*.js`, 
 | `scripts/monitor-replica-lag.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
 | `scripts/setup-logical-replication.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
 | `scripts/setup-pitr.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
+| `scripts/auto-failover.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
+| `scripts/chaos-drill.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
+| `scripts/keyring-backup.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
+| `scripts/pitr-restore.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
+| `scripts/verify-backup.js` | [Operations](volumes/V11.1-platform.md#d-ops) |  |
 
 ### C12 · Business
 

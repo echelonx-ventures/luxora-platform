@@ -23,6 +23,7 @@ The foundation every domain is built on: kinds, entities, identifiers, hierarchi
 | `lib/meta.js` | Universal Commerce Meta Model registries. Everything here is DATA. Tenants may override/extend via DB (custom registries). |
 | `lib/parity-registries.js` | Universal Commerce registries. Every status, kind, type, tier and category the commerce entities reference is a row in meta_lists, editable at runtime from Data Studio. Nothing is an enum in code: add a quick-commerce store kind, a fintech payout status, a B2B document type or a buyer-claim state here (or in the console) and every dropdown, every validation option and every state machine that reads the registry follows on the next request. This is the platform's Knowledge-Once rule applied to the commerce capability set. No vendor name appears in any list — these are the platform's own vocabularies. |
 | `lib/registry.js` | runtime registry: geo (countries/currencies), tax modes, provider catalog, availability relationships and list registries. All stored in DB tables (seeded once from providers.js/meta.js constants) and editable at runtime via the entity engine. |
+| `lib/studio.js` | Data Studio: what an operator may ask of the entity definitions and their records. How types refer to each other, how two stores' definitions differ, a query over any dataset, a checked import, and what a record said at any time. It reads the one entity engine (lib/entity.js) and the kernel's record of belief (lib/kernel.js); it declares no type itself. |
 | `lib/uid.js` | Universal Unique IDs: every row in every table gets a UUIDv4 at insert time via SQLite triggers (covers seeds, API, entity engine, manual SQL). |
 | `lib/routes/kernel.js` | kernel domain routes (moved from lib/api.js; _registry/business-domains.json). Each handler answers one route of the kernel domain. What it needs from the shared HTTP kit (lib/api.js) is passed in as `kit`. |
 
@@ -435,20 +436,50 @@ Every call is JSON over HTTPS; store calls carry the store (`?store=`) and the s
 | `POST /api/platform/registries/:name` | `apiPlatformRegistry` | — |
 | `POST /api/platform/registries/:name/recommend` | `apiPlatformRegistryRecommend` | AUTO-RECOMMEND: a skeleton entry inferred from the list's own live contents, so the authoring form is scaffolded from data instead of a hardcoded schema |
 | `DELETE /api/platform/registries/:name/:key` | `apiPlatformRegistryEntryDelete` | — |
+| `GET /api/platform/meta-lists` | `apiPlatformMetaLists` | ====================================================================== PLATFORM META LISTS BROWSER — 100+ platform vocabularies as data, never hardcoded Mirrors the registry authoring surface exactly, but operates on meta_lists table Auto-discovery: lists discovered from database, forms scaffolded from inferred shape Auto-recommend: entry fields inferred from live entries' own shape via /recommend ====================================================================== |
+| `GET /api/platform/meta-lists/:name` | `apiPlatformMetaList` | one vocabulary: its entries, and adding or changing one |
+| `POST /api/platform/meta-lists/:name` | `apiPlatformMetaList` | one vocabulary: its entries, and adding or changing one |
+| `POST /api/platform/meta-lists/:name/recommend` | `apiPlatformMetaListRecommend` | a new entry's fields, filled from the shape the live entries have |
+| `DELETE /api/platform/meta-lists/:name/:key` | `apiPlatformMetaListEntryDelete` | removes an entry from a vocabulary, unless something uses it |
+| `GET /api/platform/goip/fabrics` | `apiPlatformGoipFabrics` | the offer platform's fabrics, each with the registries it is made of |
+| `GET /api/platform/goip/registries/:name` | `apiPlatformGoipRegistry` | one registry of a fabric: its entries, and adding or changing one |
+| `POST /api/platform/goip/registries/:name` | `apiPlatformGoipRegistry` | one registry of a fabric: its entries, and adding or changing one |
+| `POST /api/platform/goip/registries/:name/recommend` | `apiPlatformGoipRegistryRecommend` | a new registry entry's fields, filled from the live entries |
+| `DELETE /api/platform/goip/registries/:name/:key` | `apiPlatformGoipRegistryEntryDelete` | removes an entry from a fabric's registry |
 | `GET /api/admin/entity-usage` | `apiAdminEntityUsage` | — |
 | `GET /api/platform/kinds` | `apiPlatformKinds` | — |
 | `POST /api/platform/kinds` | `apiPlatformKindSave` | — |
 | `DELETE /api/platform/kinds/:key` | `apiPlatformKindDelete` | — |
 | `GET /api/admin/entity-meta` | `apiEntityTags` | — |
 | `PUT /api/admin/entity-meta` | `apiEntityTagsSave` | — |
+| `GET /api/platform/studio/graph` | `apiStudioGraph` | how the types refer to each other, for one store or the platform |
+| `GET /api/platform/studio/diff` | `apiStudioDiff` | how the definitions of two stores (or the platform's) differ |
+| `GET /api/platform/studio/datasets` | `apiStudioDatasets` | — |
+| `GET /api/platform/studio/fields/:key` | `apiStudioFields` | one dataset's fields, each with the operators it answers to |
+| `POST /api/platform/studio/query/:key` | `apiStudioQuery` | runs a query: it reads, so a person with read access may |
+| `POST /api/platform/studio/queries` | `apiStudioQuerySave` | saves a query for everyone who works in the studio |
+| `DELETE /api/platform/studio/queries/:id` | `apiStudioQueryDelete` | removes a saved query |
+| `GET /api/platform/studio/timeline/:key/:id` | `apiStudioTimeline` | what a record said, and when |
+| `GET /api/platform/kernel/kinds` | `apiPlatformKernelKinds` | every kind, with what an editor may choose from |
+| `GET /api/platform/kernel/kinds/:kind` | `apiPlatformKernelKind` | one kind: what it is, and what it declares itself (an editor changes only that) |
+| `POST /api/platform/kernel/kinds/:kind` | `apiPlatformKernelKindSave` | declares a kind, or changes what one declares |
+| `DELETE /api/platform/kernel/kinds/:kind` | `apiPlatformKernelKindDelete` | withdraws a kind nothing uses |
+| `GET /api/platform/kernel/hierarchies` | `apiPlatformKernelHierarchies` | every hierarchy, with how many placements it holds |
+| `GET /api/platform/kernel/hierarchies/:hierarchy` | `apiPlatformKernelHierarchy` | one level of a hierarchy: its top, or what sits under a node |
+| `POST /api/platform/kernel/hierarchies/:hierarchy` | `apiPlatformKernelPlace` | places a node under another (or at the top). With `from`, it moves: the old placement ends and the new one starts together, or neither does |
+| `DELETE /api/platform/kernel/hierarchies/:hierarchy` | `apiPlatformKernelUnplace` | ends a node's placement |
+| `GET /api/platform/kernel/identifiers` | `apiPlatformKernelIdentifiers` | every identifier scheme, with the check rules one may name |
+| `POST /api/platform/kernel/identifiers/test` | `apiPlatformKernelIdentifierTest` | is a value a valid code of a scheme? |
+| `GET /api/platform/kernel/identifiers/:scheme` | `apiPlatformKernelIdentifier` | one identifier scheme |
+| `POST /api/platform/kernel/identifiers/:scheme` | `apiPlatformKernelIdentifierSave` | declares a scheme, or changes one: only the attributes its kind declares are written, and a blank clears one |
 
 ## Data flow
 
 ```mermaid
 flowchart LR
   U([Platform administrator / Developer]) --> UI[store console, platform console]
-  UI --> API[80 API routes]
-  API --> ENG[entity.js, events.js, global.js, kernel-context.js, kernel-lifecycle.js, kernel-shape.js, kernel.js, master-view.js, meta.js, parity-registries.js, registry.js, uid.js, kernel.js]
+  UI --> API[110 API routes]
+  API --> ENG[entity.js, events.js, global.js, kernel-context.js, kernel-lifecycle.js, kernel-shape.js, kernel.js, master-view.js, meta.js, parity-registries.js, registry.js, studio.js, uid.js, kernel.js]
   ENG --> DB[(meta_lists, links, context_types, entity_defs, entity_data, entity_ext, …)]
 
 ```
@@ -457,7 +488,7 @@ flowchart LR
 
 **Store console:** 🛠️ Data Studio
 
-**Platform console:** 🕸️ Knowledge Graph · 🧠 Ontology Registry · 🔗 Semantic Registry · 🗄️ Canonical Knowledge Registry · 🧬 Data Explorer · 🛠️ Data Studio · 📚 Platform Registries · 🧬 Universes · 🔢 Versioning · 🔀 Migration · 🗑️ Deprecation · 📊 Impact Analysis · 🩹 Self Healing · ⚙️ Self Optimization
+**Platform console:** 🕸️ Knowledge Graph · 🧠 Ontology Registry · 🔗 Semantic Registry · 🗄️ Canonical Knowledge Registry · 🧬 Data Explorer · 🛠️ Data Studio · 📚 Platform Registries · 📋 Meta Lists Browser · ⚛️ Capability Atoms · 🧬 Presets · 🧬 Universes · 🧫 GOIP Fabric Editors · 🔿 Kernel Kinds · 🌳 Kernel Hierarchies · 🔢 Kernel Identifiers · 🔢 Versioning · 🔀 Migration · 🗑️ Deprecation · 📊 Impact Analysis · 🩹 Self Healing · ⚙️ Self Optimization
 
 ## User flows
 

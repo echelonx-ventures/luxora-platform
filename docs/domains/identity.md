@@ -350,7 +350,7 @@ flowchart LR
 
 **Store console:** 🔐 SSO & Integrations
 
-**Platform console:** 🔐 Identity · Auth · 📋 Identity Templates · 👥 Persons · 🏢 Organizations · 🧭 Platform Setup · 👤 Users · 🔑 Permissions · 🧷 Credentials · 🔓 Authentication · 🛂 Authorization · 🤝 Trust · ✔️ Verification · 📄 KYC · 🏛️ KYB · 🕸️ Identity Graph · 🛡️ Platform Admins
+**Platform console:** 🔐 Identity · Auth · 📋 Identity Templates · 👥 Persons · 🏢 Organizations · 🧭 Platform Setup · 🤮 Tenant Provisioning Wizard · 👤 Users · 🔑 Permissions · 🧷 Credentials · 🔓 Authentication · 🛂 Authorization · 🤝 Trust · ✔️ Verification · 📄 KYC · 🏛️ KYB · 🕸️ Identity Graph · 🛡️ Platform Admins
 
 ## User flows
 

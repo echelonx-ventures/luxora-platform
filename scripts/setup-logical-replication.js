@@ -1,237 +1,148 @@
 #!/usr/bin/env node
-/**
- * ============================== LOGICAL REPLICATION SETUP ==============================
- * Sets up native PostgreSQL logical replication for read replicas.
- * Run on primary database to create publication and replication slots.
- * Run on replica to create subscription.
- */
+/* LUXORA Platform — native logical replication from the primary to a read replica.
 
-const { Pool } = require("pg");
+   The primary publishes every table; the replica subscribes through a slot of its own. Each command
+   is safe to run again. Settings come from the environment:
+     PRIMARY_DATABASE_URL (or DATABASE_URL), REPLICA_DATABASE_URL
+     REPLICA_USER (replicator), REPLICA_PASS   the role the replica signs in to the primary as
+     PRIMARY_HOST, PRIMARY_PORT                the primary as the replica reaches it (default: the
+                                               host and port of the primary's URL)
+     PG_PUBLICATION (luxora_pub), PG_REPLICATION_SLOT (luxora_slot), PG_SUBSCRIPTION (luxora_sub)
+
+   Logical replication carries rows, not table definitions: load the schema on the replica first
+   (pg_dump --schema-only … | psql …), and again after a change to it. */
+"use strict";
+const { PgPool, parseConn } = require("../lib/pg.js");
 const logger = require("../lib/logger.js");
 
-const PRIMARY_DSN = process.env.PRIMARY_DATABASE_URL || process.env.DATABASE_URL;
-const REPLICA_DSN = process.env.REPLICA_DATABASE_URL;
-const PUBLICATION_NAME = process.env.PG_PUBLICATION || "luxora_pub";
-const REPLICATION_SLOT = process.env.PG_REPLICATION_SLOT || "luxora_slot";
-const REPLICA_HOST = process.env.REPLICA_HOST || "replica";
-const REPLICA_PORT = process.env.REPLICA_PORT || 5432;
-const REPLICA_DB = process.env.REPLICA_DB || "luxora";
-const REPLICA_USER = process.env.REPLICA_USER || "replicator";
-const REPLICA_PASS = process.env.REPLICA_PASS;
+const E = process.env;
+const settings = () => ({
+  publication: E.PG_PUBLICATION || "luxora_pub", slot: E.PG_REPLICATION_SLOT || "luxora_slot", subscription: E.PG_SUBSCRIPTION || "luxora_sub",
+  user: E.REPLICA_USER || "replicator", password: E.REPLICA_PASS
+});
+const ident = s => '"' + String(s).replace(/"/g, '""') + '"';
+const literal = s => "'" + String(s).replace(/'/g, "''") + "'";
+/* a value inside a libpq connection string */
+const conninfo = s => "'" + String(s).replace(/[\\']/g, "\\$&") + "'";
+const first = async (pool, sql, params) => (await pool.query(sql, params)).rows[0];
+
+/* An UPDATE or DELETE on a published table fails on the primary unless the table says how its rows
+   are told apart. One without a primary key is given its unique, never-null index (the rowid the
+   migration adds), or failing that the whole row. The replica needs the same: without it, the
+   first such UPDATE stops everything it was receiving. */
+async function identifyRows(pool) {
+  const { rows } = await pool.query(`
+    SELECT c.oid::regclass::text AS tbl, (
+      SELECT i.relname FROM pg_index x JOIN pg_class i ON i.oid = x.indexrelid
+      WHERE x.indrelid = c.oid AND x.indisunique AND x.indisvalid AND x.indimmediate AND x.indpred IS NULL AND x.indexprs IS NULL
+        AND NOT EXISTS (SELECT 1 FROM unnest(x.indkey::int2[]) k JOIN pg_attribute a ON a.attrelid = c.oid AND a.attnum = k WHERE NOT a.attnotnull)
+      ORDER BY x.indnatts, i.relname LIMIT 1) AS idx
+    FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE c.relkind = 'r' AND c.relpersistence = 'p' AND c.relreplident = 'd' AND n.nspname NOT IN ('pg_catalog', 'information_schema') AND n.nspname NOT LIKE 'pg_toast%'
+      AND NOT EXISTS (SELECT 1 FROM pg_index p WHERE p.indrelid = c.oid AND p.indisprimary)`);
+  for (const r of rows) await pool.query(`ALTER TABLE ${r.tbl} REPLICA IDENTITY ${r.idx ? "USING INDEX " + ident(r.idx) : "FULL"}`);
+  return rows.length;
+}
 
 async function setupPrimary(pool) {
-  const client = await pool.connect();
-  try {
-    await client.query("BEGIN");
+  const s = settings();
+  if (!s.password) throw new Error("REPLICA_PASS is required: the password the replica signs in with");
+  const level = (await first(pool, "SHOW wal_level")).wal_level;
+  if (level !== "logical") throw new Error(`wal_level is ${level}; logical replication needs logical (node scripts/setup-pitr.js configure, then restart Postgres)`);
 
-    // Create publication for all tables (or specific ones)
-    // Using FOR ALL TABLES captures all current and future tables
-    await client.query(`
-      DO $$
-      BEGIN
-        IF NOT EXISTS (SELECT 1 FROM pg_publication WHERE pubname = $1) THEN
-          CREATE PUBLICATION ${PUBLICATION_NAME} FOR ALL TABLES;
-        END IF;
-      END $$;
-    `);
-    logger.info("Publication created", { publication: PUBLICATION_NAME });
-
-    // Create replication slot (physical slot for backup, logical for replication)
-    const slotResult = await client.query(
-      `SELECT pg_create_logical_replication_slot($1, 'pgoutput')`,
-      [REPLICATION_SLOT]
-    );
-    logger.info("Replication slot created", { slot: REPLICATION_SLOT, result: slotResult.rows });
-
-    // Grant replication role to replicator user
-    await client.query(`
-      DO $$
-      BEGIN
-        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = $1) THEN
-          CREATE ROLE $1 WITH REPLICATION LOGIN PASSWORD $2;
-        ELSE
-          ALTER ROLE $1 WITH REPLICATION LOGIN PASSWORD $2;
-        END IF;
-      END $$;
-    `, [REPLICA_USER, REPLICA_PASS]);
-    logger.info("Replicator role created/updated", { user: REPLICA_USER });
-
-    // Grant necessary permissions
-    await client.query(`GRANT SELECT ON ALL TABLES IN SCHEMA public TO ${REPLICA_USER};`);
-    await client.query(`GRANT USAGE ON SCHEMA public TO ${REPLICA_USER};`);
-    // For future tables
-    await client.query(`ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO ${REPLICA_USER};`);
-
-    await client.query("COMMIT");
-    logger.info("Primary setup complete");
-    return true;
-  } catch (e) {
-    await client.query("ROLLBACK");
-    logger.error("Primary setup failed", { error: e.message });
-    throw e;
-  } finally {
-    client.release();
-  }
+  /* sent as text, not as parameters: Postgres takes none in these commands. log_statement would
+     write the password to the server's log, so it is off for this one session */
+  const role = await first(pool, "SELECT 1 AS x FROM pg_roles WHERE rolname = $1", [s.user]);
+  await pool.transaction(async c => {
+    await c.query("SET LOCAL log_statement = 'none'");
+    await c.query(`${role ? "ALTER" : "CREATE"} ROLE ${ident(s.user)} WITH REPLICATION LOGIN PASSWORD ${literal(s.password)}`);
+    /* the replica's first copy of each table reads it as this role */
+    await c.query(`GRANT USAGE ON SCHEMA public TO ${ident(s.user)}`);
+    await c.query(`GRANT SELECT ON ALL TABLES IN SCHEMA public TO ${ident(s.user)}`);
+    await c.query(`ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO ${ident(s.user)}`);
+  });
+  const identified = await identifyRows(pool);
+  /* the publication comes before the slot: a slot reads the catalogue as it was when it was made */
+  if (!await first(pool, "SELECT 1 AS x FROM pg_publication WHERE pubname = $1", [s.publication])) await pool.query(`CREATE PUBLICATION ${ident(s.publication)} FOR ALL TABLES`);
+  if (!await first(pool, "SELECT 1 AS x FROM pg_replication_slots WHERE slot_name = $1", [s.slot])) await pool.query("SELECT pg_create_logical_replication_slot($1, 'pgoutput')", [s.slot]);
+  logger.info("primary ready: an unused slot keeps WAL on disk, so set up the replica now or remove-primary", { publication: s.publication, slot: s.slot, role: s.user, tablesGivenAnIdentity: identified });
 }
 
-async function setupReplica(pool) {
-  const client = await pool.connect();
-  try {
-    await client.query("BEGIN");
-
-    // Create subscription on replica
-    const connStr = `host=${REPLICA_HOST} port=${REPLICA_PORT} dbname=${REPLICA_DB} user=${REPLICA_USER} password=${REPLICA_PASS}`;
-
-    await client.query(`
-      DO $$
-      BEGIN
-        IF NOT EXISTS (SELECT 1 FROM pg_subscription WHERE subname = 'luxora_sub') THEN
-          CREATE SUBSCRIPTION luxora_sub
-          CONNECTION '${connStr}'
-          PUBLICATION ${PUBLICATION_NAME}
-          WITH (copy_data = true, create_slot = false, slot_name = '${REPLICATION_SLOT}', synchronous_commit = 'off');
-        END IF;
-      END $$;
-    `);
-    logger.info("Subscription created on replica");
-
-    await client.query("COMMIT");
-    logger.info("Replica setup complete");
-    return true;
-  } catch (e) {
-    await client.query("ROLLBACK");
-    logger.error("Replica setup failed", { error: e.message });
-    throw e;
-  } finally {
-    client.release();
-  }
+async function setupReplica(pool, primaryUrl) {
+  const s = settings(), p = parseConn(primaryUrl || "");
+  if (!primaryUrl || !p) throw new Error("PRIMARY_DATABASE_URL is required: the replica subscribes to it");
+  if (!s.password) throw new Error("REPLICA_PASS is required: the password the replica signs in with");
+  if (await first(pool, "SELECT 1 AS x FROM pg_subscription WHERE subname = $1", [s.subscription])) return logger.info("the replica is subscribed already", { subscription: s.subscription });
+  const { n } = await first(pool, "SELECT count(*) AS n FROM pg_tables WHERE schemaname = 'public'");
+  if (!n) throw new Error("the replica has no tables: load the schema first (pg_dump --schema-only of the primary, into the replica)");
+  await identifyRows(pool);
+  const mode = /[?&]sslmode=([^&]+)/i.exec(primaryUrl);
+  const parts = { host: E.PRIMARY_HOST || p.host, port: E.PRIMARY_PORT || p.port, dbname: p.database, user: s.user, password: s.password };
+  if (mode) parts.sslmode = decodeURIComponent(mode[1]);
+  const dsn = Object.entries(parts).map(([k, v]) => k + "=" + conninfo(v)).join(" ");
+  await pool.query(`CREATE SUBSCRIPTION ${ident(s.subscription)} CONNECTION ${literal(dsn)} PUBLICATION ${ident(s.publication)} WITH (copy_data = true, create_slot = false, slot_name = ${literal(s.slot)})`);
+  logger.info("replica subscribed; existing rows are being copied", { subscription: s.subscription });
 }
 
-async function verifyReplication(pool, isPrimary = true) {
-  const client = await pool.connect();
-  try {
-    if (isPrimary) {
-      // Check publication
-      const pub = await client.query(
-        `SELECT pubname, pubowner, puballtables FROM pg_publication WHERE pubname = $1`,
-        [PUBLICATION_NAME]
-      );
-      logger.info("Publication status", { publication: pub.rows[0] });
-
-      // Check replication slots
-      const slots = await client.query(
-        `SELECT slot_name, plugin, slot_type, active, confirmed_flush_lsn FROM pg_replication_slots WHERE slot_name = $1`,
-        [REPLICATION_SLOT]
-      );
-      logger.info("Replication slot status", { slot: slots.rows[0] });
-
-      // Check replication connections
-      const replicas = await client.query(`
-        SELECT pid, usename, application_name, client_addr, state, sent_lsn, write_lsn, flush_lsn, replay_lsn, sync_priority, sync_state
-        FROM pg_stat_replication
-      `);
-      logger.info("Active replicas", { count: replicas.rows.length, replicas: replicas.rows });
-    } else {
-      // Check subscription on replica
-      const sub = await client.query(`
-        SELECT subname, subowner, subenabled, subconninfo, subslotname, subsynccommit
-        FROM pg_subscription WHERE subname = 'luxora_sub'
-      `);
-      logger.info("Subscription status", { subscription: sub.rows[0] });
-
-      // Check subscription stats
-      const stats = await client.query(`
-        SELECT * FROM pg_stat_subscription WHERE subname = 'luxora_sub'
-      `);
-      logger.info("Subscription stats", { stats: stats.rows[0] });
-    }
-  } finally {
-    client.release();
-  }
+async function verifyPrimary(pool) {
+  const s = settings();
+  const out = {
+    publication: await first(pool, "SELECT pubname, puballtables FROM pg_publication WHERE pubname = $1", [s.publication]) || null,
+    slot: await first(pool, "SELECT slot_name, active, wal_status, pg_wal_lsn_diff(pg_current_wal_lsn(), confirmed_flush_lsn) AS behind_bytes FROM pg_replication_slots WHERE slot_name = $1", [s.slot]) || null
+  };
+  out.ok = !!(out.publication && out.slot && out.slot.active);
+  return out;
+}
+async function verifyReplica(pool) {
+  const s = settings();
+  /* never subconninfo: it holds the password */
+  const sub = await first(pool, "SELECT oid, subname, subenabled FROM pg_subscription WHERE subname = $1", [s.subscription]);
+  if (!sub) return { subscription: null, ok: false };
+  const t = await first(pool, "SELECT count(*) AS total, count(*) FILTER (WHERE srsubstate = 'r') AS ready FROM pg_subscription_rel WHERE srsubid = $1", [sub.oid]);
+  const w = await first(pool, "SELECT count(*) FILTER (WHERE pid IS NOT NULL) AS running FROM pg_stat_subscription WHERE subname = $1", [s.subscription]);
+  return { subscription: sub.subname, enabled: sub.subenabled, tables: t.total, tablesReady: t.ready, running: w.running > 0, ok: sub.subenabled && w.running > 0 && t.total > 0 && t.ready === t.total };
 }
 
-async function removeReplication(pool, isPrimary = true) {
-  const client = await pool.connect();
-  try {
-    if (isPrimary) {
-      await client.query(`DROP SUBSCRIPTION IF EXISTS luxora_sub;`);
-      await client.query(`SELECT pg_drop_replication_slot('${REPLICATION_SLOT}');`);
-      await client.query(`DROP PUBLICATION IF EXISTS ${PUBLICATION_NAME};`);
-      logger.info("Replication removed from primary");
-    } else {
-      await client.query(`DROP SUBSCRIPTION IF EXISTS luxora_sub;`);
-      logger.info("Subscription removed from replica");
-    }
-  } finally {
-    client.release();
-  }
+async function removePrimary(pool) {
+  const s = settings();
+  await pool.query("SELECT pg_drop_replication_slot(slot_name) FROM pg_replication_slots WHERE slot_name = $1", [s.slot]);
+  await pool.query(`DROP PUBLICATION IF EXISTS ${ident(s.publication)}`);
+  logger.info("publication and slot removed", { publication: s.publication, slot: s.slot });
+}
+async function removeReplica(pool) {
+  const s = settings();
+  await pool.query(`DROP SUBSCRIPTION IF EXISTS ${ident(s.subscription)}`); /* and its slot on the primary */
+  logger.info("subscription removed", { subscription: s.subscription });
 }
 
-async function main() {
-  const args = process.argv.slice(2);
-  const command = args[0] || "setup-primary";
+const USAGE = `Usage: node scripts/setup-logical-replication.js <command>
+  setup-primary    role, publication and slot on the primary
+  setup-replica    subscribe the replica (its schema must be loaded)
+  setup-all        both
+  verify-primary   publication and slot; exits 1 unless a replica is connected
+  verify-replica   subscription; exits 1 unless every table is copied and streaming
+  remove-replica   drop the subscription and its slot (run before remove-primary)
+  remove-primary   drop the publication and the slot`;
 
-  const primaryPool = new Pool({ connectionString: PRIMARY_DSN, max: 5 });
-  const replicaPool = REPLICA_DSN ? new Pool({ connectionString: REPLICA_DSN, max: 5 }) : null;
-
+async function main(command) {
+  const primaryUrl = E.PRIMARY_DATABASE_URL || E.DATABASE_URL, replicaUrl = E.REPLICA_DATABASE_URL, pools = [];
+  const open = (url, name) => { if (!url) throw new Error(name + " is not set"); const p = new PgPool({ connectionString: url, min: 0, max: 2, connectionTimeoutMs: 10000, queryTimeoutMs: 120000 }); pools.push(p); return p; };
+  const primary = () => open(primaryUrl, "PRIMARY_DATABASE_URL"), replica = () => open(replicaUrl, "REPLICA_DATABASE_URL");
+  const report = v => { console.log(JSON.stringify(v, null, 2)); return v.ok ? 0 : 1; };
   try {
     switch (command) {
-      case "setup-primary":
-        await setupPrimary(primaryPool);
-        await verifyReplication(primaryPool, true);
-        break;
-      case "setup-replica":
-        if (!replicaPool) throw new Error("REPLICA_DATABASE_URL not set");
-        await setupReplica(replicaPool);
-        await verifyReplication(replicaPool, false);
-        break;
-      case "verify-primary":
-        await verifyReplication(primaryPool, true);
-        break;
-      case "verify-replica":
-        if (!replicaPool) throw new Error("REPLICA_DATABASE_URL not set");
-        await verifyReplication(replicaPool, false);
-        break;
-      case "remove-primary":
-        await removeReplication(primaryPool, true);
-        break;
-      case "remove-replica":
-        if (!replicaPool) throw new Error("REPLICA_DATABASE_URL not set");
-        await removeReplication(replicaPool, false);
-        break;
-      case "setup-all":
-        await setupPrimary(primaryPool);
-        if (replicaPool) {
-          await setupReplica(replicaPool);
-        }
-        await verifyReplication(primaryPool, true);
-        if (replicaPool) {
-          await verifyReplication(replicaPool, false);
-        }
-        break;
-      default:
-        console.log("Usage: node setup-logical-replication.js <command>");
-        console.log("Commands:");
-        console.log("  setup-primary   - Create publication and replication slot on primary");
-        console.log("  setup-replica   - Create subscription on replica");
-        console.log("  setup-all       - Setup both primary and replica");
-        console.log("  verify-primary  - Check publication and slot status");
-        console.log("  verify-replica  - Check subscription status");
-        console.log("  remove-primary  - Remove publication and slot");
-        console.log("  remove-replica  - Remove subscription");
-        process.exit(1);
+      case "setup-primary": await setupPrimary(primary()); return 0;
+      case "setup-replica": await setupReplica(replica(), primaryUrl); return 0;
+      case "setup-all": { const r = replica(); await setupPrimary(primary()); await setupReplica(r, primaryUrl); return 0; }
+      case "verify-primary": return report(await verifyPrimary(primary()));
+      case "verify-replica": return report(await verifyReplica(replica()));
+      case "remove-replica": await removeReplica(replica()); return 0;
+      case "remove-primary": await removePrimary(primary()); return 0;
+      default: console.log(USAGE); return 2;
     }
-  } finally {
-    await primaryPool.end();
-    if (replicaPool) await replicaPool.end();
-  }
+  } finally { await Promise.all(pools.map(p => p.end())); }
 }
 
-if (require.main === module) {
-  main().catch(e => {
-    logger.error("Script failed", { error: e.message, stack: e.stack });
-    process.exit(1);
-  });
-}
+if (require.main === module) main(process.argv[2]).then(c => { process.exitCode = c; }, e => { logger.error("replication " + process.argv[2] + " failed", { error: e.message }); process.exitCode = 1; });
 
-module.exports = { setupPrimary, setupReplica, verifyReplication, removeReplication };
+module.exports = { setupPrimary, setupReplica, verifyPrimary, verifyReplica, removePrimary, removeReplica };

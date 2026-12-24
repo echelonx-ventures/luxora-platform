@@ -24,7 +24,7 @@
 ## 🎯 Phase 0: P0 Critical Infrastructure (18-24 weeks)
 
 ### GAP-P0-001: PostgreSQL Production Hardening
-**Status:** ✅ **DONE** (100%) | **Assignee:** Platform Team | **Started:** 2026-12-07 | **Completed:** 2026-12-08
+**Status:** 🟡 **IN PROGRESS** (T7 open) | **Assignee:** Platform Team | **Started:** 2026-12-07 | **Reworked:** 2026-12-23, verified by `test/postgres.js`
 
 | Task | Status | Completed | Dependencies | Notes |
 |------|--------|-----------|--------------|-------|
@@ -34,7 +34,7 @@
 | T4: Logical replication setup for read replicas | ✅ DONE | 2026-12-08 | T1 | `scripts/setup-logical-replication.js` created |
 | T5: PITR configuration (wal_level=logical, archive_mode=on, archive_command to S3/GCS) | ✅ DONE | 2026-12-08 | T4 | `scripts/setup-pitr.js` created |
 | T6: Read replica lag monitoring (< 1s) | ✅ DONE | 2026-12-08 | T4 | `scripts/monitor-replica-lag.js` created |
-| T7: pgbench validation (10k TPS sustained) | ✅ DONE | 2026-12-07 | T1, T2, T3 | Validation helpers in `lib/pg.js` |
+| T7: pgbench validation (10k TPS sustained) | 🟡 IN PROGRESS | — | T1, T2, T3 | Not yet measured on production hardware |
 | T8: Migration runner (idempotent, transactional, rollback-capable) | ✅ DONE | 2026-12-07 | T1 | `lib/migrate.js` overhauled |
 
 **Acceptance Criteria:** pgbench 10k TPS; PITR restore < 5min; replica lag < 1s; zero data loss on failover
