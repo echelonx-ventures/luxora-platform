@@ -300,6 +300,36 @@ def _restore_derived_views():
                 path.write_bytes(snapshot)
 
 
+def test_a_register_whose_events_carry_the_generation_stamp_is_not_drift(tmp_path: Path) -> None:
+    """An event minted in the generation's own second repeats the stamp in the table.
+
+    Only that value may be ignored: a moved event time or a changed row is still drift.
+    """
+    sys.path.insert(0, str(REPO / "00-BOOK" / "tools"))
+    try:
+        import ukb  # noqa: PLC0415 - the tool lives outside the package tree
+    finally:
+        sys.path.pop(0)
+
+    def register(stamp: str, older: str = "2026-09-24T11:49:18+00:00", kind: str = "Modified"):
+        return [
+            f"**Generated:** {stamp}",
+            f"| 2 | {stamp} | {kind} |",
+            f"| 1 | {older} | Created |",
+        ]
+
+    first, second = "2026-12-07T07:00:17+00:00", "2026-12-24T04:55:57+00:00"
+    path = tmp_path / "register.md"
+    ukb._write(str(path), register(first))
+    ukb._write(str(path), register(second))
+    assert first in path.read_text(encoding="utf-8"), "a rebuild moved only the stamp"
+
+    ukb._write(str(path), register(second, older="2026-09-25T00:00:00+00:00"))
+    assert "2026-09-25T00:00:00+00:00" in path.read_text(encoding="utf-8")
+    ukb._write(str(path), register(second, kind="Retired"))
+    assert "Retired" in path.read_text(encoding="utf-8")
+
+
 def test_ukb_build_declares_the_mint_flag() -> None:
     """The separation must be discoverable, not implicit."""
     helptext = subprocess.run(  # noqa: S603
