@@ -284,6 +284,44 @@ def test_every_acknowledgement_states_a_reason() -> None:
         assert len(reason.split()) >= 25, f"{programme}: acknowledgement is not a reason"
 
 
+# --- ACEE-000001: the gate is shown refusing, not merely named ---
+
+
+@pytest.fixture
+def acee(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    """The ACEE engine reading a scratch copy of its declaration and writing no register."""
+    module = load_governance_engine("ACEE-000001", "acee_engine.py")
+    scratch = tmp_path / "acee-declaration.json"
+    scratch.write_text(module.DECLARATION.read_text(encoding="utf-8"), encoding="utf-8")
+    monkeypatch.setattr(module, "DECLARATION", scratch)
+    monkeypatch.setattr(module, "write_registers", lambda model: [])
+    return module
+
+
+def test_acee_gate_closes_on_a_blocking_criterion_it_cannot_meet(acee, capsys) -> None:
+    acee.main(["--gate"])
+    assert "BLOCKING ACEE-V-01" not in capsys.readouterr().err
+
+    document = json.loads(acee.DECLARATION.read_text(encoding="utf-8"))
+    criterion = next(v for v in document["validations"] if v["id"] == "ACEE-V-01")
+    assert criterion["blocking"] and criterion["comparator"] == ">="
+    criterion["expect"] = 10**9
+    acee.DECLARATION.write_text(json.dumps(document), encoding="utf-8")
+
+    assert acee.main(["--gate"]) == 1
+    assert "BLOCKING ACEE-V-01" in capsys.readouterr().err
+
+
+def test_acee_asserts_no_verdict_from_a_declaration_it_cannot_read(acee) -> None:
+    acee.DECLARATION.write_text("{}", encoding="utf-8")
+    with pytest.raises(acee.FailClosed, match="missing required sections"):
+        acee.load_declaration()
+    assert acee.main(["--gate"]) == 2
+
+    acee.DECLARATION.unlink()
+    assert acee.main(["--gate"]) == 2
+
+
 # --- UCOS-RFP-001: the budget a closure criterion turns on is declared, not hardcoded ---
 #
 # THE DEFECT THIS CLOSES, STATED AS THE MEASUREMENT THAT FOUND IT. RFP run 35001284335
