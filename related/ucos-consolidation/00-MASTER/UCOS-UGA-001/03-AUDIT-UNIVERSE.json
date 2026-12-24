@@ -5,7 +5,7 @@
   "determinism": "No wall clock. Timestamps are ledger first_seen values.",
   "epoch": "3 — Audit Universe",
   "evidence_class": "AUDIT",
-  "count": 6588,
+  "count": 6623,
   "events": [
     {
       "event_id": "UGA-AUD-618cd5b83d62",
@@ -62041,7 +62041,7 @@
       "after_state": "UCOS-DATAOBJ-000150",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
-      "status": "ACTIVE"
+      "status": "RETIRED"
     },
     {
       "event_id": "UGA-AUD-f5532525f443",
@@ -62054,7 +62054,7 @@
       "after_state": "UCOS-DATAOBJ-000151",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
-      "status": "ACTIVE"
+      "status": "RETIRED"
     },
     {
       "event_id": "UGA-AUD-2eb789ba6377",
@@ -62067,7 +62067,7 @@
       "after_state": "UCOS-DATAOBJ-000152",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
-      "status": "ACTIVE"
+      "status": "RETIRED"
     },
     {
       "event_id": "UGA-AUD-e5faf1f42706",
@@ -62080,7 +62080,7 @@
       "after_state": "UCOS-DATAOBJ-000153",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
-      "status": "ACTIVE"
+      "status": "RETIRED"
     },
     {
       "event_id": "UGA-AUD-d1246ba38926",
@@ -62093,7 +62093,7 @@
       "after_state": "UCOS-DATAOBJ-000154",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
-      "status": "ACTIVE"
+      "status": "RETIRED"
     },
     {
       "event_id": "UGA-AUD-0eba8a8af616",
@@ -62106,7 +62106,7 @@
       "after_state": "UCOS-DATAOBJ-000155",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
-      "status": "ACTIVE"
+      "status": "RETIRED"
     },
     {
       "event_id": "UGA-AUD-a4c0cdfa3e3f",
@@ -62119,7 +62119,7 @@
       "after_state": "UCOS-DATAOBJ-000156",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
-      "status": "ACTIVE"
+      "status": "RETIRED"
     },
     {
       "event_id": "UGA-AUD-d9873f569b6c",
@@ -62132,7 +62132,7 @@
       "after_state": "UCOS-DATAOBJ-000157",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
-      "status": "ACTIVE"
+      "status": "RETIRED"
     },
     {
       "event_id": "UGA-AUD-2e1e56257686",
@@ -62145,7 +62145,7 @@
       "after_state": "UCOS-DATAOBJ-000158",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
-      "status": "ACTIVE"
+      "status": "RETIRED"
     },
     {
       "event_id": "UGA-AUD-2cf2cdacded6",
@@ -62158,7 +62158,7 @@
       "after_state": "UCOS-DATAOBJ-000159",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
-      "status": "ACTIVE"
+      "status": "RETIRED"
     },
     {
       "event_id": "UGA-AUD-6f90118698c9",
@@ -62171,7 +62171,7 @@
       "after_state": "UCOS-DATAOBJ-000160",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
-      "status": "ACTIVE"
+      "status": "RETIRED"
     },
     {
       "event_id": "UGA-AUD-352d22abe289",
@@ -62278,6 +62278,19 @@
       "status": "ACTIVE"
     },
     {
+      "event_id": "UGA-AUD-b5d91a3214db",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-CONFIG-000089",
+      "object_path": "luxora:.github/workflows/canary.yml",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-CONFIG-000089",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
       "event_id": "UGA-AUD-60c29be1748e",
       "timestamp": "commit:76c061e26959",
       "actor": "UCOS-UGA-001",
@@ -62286,6 +62299,32 @@
       "object_path": "luxora:.github/workflows/ci.yml",
       "before_state": "ANONYMOUS",
       "after_state": "UCOS-CONFIG-000043",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-46f8e532bbb0",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-CONFIG-000090",
+      "object_path": "luxora:.github/workflows/rollback.yml",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-CONFIG-000090",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-d34f75171163",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-CONFIG-000091",
+      "object_path": "luxora:.github/workflows/staging.yml",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-CONFIG-000091",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
       "status": "ACTIVE"
@@ -62808,7 +62847,7 @@
       "after_state": "UCOS-EXDOC-003171",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
-      "status": "ACTIVE"
+      "status": "RETIRED"
     },
     {
       "event_id": "UGA-AUD-bf47286a3530",
@@ -62821,7 +62860,7 @@
       "after_state": "UCOS-EXDOC-003172",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
-      "status": "ACTIVE"
+      "status": "RETIRED"
     },
     {
       "event_id": "UGA-AUD-70279d463ed0",
@@ -62915,6 +62954,32 @@
       "status": "ACTIVE"
     },
     {
+      "event_id": "UGA-AUD-e4066b6670c7",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-EXDOC-003352",
+      "object_path": "luxora:DELIVERABLES_GAPS_REPORT.md",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-EXDOC-003352",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-eb9b9a9bfff4",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-DATAOBJ-000262",
+      "object_path": "luxora:DELIVERABLES_TRACKER.json",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-DATAOBJ-000262",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
       "event_id": "UGA-AUD-c153fe1dac0e",
       "timestamp": "commit:76c061e26959",
       "actor": "UCOS-UGA-001",
@@ -62980,6 +63045,45 @@
       "status": "ACTIVE"
     },
     {
+      "event_id": "UGA-AUD-85f95c8387cc",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-EXDOC-003353",
+      "object_path": "luxora:IMPLEMENTATION_PLAN.md",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-EXDOC-003353",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-b933625a1e6a",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-DATAOBJ-000263",
+      "object_path": "luxora:IMPLEMENTATION_TRACKER.json",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-DATAOBJ-000263",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-3adb83f6d747",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-EXDOC-003354",
+      "object_path": "luxora:LAUNCH_CHECKLIST.md",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-EXDOC-003354",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
       "event_id": "UGA-AUD-e6f9f393b041",
       "timestamp": "commit:76c061e26959",
       "actor": "UCOS-UGA-001",
@@ -62988,6 +63092,32 @@
       "object_path": "luxora:PLATFORM_TYPES.md",
       "before_state": "ANONYMOUS",
       "after_state": "UCOS-EXDOC-003183",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-f1a16b51e50e",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-EXDOC-003355",
+      "object_path": "luxora:PRODUCTION_READINESS_PLAN.md",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-EXDOC-003355",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-10f2fa70abec",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-EXDOC-003356",
+      "object_path": "luxora:PROJECT_TASK_LIST.md",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-EXDOC-003356",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
       "status": "ACTIVE"
@@ -63770,7 +63900,7 @@
       "after_state": "UCOS-EXDOC-003216",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
-      "status": "ACTIVE"
+      "status": "RETIRED"
     },
     {
       "event_id": "UGA-AUD-2e0fafd86a9b",
@@ -65328,6 +65458,71 @@
       "object_path": "luxora:docs/source/wallet.md",
       "before_state": "ANONYMOUS",
       "after_state": "UCOS-EXDOC-003335",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-a3ca78e94b37",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-DATAOBJ-000264",
+      "object_path": "luxora:k8s/grafana-dashboards/authz-dashboard.json",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-DATAOBJ-000264",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-a9aaa8a9fc21",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-DATAOBJ-000265",
+      "object_path": "luxora:k8s/grafana-dashboards/entity-dashboard.json",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-DATAOBJ-000265",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-f292f200ad08",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-DATAOBJ-000266",
+      "object_path": "luxora:k8s/grafana-dashboards/goip-dashboard.json",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-DATAOBJ-000266",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-aeb611af380d",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-DATAOBJ-000267",
+      "object_path": "luxora:k8s/grafana-dashboards/wallet-dashboard.json",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-DATAOBJ-000267",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-601bb17ddad4",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-CONFIG-000092",
+      "object_path": "luxora:k8s/prometheus-rules.yaml",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-CONFIG-000092",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
       "status": "ACTIVE"
@@ -69389,6 +69584,19 @@
       "status": "ACTIVE"
     },
     {
+      "event_id": "UGA-AUD-6f3d2ebecd2d",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-ENGINE-001804",
+      "object_path": "luxora:lib/studio.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-ENGINE-001804",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
       "event_id": "UGA-AUD-2dc9c4b34e6c",
       "timestamp": "commit:76c061e26959",
       "actor": "UCOS-UGA-001",
@@ -69423,6 +69631,19 @@
       "object_path": "luxora:lib/tax.js",
       "before_state": "ANONYMOUS",
       "after_state": "UCOS-ENGINE-001640",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-ebd0c38296dc",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-ENGINE-001805",
+      "object_path": "luxora:lib/telemetry.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-ENGINE-001805",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
       "status": "ACTIVE"
@@ -70208,6 +70429,19 @@
       "status": "ACTIVE"
     },
     {
+      "event_id": "UGA-AUD-ab465ca4ce2c",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-ENGINE-001806",
+      "object_path": "luxora:public/js/admin/capabilities.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-ENGINE-001806",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
       "event_id": "UGA-AUD-368bfde1b603",
       "timestamp": "commit:76c061e26959",
       "actor": "UCOS-UGA-001",
@@ -70923,6 +71157,32 @@
       "status": "ACTIVE"
     },
     {
+      "event_id": "UGA-AUD-d2bc49da92d1",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-ENGINE-001807",
+      "object_path": "luxora:public/js/platform/registry-browser.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-ENGINE-001807",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-ddbf8331615c",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-ENGINE-001808",
+      "object_path": "luxora:public/js/platform/studio.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-ENGINE-001808",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
       "event_id": "UGA-AUD-af8b63289a1a",
       "timestamp": "commit:76c061e26959",
       "actor": "UCOS-UGA-001",
@@ -71235,6 +71495,19 @@
       "status": "ACTIVE"
     },
     {
+      "event_id": "UGA-AUD-ad296a60fd77",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-EXDOC-003357",
+      "object_path": "luxora:runbooks/dr-procedures.md",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-EXDOC-003357",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
       "event_id": "UGA-AUD-1b5c881dc457",
       "timestamp": "commit:76c061e26959",
       "actor": "UCOS-UGA-001",
@@ -71274,6 +71547,32 @@
       "status": "ACTIVE"
     },
     {
+      "event_id": "UGA-AUD-047954b0f941",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-ENGINE-001809",
+      "object_path": "luxora:scripts/auto-failover.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-ENGINE-001809",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-724cdd769e6e",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-ENGINE-001810",
+      "object_path": "luxora:scripts/auto-rollback.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-ENGINE-001810",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
       "event_id": "UGA-AUD-b54104b8d129",
       "timestamp": "commit:76c061e26959",
       "actor": "UCOS-UGA-001",
@@ -71308,6 +71607,32 @@
       "object_path": "luxora:scripts/browser-check.js",
       "before_state": "ANONYMOUS",
       "after_state": "UCOS-ENGINE-001781",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-f5d71b93edaf",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-ENGINE-001811",
+      "object_path": "luxora:scripts/canary-validate.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-ENGINE-001811",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-7af4cf143c4f",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-ENGINE-001812",
+      "object_path": "luxora:scripts/chaos-drill.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-ENGINE-001812",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
       "status": "ACTIVE"
@@ -71404,6 +71729,45 @@
       "status": "ACTIVE"
     },
     {
+      "event_id": "UGA-AUD-f437332fadd2",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-ENGINE-001813",
+      "object_path": "luxora:scripts/image-check.sh",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-ENGINE-001813",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-d939125e8b89",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-ENGINE-001814",
+      "object_path": "luxora:scripts/keyring-backup.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-ENGINE-001814",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-a9f0aac967a1",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-ENGINE-001815",
+      "object_path": "luxora:scripts/monitor-replica-lag.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-ENGINE-001815",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
       "event_id": "UGA-AUD-9c05d4e5e8be",
       "timestamp": "commit:76c061e26959",
       "actor": "UCOS-UGA-001",
@@ -71438,6 +71802,19 @@
       "object_path": "luxora:scripts/pg-check.js",
       "before_state": "ANONYMOUS",
       "after_state": "UCOS-ENGINE-001791",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-71305e3f84a9",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-ENGINE-001816",
+      "object_path": "luxora:scripts/pitr-restore.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-ENGINE-001816",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
       "status": "ACTIVE"
@@ -71508,6 +71885,32 @@
       "status": "ACTIVE"
     },
     {
+      "event_id": "UGA-AUD-22c4b0304e3d",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-ENGINE-001817",
+      "object_path": "luxora:scripts/setup-logical-replication.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-ENGINE-001817",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-aa9d983fd65b",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-ENGINE-001818",
+      "object_path": "luxora:scripts/setup-pitr.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-ENGINE-001818",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
       "event_id": "UGA-AUD-821e4b8304d0",
       "timestamp": "commit:76c061e26959",
       "actor": "UCOS-UGA-001",
@@ -71542,6 +71945,19 @@
       "object_path": "luxora:scripts/test-times.json",
       "before_state": "ANONYMOUS",
       "after_state": "UCOS-DATAOBJ-000261",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-ec7d650796cf",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-ENGINE-001819",
+      "object_path": "luxora:scripts/verify-backup.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-ENGINE-001819",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
       "status": "ACTIVE"
@@ -71596,7 +72012,7 @@
       "after_state": "UCOS-ENGINE-001802",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
-      "status": "ACTIVE"
+      "status": "RETIRED"
     },
     {
       "event_id": "UGA-AUD-9f166cb830ad",
@@ -72561,6 +72977,19 @@
       "status": "ACTIVE"
     },
     {
+      "event_id": "UGA-AUD-12487fec4358",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-TESTOBJ-001029",
+      "object_path": "luxora:test/postgres.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-TESTOBJ-001029",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
       "event_id": "UGA-AUD-31c5782d75b5",
       "timestamp": "commit:76c061e26959",
       "actor": "UCOS-UGA-001",
@@ -72660,6 +73089,19 @@
       "object_path": "luxora:test/registries.js",
       "before_state": "ANONYMOUS",
       "after_state": "UCOS-TESTOBJ-000988",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-2589c9e4f114",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-TESTOBJ-001030",
+      "object_path": "luxora:test/registry-console.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-TESTOBJ-001030",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
       "status": "ACTIVE"
@@ -72868,6 +73310,19 @@
       "object_path": "luxora:test/stores.js",
       "before_state": "ANONYMOUS",
       "after_state": "UCOS-TESTOBJ-001004",
+      "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
+      "validation_result": "ADMITTED",
+      "status": "ACTIVE"
+    },
+    {
+      "event_id": "UGA-AUD-e4ea8673e6a0",
+      "timestamp": "commit:add843489ca4",
+      "actor": "UCOS-UGA-001",
+      "action": "IDENTITY_MINTED",
+      "object_id": "UCOS-TESTOBJ-001031",
+      "object_path": "luxora:test/studio.js",
+      "before_state": "ANONYMOUS",
+      "after_state": "UCOS-TESTOBJ-001031",
       "evidence_reference": "00-MASTER/UCOS-UGA-001/01-EXECUTABLE-OBJECT-REGISTRY.json",
       "validation_result": "ADMITTED",
       "status": "ACTIVE"

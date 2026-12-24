@@ -12168,12 +12168,12 @@
     "W34CUN": 1,
     "STAGE0": 1,
     "DET": 6,
-    "CONFIG": 88,
-    "DATAOBJ": 261,
-    "EXDOC": 3351,
+    "CONFIG": 92,
+    "DATAOBJ": 267,
+    "EXDOC": 3357,
     "TOOLING": 57,
-    "ENGINE": 1803,
-    "TESTOBJ": 1028,
+    "ENGINE": 1819,
+    "TESTOBJ": 1031,
     "OBS": 7,
     "ASSESS": 2,
     "B01BIR": 1,
@@ -72849,6 +72849,216 @@
       "object_class": "EXCLUDED_DOCUMENT",
       "category": "EXDOC",
       "first_seen": "commit:76c061e26959"
+    },
+    "luxora:.github/workflows/canary.yml": {
+      "universal_id": "UCOS-CONFIG-000089",
+      "object_class": "CONFIGURATION_OBJECT",
+      "category": "CONFIG",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:.github/workflows/rollback.yml": {
+      "universal_id": "UCOS-CONFIG-000090",
+      "object_class": "CONFIGURATION_OBJECT",
+      "category": "CONFIG",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:.github/workflows/staging.yml": {
+      "universal_id": "UCOS-CONFIG-000091",
+      "object_class": "CONFIGURATION_OBJECT",
+      "category": "CONFIG",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:DELIVERABLES_GAPS_REPORT.md": {
+      "universal_id": "UCOS-EXDOC-003352",
+      "object_class": "EXCLUDED_DOCUMENT",
+      "category": "EXDOC",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:DELIVERABLES_TRACKER.json": {
+      "universal_id": "UCOS-DATAOBJ-000262",
+      "object_class": "DATA_OBJECT",
+      "category": "DATAOBJ",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:IMPLEMENTATION_PLAN.md": {
+      "universal_id": "UCOS-EXDOC-003353",
+      "object_class": "EXCLUDED_DOCUMENT",
+      "category": "EXDOC",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:IMPLEMENTATION_TRACKER.json": {
+      "universal_id": "UCOS-DATAOBJ-000263",
+      "object_class": "DATA_OBJECT",
+      "category": "DATAOBJ",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:LAUNCH_CHECKLIST.md": {
+      "universal_id": "UCOS-EXDOC-003354",
+      "object_class": "EXCLUDED_DOCUMENT",
+      "category": "EXDOC",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:PRODUCTION_READINESS_PLAN.md": {
+      "universal_id": "UCOS-EXDOC-003355",
+      "object_class": "EXCLUDED_DOCUMENT",
+      "category": "EXDOC",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:PROJECT_TASK_LIST.md": {
+      "universal_id": "UCOS-EXDOC-003356",
+      "object_class": "EXCLUDED_DOCUMENT",
+      "category": "EXDOC",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:k8s/grafana-dashboards/authz-dashboard.json": {
+      "universal_id": "UCOS-DATAOBJ-000264",
+      "object_class": "DATA_OBJECT",
+      "category": "DATAOBJ",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:k8s/grafana-dashboards/entity-dashboard.json": {
+      "universal_id": "UCOS-DATAOBJ-000265",
+      "object_class": "DATA_OBJECT",
+      "category": "DATAOBJ",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:k8s/grafana-dashboards/goip-dashboard.json": {
+      "universal_id": "UCOS-DATAOBJ-000266",
+      "object_class": "DATA_OBJECT",
+      "category": "DATAOBJ",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:k8s/grafana-dashboards/wallet-dashboard.json": {
+      "universal_id": "UCOS-DATAOBJ-000267",
+      "object_class": "DATA_OBJECT",
+      "category": "DATAOBJ",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:k8s/prometheus-rules.yaml": {
+      "universal_id": "UCOS-CONFIG-000092",
+      "object_class": "CONFIGURATION_OBJECT",
+      "category": "CONFIG",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:lib/studio.js": {
+      "universal_id": "UCOS-ENGINE-001804",
+      "object_class": "EXECUTABLE_OBJECT",
+      "category": "ENGINE",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:lib/telemetry.js": {
+      "universal_id": "UCOS-ENGINE-001805",
+      "object_class": "EXECUTABLE_OBJECT",
+      "category": "ENGINE",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:public/js/admin/capabilities.js": {
+      "universal_id": "UCOS-ENGINE-001806",
+      "object_class": "EXECUTABLE_OBJECT",
+      "category": "ENGINE",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:public/js/platform/registry-browser.js": {
+      "universal_id": "UCOS-ENGINE-001807",
+      "object_class": "EXECUTABLE_OBJECT",
+      "category": "ENGINE",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:public/js/platform/studio.js": {
+      "universal_id": "UCOS-ENGINE-001808",
+      "object_class": "EXECUTABLE_OBJECT",
+      "category": "ENGINE",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:runbooks/dr-procedures.md": {
+      "universal_id": "UCOS-EXDOC-003357",
+      "object_class": "EXCLUDED_DOCUMENT",
+      "category": "EXDOC",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:scripts/auto-failover.js": {
+      "universal_id": "UCOS-ENGINE-001809",
+      "object_class": "EXECUTABLE_OBJECT",
+      "category": "ENGINE",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:scripts/auto-rollback.js": {
+      "universal_id": "UCOS-ENGINE-001810",
+      "object_class": "EXECUTABLE_OBJECT",
+      "category": "ENGINE",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:scripts/canary-validate.js": {
+      "universal_id": "UCOS-ENGINE-001811",
+      "object_class": "EXECUTABLE_OBJECT",
+      "category": "ENGINE",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:scripts/chaos-drill.js": {
+      "universal_id": "UCOS-ENGINE-001812",
+      "object_class": "EXECUTABLE_OBJECT",
+      "category": "ENGINE",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:scripts/image-check.sh": {
+      "universal_id": "UCOS-ENGINE-001813",
+      "object_class": "EXECUTABLE_OBJECT",
+      "category": "ENGINE",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:scripts/keyring-backup.js": {
+      "universal_id": "UCOS-ENGINE-001814",
+      "object_class": "EXECUTABLE_OBJECT",
+      "category": "ENGINE",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:scripts/monitor-replica-lag.js": {
+      "universal_id": "UCOS-ENGINE-001815",
+      "object_class": "EXECUTABLE_OBJECT",
+      "category": "ENGINE",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:scripts/pitr-restore.js": {
+      "universal_id": "UCOS-ENGINE-001816",
+      "object_class": "EXECUTABLE_OBJECT",
+      "category": "ENGINE",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:scripts/setup-logical-replication.js": {
+      "universal_id": "UCOS-ENGINE-001817",
+      "object_class": "EXECUTABLE_OBJECT",
+      "category": "ENGINE",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:scripts/setup-pitr.js": {
+      "universal_id": "UCOS-ENGINE-001818",
+      "object_class": "EXECUTABLE_OBJECT",
+      "category": "ENGINE",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:scripts/verify-backup.js": {
+      "universal_id": "UCOS-ENGINE-001819",
+      "object_class": "EXECUTABLE_OBJECT",
+      "category": "ENGINE",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:test/postgres.js": {
+      "universal_id": "UCOS-TESTOBJ-001029",
+      "object_class": "TEST_OBJECT",
+      "category": "TESTOBJ",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:test/registry-console.js": {
+      "universal_id": "UCOS-TESTOBJ-001030",
+      "object_class": "TEST_OBJECT",
+      "category": "TESTOBJ",
+      "first_seen": "commit:add843489ca4"
+    },
+    "luxora:test/studio.js": {
+      "universal_id": "UCOS-TESTOBJ-001031",
+      "object_class": "TEST_OBJECT",
+      "category": "TESTOBJ",
+      "first_seen": "commit:add843489ca4"
     }
   },
   "by_observation": {
