@@ -306,16 +306,14 @@ const handler = async (req, res) => {
       res.__tenantId = session.tenant.id;
       if (!sec.checkTenant(session.tenant.id)) { res.writeHead(429, { "Content-Type": "application/json", "Retry-After": "5" }); return res.end(JSON.stringify({ error: "Rate limit exceeded for your store" })); }
 
-      // OpenTelemetry: Start request span
+      /* the span never carries the session id or the query string: either can sign someone in */
       const requestSpan = telemetry.startSpan("http.request", {
         "http.method": req.method,
         "http.route": url.pathname,
-        "http.target": url.pathname + url.search,
         "http.scheme": sec.httpsRequest(req) ? "https" : "http",
         "http.host": req.headers.host,
         "http.user_agent": req.headers["user-agent"],
-        "luxora.tenant_id": session.tenant.id,
-        "luxora.session_id": session.sid
+        "luxora.tenant_id": session.tenant.id
       }, { kind: 2 }); // SpanKind.SERVER = 2
       req.__otelSpan = requestSpan;
 

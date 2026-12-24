@@ -698,6 +698,22 @@
    "expires_at": null,
    "single_use": true,
    "$authorization": "Operator-authorized UGA allocation for the 881 anonymous objects in the luxora/ directory (e.g., .dockerignore, .env.example, .euron/commands/*, .euron/evidence/*) that have been tracked in the repository without Universal IDs. Approves the one manifest `uga_engine.py run --plan` measured over head 76c061e2: 881 permanent by_object identifiers, category_seq(CONFIG:40->88, DATAOBJ:149->261, ENGINE:1392->1803, EXDOC:3160->3351, TESTOBJ:909->1028). Scoped to by_object alone. Bound to manifest_digest, preimage_digest and head, so it authorizes this allocation and no other. Single-use."
+  },
+  {
+   "permit_id": "P-UCOS-UGA-LUXORA-002",
+   "actor": "UCOS-UGA-001 :: uga_engine.py run",
+   "manifest_digest": "d2dc65ebaa783db12a16125cacbaf4e2e0b751f922d3d932505e86460ec3f124",
+   "preimage_digest": "c8ee649e5da297db2b77706f05d5e5580747933f4202c2bec3c72af15e82188d",
+   "head": "add843489ca423ff7fa5b9774d639e2dc43b2ee0",
+   "scope": {
+    "maps": [
+     "by_object"
+    ],
+    "max_allocations": 35
+   },
+   "expires_at": null,
+   "single_use": true,
+   "$authorization": "Operator-authorized (approved by the repository owner, 24 December 2026) UGA allocation for the 35 tracked luxora files that have no Universal ID (27 already on main at f29f0a6f, 8 added by fix/production-readiness). Approves the one manifest `uga_engine.py run --plan` measured: 35 permanent by_object identifiers, category_seq(CONFIG:88->92, DATAOBJ:261->267, ENGINE:1803->1819, EXDOC:3351->3357, TESTOBJ:1028->1031). Scoped to by_object alone. Bound to manifest_digest, preimage_digest and head, so it authorizes this allocation and no other. Single-use."
   }
  ]
 }

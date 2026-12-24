@@ -614,10 +614,10 @@
                 }
               },
               {
-                "key": "capabilities",
+                "key": "capability-atoms",
                 "label": "\u269b\ufe0f Capability Atoms",
                 "shows": {
-                  "v": "capabilities"
+                  "v": "capability-atoms"
                 }
               },
               {

@@ -1,22 +1,17 @@
 name: Staging Deploy
 
+# Started by hand until the AWS account, its secrets and a schema upgrade step exist
+# (PRODUCTION_READINESS_PLAN.md, B7 and B8).
 on:
-  workflow_run:
-    workflows: ["CI"]
-    types:
-      - completed
-    branches: [main, develop]
+  workflow_dispatch:
 
 jobs:
   deploy-staging:
     name: Deploy to Staging
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     environment: staging
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.workflow_run.head_branch }}
 
       - uses: actions/setup-node@v4
         with:

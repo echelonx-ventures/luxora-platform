@@ -24,7 +24,7 @@
 ## 🎯 Phase 0: P0 Critical Infrastructure (18-24 weeks)
 
 ### GAP-P0-001: PostgreSQL Production Hardening
-**Status:** ✅ **DONE** (100%) | **Assignee:** Platform Team | **Started:** 2026-12-07 | **Completed:** 2026-12-08
+**Status:** 🟡 **IN PROGRESS** (T7 open) | **Assignee:** Platform Team | **Started:** 2026-12-07 | **Reworked:** 2026-12-23, verified by `test/postgres.js`
 
 | Task | Status | Completed | Dependencies | Notes |
 |------|--------|-----------|--------------|-------|
@@ -34,7 +34,7 @@
 | T4: Logical replication setup for read replicas | ✅ DONE | 2026-12-08 | T1 | `scripts/setup-logical-replication.js` created |
 | T5: PITR configuration (wal_level=logical, archive_mode=on, archive_command to S3/GCS) | ✅ DONE | 2026-12-08 | T4 | `scripts/setup-pitr.js` created |
 | T6: Read replica lag monitoring (< 1s) | ✅ DONE | 2026-12-08 | T4 | `scripts/monitor-replica-lag.js` created |
-| T7: pgbench validation (10k TPS sustained) | ✅ DONE | 2026-12-07 | T1, T2, T3 | Validation helpers in `lib/pg.js` |
+| T7: pgbench validation (10k TPS sustained) | 🟡 IN PROGRESS | — | T1, T2, T3 | Not yet measured on production hardware |
 | T8: Migration runner (idempotent, transactional, rollback-capable) | ✅ DONE | 2026-12-07 | T1 | `lib/migrate.js` overhauled |
 
 **Acceptance Criteria:** pgbench 10k TPS; PITR restore < 5min; replica lag < 1s; zero data loss on failover
@@ -46,15 +46,15 @@
 
 | Task | Status | Completed | Dependencies | Notes |
 |------|--------|-----------|--------------|-------|
-| T1: Session affinity — Redis-backed session store (ioredis cluster mode) | ✅ DONE | 2026-12-08 | — | `lib/horizontal.js:SessionStore` |
-| T2: Distributed cache invalidation — Redis pub/sub `cache:invalidate:{pattern}` | ✅ DONE | 2026-12-08 | T1 | `lib/horizontal.js:CacheInvalidator` |
-| T3: Queue partitioning — BullMQ with Redis Cluster, per tenant/domain | ✅ DONE | 2026-12-08 | T1 | `lib/horizontal.js:QueueManager` |
-| T4: Horizontal wallet sharding — Consistent hashing on holderKey → shard ID | ✅ DONE | 2026-12-08 | T1 | `lib/horizontal.js:WalletSharder` |
-| T5: Cross-shard transactions via saga pattern with compensation | ✅ DONE | 2026-12-08 | T4 | `lib/horizontal.js:SagaOrchestrator` |
-| T6: Zero-downtime deploy — Blue/green with health checks, connection draining | ✅ DONE | 2026-12-08 | T1 | `lib/horizontal.js:DeploymentManager` |
-| T7: Cluster membership — etcd/Consul service discovery, health endpoints | ✅ DONE | 2026-12-08 | — | `lib/horizontal.js:ClusterMembership` |
-| T8: Leader election — Single leader for keyring rotation, migrations, seed reconciliation | ✅ DONE | 2026-12-08 | T7 | `lib/horizontal.js:LeaderElection` |
-| T9: Config broadcast — Atomic updates via Redis pub/sub, all nodes reload < 1s | ✅ DONE | 2026-12-08 | T7 | `lib/horizontal.js:ConfigBroadcaster` |
+| T1: Session affinity — Redis-backed session store (ioredis cluster mode) | 🔴 REMOVED | 2026-12-08 | — | removed 2026-12-24, never loaded: `lib/horizontal.js:SessionStore` |
+| T2: Distributed cache invalidation — Redis pub/sub `cache:invalidate:{pattern}` | 🔴 REMOVED | 2026-12-08 | T1 | removed 2026-12-24, never loaded: `lib/horizontal.js:CacheInvalidator` |
+| T3: Queue partitioning — BullMQ with Redis Cluster, per tenant/domain | 🔴 REMOVED | 2026-12-08 | T1 | removed 2026-12-24, never loaded: `lib/horizontal.js:QueueManager` |
+| T4: Horizontal wallet sharding — Consistent hashing on holderKey → shard ID | 🔴 REMOVED | 2026-12-08 | T1 | removed 2026-12-24, never loaded: `lib/horizontal.js:WalletSharder` |
+| T5: Cross-shard transactions via saga pattern with compensation | 🔴 REMOVED | 2026-12-08 | T4 | removed 2026-12-24, never loaded: `lib/horizontal.js:SagaOrchestrator` |
+| T6: Zero-downtime deploy — Blue/green with health checks, connection draining | 🔴 REMOVED | 2026-12-08 | T1 | removed 2026-12-24, never loaded: `lib/horizontal.js:DeploymentManager` |
+| T7: Cluster membership — etcd/Consul service discovery, health endpoints | 🔴 REMOVED | 2026-12-08 | — | removed 2026-12-24, never loaded: `lib/horizontal.js:ClusterMembership` |
+| T8: Leader election — Single leader for keyring rotation, migrations, seed reconciliation | 🔴 REMOVED | 2026-12-08 | T7 | removed 2026-12-24, never loaded: `lib/horizontal.js:LeaderElection` |
+| T9: Config broadcast — Atomic updates via Redis pub/sub, all nodes reload < 1s | 🔴 REMOVED | 2026-12-08 | T7 | removed 2026-12-24, never loaded: `lib/horizontal.js:ConfigBroadcaster` |
 
 **Acceptance Criteria:** 10+ nodes scale linearly; wallet sharding by owner hash; zero-downtime deploy verified
 
@@ -72,7 +72,7 @@
 | T5: Log levels (trace/debug/info/warn/error/fatal with correlation IDs) | ✅ DONE | 2026-12-08 | T4 | `lib/logger.js` |
 | T6: PrometheusRule CRDs (latency p99>500ms, error rate>1%, CPU>80%, wallet drift) | ✅ DONE | 2026-12-08 | T1 | `k8s/prometheus-rules.yaml` |
 | T7: Grafana SLO dashboards per domain (GOIP, Wallet, AuthZ, Entity) | ✅ DONE | 2026-12-08 | T6 | `k8s/grafana-dashboards/*.json` |
-| T8: Distributed tracing UI (Jaeger/Tempo integration; search by tenant/operation/error) | ✅ DONE | 2026-12-08 | T3, T4 | `lib/tracing.js` |
+| T8: Distributed tracing UI (Jaeger/Tempo integration; search by tenant/operation/error) | 🔴 REMOVED | 2026-12-08 | T3, T4 | removed 2026-12-24, could not load: `lib/tracing.js` |
 
 **Acceptance Criteria:** Full OTel traces; Loki ingestion; PagerDuty alerts; SLO dashboards per domain
 

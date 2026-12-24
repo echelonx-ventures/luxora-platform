@@ -66,7 +66,7 @@ const seedT = T.read(), untranslated = Object.values(seedT.texts).filter(v => !v
 console.log("  · " + untranslated + " of " + Object.keys(seedT.texts).length + " console phrases are not translated yet");
 
 /* what the browser still defines for itself (constant tables) may only shrink, until it is nothing */
-const ALL = fs.readdirSync(JS).filter(f => f.endsWith(".js")).concat(fs.readdirSync(path.join(JS, "admin")).map(f => "admin/" + f));
+const ALL = fs.readdirSync(JS).filter(f => f.endsWith(".js")).concat(...["admin", "platform"].map(d => fs.readdirSync(path.join(JS, d)).map(f => d + "/" + f)));
 const tables = ALL.reduce((n, f) => n + (fs.readFileSync(path.join(JS, f), "utf8").match(/^const [A-Z_]{3,} = [\[{]/gm) || []).length, 0);
 ok(tables <= 20, "the browser defines no more constant tables than before (20 left to move)", tables);
 

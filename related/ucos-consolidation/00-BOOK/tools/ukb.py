@@ -63,8 +63,19 @@ CHANGE_LEDGER_PATH = os.path.join(DATA_DIR, C.CHANGE_LEDGER_FILE)
 # ---------------------------------------------------------------------------
 # helpers
 # ---------------------------------------------------------------------------
+_CLOCK: list[str] = []
+
+
 def _now() -> str:
-    return _dt.datetime.now(_dt.UTC).replace(microsecond=0).isoformat()
+    """The run's one generation stamp, read once.
+
+    A build is a single transaction. Reading the clock per call let an event and its
+    document's `generated_at` fall either side of a second, and the drift comparison
+    neutralizes only values EQUAL to the generation stamp, so that rebuild read as change.
+    """
+    if not _CLOCK:
+        _CLOCK.append(_dt.datetime.now(_dt.UTC).replace(microsecond=0).isoformat())
+    return _CLOCK[0]
 
 
 def _load_json(path, default):
@@ -1674,10 +1685,19 @@ def write_change_registry(cl, by_uid):
     _write(os.path.join(REG_DIR, "CHANGE-VERSION-LINEAGE-REGISTRY.md"), lines)
 
 
+_ISO_STAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+00:00")
+
+
 def _stamp_eq_text(path, text, markers=("**Generated:**", "*Generated ")):
     """True if `path` already holds text equal to `text` ignoring only lines that
-    begin with a volatile generation-stamp marker. Enables byte-stable no-op
-    regeneration of the auto-generated registries and portal (F-1 drift gate)."""
+    begin with a volatile generation-stamp marker, and any value equal to a generation
+    stamp carried on such a line. Enables byte-stable no-op regeneration of the
+    auto-generated registries and portal (F-1 drift gate).
+
+    The stamps are neutralized over the UNION of both documents, exactly as
+    `_stamp_eq_json` does and for the same reason (P0-BLOCKER-ERADICATION-001): a change
+    event minted in the generation's own second repeats that stamp in the timeline table,
+    so dropping only the marker line left every rebuild looking like real drift."""
     if not os.path.exists(path):
         return False
     try:
@@ -1685,10 +1705,17 @@ def _stamp_eq_text(path, text, markers=("**Generated:**", "*Generated ")):
             old = fh.read()
     except Exception:
         return False
+    def marked(ln):
+        return any(ln.lstrip().startswith(m) for m in markers)
+
+    stamps = {st for doc in (old, text) for ln in doc.splitlines() if marked(ln)
+              for st in _ISO_STAMP.findall(ln)}
+
     def strip(s):
-        return "\n".join(
-            ln for ln in s.splitlines()
-            if not any(ln.lstrip().startswith(m) for m in markers))
+        body = "\n".join(ln for ln in s.splitlines() if not marked(ln))
+        for st in stamps:
+            body = body.replace(st, "<STAMP>")
+        return body
     return strip(old) == strip(text)
 
 

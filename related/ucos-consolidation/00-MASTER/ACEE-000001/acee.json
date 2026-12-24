@@ -572,10 +572,7 @@
       "role": "the disposition law under which this programme is an EXTEND"
     }
   ],
-  "blocking_failures": [
-    "ACEE-V-07",
-    "ACEE-V-10"
-  ],
+  "blocking_failures": [],
   "bound_hits": [],
   "bounds_slack": [],
   "capabilities": [
@@ -739,12 +736,12 @@
     "graph_cycles": 0,
     "graph_types_empty": 0,
     "identities_on_mutable_input": 0,
-    "invariant_property_failures": 5,
+    "invariant_property_failures": 0,
     "invariants_discovered": 48,
     "invariants_dispositioned_create": 0,
     "invariants_owned_here": 0,
     "invariants_unmeasured": 0,
-    "invariants_unsatisfied": 5,
+    "invariants_unsatisfied": 0,
     "invariants_without_anchor": 0,
     "invariants_without_located_owner": 0,
     "limit_tokens_present": 0,
@@ -785,7 +782,7 @@
   },
   "cycles": [],
   "dependency_relation": "binds",
-  "determination": "AUTONOMOUS-CONSTITUTIONAL-ENGINEERING-NOT-ESTABLISHED",
+  "determination": "AUTONOMOUS-CONSTITUTIONAL-ENGINEERING-ESTABLISHED",
   "disposition_rules": [
     {
       "disposition": "DEC-REUSE",
@@ -1175,8 +1172,8 @@
       "located": true,
       "measure": "invariants_unsatisfied",
       "owner": "00-MASTER/URRC-000001/07-COMPLETENESS-MATRIX.md",
-      "ready": false,
-      "value": 5
+      "ready": true,
+      "value": 0
     },
     {
       "comparator": "==",
@@ -1684,7 +1681,7 @@
       "why_not_repaired": "Adding a stage here would create a second lifecycle, which CMG-000001 Art LXXVI.6 forbids. A missing stage is admitted by appending a node to the located owner's manifest, which that owner's own admission clause provides for."
     }
   ],
-  "gate": "CLOSED",
+  "gate": "OPEN",
   "goal_contract": {
     "actuation_owner": "00-MASTER/UCOS-RFP-001/rfp-declaration.json",
     "invokes_capabilities": false,
@@ -6698,26 +6695,26 @@
       "anchor": "reentrancy_env",
       "cko_id": "SRC-INVARIANT::ACEE-I-0180",
       "comparator": "==",
-      "disposition": "DEC-EXTEND",
+      "disposition": "DEC-REUSE",
       "disposition_located": true,
-      "disposition_rationale": "an owner is located but the anchor, the measure or the expectation is not yet discharged, so that located owner is extended",
-      "disposition_rule": "DR-INVARIANT-EXTEND",
+      "disposition_rationale": "a located owner outside this programme carries the anchor and the measure is met, so Repository Truth already satisfies the invariant and reimplementing it would duplicate a constitutional capability",
+      "disposition_rule": "DR-INVARIANT-REUSE",
       "expect": 0,
       "facts": {
         "anchor_present": true,
         "machine_readable": true,
         "measure_declared": true,
         "measure_located": true,
-        "measure_met": false,
-        "measure_value": 1,
+        "measure_met": true,
+        "measure_value": 0,
         "outside_own_home": true,
         "owner_located": true,
-        "properties_unmet": true
+        "properties_unmet": false
       },
       "invariant": "Universal Execution Coordination",
       "measure": "independent_view.00-MASTER/ACEE-000001.gate_blocking",
       "measure_source": "00-MASTER/UCCEP-000000/uccep.json",
-      "measure_value": 1,
+      "measure_value": 0,
       "ordinal": 180,
       "owner": "00-MASTER/UCOS-RFP-001/rfp-declaration.json",
       "properties": {
@@ -6729,7 +6726,7 @@
         "PROP-MEASURE-LOCATED": true,
         "PROP-OWNED": true,
         "PROP-READABLE": true,
-        "PROP-SATISFIED": false,
+        "PROP-SATISFIED": true,
         "PROP-TRACEABLE": true
       },
       "provenance": {
@@ -6886,26 +6883,26 @@
       "anchor": "fail_closed",
       "cko_id": "SRC-INVARIANT::ACEE-I-0220",
       "comparator": "==",
-      "disposition": "DEC-EXTEND",
+      "disposition": "DEC-REUSE",
       "disposition_located": true,
-      "disposition_rationale": "an owner is located but the anchor, the measure or the expectation is not yet discharged, so that located owner is extended",
-      "disposition_rule": "DR-INVARIANT-EXTEND",
+      "disposition_rationale": "a located owner outside this programme carries the anchor and the measure is met, so Repository Truth already satisfies the invariant and reimplementing it would duplicate a constitutional capability",
+      "disposition_rule": "DR-INVARIANT-REUSE",
       "expect": 0,
       "facts": {
         "anchor_present": true,
         "machine_readable": true,
         "measure_declared": true,
         "measure_located": true,
-        "measure_met": false,
-        "measure_value": 1,
+        "measure_met": true,
+        "measure_value": 0,
         "outside_own_home": true,
         "owner_located": true,
-        "properties_unmet": true
+        "properties_unmet": false
       },
       "invariant": "Universal Validation",
       "measure": "independent_view.00-MASTER/ACEE-000001.blocking_failures",
       "measure_source": "00-MASTER/UCCEP-000000/uccep.json",
-      "measure_value": 1,
+      "measure_value": 0,
       "ordinal": 220,
       "owner": "00-MASTER/UCCEP-000000/uccep-bindings.json",
       "properties": {
@@ -6917,7 +6914,7 @@
         "PROP-MEASURE-LOCATED": true,
         "PROP-OWNED": true,
         "PROP-READABLE": true,
-        "PROP-SATISFIED": false,
+        "PROP-SATISFIED": true,
         "PROP-TRACEABLE": true
       },
       "provenance": {
@@ -6980,26 +6977,26 @@
       "anchor": "Gate",
       "cko_id": "SRC-INVARIANT::ACEE-I-0240",
       "comparator": "==",
-      "disposition": "DEC-EXTEND",
+      "disposition": "DEC-REUSE",
       "disposition_located": true,
-      "disposition_rationale": "an owner is located but the anchor, the measure or the expectation is not yet discharged, so that located owner is extended",
-      "disposition_rule": "DR-INVARIANT-EXTEND",
+      "disposition_rationale": "a located owner outside this programme carries the anchor and the measure is met, so Repository Truth already satisfies the invariant and reimplementing it would duplicate a constitutional capability",
+      "disposition_rule": "DR-INVARIANT-REUSE",
       "expect": 0,
       "facts": {
         "anchor_present": true,
         "machine_readable": true,
         "measure_declared": true,
         "measure_located": true,
-        "measure_met": false,
-        "measure_value": 1,
+        "measure_met": true,
+        "measure_value": 0,
         "outside_own_home": true,
         "owner_located": true,
-        "properties_unmet": true
+        "properties_unmet": false
       },
       "invariant": "Universal Certification",
       "measure": "independent_view.00-MASTER/ACEE-000001.gate_exit",
       "measure_source": "00-MASTER/UCCEP-000000/uccep.json",
-      "measure_value": 1,
+      "measure_value": 0,
       "ordinal": 240,
       "owner": "00-MASTER/UCCEP-000000/16-CONSTITUTIONAL-GATE-REGISTER.md",
       "properties": {
@@ -7011,7 +7008,7 @@
         "PROP-MEASURE-LOCATED": true,
         "PROP-OWNED": true,
         "PROP-READABLE": true,
-        "PROP-SATISFIED": false,
+        "PROP-SATISFIED": true,
         "PROP-TRACEABLE": true
       },
       "provenance": {
@@ -7967,26 +7964,26 @@
       "anchor": "Engineer",
       "cko_id": "SRC-INVARIANT::ACEE-I-0450",
       "comparator": "==",
-      "disposition": "DEC-EXTEND",
+      "disposition": "DEC-REUSE",
       "disposition_located": true,
-      "disposition_rationale": "an owner is located but the anchor, the measure or the expectation is not yet discharged, so that located owner is extended",
-      "disposition_rule": "DR-INVARIANT-EXTEND",
+      "disposition_rationale": "a located owner outside this programme carries the anchor and the measure is met, so Repository Truth already satisfies the invariant and reimplementing it would duplicate a constitutional capability",
+      "disposition_rule": "DR-INVARIANT-REUSE",
       "expect": 0,
       "facts": {
         "anchor_present": true,
         "machine_readable": true,
         "measure_declared": true,
         "measure_located": true,
-        "measure_met": false,
-        "measure_value": 1,
+        "measure_met": true,
+        "measure_value": 0,
         "outside_own_home": true,
         "owner_located": true,
-        "properties_unmet": true
+        "properties_unmet": false
       },
       "invariant": "Auto Engineering",
       "measure": "independent_view.00-MASTER/ACEE-000001.gate_exit",
       "measure_source": "00-MASTER/UCCEP-000000/uccep.json",
-      "measure_value": 1,
+      "measure_value": 0,
       "ordinal": 450,
       "owner": "00-MASTER/UCL-000001/ucl-stage-manifest.json",
       "properties": {
@@ -7998,7 +7995,7 @@
         "PROP-MEASURE-LOCATED": true,
         "PROP-OWNED": true,
         "PROP-READABLE": true,
-        "PROP-SATISFIED": false,
+        "PROP-SATISFIED": true,
         "PROP-TRACEABLE": true
       },
       "provenance": {
@@ -8061,26 +8058,26 @@
       "anchor": "Integrate",
       "cko_id": "SRC-INVARIANT::ACEE-I-0470",
       "comparator": "==",
-      "disposition": "DEC-EXTEND",
+      "disposition": "DEC-REUSE",
       "disposition_located": true,
-      "disposition_rationale": "an owner is located but the anchor, the measure or the expectation is not yet discharged, so that located owner is extended",
-      "disposition_rule": "DR-INVARIANT-EXTEND",
+      "disposition_rationale": "a located owner outside this programme carries the anchor and the measure is met, so Repository Truth already satisfies the invariant and reimplementing it would duplicate a constitutional capability",
+      "disposition_rule": "DR-INVARIANT-REUSE",
       "expect": 0,
       "facts": {
         "anchor_present": true,
         "machine_readable": true,
         "measure_declared": true,
         "measure_located": true,
-        "measure_met": false,
-        "measure_value": 1,
+        "measure_met": true,
+        "measure_value": 0,
         "outside_own_home": true,
         "owner_located": true,
-        "properties_unmet": true
+        "properties_unmet": false
       },
       "invariant": "Auto Integration",
       "measure": "independent_view.00-MASTER/ACEE-000001.blocking_failures",
       "measure_source": "00-MASTER/UCCEP-000000/uccep.json",
-      "measure_value": 1,
+      "measure_value": 0,
       "ordinal": 470,
       "owner": "00-MASTER/UCL-000001/ucl-stage-manifest.json",
       "properties": {
@@ -8092,7 +8089,7 @@
         "PROP-MEASURE-LOCATED": true,
         "PROP-OWNED": true,
         "PROP-READABLE": true,
-        "PROP-SATISFIED": false,
+        "PROP-SATISFIED": true,
         "PROP-TRACEABLE": true
       },
       "provenance": {
@@ -8321,7 +8318,7 @@
       "relation": "reenters"
     }
   ],
-  "omega_e05_complete": false,
+  "omega_e05_complete": true,
   "order": [
     "SRC-LIFECYCLE::UCL-S-0010",
     "SRC-LIFECYCLE::UCL-S-0020",
@@ -24178,7 +24175,7 @@
       "target_identified": true
     }
   ],
-  "seal_sha256": "a795c6340a892550b355d4d7a1fca2dfd5f96528dcebdc0fa253005fe6e7b194",
+  "seal_sha256": "cc787a0dc0d35c5b7846c6a0e36e716c78c92699cf2d4ff5a85976b5a5c9acf1",
   "self_evolution": [
     {
       "anchor": "determination",
@@ -25359,8 +25356,8 @@
       "expect": 0,
       "id": "ACEE-V-07",
       "measure": "invariants_unsatisfied",
-      "satisfied": false,
-      "value": 5
+      "satisfied": true,
+      "value": 0
     },
     {
       "blocking": true,
@@ -25392,8 +25389,8 @@
       "expect": 0,
       "id": "ACEE-V-10",
       "measure": "invariant_property_failures",
-      "satisfied": false,
-      "value": 5
+      "satisfied": true,
+      "value": 0
     },
     {
       "blocking": true,

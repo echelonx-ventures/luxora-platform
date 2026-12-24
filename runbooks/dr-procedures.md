@@ -65,6 +65,10 @@ export PRIMARY_DATABASE_URL="postgresql://user:pass@primary:5432/luxora"
 export REPLICA_DATABASE_URL="postgresql://user:pass@replica:5432/luxora"
 export DATABASE_URL="postgresql://user:pass@primary:5432/luxora"
 
+# Logical replication: the role the replica signs in to the primary as
+export REPLICA_USER="replicator"
+export REPLICA_PASS="<secret>"
+
 # PITR / Backup
 export PGDATA="/var/lib/postgresql/data"
 export BACKUP_DIR="/backups/base"
@@ -148,6 +152,8 @@ psql $REPLICA_DATABASE_URL -c "SELECT pg_is_in_recovery()"  # Should return fals
 # (Rolling restart or config reload)
 
 # 7. Set up new replica from new primary
+# (logical replication carries rows, not tables: load the schema on the empty replica first)
+pg_dump --schema-only "$PRIMARY_DATABASE_URL" | psql -v ON_ERROR_STOP=1 "$REPLICA_DATABASE_URL"
 node scripts/setup-logical-replication.js setup-primary
 node scripts/setup-logical-replication.js setup-replica
 ```

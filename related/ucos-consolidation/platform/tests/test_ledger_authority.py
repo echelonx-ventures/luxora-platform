@@ -1413,14 +1413,65 @@ def test_a_first_mint_into_a_nonexistent_tree_still_works(tmp_path: Path) -> Non
 # --------------------------------------------------------- RC-0012: the registration deadlock
 
 
-def _ukb_authorization():
-    """``ukb.py``'s permit resolver, loaded without executing the script's CLI."""
+def _ukb_tool():
+    """``ukb.py`` as a module, loaded without executing the script's CLI."""
 
     spec = importlib.util.spec_from_file_location("_ukb_under_test", TOOLS / "ukb.py")
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
-    return module._authorization
+    return module
+
+
+def _ukb_authorization():
+    """``ukb.py``'s permit resolver."""
+
+    return _ukb_tool()._authorization
+
+
+def test_one_run_stamps_everything_with_one_instant(monkeypatch) -> None:
+    """A second ticking over mid-build must not split an event from its document's stamp."""
+    ukb = _ukb_tool()
+    real = ukb._dt
+    ticks = iter(range(100))
+
+    class Clock:
+        @staticmethod
+        def now(tz):
+            return real.datetime(2026, 12, 24, 6, 10, next(ticks) % 60, tzinfo=tz)
+
+    class Ticking:
+        UTC = real.UTC
+        datetime = Clock
+
+    monkeypatch.setattr(ukb, "_dt", Ticking)
+    assert ukb._now() == ukb._now() == "2026-12-24T06:10:00+00:00"
+
+
+def test_a_register_whose_events_carry_the_generation_stamp_is_not_drift(tmp_path: Path) -> None:
+    """An event minted in the generation's own second repeats the stamp in the table.
+
+    Only that value may be ignored: a moved event time or a changed row is still drift.
+    """
+    ukb = _ukb_tool()
+
+    def register(stamp: str, older: str = "2026-09-24T11:49:18+00:00", kind: str = "Modified"):
+        return [
+            f"**Generated:** {stamp}",
+            f"| 2 | {stamp} | {kind} |",
+            f"| 1 | {older} | Created |",
+        ]
+
+    first, second = "2026-12-07T07:00:17+00:00", "2026-12-24T04:55:57+00:00"
+    path = tmp_path / "register.md"
+    ukb._write(str(path), register(first))
+    ukb._write(str(path), register(second))
+    assert first in path.read_text(encoding="utf-8"), "a rebuild moved only the stamp"
+
+    ukb._write(str(path), register(second, older="2026-09-25T00:00:00+00:00"))
+    assert "2026-09-25T00:00:00+00:00" in path.read_text(encoding="utf-8")
+    ukb._write(str(path), register(second, kind="Retired"))
+    assert "Retired" in path.read_text(encoding="utf-8")
 
 
 def test_a_missing_permit_is_a_verified_no_allocation_claim_not_an_omission() -> None:

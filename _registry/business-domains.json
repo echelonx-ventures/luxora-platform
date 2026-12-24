@@ -274,12 +274,15 @@
      "platform_capabilities",
      "applicability_rules",
      "feature_rows",
-     "feature_records"
+     "feature_records",
+     "capability_dependencies",
+     "capability_version_history"
     ],
     "routes": [
      "^/api/(modules|capabilities|market)(/|$)",
      "^/api/platform/(modules|flags)(/|$)",
-     "^/api/(admin/)?features(/|$)"
+     "^/api/(admin/)?features(/|$)",
+     "^/api/platform/(capabilities|presets)(/|$)"
     ],
     "machines": [
      "module"
@@ -317,7 +320,8 @@
      "large_item_delivery",
      "dated_delivery",
      "sell_by_weight",
-     "records"
+     "records",
+     "capabilities"
     ],
     "platformScreens": [
      "modules",
@@ -3176,7 +3180,8 @@
      "lib/uid.js",
      "lib/events.js",
      "lib/global.js",
-     "lib/master-view.js"
+     "lib/master-view.js",
+     "lib/studio.js"
     ],
     "tables": [
      "k_assignments",
@@ -3211,7 +3216,8 @@
      "^/api/platform/(global|kinds|registries|entity-types|entity-attributes|data|universe-fields)(/|$)",
      "^/api/tenant/entity-def(/|$)",
      "^/api/admin/(entity-meta|entity-usage)(/|$)",
-     "^/api/(platform|tenant)/records(/|$)"
+     "^/api/(platform|tenant)/records(/|$)",
+     "^/api/platform/(meta-lists|goip|kernel|studio)(/|$)"
     ],
     "machines": [],
     "capabilities": [],
@@ -3351,7 +3357,8 @@
      "^/api/(ucos|ucii)(/|$)",
      "^/api/ucos/",
      "^/api/ucii/",
-     "^/api/cko(/|$)"
+     "^/api/cko(/|$)",
+     "^/api/platform/ucos(/|$)"
     ],
     "machines": [
      "foundation"
@@ -3408,7 +3415,8 @@
      "lib/api.js",
      "lib/readiness.js",
      "lib/ops-alerts.js",
-     "lib/cluster.js"
+     "lib/cluster.js",
+     "lib/telemetry.js"
     ],
     "tables": [
      "sqlite_sequence",

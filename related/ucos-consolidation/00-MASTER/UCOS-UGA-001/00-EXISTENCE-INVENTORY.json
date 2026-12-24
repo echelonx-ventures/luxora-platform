@@ -5,7 +5,7 @@
   "determinism": "No wall clock. Timestamps are ledger first_seen values.",
   "epoch": "0 — Existence Discovery",
   "success_condition": "unknown_objects == 0",
-  "total_objects": 8059,
+  "total_objects": 8079,
   "unknown_objects": 0,
   "classifier_property": "TOTAL — the final branch is unconditional, so UNKNOWN is structurally unreachable.",
   "objects": [
@@ -52922,105 +52922,6 @@
       "first_seen": "commit:76c061e26959"
     },
     {
-      "path": "luxora:.euron/evidence/2026-12-03T03-39-34-700Z/gate-status.json",
-      "object_class": "DATA_OBJECT",
-      "lifecycle": "AUTHORED",
-      "owner": "Guidance",
-      "identity_authority": "UCOS-UGA-001",
-      "universal_id": "UCOS-DATAOBJ-000150",
-      "first_seen": "commit:76c061e26959"
-    },
-    {
-      "path": "luxora:.euron/evidence/2026-12-03T03-54-40-829Z/gate-status.json",
-      "object_class": "DATA_OBJECT",
-      "lifecycle": "AUTHORED",
-      "owner": "Guidance",
-      "identity_authority": "UCOS-UGA-001",
-      "universal_id": "UCOS-DATAOBJ-000151",
-      "first_seen": "commit:76c061e26959"
-    },
-    {
-      "path": "luxora:.euron/evidence/2026-12-03T04-40-42-432Z/gate-status.json",
-      "object_class": "DATA_OBJECT",
-      "lifecycle": "AUTHORED",
-      "owner": "Guidance",
-      "identity_authority": "UCOS-UGA-001",
-      "universal_id": "UCOS-DATAOBJ-000152",
-      "first_seen": "commit:76c061e26959"
-    },
-    {
-      "path": "luxora:.euron/evidence/2026-12-03T07-08-37-760Z/gate-status.json",
-      "object_class": "DATA_OBJECT",
-      "lifecycle": "AUTHORED",
-      "owner": "Guidance",
-      "identity_authority": "UCOS-UGA-001",
-      "universal_id": "UCOS-DATAOBJ-000153",
-      "first_seen": "commit:76c061e26959"
-    },
-    {
-      "path": "luxora:.euron/evidence/2026-12-03T10-50-39-749Z/gate-status.json",
-      "object_class": "DATA_OBJECT",
-      "lifecycle": "AUTHORED",
-      "owner": "Guidance",
-      "identity_authority": "UCOS-UGA-001",
-      "universal_id": "UCOS-DATAOBJ-000154",
-      "first_seen": "commit:76c061e26959"
-    },
-    {
-      "path": "luxora:.euron/evidence/2026-12-03T11-34-30-801Z/gate-status.json",
-      "object_class": "DATA_OBJECT",
-      "lifecycle": "AUTHORED",
-      "owner": "Guidance",
-      "identity_authority": "UCOS-UGA-001",
-      "universal_id": "UCOS-DATAOBJ-000155",
-      "first_seen": "commit:76c061e26959"
-    },
-    {
-      "path": "luxora:.euron/evidence/2026-12-03T11-41-59-614Z/gate-status.json",
-      "object_class": "DATA_OBJECT",
-      "lifecycle": "AUTHORED",
-      "owner": "Guidance",
-      "identity_authority": "UCOS-UGA-001",
-      "universal_id": "UCOS-DATAOBJ-000156",
-      "first_seen": "commit:76c061e26959"
-    },
-    {
-      "path": "luxora:.euron/evidence/2026-12-03T12-30-56-719Z/gate-status.json",
-      "object_class": "DATA_OBJECT",
-      "lifecycle": "AUTHORED",
-      "owner": "Guidance",
-      "identity_authority": "UCOS-UGA-001",
-      "universal_id": "UCOS-DATAOBJ-000157",
-      "first_seen": "commit:76c061e26959"
-    },
-    {
-      "path": "luxora:.euron/evidence/2026-12-03T15-00-46-666Z/gate-status.json",
-      "object_class": "DATA_OBJECT",
-      "lifecycle": "AUTHORED",
-      "owner": "Guidance",
-      "identity_authority": "UCOS-UGA-001",
-      "universal_id": "UCOS-DATAOBJ-000158",
-      "first_seen": "commit:76c061e26959"
-    },
-    {
-      "path": "luxora:.euron/evidence/2026-12-03T15-12-59-516Z/gate-status.json",
-      "object_class": "DATA_OBJECT",
-      "lifecycle": "AUTHORED",
-      "owner": "Guidance",
-      "identity_authority": "UCOS-UGA-001",
-      "universal_id": "UCOS-DATAOBJ-000159",
-      "first_seen": "commit:76c061e26959"
-    },
-    {
-      "path": "luxora:.euron/evidence/2026-12-03T15-15-48-866Z/gate-status.json",
-      "object_class": "DATA_OBJECT",
-      "lifecycle": "AUTHORED",
-      "owner": "Guidance",
-      "identity_authority": "UCOS-UGA-001",
-      "universal_id": "UCOS-DATAOBJ-000160",
-      "first_seen": "commit:76c061e26959"
-    },
-    {
       "path": "luxora:.euron/hooks.example.json",
       "object_class": "DATA_OBJECT",
       "lifecycle": "AUTHORED",
@@ -53093,6 +52994,15 @@
       "first_seen": "commit:76c061e26959"
     },
     {
+      "path": "luxora:.github/workflows/canary.yml",
+      "object_class": "CONFIGURATION_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Quality",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-CONFIG-000089",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
       "path": "luxora:.github/workflows/ci.yml",
       "object_class": "CONFIGURATION_OBJECT",
       "lifecycle": "AUTHORED",
@@ -53100,6 +53010,24 @@
       "identity_authority": "UCOS-UGA-001",
       "universal_id": "UCOS-CONFIG-000043",
       "first_seen": "commit:76c061e26959"
+    },
+    {
+      "path": "luxora:.github/workflows/rollback.yml",
+      "object_class": "CONFIGURATION_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Quality",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-CONFIG-000090",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
+      "path": "luxora:.github/workflows/staging.yml",
+      "object_class": "CONFIGURATION_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Quality",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-CONFIG-000091",
+      "first_seen": "commit:add843489ca4"
     },
     {
       "path": "luxora:.github/workflows/ucos-acee-gate.yml",
@@ -53453,24 +53381,6 @@
       "first_seen": "commit:76c061e26959"
     },
     {
-      "path": "luxora:.workbuddy-ai/memory/2026-09-17.md",
-      "object_class": "EXCLUDED_DOCUMENT",
-      "lifecycle": "AUTHORED",
-      "owner": "Guidance",
-      "identity_authority": "UCOS-UGA-001",
-      "universal_id": "UCOS-EXDOC-003171",
-      "first_seen": "commit:76c061e26959"
-    },
-    {
-      "path": "luxora:.workbuddy-ai/memory/MEMORY.md",
-      "object_class": "EXCLUDED_DOCUMENT",
-      "lifecycle": "AUTHORED",
-      "owner": "Guidance",
-      "identity_authority": "UCOS-UGA-001",
-      "universal_id": "UCOS-EXDOC-003172",
-      "first_seen": "commit:76c061e26959"
-    },
-    {
       "path": "luxora:Architecture1.txt",
       "object_class": "EXCLUDED_DOCUMENT",
       "lifecycle": "AUTHORED",
@@ -53534,6 +53444,24 @@
       "first_seen": "commit:76c061e26959"
     },
     {
+      "path": "luxora:DELIVERABLES_GAPS_REPORT.md",
+      "object_class": "EXCLUDED_DOCUMENT",
+      "lifecycle": "AUTHORED",
+      "owner": "Audit",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-EXDOC-003352",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
+      "path": "luxora:DELIVERABLES_TRACKER.json",
+      "object_class": "DATA_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Constitutional Authority",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-DATAOBJ-000262",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
       "path": "luxora:Dockerfile",
       "object_class": "CONFIGURATION_OBJECT",
       "lifecycle": "AUTHORED",
@@ -53579,6 +53507,33 @@
       "first_seen": "commit:76c061e26959"
     },
     {
+      "path": "luxora:IMPLEMENTATION_PLAN.md",
+      "object_class": "EXCLUDED_DOCUMENT",
+      "lifecycle": "AUTHORED",
+      "owner": "Audit",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-EXDOC-003353",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
+      "path": "luxora:IMPLEMENTATION_TRACKER.json",
+      "object_class": "DATA_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Constitutional Authority",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-DATAOBJ-000263",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
+      "path": "luxora:LAUNCH_CHECKLIST.md",
+      "object_class": "EXCLUDED_DOCUMENT",
+      "lifecycle": "AUTHORED",
+      "owner": "Quality",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-EXDOC-003354",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
       "path": "luxora:PLATFORM_TYPES.md",
       "object_class": "EXCLUDED_DOCUMENT",
       "lifecycle": "AUTHORED",
@@ -53586,6 +53541,24 @@
       "identity_authority": "UCOS-UGA-001",
       "universal_id": "UCOS-EXDOC-003183",
       "first_seen": "commit:76c061e26959"
+    },
+    {
+      "path": "luxora:PRODUCTION_READINESS_PLAN.md",
+      "object_class": "EXCLUDED_DOCUMENT",
+      "lifecycle": "AUTHORED",
+      "owner": "Audit",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-EXDOC-003355",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
+      "path": "luxora:PROJECT_TASK_LIST.md",
+      "object_class": "EXCLUDED_DOCUMENT",
+      "lifecycle": "AUTHORED",
+      "owner": "Audit",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-EXDOC-003356",
+      "first_seen": "commit:add843489ca4"
     },
     {
       "path": "luxora:README.md",
@@ -54116,15 +54089,6 @@
       "owner": "Guidance",
       "identity_authority": "UCOS-UGA-001",
       "universal_id": "UCOS-EXDOC-003215",
-      "first_seen": "commit:76c061e26959"
-    },
-    {
-      "path": "luxora:docs/PROJECT-COMPLETION-TODO.md",
-      "object_class": "EXCLUDED_DOCUMENT",
-      "lifecycle": "AUTHORED",
-      "owner": "Guidance",
-      "identity_authority": "UCOS-UGA-001",
-      "universal_id": "UCOS-EXDOC-003216",
       "first_seen": "commit:76c061e26959"
     },
     {
@@ -55206,6 +55170,51 @@
       "identity_authority": "UCOS-UGA-001",
       "universal_id": "UCOS-EXDOC-003335",
       "first_seen": "commit:76c061e26959"
+    },
+    {
+      "path": "luxora:k8s/grafana-dashboards/authz-dashboard.json",
+      "object_class": "DATA_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Constitutional Authority",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-DATAOBJ-000264",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
+      "path": "luxora:k8s/grafana-dashboards/entity-dashboard.json",
+      "object_class": "DATA_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Constitutional Authority",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-DATAOBJ-000265",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
+      "path": "luxora:k8s/grafana-dashboards/goip-dashboard.json",
+      "object_class": "DATA_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Constitutional Authority",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-DATAOBJ-000266",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
+      "path": "luxora:k8s/grafana-dashboards/wallet-dashboard.json",
+      "object_class": "DATA_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Constitutional Authority",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-DATAOBJ-000267",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
+      "path": "luxora:k8s/prometheus-rules.yaml",
+      "object_class": "CONFIGURATION_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Constitutional Authority",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-CONFIG-000092",
+      "first_seen": "commit:add843489ca4"
     },
     {
       "path": "luxora:lib/adapters.js",
@@ -58016,6 +58025,15 @@
       "first_seen": "commit:76c061e26959"
     },
     {
+      "path": "luxora:lib/studio.js",
+      "object_class": "EXECUTABLE_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Registry",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-ENGINE-001804",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
       "path": "luxora:lib/subdivisions.js",
       "object_class": "EXECUTABLE_OBJECT",
       "lifecycle": "AUTHORED",
@@ -58041,6 +58059,15 @@
       "identity_authority": "UCOS-UGA-001",
       "universal_id": "UCOS-ENGINE-001640",
       "first_seen": "commit:76c061e26959"
+    },
+    {
+      "path": "luxora:lib/telemetry.js",
+      "object_class": "EXECUTABLE_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Operations",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-ENGINE-001805",
+      "first_seen": "commit:add843489ca4"
     },
     {
       "path": "luxora:lib/tell.js",
@@ -58583,6 +58610,15 @@
       "first_seen": "commit:76c061e26959"
     },
     {
+      "path": "luxora:public/js/admin/capabilities.js",
+      "object_class": "EXECUTABLE_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Experience",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-ENGINE-001806",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
       "path": "luxora:public/js/admin/cart.js",
       "object_class": "EXECUTABLE_OBJECT",
       "lifecycle": "AUTHORED",
@@ -59078,6 +59114,24 @@
       "first_seen": "commit:76c061e26959"
     },
     {
+      "path": "luxora:public/js/platform/registry-browser.js",
+      "object_class": "EXECUTABLE_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Registry",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-ENGINE-001807",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
+      "path": "luxora:public/js/platform/studio.js",
+      "object_class": "EXECUTABLE_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Registry",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-ENGINE-001808",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
       "path": "luxora:public/js/proposal.js",
       "object_class": "EXECUTABLE_OBJECT",
       "lifecycle": "AUTHORED",
@@ -59294,6 +59348,15 @@
       "first_seen": "commit:76c061e26959"
     },
     {
+      "path": "luxora:runbooks/dr-procedures.md",
+      "object_class": "EXCLUDED_DOCUMENT",
+      "lifecycle": "AUTHORED",
+      "owner": "Constitutional Authority",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-EXDOC-003357",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
       "path": "luxora:schema.sql",
       "object_class": "EXECUTABLE_OBJECT",
       "lifecycle": "AUTHORED",
@@ -59321,6 +59384,24 @@
       "first_seen": "commit:76c061e26959"
     },
     {
+      "path": "luxora:scripts/auto-failover.js",
+      "object_class": "EXECUTABLE_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Operations",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-ENGINE-001809",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
+      "path": "luxora:scripts/auto-rollback.js",
+      "object_class": "EXECUTABLE_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Quality",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-ENGINE-001810",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
       "path": "luxora:scripts/backup.js",
       "object_class": "EXECUTABLE_OBJECT",
       "lifecycle": "AUTHORED",
@@ -59346,6 +59427,24 @@
       "identity_authority": "UCOS-UGA-001",
       "universal_id": "UCOS-ENGINE-001781",
       "first_seen": "commit:76c061e26959"
+    },
+    {
+      "path": "luxora:scripts/canary-validate.js",
+      "object_class": "EXECUTABLE_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Quality",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-ENGINE-001811",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
+      "path": "luxora:scripts/chaos-drill.js",
+      "object_class": "EXECUTABLE_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Operations",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-ENGINE-001812",
+      "first_seen": "commit:add843489ca4"
     },
     {
       "path": "luxora:scripts/console-texts.js",
@@ -59411,10 +59510,37 @@
       "first_seen": "commit:76c061e26959"
     },
     {
+      "path": "luxora:scripts/image-check.sh",
+      "object_class": "EXECUTABLE_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Quality",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-ENGINE-001813",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
+      "path": "luxora:scripts/keyring-backup.js",
+      "object_class": "EXECUTABLE_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Operations",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-ENGINE-001814",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
+      "path": "luxora:scripts/monitor-replica-lag.js",
+      "object_class": "EXECUTABLE_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Operations",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-ENGINE-001815",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
       "path": "luxora:scripts/oci-deploy.sh",
       "object_class": "EXECUTABLE_OBJECT",
       "lifecycle": "AUTHORED",
-      "owner": "Constitutional Authority",
+      "owner": "Operations",
       "identity_authority": "UCOS-UGA-001",
       "universal_id": "UCOS-ENGINE-001789",
       "first_seen": "commit:76c061e26959"
@@ -59436,6 +59562,15 @@
       "identity_authority": "UCOS-UGA-001",
       "universal_id": "UCOS-ENGINE-001791",
       "first_seen": "commit:76c061e26959"
+    },
+    {
+      "path": "luxora:scripts/pitr-restore.js",
+      "object_class": "EXECUTABLE_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Operations",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-ENGINE-001816",
+      "first_seen": "commit:add843489ca4"
     },
     {
       "path": "luxora:scripts/preflight.js",
@@ -59483,6 +59618,24 @@
       "first_seen": "commit:76c061e26959"
     },
     {
+      "path": "luxora:scripts/setup-logical-replication.js",
+      "object_class": "EXECUTABLE_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Operations",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-ENGINE-001817",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
+      "path": "luxora:scripts/setup-pitr.js",
+      "object_class": "EXECUTABLE_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Operations",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-ENGINE-001818",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
       "path": "luxora:scripts/size-guard.js",
       "object_class": "EXECUTABLE_OBJECT",
       "lifecycle": "AUTHORED",
@@ -59510,6 +59663,15 @@
       "first_seen": "commit:76c061e26959"
     },
     {
+      "path": "luxora:scripts/verify-backup.js",
+      "object_class": "EXECUTABLE_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Operations",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-ENGINE-001819",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
       "path": "luxora:scripts/white-label.js",
       "object_class": "EXECUTABLE_OBJECT",
       "lifecycle": "AUTHORED",
@@ -59534,15 +59696,6 @@
       "owner": "Integration",
       "identity_authority": "UCOS-UGA-001",
       "universal_id": "UCOS-ENGINE-001801",
-      "first_seen": "commit:76c061e26959"
-    },
-    {
-      "path": "luxora:setup-preflight.js",
-      "object_class": "EXECUTABLE_OBJECT",
-      "lifecycle": "AUTHORED",
-      "owner": "Operations",
-      "identity_authority": "UCOS-UGA-001",
-      "universal_id": "UCOS-ENGINE-001802",
       "first_seen": "commit:76c061e26959"
     },
     {
@@ -60212,6 +60365,15 @@
       "first_seen": "commit:76c061e26959"
     },
     {
+      "path": "luxora:test/postgres.js",
+      "object_class": "TEST_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Quality",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-TESTOBJ-001029",
+      "first_seen": "commit:add843489ca4"
+    },
+    {
       "path": "luxora:test/price-book.js",
       "object_class": "TEST_OBJECT",
       "lifecycle": "AUTHORED",
@@ -60282,6 +60444,15 @@
       "identity_authority": "UCOS-UGA-001",
       "universal_id": "UCOS-TESTOBJ-000988",
       "first_seen": "commit:76c061e26959"
+    },
+    {
+      "path": "luxora:test/registry-console.js",
+      "object_class": "TEST_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Quality",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-TESTOBJ-001030",
+      "first_seen": "commit:add843489ca4"
     },
     {
       "path": "luxora:test/registry-gate.js",
@@ -60426,6 +60597,15 @@
       "identity_authority": "UCOS-UGA-001",
       "universal_id": "UCOS-TESTOBJ-001004",
       "first_seen": "commit:76c061e26959"
+    },
+    {
+      "path": "luxora:test/studio.js",
+      "object_class": "TEST_OBJECT",
+      "lifecycle": "AUTHORED",
+      "owner": "Quality",
+      "identity_authority": "UCOS-UGA-001",
+      "universal_id": "UCOS-TESTOBJ-001031",
+      "first_seen": "commit:add843489ca4"
     },
     {
       "path": "luxora:test/tax-ssot.js",

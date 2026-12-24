@@ -24084,6 +24084,92 @@
     "x-audience": "shopper"
    }
   },
+  "/api/capabilities/{key}/deps": {
+   "get": {
+    "operationId": "apiCapDeps",
+    "summary": "Get dependencies for a capability",
+    "tags": [
+     "Offering"
+    ],
+    "parameters": [
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   }
+  },
+  "/api/capabilities/can": {
+   "post": {
+    "operationId": "apiCapCanToggle",
+    "summary": "Check if capability can be enabled/disabled",
+    "tags": [
+     "Offering"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   }
+  },
   "/api/capabilities/catalog": {
    "post": {
     "operationId": "apiCapDefine",
@@ -24131,7 +24217,7 @@
   "/api/capabilities/catalog/{key}": {
    "delete": {
     "operationId": "apiCapUndefine",
-    "summary": "apiCapUndefine",
+    "summary": "Deletes a capability the operator declared",
     "tags": [
      "Offering"
     ],
@@ -24171,10 +24257,96 @@
     "x-audience": "shopper"
    }
   },
+  "/api/capabilities/dep/add": {
+   "post": {
+    "operationId": "apiCapDepAdd",
+    "summary": "Says one capability needs another",
+    "tags": [
+     "Offering"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   }
+  },
+  "/api/capabilities/dep/remove": {
+   "post": {
+    "operationId": "apiCapDepRemove",
+    "summary": "Says one capability no longer needs another",
+    "tags": [
+     "Offering"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   }
+  },
   "/api/capabilities/disable": {
    "post": {
     "operationId": "apiCapDisable",
-    "summary": "apiCapDisable",
+    "summary": "Switches a capability off for a store",
     "tags": [
      "Offering"
     ],
@@ -24231,6 +24403,82 @@
       }
      }
     },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   }
+  },
+  "/api/capabilities/history": {
+   "get": {
+    "operationId": "apiCapVersionHistory",
+    "summary": "Get version history for a tenant",
+    "tags": [
+     "Offering"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   }
+  },
+  "/api/capabilities/history/{id}": {
+   "get": {
+    "operationId": "apiCapVersion",
+    "summary": "Get a specific version",
+    "tags": [
+     "Offering"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
     "responses": {
      "200": {
       "description": "Done; the answer as JSON"
@@ -24442,7 +24690,7 @@
   "/api/capabilities/preset/delete": {
    "post": {
     "operationId": "apiCapPresetDelete",
-    "summary": "apiCapPresetDelete",
+    "summary": "Deletes a preset",
     "tags": [
      "Offering"
     ],
@@ -24456,6 +24704,211 @@
       }
      }
     },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   }
+  },
+  "/api/capabilities/preset/resolve": {
+   "post": {
+    "operationId": "apiCapPresetResolve",
+    "summary": "Auto-resolve preset dependencies",
+    "tags": [
+     "Offering"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   }
+  },
+  "/api/capabilities/preset/validate": {
+   "post": {
+    "operationId": "apiCapPresetValidate",
+    "summary": "Validate preset dependencies",
+    "tags": [
+     "Offering"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   }
+  },
+  "/api/capabilities/preview": {
+   "post": {
+    "operationId": "apiCapPreview",
+    "summary": "Preview capability toggle",
+    "tags": [
+     "Offering"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   }
+  },
+  "/api/capabilities/rollback": {
+   "post": {
+    "operationId": "apiCapRollback",
+    "summary": "Rollback to a previous version",
+    "tags": [
+     "Offering"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {},
+     {
+      "session": []
+     }
+    ],
+    "x-audience": "shopper"
+   }
+  },
+  "/api/capabilities/sort": {
+   "get": {
+    "operationId": "apiCapTopologicalSort",
+    "summary": "Topological sort of capabilities",
+    "tags": [
+     "Offering"
+    ],
     "responses": {
      "200": {
       "description": "Done; the answer as JSON"
@@ -34173,6 +34626,440 @@
     "x-audience": "platform"
    }
   },
+  "/api/platform/capabilities": {
+   "get": {
+    "operationId": "apiPlatformCapabilities",
+    "summary": "Every capability atom of the platform",
+    "tags": [
+     "Offering"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   },
+   "post": {
+    "operationId": "apiPlatformCapabilityDefine",
+    "summary": "Declares a capability atom of the operator's own",
+    "tags": [
+     "Offering"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/capabilities/{key}": {
+   "get": {
+    "operationId": "apiPlatformCapability",
+    "summary": "One capability atom: what it is, and retitling or switching it for every store",
+    "tags": [
+     "Offering"
+    ],
+    "parameters": [
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   },
+   "post": {
+    "operationId": "apiPlatformCapability_post",
+    "summary": "One capability atom: what it is, and retitling or switching it for every store",
+    "tags": [
+     "Offering"
+    ],
+    "parameters": [
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   },
+   "delete": {
+    "operationId": "apiPlatformCapabilityUndefine",
+    "summary": "Deletes an atom the operator declared",
+    "tags": [
+     "Offering"
+    ],
+    "parameters": [
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/capabilities/bulk-apply-preset": {
+   "post": {
+    "operationId": "apiBulkApplyPreset",
+    "summary": "Applies a preset to the stores named",
+    "tags": [
+     "Offering"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/capabilities/export": {
+   "get": {
+    "operationId": "apiExportCapabilities",
+    "summary": "The capability configuration of the stores named, or of every store",
+    "tags": [
+     "Offering"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   },
+   "post": {
+    "operationId": "apiExportCapabilities_post",
+    "summary": "The capability configuration of the stores named, or of every store",
+    "tags": [
+     "Offering"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/capabilities/import": {
+   "post": {
+    "operationId": "apiImportCapabilities",
+    "summary": "Brings exported configurations into the stores they name",
+    "tags": [
+     "Offering"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/capabilities/presets/export": {
+   "get": {
+    "operationId": "apiExportPresets",
+    "summary": "Every preset, as a file another platform can import",
+    "tags": [
+     "Offering"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/capabilities/presets/import": {
+   "post": {
+    "operationId": "apiImportPresets",
+    "summary": "Brings presets in from such a file",
+    "tags": [
+     "Offering"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
   "/api/platform/chain/verify": {
    "get": {
     "operationId": "apiPlatformChainVerify",
@@ -37184,6 +38071,232 @@
     "x-audience": "platform"
    }
   },
+  "/api/platform/goip/fabrics": {
+   "get": {
+    "operationId": "apiPlatformGoipFabrics",
+    "summary": "The offer platform's fabrics, each with the registries it is made of",
+    "tags": [
+     "Commerce"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/goip/registries/{name}": {
+   "get": {
+    "operationId": "apiPlatformGoipRegistry",
+    "summary": "One registry of a fabric: its entries, and adding or changing one",
+    "tags": [
+     "Commerce"
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   },
+   "post": {
+    "operationId": "apiPlatformGoipRegistry_post",
+    "summary": "One registry of a fabric: its entries, and adding or changing one",
+    "tags": [
+     "Commerce"
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/goip/registries/{name}/{key}": {
+   "delete": {
+    "operationId": "apiPlatformGoipRegistryEntryDelete",
+    "summary": "Removes an entry from a fabric's registry",
+    "tags": [
+     "Commerce"
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/goip/registries/{name}/recommend": {
+   "post": {
+    "operationId": "apiPlatformGoipRegistryRecommend",
+    "summary": "A new registry entry's fields, filled from the live entries",
+    "tags": [
+     "Commerce"
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
   "/api/platform/hint": {
    "get": {
     "operationId": "apiPlatformHint",
@@ -37584,6 +38697,500 @@
       }
      }
     },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/kernel/hierarchies": {
+   "get": {
+    "operationId": "apiPlatformKernelHierarchies",
+    "summary": "Every hierarchy, with how many placements it holds",
+    "tags": [
+     "Runtime"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/kernel/hierarchies/{hierarchy}": {
+   "get": {
+    "operationId": "apiPlatformKernelHierarchy",
+    "summary": "One level of a hierarchy: its top, or what sits under a node",
+    "tags": [
+     "Runtime"
+    ],
+    "parameters": [
+     {
+      "name": "hierarchy",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   },
+   "post": {
+    "operationId": "apiPlatformKernelPlace",
+    "summary": "Places a node under another (or at the top).",
+    "tags": [
+     "Runtime"
+    ],
+    "parameters": [
+     {
+      "name": "hierarchy",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   },
+   "delete": {
+    "operationId": "apiPlatformKernelUnplace",
+    "summary": "Ends a node's placement",
+    "tags": [
+     "Runtime"
+    ],
+    "parameters": [
+     {
+      "name": "hierarchy",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/kernel/identifiers": {
+   "get": {
+    "operationId": "apiPlatformKernelIdentifiers",
+    "summary": "Every identifier scheme, with the check rules one may name",
+    "tags": [
+     "Runtime"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/kernel/identifiers/{scheme}": {
+   "get": {
+    "operationId": "apiPlatformKernelIdentifier",
+    "summary": "One identifier scheme",
+    "tags": [
+     "Runtime"
+    ],
+    "parameters": [
+     {
+      "name": "scheme",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   },
+   "post": {
+    "operationId": "apiPlatformKernelIdentifierSave",
+    "summary": "Declares a scheme, or changes one: only the attributes its kind declares are written, and a blank clears one",
+    "tags": [
+     "Runtime"
+    ],
+    "parameters": [
+     {
+      "name": "scheme",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/kernel/identifiers/test": {
+   "post": {
+    "operationId": "apiPlatformKernelIdentifierTest",
+    "summary": "Is a value a valid code of a scheme?",
+    "tags": [
+     "Runtime"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/kernel/kinds": {
+   "get": {
+    "operationId": "apiPlatformKernelKinds",
+    "summary": "Every kind, with what an editor may choose from",
+    "tags": [
+     "Runtime"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/kernel/kinds/{kind}": {
+   "get": {
+    "operationId": "apiPlatformKernelKind",
+    "summary": "One kind: what it is, and what it declares itself (an editor changes only that)",
+    "tags": [
+     "Runtime"
+    ],
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   },
+   "post": {
+    "operationId": "apiPlatformKernelKindSave",
+    "summary": "Declares a kind, or changes what one declares",
+    "tags": [
+     "Runtime"
+    ],
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   },
+   "delete": {
+    "operationId": "apiPlatformKernelKindDelete",
+    "summary": "Withdraws a kind nothing uses",
+    "tags": [
+     "Runtime"
+    ],
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
     "responses": {
      "200": {
       "description": "Done; the answer as JSON"
@@ -38128,6 +39735,233 @@
     "tags": [
      "Security"
     ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/meta-lists": {
+   "get": {
+    "operationId": "apiPlatformMetaLists",
+    "summary": "====================================================================== PLATFORM META LISTS BROWSER — 100+ platform vocabularies as data, never hardcoded Mirrors ",
+    "description": "====================================================================== PLATFORM META LISTS BROWSER — 100+ platform vocabularies as data, never hardcoded Mirrors the registry authoring surface exactly, but operates on meta_lists table Auto-discovery: lists discovered from database, forms scaffolded from inferred shape Auto-recommend: entry fields inferred from live entries' own shape via /recommend ======================================================================",
+    "tags": [
+     "Registry"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/meta-lists/{name}": {
+   "get": {
+    "operationId": "apiPlatformMetaList",
+    "summary": "One vocabulary: its entries, and adding or changing one",
+    "tags": [
+     "Registry"
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   },
+   "post": {
+    "operationId": "apiPlatformMetaList_post",
+    "summary": "One vocabulary: its entries, and adding or changing one",
+    "tags": [
+     "Registry"
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/meta-lists/{name}/{key}": {
+   "delete": {
+    "operationId": "apiPlatformMetaListEntryDelete",
+    "summary": "Removes an entry from a vocabulary, unless something uses it",
+    "tags": [
+     "Registry"
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/meta-lists/{name}/recommend": {
+   "post": {
+    "operationId": "apiPlatformMetaListRecommend",
+    "summary": "A new entry's fields, filled from the shape the live entries have",
+    "tags": [
+     "Registry"
+    ],
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
     "responses": {
      "200": {
       "description": "Done; the answer as JSON"
@@ -38861,6 +40695,120 @@
     "parameters": [
      {
       "name": "category",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/presets": {
+   "get": {
+    "operationId": "apiPlatformPresets",
+    "summary": "Every capability preset",
+    "tags": [
+     "Offering"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   },
+   "post": {
+    "operationId": "apiPlatformPresetSave",
+    "summary": "Writes a preset: a named set of capabilities",
+    "tags": [
+     "Offering"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/presets/{key}": {
+   "delete": {
+    "operationId": "apiPlatformPresetDelete",
+    "summary": "Deletes a preset;",
+    "tags": [
+     "Offering"
+    ],
+    "parameters": [
+     {
+      "name": "key",
       "in": "path",
       "required": true,
       "schema": {
@@ -40561,6 +42509,330 @@
     "x-audience": "platform"
    }
   },
+  "/api/platform/studio/datasets": {
+   "get": {
+    "operationId": "apiStudioDatasets",
+    "summary": "apiStudioDatasets",
+    "tags": [
+     "Registry"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/studio/diff": {
+   "get": {
+    "operationId": "apiStudioDiff",
+    "summary": "How the definitions of two stores (or the platform's) differ",
+    "tags": [
+     "Registry"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/studio/fields/{key}": {
+   "get": {
+    "operationId": "apiStudioFields",
+    "summary": "One dataset's fields, each with the operators it answers to",
+    "tags": [
+     "Registry"
+    ],
+    "parameters": [
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/studio/graph": {
+   "get": {
+    "operationId": "apiStudioGraph",
+    "summary": "How the types refer to each other, for one store or the platform",
+    "tags": [
+     "Registry"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/studio/queries": {
+   "post": {
+    "operationId": "apiStudioQuerySave",
+    "summary": "Saves a query for everyone who works in the studio",
+    "tags": [
+     "Registry"
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/studio/queries/{id}": {
+   "delete": {
+    "operationId": "apiStudioQueryDelete",
+    "summary": "Removes a saved query",
+    "tags": [
+     "Registry"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/studio/query/{key}": {
+   "post": {
+    "operationId": "apiStudioQuery",
+    "summary": "Runs a query: it reads, so a person with read access may",
+    "tags": [
+     "Registry"
+    ],
+    "parameters": [
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/studio/timeline/{key}/{id}": {
+   "get": {
+    "operationId": "apiStudioTimeline",
+    "summary": "What a record said, and when",
+    "tags": [
+     "Registry"
+    ],
+    "parameters": [
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
   "/api/platform/tax": {
    "get": {
     "operationId": "apiPlatformTax",
@@ -41368,6 +43640,167 @@
       }
      }
     },
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/ucos/alignment": {
+   "get": {
+    "operationId": "apiPlatformUcosAlignment",
+    "summary": "How the platform's concepts align with the canonical model",
+    "tags": [
+     "Registry"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/ucos/all": {
+   "get": {
+    "operationId": "apiPlatformUcosAll",
+    "summary": "The canonical model's registries in one answer",
+    "tags": [
+     "Registry"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/ucos/domains": {
+   "get": {
+    "operationId": "apiPlatformUcosDomains",
+    "summary": "====================================================================== UCOS REGISTRY BROWSER — Domains, Primitives, Terms, Alignment Map Read-only browse of the ",
+    "description": "====================================================================== UCOS REGISTRY BROWSER — Domains, Primitives, Terms, Alignment Map Read-only browse of the constitutional registry (seeded files). ======================================================================",
+    "tags": [
+     "Registry"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/ucos/primitives": {
+   "get": {
+    "operationId": "apiPlatformUcosPrimitives",
+    "summary": "The canonical model's primitives",
+    "tags": [
+     "Registry"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done; the answer as JSON"
+     },
+     "400": {
+      "description": "The request cannot be done as asked; the reason is in error"
+     },
+     "401": {
+      "description": "Not signed in, or the key is invalid or revoked"
+     },
+     "403": {
+      "description": "The caller's role does not reach this"
+     },
+     "404": {
+      "description": "Not found"
+     }
+    },
+    "security": [
+     {
+      "platformSession": []
+     }
+    ],
+    "x-audience": "platform"
+   }
+  },
+  "/api/platform/ucos/terms": {
+   "get": {
+    "operationId": "apiPlatformUcosTerms",
+    "summary": "The canonical model's terms",
+    "tags": [
+     "Registry"
+    ],
     "responses": {
      "200": {
       "description": "Done; the answer as JSON"

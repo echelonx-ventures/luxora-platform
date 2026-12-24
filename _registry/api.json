@@ -20,7 +20,7 @@
     {"pattern": "^/api/platform/goip(/|$)", "owner": "Commerce"},
     {"pattern": "^/api/platform/kernel(/|$)", "owner": "Runtime"},
     {"pattern": "^/api/platform/ucos(/|$)", "owner": "Registry"},
-    {"pattern": "^/api/platform/(registries|data|attributes|entity-attributes|entity-types|tenant-entities|tenant-fields|universe-fields)(/|$)", "owner": "Registry"},
+    {"pattern": "^/api/platform/(registries|data|attributes|entity-attributes|entity-types|studio|tenant-entities|tenant-fields|universe-fields)(/|$)", "owner": "Registry"},
     {"pattern": "^/api/admin/(entity-meta|entity-usage|attributes)(/|$)", "owner": "Registry"},
     {"pattern": "^/api/platform/global/(countries|country)(/|$)", "owner": "Geo"},
     {"pattern": "^/api/platform/global/tenant/country$", "owner": "Geo"},

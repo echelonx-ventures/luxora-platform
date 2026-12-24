@@ -244,7 +244,7 @@
       "meaning": "checks the shape of another object — the forward sense of the contract validated_by names inversely"
     }
   },
-  "count": 43580,
+  "count": 43662,
   "relationships": [
     {
       "from": "UCOS-ADR-000001",
@@ -9547,6 +9547,86 @@
       "to": "UCOS-UGA-001 §UGA-INV-01..10"
     },
     {
+      "from": "UCOS-CONFIG-000089",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-CONFIG-000089",
+      "kind": "owned_by",
+      "to": "Quality"
+    },
+    {
+      "from": "UCOS-CONFIG-000089",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-CONFIG-000089",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-CONFIG-000090",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-CONFIG-000090",
+      "kind": "owned_by",
+      "to": "Quality"
+    },
+    {
+      "from": "UCOS-CONFIG-000090",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-CONFIG-000090",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-CONFIG-000091",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-CONFIG-000091",
+      "kind": "owned_by",
+      "to": "Quality"
+    },
+    {
+      "from": "UCOS-CONFIG-000091",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-CONFIG-000091",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-CONFIG-000092",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-CONFIG-000092",
+      "kind": "owned_by",
+      "to": "Constitutional Authority"
+    },
+    {
+      "from": "UCOS-CONFIG-000092",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-CONFIG-000092",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
       "from": "UCOS-COVERA-000001",
       "kind": "evidenced_by",
       "to": "VALIDATION"
@@ -15527,226 +15607,6 @@
       "to": "UCOS-UGA-001 §UGA-INV-01..10"
     },
     {
-      "from": "UCOS-DATAOBJ-000150",
-      "kind": "evidenced_by",
-      "to": "VALIDATION"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000150",
-      "kind": "owned_by",
-      "to": "Guidance"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000150",
-      "kind": "produced_by",
-      "to": "HUMAN_AUTHORED"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000150",
-      "kind": "validated_by",
-      "to": "UCOS-UGA-001 §UGA-INV-01..10"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000151",
-      "kind": "evidenced_by",
-      "to": "VALIDATION"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000151",
-      "kind": "owned_by",
-      "to": "Guidance"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000151",
-      "kind": "produced_by",
-      "to": "HUMAN_AUTHORED"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000151",
-      "kind": "validated_by",
-      "to": "UCOS-UGA-001 §UGA-INV-01..10"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000152",
-      "kind": "evidenced_by",
-      "to": "VALIDATION"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000152",
-      "kind": "owned_by",
-      "to": "Guidance"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000152",
-      "kind": "produced_by",
-      "to": "HUMAN_AUTHORED"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000152",
-      "kind": "validated_by",
-      "to": "UCOS-UGA-001 §UGA-INV-01..10"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000153",
-      "kind": "evidenced_by",
-      "to": "VALIDATION"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000153",
-      "kind": "owned_by",
-      "to": "Guidance"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000153",
-      "kind": "produced_by",
-      "to": "HUMAN_AUTHORED"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000153",
-      "kind": "validated_by",
-      "to": "UCOS-UGA-001 §UGA-INV-01..10"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000154",
-      "kind": "evidenced_by",
-      "to": "VALIDATION"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000154",
-      "kind": "owned_by",
-      "to": "Guidance"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000154",
-      "kind": "produced_by",
-      "to": "HUMAN_AUTHORED"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000154",
-      "kind": "validated_by",
-      "to": "UCOS-UGA-001 §UGA-INV-01..10"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000155",
-      "kind": "evidenced_by",
-      "to": "VALIDATION"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000155",
-      "kind": "owned_by",
-      "to": "Guidance"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000155",
-      "kind": "produced_by",
-      "to": "HUMAN_AUTHORED"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000155",
-      "kind": "validated_by",
-      "to": "UCOS-UGA-001 §UGA-INV-01..10"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000156",
-      "kind": "evidenced_by",
-      "to": "VALIDATION"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000156",
-      "kind": "owned_by",
-      "to": "Guidance"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000156",
-      "kind": "produced_by",
-      "to": "HUMAN_AUTHORED"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000156",
-      "kind": "validated_by",
-      "to": "UCOS-UGA-001 §UGA-INV-01..10"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000157",
-      "kind": "evidenced_by",
-      "to": "VALIDATION"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000157",
-      "kind": "owned_by",
-      "to": "Guidance"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000157",
-      "kind": "produced_by",
-      "to": "HUMAN_AUTHORED"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000157",
-      "kind": "validated_by",
-      "to": "UCOS-UGA-001 §UGA-INV-01..10"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000158",
-      "kind": "evidenced_by",
-      "to": "VALIDATION"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000158",
-      "kind": "owned_by",
-      "to": "Guidance"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000158",
-      "kind": "produced_by",
-      "to": "HUMAN_AUTHORED"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000158",
-      "kind": "validated_by",
-      "to": "UCOS-UGA-001 §UGA-INV-01..10"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000159",
-      "kind": "evidenced_by",
-      "to": "VALIDATION"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000159",
-      "kind": "owned_by",
-      "to": "Guidance"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000159",
-      "kind": "produced_by",
-      "to": "HUMAN_AUTHORED"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000159",
-      "kind": "validated_by",
-      "to": "UCOS-UGA-001 §UGA-INV-01..10"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000160",
-      "kind": "evidenced_by",
-      "to": "VALIDATION"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000160",
-      "kind": "owned_by",
-      "to": "Guidance"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000160",
-      "kind": "produced_by",
-      "to": "HUMAN_AUTHORED"
-    },
-    {
-      "from": "UCOS-DATAOBJ-000160",
-      "kind": "validated_by",
-      "to": "UCOS-UGA-001 §UGA-INV-01..10"
-    },
-    {
       "from": "UCOS-DATAOBJ-000161",
       "kind": "evidenced_by",
       "to": "VALIDATION"
@@ -17763,6 +17623,126 @@
     },
     {
       "from": "UCOS-DATAOBJ-000261",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000262",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000262",
+      "kind": "owned_by",
+      "to": "Constitutional Authority"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000262",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000262",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000263",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000263",
+      "kind": "owned_by",
+      "to": "Constitutional Authority"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000263",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000263",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000264",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000264",
+      "kind": "owned_by",
+      "to": "Constitutional Authority"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000264",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000264",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000265",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000265",
+      "kind": "owned_by",
+      "to": "Constitutional Authority"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000265",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000265",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000266",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000266",
+      "kind": "owned_by",
+      "to": "Constitutional Authority"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000266",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000266",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000267",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000267",
+      "kind": "owned_by",
+      "to": "Constitutional Authority"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000267",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-DATAOBJ-000267",
       "kind": "validated_by",
       "to": "UCOS-UGA-001 §UGA-INV-01..10"
     },
@@ -57869,6 +57849,11 @@
     {
       "from": "UCOS-ENGINE-000852",
       "kind": "depends_on",
+      "to": "engine/omega_infinite/provider.py"
+    },
+    {
+      "from": "UCOS-ENGINE-000852",
+      "kind": "depends_on",
       "to": "platform/repository_intelligence/__init__.py"
     },
     {
@@ -88204,7 +88189,7 @@
     {
       "from": "UCOS-ENGINE-001789",
       "kind": "owned_by",
-      "to": "Constitutional Authority"
+      "to": "Operations"
     },
     {
       "from": "UCOS-ENGINE-001789",
@@ -88457,42 +88442,342 @@
       "to": "UCOS-UGA-001 §UGA-INV-01..10"
     },
     {
-      "from": "UCOS-ENGINE-001802",
+      "from": "UCOS-ENGINE-001803",
       "kind": "evidenced_by",
       "to": "VALIDATION"
     },
     {
-      "from": "UCOS-ENGINE-001802",
+      "from": "UCOS-ENGINE-001803",
       "kind": "owned_by",
       "to": "Operations"
     },
     {
-      "from": "UCOS-ENGINE-001802",
+      "from": "UCOS-ENGINE-001803",
       "kind": "produced_by",
       "to": "HUMAN_AUTHORED"
     },
     {
-      "from": "UCOS-ENGINE-001802",
+      "from": "UCOS-ENGINE-001803",
       "kind": "validated_by",
       "to": "UCOS-UGA-001 §UGA-INV-01..10"
     },
     {
-      "from": "UCOS-ENGINE-001803",
+      "from": "UCOS-ENGINE-001804",
       "kind": "evidenced_by",
       "to": "VALIDATION"
     },
     {
-      "from": "UCOS-ENGINE-001803",
+      "from": "UCOS-ENGINE-001804",
       "kind": "owned_by",
-      "to": "Operations"
+      "to": "Registry"
     },
     {
-      "from": "UCOS-ENGINE-001803",
+      "from": "UCOS-ENGINE-001804",
       "kind": "produced_by",
       "to": "HUMAN_AUTHORED"
     },
     {
-      "from": "UCOS-ENGINE-001803",
+      "from": "UCOS-ENGINE-001804",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-ENGINE-001805",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-ENGINE-001805",
+      "kind": "owned_by",
+      "to": "Operations"
+    },
+    {
+      "from": "UCOS-ENGINE-001805",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-ENGINE-001805",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-ENGINE-001806",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-ENGINE-001806",
+      "kind": "owned_by",
+      "to": "Experience"
+    },
+    {
+      "from": "UCOS-ENGINE-001806",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-ENGINE-001806",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-ENGINE-001807",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-ENGINE-001807",
+      "kind": "owned_by",
+      "to": "Registry"
+    },
+    {
+      "from": "UCOS-ENGINE-001807",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-ENGINE-001807",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-ENGINE-001808",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-ENGINE-001808",
+      "kind": "owned_by",
+      "to": "Registry"
+    },
+    {
+      "from": "UCOS-ENGINE-001808",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-ENGINE-001808",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-ENGINE-001809",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-ENGINE-001809",
+      "kind": "owned_by",
+      "to": "Operations"
+    },
+    {
+      "from": "UCOS-ENGINE-001809",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-ENGINE-001809",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-ENGINE-001810",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-ENGINE-001810",
+      "kind": "owned_by",
+      "to": "Quality"
+    },
+    {
+      "from": "UCOS-ENGINE-001810",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-ENGINE-001810",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-ENGINE-001811",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-ENGINE-001811",
+      "kind": "owned_by",
+      "to": "Quality"
+    },
+    {
+      "from": "UCOS-ENGINE-001811",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-ENGINE-001811",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-ENGINE-001812",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-ENGINE-001812",
+      "kind": "owned_by",
+      "to": "Operations"
+    },
+    {
+      "from": "UCOS-ENGINE-001812",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-ENGINE-001812",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-ENGINE-001813",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-ENGINE-001813",
+      "kind": "owned_by",
+      "to": "Quality"
+    },
+    {
+      "from": "UCOS-ENGINE-001813",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-ENGINE-001813",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-ENGINE-001814",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-ENGINE-001814",
+      "kind": "owned_by",
+      "to": "Operations"
+    },
+    {
+      "from": "UCOS-ENGINE-001814",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-ENGINE-001814",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-ENGINE-001815",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-ENGINE-001815",
+      "kind": "owned_by",
+      "to": "Operations"
+    },
+    {
+      "from": "UCOS-ENGINE-001815",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-ENGINE-001815",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-ENGINE-001816",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-ENGINE-001816",
+      "kind": "owned_by",
+      "to": "Operations"
+    },
+    {
+      "from": "UCOS-ENGINE-001816",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-ENGINE-001816",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-ENGINE-001817",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-ENGINE-001817",
+      "kind": "owned_by",
+      "to": "Operations"
+    },
+    {
+      "from": "UCOS-ENGINE-001817",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-ENGINE-001817",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-ENGINE-001818",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-ENGINE-001818",
+      "kind": "owned_by",
+      "to": "Operations"
+    },
+    {
+      "from": "UCOS-ENGINE-001818",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-ENGINE-001818",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-ENGINE-001819",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-ENGINE-001819",
+      "kind": "owned_by",
+      "to": "Operations"
+    },
+    {
+      "from": "UCOS-ENGINE-001819",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-ENGINE-001819",
       "kind": "validated_by",
       "to": "UCOS-UGA-001 §UGA-INV-01..10"
     },
@@ -148297,46 +148582,6 @@
       "to": "UCOS-UGA-001 §UGA-INV-01..10"
     },
     {
-      "from": "UCOS-EXDOC-003171",
-      "kind": "evidenced_by",
-      "to": "VALIDATION"
-    },
-    {
-      "from": "UCOS-EXDOC-003171",
-      "kind": "owned_by",
-      "to": "Guidance"
-    },
-    {
-      "from": "UCOS-EXDOC-003171",
-      "kind": "produced_by",
-      "to": "HUMAN_AUTHORED"
-    },
-    {
-      "from": "UCOS-EXDOC-003171",
-      "kind": "validated_by",
-      "to": "UCOS-UGA-001 §UGA-INV-01..10"
-    },
-    {
-      "from": "UCOS-EXDOC-003172",
-      "kind": "evidenced_by",
-      "to": "VALIDATION"
-    },
-    {
-      "from": "UCOS-EXDOC-003172",
-      "kind": "owned_by",
-      "to": "Guidance"
-    },
-    {
-      "from": "UCOS-EXDOC-003172",
-      "kind": "produced_by",
-      "to": "HUMAN_AUTHORED"
-    },
-    {
-      "from": "UCOS-EXDOC-003172",
-      "kind": "validated_by",
-      "to": "UCOS-UGA-001 §UGA-INV-01..10"
-    },
-    {
       "from": "UCOS-EXDOC-003173",
       "kind": "evidenced_by",
       "to": "VALIDATION"
@@ -149197,26 +149442,6 @@
       "to": "UCOS-UGA-001 §UGA-INV-01..10"
     },
     {
-      "from": "UCOS-EXDOC-003216",
-      "kind": "evidenced_by",
-      "to": "VALIDATION"
-    },
-    {
-      "from": "UCOS-EXDOC-003216",
-      "kind": "owned_by",
-      "to": "Guidance"
-    },
-    {
-      "from": "UCOS-EXDOC-003216",
-      "kind": "produced_by",
-      "to": "HUMAN_AUTHORED"
-    },
-    {
-      "from": "UCOS-EXDOC-003216",
-      "kind": "validated_by",
-      "to": "UCOS-UGA-001 §UGA-INV-01..10"
-    },
-    {
       "from": "UCOS-EXDOC-003217",
       "kind": "evidenced_by",
       "to": "VALIDATION"
@@ -151913,6 +152138,126 @@
     },
     {
       "from": "UCOS-EXDOC-003351",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-EXDOC-003352",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-EXDOC-003352",
+      "kind": "owned_by",
+      "to": "Audit"
+    },
+    {
+      "from": "UCOS-EXDOC-003352",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-EXDOC-003352",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-EXDOC-003353",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-EXDOC-003353",
+      "kind": "owned_by",
+      "to": "Audit"
+    },
+    {
+      "from": "UCOS-EXDOC-003353",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-EXDOC-003353",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-EXDOC-003354",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-EXDOC-003354",
+      "kind": "owned_by",
+      "to": "Quality"
+    },
+    {
+      "from": "UCOS-EXDOC-003354",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-EXDOC-003354",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-EXDOC-003355",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-EXDOC-003355",
+      "kind": "owned_by",
+      "to": "Audit"
+    },
+    {
+      "from": "UCOS-EXDOC-003355",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-EXDOC-003355",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-EXDOC-003356",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-EXDOC-003356",
+      "kind": "owned_by",
+      "to": "Audit"
+    },
+    {
+      "from": "UCOS-EXDOC-003356",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-EXDOC-003356",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-EXDOC-003357",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-EXDOC-003357",
+      "kind": "owned_by",
+      "to": "Constitutional Authority"
+    },
+    {
+      "from": "UCOS-EXDOC-003357",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-EXDOC-003357",
       "kind": "validated_by",
       "to": "UCOS-UGA-001 §UGA-INV-01..10"
     },
@@ -206003,6 +206348,11 @@
     },
     {
       "from": "UCOS-TESTOBJ-000818",
+      "kind": "depends_on",
+      "to": "00-BOOK/tools/ukb.py"
+    },
+    {
+      "from": "UCOS-TESTOBJ-000818",
       "kind": "evidenced_by",
       "to": "VALIDATION"
     },
@@ -212673,6 +213023,66 @@
     },
     {
       "from": "UCOS-TESTOBJ-001028",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-TESTOBJ-001029",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-TESTOBJ-001029",
+      "kind": "owned_by",
+      "to": "Quality"
+    },
+    {
+      "from": "UCOS-TESTOBJ-001029",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-TESTOBJ-001029",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-TESTOBJ-001030",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-TESTOBJ-001030",
+      "kind": "owned_by",
+      "to": "Quality"
+    },
+    {
+      "from": "UCOS-TESTOBJ-001030",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-TESTOBJ-001030",
+      "kind": "validated_by",
+      "to": "UCOS-UGA-001 §UGA-INV-01..10"
+    },
+    {
+      "from": "UCOS-TESTOBJ-001031",
+      "kind": "evidenced_by",
+      "to": "VALIDATION"
+    },
+    {
+      "from": "UCOS-TESTOBJ-001031",
+      "kind": "owned_by",
+      "to": "Quality"
+    },
+    {
+      "from": "UCOS-TESTOBJ-001031",
+      "kind": "produced_by",
+      "to": "HUMAN_AUTHORED"
+    },
+    {
+      "from": "UCOS-TESTOBJ-001031",
       "kind": "validated_by",
       "to": "UCOS-UGA-001 §UGA-INV-01..10"
     },

@@ -114,7 +114,7 @@ async function runScenarioPITR(opts) {
     return { ok: false, scenario: "pitr", error: e.message, targetTime };
   } finally {
     if (opts.cleanup && fs.existsSync(restoreDir)) {
-      try { fs.rmSync(restoreDir, { recursive: true, force: true }); } catch {}
+      try { fs.rmSync(restoreDir, { recursive: true, force: true }); } catch (e) { logger.failed("scripts/chaos-drill.js", e); }
     }
   }
 }

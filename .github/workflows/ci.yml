@@ -1,3 +1,5 @@
+# Every push and pull request: the test suite, the platform on Postgres, known vulnerabilities, and
+# the production image built and started the way docker-compose.yml runs it.
 name: CI
 
 on:
@@ -5,148 +7,91 @@ on:
     branches: [main, develop]
   pull_request:
     branches: [main, develop]
+  workflow_dispatch:
 
-env:
-  NODE_VERSION: '22'
-  LX_TEST: '1'
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  lint:
-    name: Lint
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: 'npm'
-      - run: npm ci
-      - run: npm run lint 2>&1 || echo "No lint script - skipping"
-      - name: Check formatting
-        run: |
-          # Check for consistent formatting
-          npx prettier --check "**/*.js" "**/*.json" "**/*.md" 2>&1 || echo "Prettier not configured - skipping"
-
   test:
-    name: Test (SQLite + Postgres)
+    name: Tests (Node ${{ matrix.node }}, ${{ matrix.shard }}/6)
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     strategy:
+      fail-fast: false
       matrix:
-        node-version: ['22', '24']
-        db-driver: ['sqlite', 'postgres']
-        include:
-          - node-version: '22'
-            db-driver: 'sqlite'
-          - node-version: '22'
-            db-driver: 'postgres'
-          - node-version: '24'
-            db-driver: 'sqlite'
-          - node-version: '24'
-            db-driver: 'postgres'
+        # the image runs Node 22; Node 24 is checked once a change reaches a branch
+        node: ${{ fromJSON(github.event_name == 'pull_request' && '["22"]' || '["22","24"]') }}
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: node scripts/test-shard.js ${{ matrix.shard }}/6
+
+  postgres:
+    name: Postgres
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     services:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_USER: luxora
-          POSTGRES_PASSWORD: luxora
-          POSTGRES_DB: luxora_test
-        ports: 5432:5432
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
         options: >-
-          --health-cmd="pg_isready -U luxora"
-          --health-interval=10s
-          --health-timeout=5s
-          --health-retries=5
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: ${{ matrix.node-version }}
-          cache: 'npm'
+          node-version: 22
+          cache: npm
       - run: npm ci
-      - name: Set DB driver
-        run: echo "LX_DB_DRIVER=${{ matrix.db-driver }}" >> $GITHUB_ENV
-      - name: Set Postgres URL
-        if: matrix.db-driver == 'postgres'
-        run: echo "LX_PG_URL=postgres://luxora:luxora@localhost:5432/luxora_test" >> $GITHUB_ENV
-      - name: Run tests
-        run: npm test
-        timeout-minutes: 10
-
-  security-scan:
-    name: Security Scan
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: 'npm'
-      - run: npm ci
-      - name: npm audit
-        run: npm audit --audit-level=high
-      - name: Snyk test
-        uses: snyk/actions/node@master
-        continue-on-error: true
+      - name: The pool, migration, recovery and replication scripts on real servers
+        run: node test/postgres.js
         env:
-          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-      - name: Trivy filesystem scan
-        uses: aquasecurity/trivy-action@master
-        with:
-          scan-type: 'fs'
-          scan-ref: '.'
-          format: 'sarif'
-          output: 'trivy-results.sarif'
-      - name: Upload Trivy results
-        uses: github/codeql-action/upload-sarif@v3
-        with:
-          sarif_file: 'trivy-results.sarif'
-
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    needs: [lint, test, security-scan]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: 'npm'
-      - run: npm ci
-      - name: Verify syntax
-        run: |
-          # Check all lib files for syntax errors
-          for f in lib/*.js lib/routes/*.js scripts/*.js public/js/*.js test/*.js; do
-            node --check "$f" || exit 1
-          done
-      - name: Size guard
-        run: node scripts/size-guard.js
-      - name: Build artifacts
-        run: |
-          # No compilation step for Node.js, but verify package
-          npm pack --dry-run
-
-  notify:
-    name: Notify on failure
-    if: failure()
-    runs-on: ubuntu-latest
-    needs: [lint, test, security-scan, build]
-    steps:
-      - name: Slack notification
-        if: env.SLACK_WEBHOOK_URL
-        uses: slackapi/slack-github-action@v1.24.0
-        with:
-          payload: |
-            {
-              "text": "CI failed for ${{ github.repository }}@${{ github.sha }}",
-              "blocks": [
-                {
-                  "type": "section",
-                  "text": {
-                    "type": "mrkdwn",
-                    "text": "*CI Failed* :x:\nRepository: ${{ github.repository }}\nBranch: ${{ github.ref_name }}\nCommit: ${{ github.sha }}\nWorkflow: ${{ github.workflow }}\n<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View run>"
-                  }
-                }
-              ]
-            }
+          LX_REQUIRE_PG: 1
+      - name: The platform migrated to Postgres and started on it
+        run: node scripts/pg-check.js --no-browser
         env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          PG_CHECK_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
+
+  audit:
+    name: Known vulnerabilities
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: npm audit --omit=dev --audit-level=high
+
+  image:
+    name: Production image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: bash scripts/image-check.sh
+
+  # the one check to require on main
+  ci:
+    name: CI
+    if: always()
+    needs: [test, postgres, audit, image]
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}" = false

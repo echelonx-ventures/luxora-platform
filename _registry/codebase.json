@@ -12,6 +12,7 @@
     "lib/seed/*.json",
     "lib/routes/*.js",
     "public/js/admin/*.js",
+    "public/js/platform/*.js",
     "public/js/*.js",
     "public/js/seed/*.js",
     "public/docs/*",
@@ -205,6 +206,21 @@
       "path": "lib/kernel-shape.js",
       "owner": "Geo",
       "note": "kernel part K05: coordinate systems and shapes"
+    },
+    {
+      "path": "lib/studio.js",
+      "owner": "Registry",
+      "note": "Data Studio: type graph, definition comparison, dataset queries, checked imports, record timelines"
+    },
+    {
+      "path": "public/js/platform/studio.js",
+      "owner": "Registry",
+      "note": "Data Studio screens"
+    },
+    {
+      "path": "public/js/platform/registry-browser.js",
+      "owner": "Registry",
+      "note": "platform registry screens: vocabularies, capability atoms, presets, kernel browsers"
     },
     {
       "path": "lib/kernel-lifecycle.js",
@@ -1978,6 +1994,11 @@
       "note": "provisions an Oracle Cloud host and starts the compose stack on it"
     },
     {
+      "path": "scripts/image-check.sh",
+      "owner": "Quality",
+      "note": "builds the production image and runs it with docker-compose.yml (CI and by hand)"
+    },
+    {
       "path": "scripts/sandbox.js",
       "owner": "Quality"
     },
@@ -2026,15 +2047,7 @@
       "owner": "Integration"
     },
     {
-      "path": "lib/horizontal.js",
-      "owner": "Integration"
-    },
-    {
       "path": "lib/telemetry.js",
-      "owner": "Operations"
-    },
-    {
-      "path": "lib/tracing.js",
       "owner": "Operations"
     },
     {
@@ -2055,6 +2068,26 @@
     },
     {
       "path": "scripts/setup-pitr.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "scripts/auto-failover.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "scripts/chaos-drill.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "scripts/keyring-backup.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "scripts/pitr-restore.js",
+      "owner": "Operations"
+    },
+    {
+      "path": "scripts/verify-backup.js",
       "owner": "Operations"
     }
   ]

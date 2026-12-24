@@ -26,10 +26,10 @@
 | **Contract** | [UCOS-REG-000001 Registry Architecture](#ucos-reg-000001) |
 | **Artifacts** | [UCOS-REG-000001](#ucos-reg-000001) |
 | **Concepts** | 327 — `node _registry/compile.js --search <words> --kind concept --owner "Registry"` |
-| **Code** | `lib/entity.js`, `lib/meta.js`, `lib/parity-registries.js`, `lib/registry.js`, `lib/canonical.js`, `lib/ucos.js`, `lib/ucos-registry.js`, `lib/ucos-foundations.js`, `lib/ucos-universes.js`, `lib/ucos-domain.js`, `lib/ucos-catalog.js`, `lib/ucos-completeness.js`, `lib/kernel.js`, `lib/store-attributes.js`, `lib/platform-master.js`, `lib/routes/kernel.js`, `lib/seed/entity.json`, `lib/seed/kernel.json`, `lib/seed/meta.json`, `lib/seed/parity-registries.json`, `lib/seed/ucos.json`, `lib/seed/benchmarks.json`, `scripts/benchmarks.js` |
+| **Code** | `lib/entity.js`, `lib/meta.js`, `lib/parity-registries.js`, `lib/registry.js`, `lib/canonical.js`, `lib/ucos.js`, `lib/ucos-registry.js`, `lib/ucos-foundations.js`, `lib/ucos-universes.js`, `lib/ucos-domain.js`, `lib/ucos-catalog.js`, `lib/ucos-completeness.js`, `lib/kernel.js`, `lib/studio.js`, `public/js/platform/studio.js`, `public/js/platform/registry-browser.js`, `lib/store-attributes.js`, `lib/platform-master.js`, `lib/routes/kernel.js`, `lib/seed/entity.json`, `lib/seed/kernel.json`, `lib/seed/meta.json`, `lib/seed/parity-registries.json`, `lib/seed/ucos.json`, `lib/seed/benchmarks.json`, `scripts/benchmarks.js` |
 | **Managed in** | `_registry/domains.json` → `D-REG` |
 
-**Live routes (105)** — what the platform serves today for this domain:
+**Live routes (113)** — what the platform serves today for this domain:
 
 - `GET /api/platform/attributes`
 - `POST /api/platform/attributes`
@@ -79,6 +79,14 @@
 - `GET /api/admin/entity-usage`
 - `GET /api/admin/entity-meta`
 - `PUT /api/admin/entity-meta`
+- `GET /api/platform/studio/graph`
+- `GET /api/platform/studio/diff`
+- `GET /api/platform/studio/datasets`
+- `GET /api/platform/studio/fields/:key`
+- `POST /api/platform/studio/query/:key`
+- `POST /api/platform/studio/queries`
+- `DELETE /api/platform/studio/queries/:id`
+- `GET /api/platform/studio/timeline/:key/:id`
 - `GET /api/platform/ucos/domains`
 - `GET /api/platform/ucos/primitives`
 - `GET /api/platform/ucos/terms`

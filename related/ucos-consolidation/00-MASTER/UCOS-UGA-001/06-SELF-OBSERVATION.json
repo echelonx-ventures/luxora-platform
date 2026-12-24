@@ -7,18 +7,18 @@
   "evidence_class": "IMPROVEMENT",
   "may_influence_certification": false,
   "observation": {
-    "total_objects": 8059,
+    "total_objects": 8079,
     "by_object_class": {
-      "CONFIGURATION_OBJECT": 88,
-      "DATA_OBJECT": 255,
+      "CONFIGURATION_OBJECT": 92,
+      "DATA_OBJECT": 250,
       "DOCUMENT_ARTIFACT": 1691,
-      "EXCLUDED_DOCUMENT": 3143,
-      "EXECUTABLE_OBJECT": 1798,
-      "TEST_OBJECT": 1028,
+      "EXCLUDED_DOCUMENT": 3146,
+      "EXECUTABLE_OBJECT": 1813,
+      "TEST_OBJECT": 1031,
       "TOOLING_OBJECT": 56
     },
     "by_lifecycle": {
-      "AUTHORED": 7646,
+      "AUTHORED": 7666,
       "GENERATED": 413
     },
     "distinct_owners": 349,
@@ -40,12 +40,12 @@
         "objects": 352
       },
       {
-        "owner": "Guidance",
-        "objects": 179
+        "owner": "Quality",
+        "objects": 184
       },
       {
-        "owner": "Quality",
-        "objects": 174
+        "owner": "Guidance",
+        "objects": 165
       },
       {
         "owner": "service/_evidence",
@@ -64,10 +64,10 @@
         "objects": 110
       }
     ],
-    "objects_with_dependencies": 2119,
-    "dependency_edges": 10889,
+    "objects_with_dependencies": 2120,
+    "dependency_edges": 10891,
     "producers_bound_to_outputs": 51,
-    "retired_identities": 8
+    "retired_identities": 23
   },
   "analysis": {
     "deviations": []
